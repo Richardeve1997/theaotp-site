@@ -20,7 +20,7 @@
 -->
 <!--
   /jcode/ kit page, built 2026-11-14 from the /fable/ page (head strings, unlock list and #kit replaced).
-  Behind the Reel sansser-jcode; the comment word is "AGENT".
+  Behind the Reels sansser-jcode (comment word "AGENT") and jcode-fast-agent (comment word "JCODE", posting 2026-12-02).
   Script and on-screen rules: content-intelligence pipeline/5-script/scripts/sansser-jcode.md and
   pipeline/5-script/faceless/sansser-jcode/SOURCES.md; fact table: pipeline/5-script/research/2026-11-13-sansser-remakes/facts-C.md.
   Shelf, for when /guides/ ships from the clear-sky branch: cover /guides/covers/jcode.svg, covers.json entry
@@ -319,7 +319,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
       <h1>jcode, the free coding agent.<br> Here's the link and the setup.</h1>
     </div>
-    <p class="dek">You commented "AGENT". Here it is. The repo, the install line for Mac, Linux and Windows, and the sign-in commands. The speed and memory numbers are on here too, named for what they are: jcode's own benchmark. I didn't build jcode and I earn nothing from it. Free. No course, no upsell.</p>
+    <p class="dek">You commented "JCODE" (or "AGENT"). Here it is. The repo, the install line for Mac, Linux and Windows, and the sign-in commands. The speed and memory numbers are on here too, named for what they are: jcode's own benchmark. I didn't build jcode and I earn nothing from it. Free. No course, no upsell.</p>
   </div>
 </header>
 
@@ -366,7 +366,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 <div id="kit" hidden>
 <!--
   Sources (read 2026-11-14 AEDT; every command, link and number in #kit comes from these):
-  https://github.com/1jehuang/jcode  gh api: 21,754 stars, MIT, not archived, owner Jeremy Huang. README: Installation
+  https://github.com/1jehuang/jcode  gh api: 22,178 stars (re-read 2026-12-01 AEDT), MIT, not archived, owner Jeremy Huang. README: Installation
     (the curl line, macOS and Linux only), Benches (RAM per additional session: jcode 71.3 MB first, ~3.3 MB each extra;
     Claude Code 272.9 MB, ~169.3 MB. Time to first input: jcode 19.1 ms, Claude Code 3512.8 ms, 10 interactive launches),
     Swarm, OAuth and Providers.
@@ -385,7 +385,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <div>
     <h2>jcode, the agent from the Reel.</h2>
     <p class="lede">jcode is a free coding agent that runs in your terminal, built to run many agents at once without slowing your computer down.</p>
-    <p>It's written in Rust by Jeremy Huang, under the MIT licence, with 21,754 stars on GitHub in Nov 2026. It does the same job as Claude Code: you type what you want built and an agent writes the code. The tool is free. The model behind it isn't, so you bring a paid Claude or ChatGPT plan, or an API key.</p>
+    <p>It's written in Rust by Jeremy Huang, under the MIT licence, with 22,178 GitHub stars on 1&nbsp;Dec 2026. It does the same job as Claude Code: you type what you want built and an agent writes the code. The tool is free. The model behind it isn't, so you bring a paid Claude or ChatGPT plan, or an API key.</p>
     <div class="read">
       <div class="src">GitHub &middot; MIT licence &middot; by Jeremy Huang</div>
       <h3>1jehuang/jcode</h3>
@@ -481,6 +481,7 @@ brew install jcode</pre></div>
     <p>From the README: when agent A edits a file that agent B has read, the server notifies agent B. B can ignore it, or check the change to make sure it doesn't clash with its own work. Agents can message one agent, every agent, or only the agents working in that project.</p>
     <p>An agent can also start its own helpers. When it does, it becomes the coordinator and the new agents become its workers.</p>
     <p>For a business owner this is the practical part. One agent can build the feature while another writes the tests, and they don't overwrite each other.</p>
+    <p>To start a swarm yourself, open a second terminal in the same project folder and type <code>jcode</code> again. Or ask one agent to run a big job as a swarm, and it starts the workers itself.</p>
   </div>
 </section>
 
