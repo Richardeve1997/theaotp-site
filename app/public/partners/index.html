@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tools | Art of the Possible</title>
+<meta name="description" content="The AI tools Richard Eve uses and partners with. Each one starts free or comes with a discount through his link.">
+<link rel="canonical" href="https://theaotp.com/partners/">
+<link rel="icon" href="/qualia-symbol.png">
+<meta property="og:title" content="Art of the Possible: the tools I use and partner with">
+<meta property="og:description" content="AI tools for running a business. Each one starts free or comes with a discount through my link.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://theaotp.com/partners/">
+<meta name="theme-color" content="#043761">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<!--
+  The partner tools page at /partners/ (the nav calls it Tools; /tools/ is the Free AI Tools guide, never overwrite it), Clear Sky (Rich, 2026-12-05: "make a 'tools' that people can access from my home page top nav
+  bar, like they click the guides page today"). Built by content-intelligence from the /links/ page: the same
+  sky header, partner cards, sky action and reversed footer (assets/brand/clear-sky/DESIGN.md 10.1, 10.2, 10.6).
+  White on every blue, ink only on sand and glacier.
+  The cards are the same ten as on /links/, with the same links, tags and wording, and the logos are served from
+  /links/. A new partner goes on BOTH pages: one <li> in #tools here and one in #partners there. Partner links
+  carry rel="sponsored"; /f.js records the taps. Offer wording is read from each vendor's own page and dated in
+  the line under the list. No em dashes, no bold display, no shadows.
+-->
+<style>
+:root{
+  --sand:#EFEBE7;--ink:#08070B;--graphite:#39383D;--ice:#BEC4D2;--ice-3:#E2E4EC;--glacier-2:#F3F4F6;--deep-ocean:#034C7C;--white:#FFFFFF;
+  --f-display:'Inter Tight','Helvetica Neue',Arial,sans-serif;
+  --f-text:'Inter','Helvetica Neue',Arial,sans-serif;
+  --f-mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --sky-action:linear-gradient(100deg,#034A7A 0%,#026AA1 52%,#0277B3 calc(100% - 20px),#0A8FCF 100%);
+  --sky-action-hover:linear-gradient(100deg,#033E68 0%,#025F92 52%,#026AA1 calc(100% - 20px),#0282C0 100%);
+  --sky-reversed-short:linear-gradient(180deg,#EFEBE7 0%,#CBDBDF 12%,#9DCBDD 23%,#6DB9DC 34%,#3EA9DA 45%,#1199D7 56%,#0282C0 67%,#026AA1 78%,#024F80 89%,#043761 100%);
+  --gutter:16px;
+  /* The header sky, as on /guides/: the deep three stops stretch over the content, the other six fall in the
+     short empty tail below it. */
+  --tail:96px;
+}
+@media (min-width:640px){:root{--gutter:32px;--tail:132px}}
+@media (min-width:1024px){:root{--tail:160px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--f-text);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.on-sky :focus-visible{outline-color:var(--white)}
+/* One centred column. The skies run edge to edge behind it. */
+.wrap{width:100%;max-width:824px;margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:var(--gutter);top:-60px;z-index:200;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--white);font:500 14px/1 var(--f-text)}
+.skip:focus{top:12px}
+
+.label{display:inline-flex;align-items:center;gap:.75em;font:400 11px/1.3 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.sparkle{width:9px;height:9px;flex:none;fill:currentColor}
+
+/* Every button is the sky action; on the dark sky it adds a 1 px white hairline (DESIGN.md 10.1). */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;border:1px solid transparent;background:var(--sky-action) border-box;color:var(--white);font:500 16px/1 var(--f-text);letter-spacing:-.005em;white-space:nowrap;cursor:pointer;transition:background .2s ease}
+.btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
+.btn-ring{border-color:var(--white)}
+.link{color:var(--deep-ocean);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+
+/* ---- Nav: on the dark top of the sky, in white ---------------------------------------------- */
+.nav{position:absolute;inset:0 0 auto 0;z-index:20;color:var(--white)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.lockup{display:flex;align-items:center}
+.lockup svg{display:block;height:18px;width:auto;fill:currentColor}
+@media (min-width:640px){.lockup svg{height:21px}}
+.navlinks{display:flex;align-items:center;gap:22px}
+.navlinks a{font-size:15px;text-underline-offset:4px}
+.navlinks a:hover{text-decoration:underline}
+.navlinks a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:1px}
+/* Three links and the lockup do not fit a small phone: Newsletter stays in the footer there. */
+@media (max-width:419.98px){.navlinks .wide{display:none}}
+
+/* ---- Header: the held sky. Everything on it is white and sits in its deep stretch ----------- */
+.head{position:relative;isolation:isolate;padding:92px 0 var(--tail);color:var(--white);
+  background:linear-gradient(180deg,#043761 0,#024F80 calc((100% - var(--tail)) * .5),#026AA1 calc(100% - var(--tail)),#0282C0 calc(100% - var(--tail) * .857),#1199D7 calc(100% - var(--tail) * .714),#3EA9DA calc(100% - var(--tail) * .571),#6DB9DC calc(100% - var(--tail) * .429),#9DCBDD calc(100% - var(--tail) * .286),#CBDBDF calc(100% - var(--tail) * .143),#EFEBE7 100%)}
+@media (min-width:640px){.head{padding-top:112px}}
+.head h1{margin:18px 0 0;font:400 clamp(40px,10.4vw,76px)/.98 var(--f-display);letter-spacing:-.045em;text-wrap:balance;max-width:11em}
+.head .lede{margin:16px 0 0;max-width:40ch;font:400 17px/1.5 var(--f-text);letter-spacing:-.012em;text-wrap:pretty}
+@media (min-width:640px){.head .lede{font-size:19px;margin-top:20px}}
+
+/* ---- The tools, on sand: glacier cards, ink type, one sky action each ------------------------- */
+.partners{padding:clamp(20px,3vw,32px) 0 clamp(56px,8vw,96px)}
+.partners .note{margin:24px 0 0;max-width:56ch;font:400 14px/1.55 var(--f-text);color:var(--graphite);text-wrap:pretty}
+.offers{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.offer{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:18px;border:1px solid var(--ice-3);border-radius:12px;background:var(--glacier-2);color:var(--ink);transition:border-color .2s ease}
+.offer:hover{border-color:var(--ice)}
+.offer .logo{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.offer .logo-pad{padding:11px;background:var(--white);border:1px solid var(--ice-3);object-fit:contain}
+.offer .logo-line{background:var(--white);border:1px solid var(--ice-3)}
+.offer .body{display:grid;gap:8px;min-width:0}
+.offer .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.offer .name{font:500 19px/1.15 var(--f-text);letter-spacing:-.015em}
+.offer .tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border:1px solid var(--ink);border-radius:5px;font:400 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.offer .text{font:400 15px/1.5 var(--f-text);color:var(--graphite);text-wrap:pretty}
+.offer .go{grid-column:1 / -1;width:100%}
+@media (min-width:720px){
+  .offer{grid-template-columns:56px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 24px}
+  .offer .go{grid-column:auto;width:auto;min-width:208px}
+  .offer .text{font-size:16px}
+}
+.offer:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---- Footer: the short reversed sky, as on the homepage and /guides/ (DESIGN.md 10.2) ---------- */
+.site-footer{position:relative;isolation:isolate;background:var(--sky-reversed-short);color:var(--white)}
+.footer-inner{display:flex;min-height:396px;flex-direction:column;justify-content:flex-end;padding-bottom:22px}
+@media (min-width:640px){.footer-inner{min-height:324px;padding-bottom:26px}}
+@media (min-width:1024px){.footer-inner{min-height:288px;padding-bottom:28px}}
+.footer-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 16px}
+.footer-top .lockup svg{height:22px}
+@media (min-width:640px){.footer-top .lockup svg{height:28px}}
+.socials{display:flex;gap:8px}
+.socials a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--white);border-radius:50%;transition:background .2s ease,color .2s ease}
+.socials a:hover{background:var(--white);color:var(--ink)}
+.socials svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.footer-bottom{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+@media (min-width:720px){.footer-bottom{flex-direction:row;align-items:center;justify-content:space-between;gap:40px;margin-top:20px}}
+.footer-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:0;list-style:none}
+.footer-links a{font-size:17px;line-height:1.4;text-underline-offset:4px}
+@media (min-width:640px){.footer-links a{font-size:18px}}
+.footer-links a:hover{text-decoration:underline}
+.footer-meta{margin:0;font-size:12px;letter-spacing:.08em}
+
+@media (prefers-reduced-motion:reduce){
+  .btn,.offer,.socials a{transition:none}
+}
+/* Print and forced colours (DESIGN.md 10.1): no skies, ink type, every button an ink outline. */
+@media print, (forced-colors:active){
+  .btn,.btn-ring,a.btn:hover,a:hover > .btn{background:none;color:#08070B;border:1px solid #08070B}
+}
+@media print{
+  .head,.site-footer{background:none;color:#08070B}
+  .nav,.head h1,.head .lede,.head .label{color:#08070B}
+  .socials a{border-color:#08070B}
+  .head{padding:88px 0 28px}
+  .skip{display:none}
+  .footer-inner{min-height:0;padding-top:24px}
+  .offer{break-inside:avoid}
+}
+@media (forced-colors:active){.btn,.btn-ring{border:1px solid ButtonText}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="lockup" viewBox="0 0 897 112"><g>
+    <path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/>
+    <path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/>
+  </g></symbol>
+  <symbol id="spk" viewBox="0 0 24 24"><path d="M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z"/></symbol>
+</svg>
+<a class="skip" href="#tools">Skip to the tools</a>
+
+<header class="head on-sky" id="top">
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="lockup" href="/" aria-label="Art of the Possible, home"><svg viewBox="0 0 897 112" width="144" height="18" aria-hidden="true"><use href="#lockup"/></svg></a>
+      <div class="navlinks">
+        <a href="/guides/">Guides</a>
+        <a href="/partners/" aria-current="page">Tools</a>
+        <a class="wide" href="/#signup">Newsletter</a>
+      </div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <span class="label"><svg class="sparkle" aria-hidden="true"><use href="#spk"/></svg>Partner offers</span>
+    <h1>The tools I use and partner with.</h1>
+    <p class="lede">AI tools for running a business. Every link is my partner link, and each tool starts free or comes with a discount.</p>
+  </div>
+</header>
+
+<main>
+<section class="partners" id="tools" aria-labelledby="tools-h" tabindex="-1">
+  <div class="wrap">
+    <h2 class="sr-only" id="tools-h">The tools</h2>
+    <ul class="offers">
+      <li><a class="offer" href="https://www.getquotient.ai/?utm_source=instagram&amp;utm_medium=influencer&amp;utm_campaign=brand_launch_dec26&amp;utm_content=artofthepossible" target="_blank" rel="sponsored noopener" data-partner="quotient">
+        <img class="logo" src="/links/quotient.png" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Quotient</span><span class="tag">Free to start</span></span>
+          <span class="text">A marketing platform for B2B teams that plugs into Claude or ChatGPT. It runs your email, social posts, blog and events from one place.</span>
+        </span>
+        <span class="btn go">Try Quotient free<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://zernio.link/richard-eve" target="_blank" rel="sponsored noopener" data-partner="zernio">
+        <img class="logo logo-pad" src="/links/zernio.svg" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Zernio</span><span class="tag">First 2 accounts free</span></span>
+          <span class="text">Posts to every platform and sends the DM when someone comments your keyword. I use it every day, and it sends every comment DM on my Reels.</span>
+        </span>
+        <span class="btn go">Start free on Zernio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://higgsfield.ai?fpr=richard-960ade" target="_blank" rel="sponsored noopener" data-partner="higgsfield">
+        <img class="logo" src="/links/higgsfield.png" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Higgsfield</span><span class="tag">Up to 50% off</span></span>
+          <span class="text">Images, video and voice from a prompt or a reference. Sign up through my link and Higgsfield offers a discount of up to 50% for three hours.</span>
+        </span>
+        <span class="btn go">Try Higgsfield<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://ref.wisprflow.ai/richard-eve-nql6" target="_blank" rel="sponsored noopener" data-partner="wisprflow">
+        <img class="logo" src="/links/wisprflow.png" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Wispr Flow</span><span class="tag">Free plan</span></span>
+          <span class="text">Voice dictation that works in any app on Mac, Windows, iPhone and Android. You talk and it types clean text, and it takes meeting notes too.</span>
+        </span>
+        <span class="btn go">Try Wispr Flow<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://go.granola.ai/richard-eve" target="_blank" rel="sponsored noopener" data-partner="granola">
+        <img class="logo" src="/links/granola.png" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Granola</span><span class="tag">Free to start</span></span>
+          <span class="text">An AI notepad for back-to-back meetings. It writes up the notes and actions from your device audio, so no bot joins the call.</span>
+        </span>
+        <span class="btn go">Try Granola<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://julius.dub.link/richard-eve" target="_blank" rel="sponsored noopener" data-partner="julius">
+        <img class="logo logo-line" src="/links/julius.png" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Julius</span><span class="tag">50% off first month</span></span>
+          <span class="text">An AI workspace for your data. Upload a spreadsheet and it runs the analysis, then builds the charts, reports and presentations.</span>
+        </span>
+        <span class="btn go">Try Julius<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://try.lindy.ai/richard-eve" target="_blank" rel="sponsored noopener" data-partner="lindy">
+        <img class="logo" src="/links/lindy.png" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Lindy</span><span class="tag">$50 in free credits</span></span>
+          <span class="text">An AI employee that connects to your tools, learns your company and does real work for the whole team.</span>
+        </span>
+        <span class="btn go">Try Lindy<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://ref.viktor.com/richard-eve" target="_blank" rel="sponsored noopener" data-partner="viktor">
+        <img class="logo" src="/links/viktor.png" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Viktor</span><span class="tag">Up to $100 in free credits</span></span>
+          <span class="text">An AI employee that lives in Slack and Microsoft Teams. It connects to your tools and does the work, like reports, dashboards and campaigns.</span>
+        </span>
+        <span class="btn go">Try Viktor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://www.apify.com?fpr=8tekah" target="_blank" rel="sponsored noopener" data-partner="apify">
+        <img class="logo logo-pad" src="/links/apify.svg" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Apify</span><span class="tag">$5 free every month</span></span>
+          <span class="text">Ready-made tools that pull live data from the web, for tracking competitors and finding leads. I use it to pull the Instagram data behind my content research.</span>
+        </span>
+        <span class="btn go">Start free on Apify<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+      <li><a class="offer" href="https://go.cap.so/richard-eve" target="_blank" rel="sponsored noopener" data-partner="cap">
+        <img class="logo logo-line" src="/links/cap.png" alt="" width="56" height="56" decoding="async">
+        <span class="body">
+          <span class="top"><span class="name">Cap</span><span class="tag">20% off for 12 months</span></span>
+          <span class="text">An open source screen recorder for Mac, Windows and Linux. You get a share link the moment you stop recording.</span>
+        </span>
+        <span class="btn go">Try Cap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
+      </a></li>
+    </ul>
+    <p class="note">Some of these companies pay me, and some links earn me a commission when you sign up. It never costs you more. Offers checked 5 December 2026.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer on-sky">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <a class="lockup" href="/" aria-label="Art of the Possible, home"><svg viewBox="0 0 897 112" width="176" height="22" aria-hidden="true"><use href="#lockup"/></svg></a>
+      <div class="socials">
+        <a href="https://www.instagram.com/artofthepossible.ai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a>
+        <a href="https://www.tiktok.com/@artofthepossible.ai" target="_blank" rel="noopener noreferrer" aria-label="TikTok (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V3a5 5 0 0 0 5 5"/></svg></a>
+        <a href="https://www.youtube.com/@artofthepossibleai" target="_blank" rel="noopener noreferrer" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+        <a href="https://www.linkedin.com/in/richard-eve-545179138/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <ul class="footer-links" aria-label="Footer">
+        <li><a href="/">Home</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/partners/" aria-current="page">Tools</a></li>
+        <li><a href="/#signup">Newsletter</a></li>
+      </ul>
+      <p class="label footer-meta">New things are possible every&nbsp;day&nbsp;·&nbsp;2026</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/f.js"></script>
+</body>
+</html>

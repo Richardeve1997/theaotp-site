@@ -130,6 +130,7 @@ function Nav() {
         <div className="hidden items-center gap-7 sm:flex">
           <a href="#about" className={`text-sm font-medium transition-colors duration-500 ${secondaryColour}`}>About</a>
           <a href="/guides/" className={`text-sm font-medium transition-colors duration-500 ${secondaryColour}`}>Guides</a>
+          <a href="/partners/" className={`text-sm font-medium transition-colors duration-500 ${secondaryColour}`}>Tools</a>
           <a href="#signup" className={`px-5 py-2.5 font-display text-[13px] font-semibold transition-colors duration-500 ${scrolled ? 'bg-ink text-paper hover:opacity-85' : 'bg-white text-ink hover:bg-white/90'}`}>
             Subscribe
           </a>
@@ -151,6 +152,7 @@ function Nav() {
             <a href="#signup" onClick={() => setOpen(false)}>Subscribe</a>
             <a href="#about" onClick={() => setOpen(false)}>About</a>
             <a href="/guides/" onClick={() => setOpen(false)}>Guides</a>
+            <a href="/partners/" onClick={() => setOpen(false)}>Tools</a>
           </div>
         </div>
       )}
