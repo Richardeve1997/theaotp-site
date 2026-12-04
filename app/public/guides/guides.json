@@ -1,6 +1,51 @@
 {
   "guides": [
     {
+      "slug": "last30days",
+      "title": "The Intelligence Pipeline",
+      "blurb": "The last30days skill from the Reel and the setup for a weekly intelligence pipeline: the install, the first run, your topics, the schedule and the prompt that writes one summary.",
+      "url": "/last30days/",
+      "cover": "/guides/covers/last30days.svg",
+      "topic": "Research",
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "applied",
+      "title": "Applied AI in Four Steps",
+      "blurb": "The four steps from the Reel: build an agent for a local business, test it with evals, keep it improving, then sell it. With links, free tools, prompts and outreach scripts.",
+      "url": "/applied/",
+      "cover": "/guides/covers/applied.svg",
+      "topic": "Agents",
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "repos",
+      "title": "Six Fast-Growing Repos",
+      "blurb": "The six GitHub repos from the Reel, with the link to each one, the install line copied from its own README, and the first thing to try.",
+      "url": "/repos/",
+      "cover": "/guides/covers/repos.svg",
+      "topic": "Open source",
+      "date": "2026-11-30"
+    },
+    {
+      "slug": "zernio",
+      "title": "Zernio Setup",
+      "blurb": "How to connect Zernio to Claude or ChatGPT, the one sentence that sets up an Instagram comment-to-DM rule, and the prompts for scheduling, publishing, automations and leads.",
+      "url": "/zernio/",
+      "cover": "/guides/covers/zernio.svg",
+      "topic": "Automation",
+      "date": "2026-11-23"
+    },
+    {
+      "slug": "steal",
+      "title": "Boris Cherny's 5 Habits",
+      "blurb": "Five habits from the person who built Claude Code, each cued to the second in his YC talk, with a prompt to copy for your business.",
+      "url": "/steal/",
+      "cover": "/guides/covers/steal.svg",
+      "topic": "Claude Code",
+      "date": "2026-11-22"
+    },
+    {
       "slug": "rent",
       "title": "Rent the Compute",
       "blurb": "Have Claude rent a graphics card by the second for a heavy job, with the setup, the exact prompt I used and the check that nothing is left running.",
@@ -89,51 +134,6 @@
       "cover": "/guides/covers/mcp.svg",
       "topic": "Claude Code",
       "date": "2026-11-14"
-    },
-    {
-      "slug": "taste",
-      "title": "Three Design Skills",
-      "blurb": "Three free design skills that stop a Claude-built site looking AI made, with the exact install lines.",
-      "url": "/taste/",
-      "cover": "/guides/covers/taste.svg",
-      "topic": "Design",
-      "date": "2026-11-14"
-    },
-    {
-      "slug": "launch",
-      "title": "The Two Dollar Website",
-      "blurb": "The three skills with their install lines, then every step from Claude Design to a live site on a .top domain.",
-      "url": "/launch/",
-      "cover": "/guides/covers/launch.svg",
-      "topic": "Websites",
-      "date": "2026-11-14"
-    },
-    {
-      "slug": "jcode",
-      "title": "The jcode Setup",
-      "blurb": "The repo, the install line for each system, the sign-in commands, and jcode's own benchmark numbers.",
-      "url": "/jcode/",
-      "cover": "/guides/covers/jcode.svg",
-      "topic": "Coding agents",
-      "date": "2026-11-14"
-    },
-    {
-      "slug": "ecc",
-      "title": "The ECC Setup",
-      "blurb": "The repo and the one command, what it installs, and how to take it out again.",
-      "url": "/ecc/",
-      "cover": "/guides/covers/ecc.svg",
-      "topic": "Claude Code",
-      "date": "2026-11-14"
-    },
-    {
-      "slug": "fable",
-      "title": "Prompting Claude Fable 5.2",
-      "blurb": "Anthropic's guide to prompting Claude Fable 5.2 on one page: nine rules, six prompts to paste, and a link to the exact wording for each.",
-      "url": "/fable/",
-      "cover": "/guides/covers/fable.svg",
-      "topic": "Prompting",
-      "date": "2026-11-11"
     }
   ]
 }

@@ -1,4 +1,19 @@
 {
+  "last30days": {
+    "diagram": "converge"
+  },
+  "applied": {
+    "diagram": "ladder"
+  },
+  "repos": {
+    "diagram": "tiles"
+  },
+  "zernio": {
+    "diagram": "broadcast"
+  },
+  "steal": {
+    "diagram": "track"
+  },
   "rent": {
     "diagram": "pipeline"
   },
