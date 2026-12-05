@@ -1,4 +1,7 @@
 {
+  "five-projects": {
+    "diagram": "pipeline"
+  },
   "last30days": {
     "diagram": "converge"
   },

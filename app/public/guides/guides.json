@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "five-projects",
+      "title": "Five Fable Projects",
+      "blurb": "Five projects to build with Claude Fable 5.2, each with the skills to install, the steps in order and the prompts to paste.",
+      "url": "/five-projects/",
+      "cover": "/guides/covers/five-projects.svg",
+      "topic": "Projects",
+      "date": "2026-12-05"
+    },
+    {
       "slug": "last30days",
       "title": "The Intelligence Pipeline",
       "blurb": "The last30days skill from the Reel and the setup for a weekly intelligence pipeline: the install, the first run, your topics, the schedule and the prompt that writes one summary.",
