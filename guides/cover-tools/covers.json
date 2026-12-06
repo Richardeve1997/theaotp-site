@@ -394,5 +394,26 @@
   },
   "switch": {
     "diagram": "toggle"
+  },
+  "stars": {
+    "diagram": "stepchart"
+  },
+  "rabbit": {
+    "diagram": "stack"
+  },
+  "badges": {
+    "diagram": "ladder"
+  },
+  "fellow": {
+    "diagram": "timeline"
+  },
+  "gym": {
+    "diagram": "docs3"
+  },
+  "sales": {
+    "diagram": "orbit",
+    "params": {
+      "count": 3
+    }
   }
 }

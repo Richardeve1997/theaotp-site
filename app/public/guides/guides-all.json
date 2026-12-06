@@ -1,6 +1,60 @@
 {
   "guides": [
     {
+      "slug": "stars",
+      "title": "Nine Fast-Growing Repos",
+      "blurb": "Nine fast-growing GitHub repos from the Reel, each with its link, the catch and the install line from its own README.",
+      "url": "/stars/",
+      "cover": "/guides/covers/stars.svg",
+      "topic": "Repos",
+      "date": "2026-11-30"
+    },
+    {
+      "slug": "rabbit",
+      "title": "The Claude Code Rabbit Hole",
+      "blurb": "All 25 Claude Code commands from the Reel, level by level, with what each does and the three to learn tonight.",
+      "url": "/rabbit/",
+      "cover": "/guides/covers/rabbit.svg",
+      "topic": "Claude Code",
+      "date": "2026-11-30"
+    },
+    {
+      "slug": "badges",
+      "title": "Seven Free AI Courses",
+      "blurb": "Seven free AI courses in order, each with its link, length, badge, whether you need to code, and a one-a-day plan.",
+      "url": "/badges/",
+      "cover": "/guides/covers/badges.svg",
+      "topic": "Courses",
+      "date": "2026-11-30"
+    },
+    {
+      "slug": "fellow",
+      "title": "The Anthropic Fellowship",
+      "blurb": "The link to apply for the Anthropic Fellowship and what to know first: the open track, pay, dates and who can apply.",
+      "url": "/fellow/",
+      "cover": "/guides/covers/fellow.svg",
+      "topic": "Careers",
+      "date": "2026-11-30"
+    },
+    {
+      "slug": "gym",
+      "title": "The Gym Admin Automation",
+      "blurb": "The steps to build a gym admin automation in n8n, node by node, plus two free templates to start from.",
+      "url": "/gym/",
+      "cover": "/guides/covers/gym.svg",
+      "topic": "Automation",
+      "date": "2026-11-30"
+    },
+    {
+      "slug": "sales",
+      "title": "The AI Sales Team",
+      "blurb": "Three free n8n templates that make an AI sales team, what each one does, and how to run them off one form.",
+      "url": "/sales/",
+      "cover": "/guides/covers/sales.svg",
+      "topic": "Automation",
+      "date": "2026-11-30"
+    },
+    {
       "slug": "five-projects",
       "title": "Five Fable Projects",
       "blurb": "Five projects to build with Claude Fable 5.2, each with the skills to install, the steps in order and the prompts to paste.",
