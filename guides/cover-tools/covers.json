@@ -1,4 +1,7 @@
 {
+  "plan": {
+    "diagram": "stack"
+  },
   "usage": {
     "diagram": "gauge",
     "params": {

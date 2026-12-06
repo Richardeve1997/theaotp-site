@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "plan",
+      "title": "Floor Plan to 3D House",
+      "blurb": "The prompt that turns a floor plan into a 3D house you can walk through, the house from our test, and what to check.",
+      "url": "/plan/",
+      "cover": "/guides/covers/plan.svg",
+      "topic": "Claude",
+      "date": "2026-12-06"
+    },
+    {
       "slug": "usage",
       "title": "Make Your Claude Limit Last",
       "blurb": "What counts against your Claude limit and the habits that make it last longer, each with Anthropic's own words and the link to its page.",
