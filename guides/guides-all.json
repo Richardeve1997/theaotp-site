@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "future-thinking",
+      "title": "The Future Thinking Skill",
+      "blurb": "A Claude skill that catches you when you're doing busy work or going about a task the wrong way, with the install steps and prompts to start with.",
+      "url": "/future-thinking/",
+      "cover": "/guides/covers/future-thinking.svg",
+      "topic": "Skills",
+      "date": "2026-12-07"
+    },
+    {
       "slug": "menu",
       "title": "The WhatsApp QR Menu",
       "blurb": "Both prompts for a QR menu that sends orders to your WhatsApp, a demo to try, and the steps to host it and print the codes.",
