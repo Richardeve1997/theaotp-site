@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "usage",
+      "title": "Make Your Claude Limit Last",
+      "blurb": "What counts against your Claude limit and the habits that make it last longer, each with Anthropic's own words and the link to its page.",
+      "url": "/usage/",
+      "cover": "/guides/covers/usage.svg",
+      "topic": "Claude",
+      "date": "2026-12-06"
+    },
+    {
       "slug": "legal",
       "title": "Seven Claude Skills That Feel Illegal",
       "blurb": "The seven links from the Reel in order, with what each one really is, what it needs before it runs, and the scanner to use first.",

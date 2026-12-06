@@ -1,4 +1,10 @@
 {
+  "usage": {
+    "diagram": "gauge",
+    "params": {
+      "left": 0.3
+    }
+  },
   "legal": {
     "diagram": "ladder",
     "params": {
