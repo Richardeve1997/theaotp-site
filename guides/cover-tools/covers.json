@@ -1,4 +1,10 @@
 {
+  "menu": {
+    "diagram": "orbit",
+    "params": {
+      "count": 6
+    }
+  },
   "plan": {
     "diagram": "stack"
   },

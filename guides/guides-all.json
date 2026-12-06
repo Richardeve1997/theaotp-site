@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "menu",
+      "title": "The WhatsApp QR Menu",
+      "blurb": "Both prompts for a QR menu that sends orders to your WhatsApp, a demo to try, and the steps to host it and print the codes.",
+      "url": "/menu/",
+      "cover": "/guides/covers/menu.svg",
+      "topic": "Small business",
+      "date": "2026-12-06"
+    },
+    {
       "slug": "plan",
       "title": "Floor Plan to 3D House",
       "blurb": "The prompt that turns a floor plan into a 3D house you can walk through, the house from our test, and what to check.",
