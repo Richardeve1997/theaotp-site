@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "legal",
+      "title": "Seven Claude Skills That Feel Illegal",
+      "blurb": "The seven links from the Reel in order, with what each one really is, what it needs before it runs, and the scanner to use first.",
+      "url": "/legal/",
+      "cover": "/guides/covers/legal.svg",
+      "topic": "Skills",
+      "date": "2026-12-06"
+    },
+    {
       "slug": "stars",
       "title": "Nine Fast-Growing Repos",
       "blurb": "Nine fast-growing GitHub repos from the Reel, each with its link, the catch and the install line from its own README.",

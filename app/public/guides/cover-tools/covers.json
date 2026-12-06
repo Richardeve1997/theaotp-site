@@ -1,4 +1,10 @@
 {
+  "legal": {
+    "diagram": "ladder",
+    "params": {
+      "hold": 7
+    }
+  },
   "five-projects": {
     "diagram": "pipeline"
   },
