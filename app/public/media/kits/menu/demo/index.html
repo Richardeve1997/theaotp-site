@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e7">
+<title>Demo Lane Cafe | Menu</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f6f1e7;
+    --card: #fffdf8;
+    --ink: #2a1d14;
+    --muted: #6b5b4e;
+    --line: #e6dccb;
+    --accent: #a8481f;
+    --picked: #fff4e8;
+    --wa: #25d366;
+    --wa-ink: #06301c;
+    --serif: ui-serif, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+
+  body {
+    margin: 0;
+    padding-bottom: 190px; /* room for the fixed order bar; the script sets the exact value */
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.4 var(--sans);
+  }
+
+  button, a, input { touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* Header */
+  .top {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 28px 16px 14px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .eyebrow {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .table-chip {
+    margin: 0;
+    flex: none;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* Section tabs */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: rgba(246, 241, 231, .95);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs-inner {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    gap: 8px;
+  }
+  .tabs a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Menu */
+  main {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  section {
+    padding-top: 22px;
+    scroll-margin-top: 62px;
+  }
+  h2 {
+    margin: 0 0 10px 2px;
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+    border-top: 1px solid var(--line);
+  }
+  .item:first-child { border-top: 0; }
+  .item.in-order {
+    background: var(--picked);
+    box-shadow: inset 4px 0 0 var(--accent);
+  }
+  .info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .name { font-size: 17px; font-weight: 650; }
+  .price {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .actions { flex: none; }
+
+  .add {
+    min-width: 78px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .add:active { background: var(--accent); color: #fff; }
+
+  .stepper {
+    display: flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .step {
+    width: 44px;
+    height: 40px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .step:active { background: rgba(255, 255, 255, .2); }
+  .qty {
+    min-width: 22px;
+    text-align: center;
+    color: #fff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .note {
+    margin: 20px 4px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Order bar */
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -8px 24px rgba(42, 29, 20, .10);
+  }
+  .bar-inner {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 32px;
+  }
+  .summary { font-size: 15px; color: var(--muted); }
+  .clear {
+    margin-left: 6px;
+    padding: 6px 4px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .total {
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .table-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .table-row label { font-size: 15px; font-weight: 600; }
+  .table-row input {
+    width: 110px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS zooming in on focus */
+    text-align: center;
+  }
+  .order {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: var(--wa);
+    color: var(--wa-ink);
+    font-size: 17px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .order svg { width: 22px; height: 22px; flex: none; }
+  .order[aria-disabled="true"] { background: #dfe6df; color: #55635a; }
+  .hint {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-align: center;
+  }
+  .hint:empty { display: none; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <p class="eyebrow">Order from your table</p>
+    <h1>Demo Lane Cafe</h1>
+  </div>
+  <p class="table-chip" id="tableChip" hidden></p>
+</header>
+
+<nav class="tabs" aria-label="Menu sections">
+  <div class="tabs-inner">
+    <a href="#coffee">Coffee</a>
+    <a href="#food">Food</a>
+    <a href="#sweet">Sweet</a>
+  </div>
+</nav>
+
+<main>
+  <noscript>
+    <p class="note">Adding items needs JavaScript. You can still message the cafe on WhatsApp with the button below, or order at the counter.</p>
+  </noscript>
+
+  <section id="coffee" aria-labelledby="h-coffee">
+    <h2 id="h-coffee">Coffee</h2>
+    <ul class="items">
+      <li class="item" data-name="Flat white" data-price="500">
+        <div class="info"><span class="name">Flat white</span><span class="price">$5.00</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Flat white">Add</button></div>
+      </li>
+      <li class="item" data-name="Long black" data-price="450">
+        <div class="info"><span class="name">Long black</span><span class="price">$4.50</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Long black">Add</button></div>
+      </li>
+      <li class="item" data-name="Iced latte" data-price="650">
+        <div class="info"><span class="name">Iced latte</span><span class="price">$6.50</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Iced latte">Add</button></div>
+      </li>
+      <li class="item" data-name="Chai latte" data-price="550">
+        <div class="info"><span class="name">Chai latte</span><span class="price">$5.50</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Chai latte">Add</button></div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="food" aria-labelledby="h-food">
+    <h2 id="h-food">Food</h2>
+    <ul class="items">
+      <li class="item" data-name="Bacon and egg roll" data-price="950">
+        <div class="info"><span class="name">Bacon and egg roll</span><span class="price">$9.50</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Bacon and egg roll">Add</button></div>
+      </li>
+      <li class="item" data-name="Avocado toast" data-price="1400">
+        <div class="info"><span class="name">Avocado toast</span><span class="price">$14.00</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Avocado toast">Add</button></div>
+      </li>
+      <li class="item" data-name="Ham and cheese toastie" data-price="1000">
+        <div class="info"><span class="name">Ham and cheese toastie</span><span class="price">$10.00</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Ham and cheese toastie">Add</button></div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="sweet" aria-labelledby="h-sweet">
+    <h2 id="h-sweet">Sweet</h2>
+    <ul class="items">
+      <li class="item" data-name="Banana bread" data-price="600">
+        <div class="info"><span class="name">Banana bread</span><span class="price">$6.00</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Banana bread">Add</button></div>
+      </li>
+      <li class="item" data-name="Lamington" data-price="450">
+        <div class="info"><span class="name">Lamington</span><span class="price">$4.50</span></div>
+        <div class="actions"><button type="button" class="add" aria-label="Add Lamington">Add</button></div>
+      </li>
+    </ul>
+  </section>
+
+  <p class="note">Tap Order on WhatsApp and your order opens in WhatsApp, written out with your table number. Press send and it goes to the cafe on +61 491 570 006.</p>
+</main>
+
+<div class="bar" id="bar" role="region" aria-label="Your order">
+  <div class="bar-inner">
+    <div class="bar-row">
+      <span class="summary">
+        <span id="summary" role="status">Nothing added yet</span>
+        <button type="button" class="clear" id="clear" hidden>Clear</button>
+      </span>
+      <strong class="total" id="total">$0.00</strong>
+    </div>
+
+    <div class="table-row" id="tableRow" hidden>
+      <label for="tableInput">Your table number</label>
+      <input id="tableInput" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="e.g. 7">
+    </div>
+
+    <a class="order" id="order" href="https://wa.me/61491570006">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C7 3 3 6.8 3 11.5c0 1.8.6 3.4 1.6 4.8L3.5 21l5.3-1.6c1 .4 2.1.6 3.2.6 5 0 9-3.8 9-8.5S17 3 12 3z"/></svg>
+      Order on WhatsApp
+    </a>
+
+    <p class="hint" id="hint" role="status"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var CAFE_NAME = 'Demo Lane Cafe';
+  // +61 491 570 006 in the form wa.me expects: country code and digits only.
+  var WHATSAPP_NUMBER = '61491570006';
+  var MAX_QTY = 20;
+
+  function money(cents) {
+    return '$' + (cents / 100).toFixed(2);
+  }
+
+  // Keep the table label short and plain: letters, digits, spaces and hyphens.
+  function cleanTable(value) {
+    return String(value || '')
+      .replace(/[^A-Za-z0-9 \-]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/^table\s*/i, '')
+      .slice(0, 10);
+  }
+
+  // The table number comes from the link: index.html?table=7 (or ?t=7).
+  function tableFromLink() {
+    var found = '';
+    try {
+      var params = new URLSearchParams(window.location.search);
+      params.forEach(function (value, key) {
+        var k = key.toLowerCase();
+        if (!found && (k === 'table' || k === 't')) { found = value; }
+      });
+    } catch (e) {
+      found = '';
+    }
+    return cleanTable(found);
+  }
+
+  var bar = document.getElementById('bar');
+  var summaryEl = document.getElementById('summary');
+  var totalEl = document.getElementById('total');
+  var clearBtn = document.getElementById('clear');
+  var tableChip = document.getElementById('tableChip');
+  var tableRow = document.getElementById('tableRow');
+  var tableInput = document.getElementById('tableInput');
+  var orderLink = document.getElementById('order');
+  var hintEl = document.getElementById('hint');
+
+  var linkTable = tableFromLink();
+  var table = linkTable;
+  var items = [];
+
+  function makeButton(className, text, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = className;
+    b.textContent = text;
+    b.setAttribute('aria-label', label);
+    return b;
+  }
+
+  // Read each menu row from the page and give it a quantity stepper.
+  Array.prototype.forEach.call(document.querySelectorAll('.item'), function (el) {
+    var item = {
+      el: el,
+      name: el.getAttribute('data-name'),
+      price: parseInt(el.getAttribute('data-price'), 10),
+      qty: 0,
+      addBtn: el.querySelector('.add')
+    };
+
+    var stepper = document.createElement('div');
+    stepper.className = 'stepper';
+    stepper.hidden = true;
+
+    var dec = makeButton('step', '−', 'Remove one ' + item.name);
+    var qty = document.createElement('span');
+    qty.className = 'qty';
+    qty.setAttribute('aria-live', 'polite');
+    var inc = makeButton('step', '+', 'Add one more ' + item.name);
+
+    stepper.appendChild(dec);
+    stepper.appendChild(qty);
+    stepper.appendChild(inc);
+    el.querySelector('.actions').appendChild(stepper);
+
+    item.stepper = stepper;
+    item.qtyEl = qty;
+
+    item.addBtn.addEventListener('click', function () {
+      change(item, 1);
+      inc.focus();
+    });
+    inc.addEventListener('click', function () {
+      change(item, 1);
+    });
+    dec.addEventListener('click', function () {
+      change(item, -1);
+      if (item.qty === 0) { item.addBtn.focus(); }
+    });
+
+    items.push(item);
+  });
+
+  function change(item, delta) {
+    item.qty = Math.max(0, Math.min(MAX_QTY, item.qty + delta));
+    render();
+  }
+
+  function totals() {
+    var count = 0;
+    var cents = 0;
+    items.forEach(function (it) {
+      count += it.qty;
+      cents += it.qty * it.price;
+    });
+    return { count: count, cents: cents };
+  }
+
+  function orderMessage(t) {
+    var lines = ['Order for ' + CAFE_NAME, '*Table ' + table + '*', ''];
+    items.forEach(function (it) {
+      if (it.qty > 0) {
+        lines.push(it.qty + ' x ' + it.name + ' (' + money(it.qty * it.price) + ')');
+      }
+    });
+    lines.push('');
+    lines.push('*Total: ' + money(t.cents) + '*');
+    return lines.join('\n');
+  }
+
+  function fitBar() {
+    document.body.style.paddingBottom = (bar.offsetHeight + 24) + 'px';
+  }
+
+  function setHint(text) {
+    hintEl.textContent = text;
+    fitBar();
+  }
+
+  function render() {
+    var t = totals();
+    var empty = t.count === 0;
+
+    items.forEach(function (it) {
+      var has = it.qty > 0;
+      it.addBtn.hidden = has;
+      it.stepper.hidden = !has;
+      it.qtyEl.textContent = String(it.qty);
+      it.el.classList.toggle('in-order', has);
+    });
+
+    summaryEl.textContent = empty
+      ? 'Nothing added yet'
+      : t.count + (t.count === 1 ? ' item' : ' items');
+    totalEl.textContent = money(t.cents);
+    clearBtn.hidden = empty;
+
+    orderLink.setAttribute('aria-disabled', empty ? 'true' : 'false');
+    orderLink.href = (!empty && table !== '')
+      ? 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(orderMessage(t))
+      : 'https://wa.me/' + WHATSAPP_NUMBER;
+
+    setHint('');
+  }
+
+  orderLink.addEventListener('click', function (event) {
+    if (totals().count === 0) {
+      event.preventDefault();
+      setHint('Add something from the menu first.');
+      return;
+    }
+    if (table === '') {
+      event.preventDefault();
+      setHint('Enter your table number so we know where to bring it.');
+      tableInput.focus();
+    }
+  });
+
+  clearBtn.addEventListener('click', function () {
+    items.forEach(function (it) { it.qty = 0; });
+    render();
+  });
+
+  if (linkTable) {
+    tableChip.textContent = 'Table ' + linkTable;
+    tableChip.hidden = false;
+  } else {
+    // No table in the link: ask for it in the order bar instead.
+    tableRow.hidden = false;
+    tableInput.addEventListener('input', function () {
+      table = cleanTable(tableInput.value);
+      render();
+    });
+  }
+
+  window.addEventListener('resize', fitBar);
+  render();
+})();
+</script>
+</body>
+</html>

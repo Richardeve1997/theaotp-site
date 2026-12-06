@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f1e7">
+<title>Demo Lane Cafe | Table QR codes</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f6f1e7;
+    --card: #fffdf8;
+    --ink: #2a1d14;
+    --muted: #6b5b4e;
+    --line: #e6dccb;
+    --accent: #a8481f;
+    --warn: #fff4e8;
+    --cut: #a89c8a;
+    --serif: ui-serif, Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.45 var(--sans);
+  }
+
+  button, a, input { touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* Settings panel: on screen only, never printed */
+  .panel {
+    max-width: 190mm;
+    margin: 0 auto;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .eyebrow {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .intro {
+    margin: 8px 0 18px;
+    max-width: 62ch;
+    color: var(--muted);
+  }
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .field-address { flex: 1 1 320px; }
+  .field-count { flex: 0 0 160px; }
+  .field label { font-size: 15px; font-weight: 650; }
+  .field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px; /* 16px stops iOS zooming in on focus */
+  }
+  .help {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: 16px;
+  }
+  .print {
+    flex: none;
+    min-height: 46px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .print:disabled { background: #d8cfc0; color: #7b6e61; cursor: default; }
+  .status {
+    flex: 1 1 260px;
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .status a { color: var(--accent); }
+
+  .alert {
+    max-width: 190mm;
+    margin: 16px auto 0;
+    padding: 12px 16px;
+    border: 1.5px solid var(--accent);
+    border-radius: 12px;
+    background: var(--warn);
+    font-weight: 600;
+  }
+
+  /* One sheet is one printed page: 2 codes across, 3 down */
+  .sheet {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+    max-width: 190mm;
+    margin: 20px auto 0;
+    padding: 4mm;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 6px 24px rgba(42, 29, 20, .10);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5mm;
+    min-width: 0;
+    padding: 5mm 3mm;
+    border: 1px dashed var(--cut); /* cut along this line */
+    border-radius: 4mm;
+    background: #fff;
+    text-align: center;
+  }
+  .card-table {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 24pt;
+    line-height: 1.1;
+    font-weight: 700;
+  }
+  .qr {
+    display: block;
+    width: 45mm;
+    max-width: 84%;
+    line-height: 0;
+  }
+  .qr svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .card-scan {
+    margin: 0;
+    font-size: 12pt;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: .02em;
+  }
+
+  @media (max-width: 480px) {
+    .card-table { font-size: 17pt; }
+    .card-scan { font-size: 10pt; }
+  }
+
+  @page { margin: 10mm; }
+
+  @media print {
+    html, body { background: #fff; }
+    body { padding: 0; }
+    .panel, .alert { display: none !important; }
+    /* A warning that the codes will not work on a phone is printed too. */
+    .alert.prints {
+      display: block !important;
+      max-width: none;
+      margin: 0 0 3mm;
+      padding: 2mm 3mm;
+      border: 1.5pt solid #000;
+      border-radius: 0;
+      background: none;
+      font-size: 10pt;
+    }
+    .sheet {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      break-after: page;
+      page-break-after: always;
+    }
+    .sheet:last-child {
+      break-after: auto;
+      page-break-after: auto;
+    }
+    .card {
+      height: 78mm; /* 3 rows and 2 gaps come to 242mm, which fits A4 and US Letter */
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .qr { max-width: none; }
+    .card-table { font-size: 24pt; }
+    .card-scan { font-size: 12pt; }
+  }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <p class="eyebrow">Demo Lane Cafe</p>
+  <h1>Table QR codes</h1>
+  <p class="intro">One code for each table. Scanning it opens the menu with that table's number already filled in. Click a code to try its link, then print this page and cut along the dashed lines.</p>
+
+  <div class="fields">
+    <div class="field field-address">
+      <label for="address">Menu address</label>
+      <input id="address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://example.com/index.html" aria-describedby="addressHelp">
+      <p class="help" id="addressHelp"></p>
+    </div>
+    <div class="field field-count">
+      <label for="count">Number of tables</label>
+      <input id="count" type="number" inputmode="numeric" autocomplete="off" min="1" max="200" step="1" value="10">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="print" id="print" disabled>Print</button>
+    <p class="status" id="status" role="status"></p>
+  </div>
+</div>
+
+<p class="alert" id="alert" role="alert" hidden></p>
+
+<noscript>
+  <p class="alert">This page needs JavaScript to draw the QR codes.</p>
+</noscript>
+
+<main id="sheets" aria-label="QR codes to print"></main>
+
+<script>
+(function () {
+  'use strict';
+
+  // The menu page that sits in the same folder as this file.
+  var MENU_FILE = 'index.html';
+  var MAX_TABLES = 200;
+  var PER_PAGE = 6; // 2 across, 3 down
+
+  // qrcode-generator 1.4.4 (MIT licence). The same library on three public
+  // CDNs, tried in order until one loads.
+  var QR_LIBRARY = [
+    'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',
+    'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js',
+    'https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'
+  ];
+
+  var MSG = {
+    loading: 'Loading the QR code library…',
+    noLibrary: 'The QR code library did not load. Check the internet connection and reload this page.',
+    noAddress: 'Paste the menu\'s web address into the box above to make the codes. This page was opened from a file on this computer, so it cannot work the address out by itself.',
+    badAddress: 'That does not look like a web address. It should start with https:// and point at the menu page.',
+    badCount: 'Enter the number of tables, from 1 to ' + MAX_TABLES + '.',
+    failed: 'The codes could not be made. The address may be too long for a QR code.',
+    computer: 'These codes will not work on a phone. The menu address only opens on this computer. Paste the menu\'s public web address before you print.',
+    network: 'These codes may not work for customers. The menu address looks like one on your own network, which only opens for phones on the same Wi-Fi. Paste the menu\'s public web address before you print.'
+  };
+
+  var addressInput = document.getElementById('address');
+  var addressHelp = document.getElementById('addressHelp');
+  var countInput = document.getElementById('count');
+  var printBtn = document.getElementById('print');
+  var statusEl = document.getElementById('status');
+  var alertEl = document.getElementById('alert');
+  var sheetsEl = document.getElementById('sheets');
+
+  var detected = detectAddress();
+  var library = 'loading'; // then 'ready' or 'failed'
+  var timer = 0;
+
+  // The menu lives next to this page, so its address is this page's address
+  // with the file name swapped. A page opened straight from disk has no web
+  // address to work from.
+  function detectAddress() {
+    try {
+      var here = window.location;
+      if (here.protocol !== 'http:' && here.protocol !== 'https:') { return null; }
+      var url = new URL(MENU_FILE, here.href);
+      url.search = '';
+      url.hash = '';
+      return url;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Returns a URL, or 'empty' or 'bad'. An empty box falls back to the
+  // detected address.
+  function readAddress() {
+    var text = addressInput.value.trim();
+    if (text === '') { return detected || 'empty'; }
+    if (!/^[a-z][a-z0-9+.\-]*:\/\//i.test(text)) { text = 'https://' + text; }
+    var url;
+    try {
+      url = new URL(text);
+    } catch (e) {
+      return 'bad';
+    }
+    if ((url.protocol !== 'http:' && url.protocol !== 'https:') || !url.hostname) { return 'bad'; }
+    return url;
+  }
+
+  function readCount() {
+    var raw = countInput.value.trim();
+    if (!/^\d+$/.test(raw)) { return 0; }
+    var n = parseInt(raw, 10);
+    return (n >= 1 && n <= MAX_TABLES) ? n : 0;
+  }
+
+  // Who can open this address: 'public' (anyone), 'network' (same Wi-Fi only)
+  // or 'computer' (this machine only).
+  function reach(url) {
+    var host = url.hostname.toLowerCase();
+    if (host === 'localhost' || /\.localhost$/.test(host) || host === '[::1]' || host === '0.0.0.0') {
+      return 'computer';
+    }
+    var ip = /^(\d{1,3})\.(\d{1,3})\.\d{1,3}\.\d{1,3}$/.exec(host);
+    if (ip) {
+      var a = Number(ip[1]);
+      var b = Number(ip[2]);
+      if (a === 127) { return 'computer'; }
+      if (a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31) || (a === 169 && b === 254)) {
+        return 'network';
+      }
+      return 'public';
+    }
+    if (host.charAt(0) === '[') {
+      return /^\[(f[cd]|fe[89ab])/.test(host) ? 'network' : 'public';
+    }
+    if (host.indexOf('.') === -1 || /\.(local|lan|home|internal|test)$/.test(host)) {
+      return 'network';
+    }
+    return 'public';
+  }
+
+  // The menu reads ?table=N from its link. Any table already in a pasted
+  // address is replaced; other parts of the address are kept.
+  function linkFor(base, table) {
+    var url = new URL(base.href);
+    var drop = [];
+    url.searchParams.forEach(function (value, key) {
+      var k = key.toLowerCase();
+      if (k === 'table' || k === 't') { drop.push(key); }
+    });
+    drop.forEach(function (key) { url.searchParams.delete(key); });
+    url.searchParams.set('table', String(table));
+    url.hash = '';
+    return url.href;
+  }
+
+  // Draw the code as one SVG path so it prints sharp at any size.
+  function qrSvg(text) {
+    var qr = window.qrcode(0, 'M'); // 0 picks the smallest code that fits
+    qr.addData(text);
+    qr.make();
+
+    var modules = qr.getModuleCount();
+    var quiet = 4; // blank border the QR standard asks for
+    var size = modules + quiet * 2;
+    var path = '';
+
+    for (var row = 0; row < modules; row++) {
+      var col = 0;
+      while (col < modules) {
+        if (!qr.isDark(row, col)) { col++; continue; }
+        var start = col;
+        while (col < modules && qr.isDark(row, col)) { col++; }
+        var run = col - start;
+        path += 'M' + (start + quiet) + ' ' + (row + quiet) + 'h' + run + 'v1h-' + run + 'z';
+      }
+    }
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    svg.setAttribute('aria-hidden', 'true');
+
+    var background = document.createElementNS(NS, 'rect');
+    background.setAttribute('width', String(size));
+    background.setAttribute('height', String(size));
+    background.setAttribute('fill', '#fff');
+    svg.appendChild(background);
+
+    var dark = document.createElementNS(NS, 'path');
+    dark.setAttribute('d', path);
+    dark.setAttribute('fill', '#000');
+    svg.appendChild(dark);
+
+    return svg;
+  }
+
+  function make(tag, className) {
+    var el = document.createElement(tag);
+    if (className) { el.className = className; }
+    return el;
+  }
+
+  function card(table, link) {
+    var el = make('article', 'card');
+
+    var title = make('h2', 'card-table');
+    title.textContent = 'Table ' + table;
+
+    // On screen the code is also a link, so each one can be tried by clicking.
+    var code = make('a', 'qr');
+    code.href = link;
+    code.target = '_blank';
+    code.rel = 'noopener';
+    code.setAttribute('aria-label', 'QR code for table ' + table + '. Opens that table\'s menu link in a new tab.');
+    code.appendChild(qrSvg(link));
+
+    var scan = make('p', 'card-scan');
+    scan.textContent = 'Scan to order';
+
+    el.appendChild(title);
+    el.appendChild(code);
+    el.appendChild(scan);
+    return el;
+  }
+
+  function showAlert(text, prints) {
+    alertEl.textContent = text;
+    alertEl.className = prints ? 'alert prints' : 'alert';
+    alertEl.hidden = text === '';
+  }
+
+  function plural(n, word) {
+    return n + ' ' + word + (n === 1 ? '' : 's');
+  }
+
+  function render() {
+    sheetsEl.textContent = '';
+    statusEl.textContent = '';
+    printBtn.disabled = true;
+    showAlert('', false);
+
+    if (library === 'failed') { showAlert(MSG.noLibrary, false); return; }
+
+    var address = readAddress();
+    if (address === 'empty') { showAlert(MSG.noAddress, false); return; }
+    if (address === 'bad') { showAlert(MSG.badAddress, false); return; }
+
+    var count = readCount();
+    if (!count) { showAlert(MSG.badCount, false); return; }
+
+    if (library !== 'ready') { statusEl.textContent = MSG.loading; return; }
+
+    var fragment = document.createDocumentFragment();
+    var sheet = null;
+    try {
+      for (var table = 1; table <= count; table++) {
+        if ((table - 1) % PER_PAGE === 0) {
+          sheet = make('section', 'sheet');
+          sheet.setAttribute('aria-label', 'Page ' + ((table - 1) / PER_PAGE + 1));
+          fragment.appendChild(sheet);
+        }
+        sheet.appendChild(card(table, linkFor(address, table)));
+      }
+    } catch (e) {
+      if (window.console) { console.error(e); }
+      showAlert(MSG.failed, false);
+      return;
+    }
+    sheetsEl.appendChild(fragment);
+    printBtn.disabled = false;
+
+    var first = linkFor(address, 1);
+    var firstLink = make('a');
+    firstLink.href = first;
+    firstLink.target = '_blank';
+    firstLink.rel = 'noopener';
+    firstLink.textContent = first;
+    statusEl.appendChild(document.createTextNode(
+      plural(count, 'code') + ' on ' + plural(Math.ceil(count / PER_PAGE), 'page') + '. Table 1 opens '
+    ));
+    statusEl.appendChild(firstLink);
+
+    var where = reach(address);
+    if (where !== 'public') { showAlert(MSG[where], true); }
+  }
+
+  function renderSoon() {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(render, 150);
+  }
+
+  function renderNow() {
+    window.clearTimeout(timer);
+    render();
+  }
+
+  function loadLibrary(index) {
+    if (typeof window.qrcode === 'function') {
+      library = 'ready';
+      renderNow();
+      return;
+    }
+    if (index >= QR_LIBRARY.length) {
+      library = 'failed';
+      renderNow();
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = QR_LIBRARY[index];
+    script.async = true;
+    script.onload = function () {
+      if (typeof window.qrcode === 'function') {
+        library = 'ready';
+        renderNow();
+      } else {
+        loadLibrary(index + 1);
+      }
+    };
+    script.onerror = function () { loadLibrary(index + 1); };
+    document.head.appendChild(script);
+  }
+
+  addressInput.value = detected ? detected.href : '';
+  addressHelp.textContent = detected
+    ? 'Worked out from where this page is hosted. Paste a different address if the menu lives somewhere else.'
+    : 'The full web address of the menu page, for example https://example.com/index.html';
+
+  addressInput.addEventListener('input', renderSoon);
+  countInput.addEventListener('input', renderSoon);
+  addressInput.addEventListener('change', renderNow);
+  countInput.addEventListener('change', renderNow);
+
+  // Printing straight from the browser menu gets the latest settings too.
+  window.addEventListener('beforeprint', renderNow);
+  printBtn.addEventListener('click', function () {
+    renderNow();
+    if (!printBtn.disabled) { window.print(); }
+  });
+
+  render();
+  loadLibrary(0);
+})();
+</script>
+</body>
+</html>
