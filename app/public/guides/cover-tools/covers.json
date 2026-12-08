@@ -1,4 +1,7 @@
 {
+  "skill-scan": {
+    "diagram": "dotgrid"
+  },
   "future-thinking": {
     "diagram": "focus"
   },

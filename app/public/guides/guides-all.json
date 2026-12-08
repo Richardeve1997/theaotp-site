@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "skill-scan",
+      "title": "Skill Scan",
+      "blurb": "Three free Claude skills that find what's new on GitHub, keep what fits your work and customise each skill before it installs. With the install steps.",
+      "url": "/skill-scan/",
+      "cover": "/guides/covers/skill-scan.svg",
+      "topic": "Skills",
+      "date": "2026-12-09"
+    },
+    {
       "slug": "future-thinking",
       "title": "The Future Thinking Skill",
       "blurb": "A Claude skill that catches you when you're doing busy work or going about a task the wrong way, with the install steps and prompts to start with.",
