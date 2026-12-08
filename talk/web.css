@@ -33,3 +33,7 @@ a.close-handle { text-decoration: none; }
 
 /* on a wide window the sky carries on past the sides of the slide */
 @media (min-aspect-ratio: 8/5) { .on-sky .viewport { background: var(--g-sky); } .on-signage .viewport { background: var(--g-signage-sky); } }
+
+/* Safari drops a poster as soon as play is asked for, so the still also sits behind each demo until its first frame */
+.demo-frame.full:not(.missing) video[poster*="demo1"] { background: #0E1A24 url(media/demo1-cowork.jpg) center / contain no-repeat; }
+.demo-frame.full:not(.missing) video[poster*="demo2"] { background: #0E1A24 url(media/demo2-code.jpg) center / contain no-repeat; }
