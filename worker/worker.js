@@ -13,6 +13,11 @@
 //                                      `enquiries` for Rich to answer (since 2026-12-09, Rich: "just capture email in data
 //                                      base"). It never puts the person on the list: asking about work is not signing up.
 //                                      Anything but ok makes the page fall back to copying the note for Instagram.
+//                                      Each saved note is also emailed to Rich (since 2026-12-09, Rich: "send me an email to my
+//                                      personal address when we get inbound"), after the answer, so a slow or failed send never
+//                                      changes it. Needs Email Routing on theaotp.com with his address verified there, the
+//                                      [[send_email]] binding NOTIFY and the secret NOTIFY_TO: the address is never in this repo.
+//                                      Without them the note is still saved and nothing is sent. At most NOTIFY_PER_HOUR a hour.
 // Until 2026-10-10 signups went to Buttondown, whose API takes at most 100 new subscribers a day;
 // past that every reader was refused and the guide stayed locked. Rich, that day: "switch to
 // collecting the emails ourselves and using resend to eventually send emails".
@@ -129,6 +134,65 @@ async function saveEnquiry(env, email, body, ctx) {
     .run();
 }
 
+// The email Rich gets for a Work with me note: the note as the visitor saw it on the form, who sent it and from where.
+// Built by hand as one plain text part: the subject is encoded (RFC 2047) and the body is base64, so nothing a visitor
+// types can start a new header. Reply-To is their address only when it is a plain one, so Reply in Gmail answers them.
+const NOTIFY_PER_HOUR = 12;
+const PLAIN_ADDRESS = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+const b64 = (text) => {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  for (const byte of bytes) bin += String.fromCharCode(byte);
+  return btoa(bin);
+};
+
+export function noteEmail({ to, from, email, business, ideas, page, campaign, at }) {
+  const when = new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short',
+    hour: 'numeric', minute: '2-digit' }).format(at);
+  const about = business || ideas || email;
+  const subject = 'Work with me: ' + (about.length > 70 ? about.slice(0, 69) + '…' : about);
+  const reply = PLAIN_ADDRESS.test(email);
+  const lines = [
+    'A new Work with me note from theaotp.com.',
+    '',
+    business ? 'Hi Rich, I ' + business : 'Hi Rich,',
+    'I want your help using AI to ' + (ideas || '(left blank)'),
+    'Reach me at ' + email,
+    '',
+    'Sent ' + when + ' Sydney time' + (page ? ', from ' + page : '') + (campaign ? ', campaign ' + campaign : '') + '.',
+    reply ? 'Reply to this email and it goes straight to them.' : 'Write to them at the address above.',
+  ];
+  const body = b64(lines.join('\r\n') + '\r\n').replace(/.{76}/g, '$&\r\n');
+  const headers = [
+    'From: Art of the Possible <' + from + '>',
+    'To: <' + to + '>',
+    ...(reply ? ['Reply-To: <' + email + '>'] : []),
+    'Subject: =?UTF-8?B?' + b64(subject) + '?=',
+    'Date: ' + at.toUTCString(),
+    'Message-ID: <' + crypto.randomUUID() + '@theaotp.com>',
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    'Content-Transfer-Encoding: base64',
+  ];
+  return { subject, raw: headers.join('\r\n') + '\r\n\r\n' + body.replace(/\r\n$/, '') + '\r\n' };
+}
+
+// Sends the email for a note that is already saved. Quiet when the binding or the address is missing, and past
+// NOTIFY_PER_HOUR notes in the last hour (a flood stays in D1 for the weekly report, not in his inbox).
+async function notifyEnquiry(env, email, body, ctx) {
+  if (!env.NOTIFY || !env.NOTIFY_TO || !env.DB) return;
+  const at = new Date();
+  const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM enquiries WHERE received_at > ?1')
+    .bind(new Date(at.getTime() - 3600e3).toISOString()).first();
+  if (recent && recent.n > NOTIFY_PER_HOUR) { console.log('enquiry email skipped: over the hourly cap'); return; }
+  const typed = (value, max) => clip(typeof value === 'string' ? value.trim() : '', max);
+  const from = env.NOTIFY_FROM || 'notes@theaotp.com';
+  const { raw } = noteEmail({ to: env.NOTIFY_TO, from, email, business: typed(body.business, 120), ideas: typed(body.ideas, 600),
+    page: ctx.page, campaign: ctx.src, at });
+  const { EmailMessage } = await import('cloudflare:email');
+  await env.NOTIFY.send(new EmailMessage(from, env.NOTIFY_TO, raw));
+}
+
 // Tracking must never break the gate: swallow and log every failure.
 const safely = (promise) => promise.catch((err) => console.log('funnel write failed', String(err)));
 
@@ -208,13 +272,15 @@ export default {
         return new Response(JSON.stringify({ error: 'invalid email' }), { status: 400, headers });
       if (!(await allowed(env.SUBSCRIBE_PER_IP, ip)))
         return new Response(JSON.stringify({ error: 'too many requests' }), { status: 429, headers });
+      const noteCtx = context(body.ctx);
       try {
         if (!env.DB) throw new Error('no DB binding');
-        await saveEnquiry(env, from, body, context(body.ctx));
+        await saveEnquiry(env, from, body, noteCtx);
       } catch (err) {
         console.log('enquiry write failed', String(err));
         return new Response(JSON.stringify({ error: 'not saved' }), { status: 503, headers });
       }
+      later(notifyEnquiry(env, from, body, noteCtx));
       return new Response(JSON.stringify({ ok: true }), { headers });
     }
 

@@ -27,6 +27,13 @@ name = "D1_WRITE_BUDGET"       # one global key: tracking writes across every vi
 namespace_id = "1003"
 simple = { limit = 150, period = 60 }
 
+# Work with me notes are emailed to Rich (2026-12-09). Needs Email Routing switched on for theaotp.com, with his
+# address added and verified as a destination there. The address itself is a secret, never this file:
+#   npx wrangler secret put NOTIFY_TO
+# No destination_address here, so the binding may send only to addresses verified in Email Routing.
+[[send_email]]
+name = "NOTIFY"
+
 # Log one request in ten, enough to debug without paying for every beacon.
 [observability]
 enabled = true

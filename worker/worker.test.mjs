@@ -371,3 +371,72 @@ test('a full note in Japanese (over 2 KB on the wire) is saved, long fields are 
   const signup = await post('/subscribe', { email: 'd@example.com', ctx: { ...CTX, page: 'x'.repeat(2100) } });
   assert.equal(signup.status, 413);
 });
+
+// The email to Rich for each saved note (2026-12-09). Under Node, cloudflare:email is a stand-in that keeps what it was given.
+import { registerHooks } from 'node:module';
+import { noteEmail } from './worker.js';
+registerHooks({
+  resolve: (specifier, context, next) => specifier === 'cloudflare:email'
+    ? { url: 'data:text/javascript,export class EmailMessage { constructor(from, to, raw) { Object.assign(this, { from, to, raw }); } }', shortCircuit: true }
+    : next(specifier, context),
+});
+const mailbox = ({ fail = false } = {}) => { const sent = []; return { sent, send: async (m) => { if (fail) throw new Error('send failed'); sent.push(m); } }; };
+const TO = 'rich.test@example.net';
+const decoded = (raw) => Buffer.from(raw.split('\r\n\r\n')[1].replace(/\r\n/g, ''), 'base64').toString('utf8');
+const head = (raw) => raw.split('\r\n\r\n')[0];
+
+test('a saved note is emailed to Rich, after the answer, with the visitor as Reply-To', async () => {
+  const DB = sqliteDb(), NOTIFY = mailbox();
+  const res = await post('/enquire', { email: ' Owner@Example.com ', business: 'run a café in Perth', ideas: 'automate my admin work', ctx: NOTE_CTX },
+    { env: { DB, NOTIFY, NOTIFY_TO: TO } });
+  assert.deepEqual(await res.json(), { ok: true });
+  assert.equal(NOTIFY.sent.length, 1);
+  const m = NOTIFY.sent[0];
+  assert.equal(m.from, 'notes@theaotp.com');
+  assert.equal(m.to, TO);
+  assert.match(head(m.raw), /^From: Art of the Possible <notes@theaotp\.com>\r\nTo: <rich\.test@example\.net>\r\nReply-To: <owner@example\.com>\r\nSubject: =\?UTF-8\?B\?/);
+  assert.match(head(m.raw), /\r\nMessage-ID: <[0-9a-f-]{36}@theaotp\.com>\r\n/);
+  const subject = Buffer.from(head(m.raw).match(/Subject: =\?UTF-8\?B\?([^?]+)\?=/)[1], 'base64').toString('utf8');
+  assert.equal(subject, 'Work with me: run a café in Perth');
+  const text = decoded(m.raw);
+  assert.match(text, /Hi Rich, I run a café in Perth\r\nI want your help using AI to automate my admin work\r\nReach me at owner@example\.com/);
+  assert.match(text, /Sydney time, from \/, campaign fx9k2a\./);
+  assert.ok(m.raw.split('\r\n').every((line) => line.length <= 998));
+  assert.equal(enquiries(DB).length, 1);
+});
+
+test('no email without the binding or the address, and a failed send still answers ok', async () => {
+  for (const env of [{ NOTIFY: mailbox() }, { NOTIFY_TO: TO }, {}]) {
+    const DB = sqliteDb();
+    const res = await post('/enquire', { email: 'a@example.com' }, { env: { DB, ...env } });
+    assert.equal(res.status, 200);
+    assert.equal(enquiries(DB).length, 1);
+    if (env.NOTIFY) assert.equal(env.NOTIFY.sent.length, 0);
+  }
+  const DB = sqliteDb();
+  const res = await post('/enquire', { email: 'a@example.com', business: 'x' }, { env: { DB, NOTIFY: mailbox({ fail: true }), NOTIFY_TO: TO } });
+  assert.deepEqual(await res.json(), { ok: true });
+  assert.equal(enquiries(DB).length, 1);
+});
+
+test('a note that was not saved is not emailed, and a flood stops at the hourly cap', async () => {
+  const NOTIFY = mailbox();
+  assert.equal((await post('/enquire', { email: 'a@example.com' }, { env: { DB: sqliteDb({ fail: true }), NOTIFY, NOTIFY_TO: TO } })).status, 503);
+  assert.equal(NOTIFY.sent.length, 0);
+  const DB = sqliteDb();
+  for (let i = 0; i < 15; i++) await post('/enquire', { email: `p${i}@example.com` }, { env: { DB, NOTIFY, NOTIFY_TO: TO } });
+  assert.equal(enquiries(DB).length, 15);
+  assert.equal(NOTIFY.sent.length, 12);
+});
+
+test('nothing a visitor types can add a header, and an odd address gets no Reply-To', async () => {
+  const { raw } = noteEmail({ to: TO, from: 'notes@theaotp.com', email: '"x"<y>@example.com', business: 'shop\r\nBcc: evil@example.com',
+    ideas: 'a\nb', page: '/', campaign: '', at: new Date('2026-12-09T08:00:00Z') });
+  assert.doesNotMatch(head(raw), /Bcc|Reply-To/);
+  assert.equal(head(raw).split('\r\n').length, 8);
+  assert.match(decoded(raw), /Sent Wed,? 9 Dec,? 7:00\s?pm Sydney time, from \/\./);
+  assert.match(decoded(raw), /Write to them at the address above\./);
+  const blank = noteEmail({ to: TO, from: 'notes@theaotp.com', email: 'a@example.com', at: new Date() });
+  assert.match(decoded(blank.raw), /^A new Work with me note from theaotp\.com\.\r\n\r\nHi Rich,\r\nI want your help using AI to \(left blank\)\r\nReach me at a@example\.com/);
+  assert.equal(blank.subject, 'Work with me: a@example.com');
+});
