@@ -1,0 +1,455 @@
+/*! AOTP guide shelf · theaotp.com/guides/shelf.css
+ * Styles for shelf.js. Two modes on any page, old Open Sky kit pages included:
+ *   <div data-aotp-shelf="ring"></div>                          the homepage ring (after HyperFrames carousel-vision-2)
+ *   <div data-aotp-shelf="featured" data-featured="<slug>"></div>  the gate: this guide large in the middle, the rest beside it
+ * Clear Sky, DESIGN.md 10.7 (content-intelligence assets/brand/clear-sky). Every class is namespaced .aotp-shelf-*
+ * and every rule carries two classes, so a host rule such as `.gate button` or `.gate p` cannot restyle the shelf.
+ * The shelf uses the host's Inter Tight, Inter and Geist Mono and falls back to system faces. shelf.js adds Geist Mono
+ * from Google Fonts only on a page that already loads Google Fonts without it (the older kit pages).
+ */
+
+/* Hold the space while the manifest loads, so the page does not jump. Nothing is held if the script never
+   runs (no empty gap), and it is released if the manifest fails. */
+/* Subscribed visitors: shelf.js sets data-aotp-subscribed="true" on the mount point and .is-subscribed on the shelf
+   root (a gate's label then reads "Every guide is open to you"), only while the page's own guide is open too, so
+   neither ever sits over a gate that is still asking for the email. Pages may style either; the shelf itself only
+   changes its label. */
+[data-aotp-shelf="ring"][data-aotp-shelf-state="loading"] { min-height: 520px; }
+[data-aotp-shelf="featured"][data-aotp-shelf-state="loading"] { min-height: clamp(360px, 300px + 14vw, 490px); }
+
+.aotp-shelf {
+  --aotp-ink: #08070B;
+  --aotp-graphite: #39383D;
+  --aotp-deep-ocean: #034C7C;
+  --aotp-ice: #BEC4D2;
+  --aotp-white: #FFFFFF;
+  /* The sky action, a clear two-tone (Rich, 2026-10-03: "Not enough gradient in the buttons"): deep blue into
+     bright cerulean. The brightest stop, #0A8FCF, only fills the last 20 px, outside the label, so white keeps
+     4.9 : 1 or better at the worst pixel under any label (measured in Chrome at 2x). Hover deepens every point. */
+  --aotp-sky-action: linear-gradient(100deg, #034A7A 0%, #026AA1 52%, #0277B3 calc(100% - 20px), #0A8FCF 100%);
+  --aotp-sky-action-hover: linear-gradient(100deg, #033E68 0%, #025F92 52%, #026AA1 calc(100% - 20px), #0282C0 100%);
+  --aotp-display: 'Inter Tight', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --aotp-text: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --aotp-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --aotp-tile-r: 6px;
+
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  container-type: inline-size;
+  container-name: aotp-shelf;
+  color: var(--aotp-ink);
+  font: 400 16px/1.5 var(--aotp-text);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.aotp-shelf.is-waiting { visibility: hidden; }
+.aotp-shelf .aotp-shelf-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---- Shared pieces --------------------------------------------------------------------------- */
+.aotp-shelf .aotp-shelf-list {
+  display: block; box-sizing: border-box; margin: 0; padding: 0; list-style: none; max-width: none;
+}
+.aotp-shelf .aotp-shelf-item { display: block; box-sizing: border-box; margin: 0; padding: 0; list-style: none; }
+.aotp-shelf .aotp-shelf-item::before, .aotp-shelf .aotp-shelf-item::marker { content: none; }
+.aotp-shelf .aotp-shelf-link {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--aotp-tile-r);
+  color: inherit;
+  text-decoration: none;
+  background: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.aotp-shelf .aotp-shelf-link:focus { outline: none; }
+.aotp-shelf .aotp-shelf-link:focus-visible { outline: 2px solid var(--aotp-ink); outline-offset: 3px; }
+/* The cover: a 4:5 SVG on the signage sky (DESIGN.md 10.6). It switches to its small form by itself
+   under 200 px wide, so it is always an <img>, never inline SVG. */
+.aotp-shelf .aotp-shelf-img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--aotp-tile-r);
+  background: #05416E; /* the top stop of the signage sky, until the cover arrives */
+  object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+.aotp-shelf .aotp-shelf-icon {
+  display: block; flex: none; width: 16px; height: 16px; margin: 0; overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.aotp-shelf .aotp-shelf-sparkle { display: inline-block; flex: none; width: 9px; height: 9px; margin: 0; fill: currentColor; stroke: none; vertical-align: -.05em; }
+
+/* Mono caps label with the sparkle, as on every Clear Sky page. */
+.aotp-shelf .aotp-shelf-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .75em;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  font: 400 11px/1.3 var(--aotp-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--aotp-graphite);
+}
+
+/* Round arrow buttons, 40 px. Ink by default (the homepage keeps its sky action for Work with me
+   and Subscribe); the sky action on gates and the guides page (data-tone="sky"). */
+.aotp-shelf .aotp-shelf-btn {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--aotp-ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--aotp-ink);
+  font: 400 14px/1 var(--aotp-text);
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: center;
+  cursor: pointer;
+  opacity: 1;
+  box-shadow: none;
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.aotp-shelf .aotp-shelf-btn[hidden] { display: none; }
+.aotp-shelf .aotp-shelf-btn:hover { background: var(--aotp-ink); color: var(--aotp-white); opacity: 1; }
+.aotp-shelf .aotp-shelf-btn:focus { outline: none; }
+.aotp-shelf .aotp-shelf-btn:focus-visible { outline: 2px solid var(--aotp-ink); outline-offset: 3px; }
+.aotp-shelf .aotp-shelf-btn:disabled,
+.aotp-shelf .aotp-shelf-btn[aria-disabled="true"] { opacity: .35; cursor: default; background: transparent; color: var(--aotp-ink); }
+.aotp-shelf.is-sky .aotp-shelf-btn { border: 1px solid transparent; background: var(--aotp-sky-action) border-box; color: var(--aotp-white); }
+.aotp-shelf.is-sky .aotp-shelf-btn:hover { background: var(--aotp-sky-action-hover) border-box; color: var(--aotp-white); }
+.aotp-shelf.is-sky .aotp-shelf-btn:disabled,
+.aotp-shelf.is-sky .aotp-shelf-btn[aria-disabled="true"] { background: var(--aotp-sky-action) border-box; color: var(--aotp-white); }
+
+/* "View all guides": a pill. Ink hairline on the homepage, the sky action elsewhere. */
+.aotp-shelf .aotp-shelf-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 44px;
+  margin: 0;
+  padding: 0 20px 0 22px;
+  border: 1px solid var(--aotp-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--aotp-ink);
+  font: 500 15px/1 var(--aotp-text);
+  letter-spacing: -.005em;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease;
+}
+.aotp-shelf .aotp-shelf-all:hover { background: var(--aotp-ink); color: var(--aotp-white); text-decoration: none; }
+.aotp-shelf .aotp-shelf-all:focus { outline: none; }
+.aotp-shelf .aotp-shelf-all:focus-visible { outline: 2px solid var(--aotp-ink); outline-offset: 3px; }
+.aotp-shelf.is-sky .aotp-shelf-all { border: 1px solid transparent; background: var(--aotp-sky-action) border-box; color: var(--aotp-white); }
+.aotp-shelf.is-sky .aotp-shelf-all:hover { background: var(--aotp-sky-action-hover) border-box; color: var(--aotp-white); }
+
+/* ---- Ring (the homepage) --------------------------------------------------------------------- */
+/* A ring of covers under one camera, each turned toward the centre, the front one full size. The
+   script sets every transform; CSS only places the cards and the camera. */
+.aotp-shelf--ring .aotp-shelf-stage {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--aotp-ring-h, 420px);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  outline: none;
+  /* Covers that run past the shelf's edge (tablets and phones) fade out instead of stopping dead. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 clamp(18px, 5%, 64px), #000 calc(100% - clamp(18px, 5%, 64px)), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 clamp(18px, 5%, 64px), #000 calc(100% - clamp(18px, 5%, 64px)), transparent 100%);
+}
+.aotp-shelf--ring .aotp-shelf-stage.is-drag { cursor: grabbing; }
+/* The camera: perspective sits on the cards' own parent, so every card is seen from one point. */
+.aotp-shelf--ring .aotp-shelf-stage > .aotp-shelf-list { position: absolute; inset: 0; perspective: var(--aotp-ring-p, 900px); perspective-origin: 50% 46%; }
+.aotp-shelf--ring .aotp-shelf-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--aotp-ring-w, 236px);
+  height: calc(var(--aotp-ring-w, 236px) * 1.25);
+  margin-left: calc(var(--aotp-ring-w, 236px) / -2);
+  margin-top: calc(var(--aotp-ring-w, 236px) * -.625);
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.aotp-shelf--ring .aotp-shelf-card.is-hidden { visibility: hidden; pointer-events: none; }
+.aotp-shelf--ring .aotp-shelf-card .aotp-shelf-link { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+.aotp-shelf--ring .aotp-shelf-card.is-front .aotp-shelf-link:hover { transform: translateY(-6px); }
+.aotp-shelf--ring .aotp-shelf-stage.is-drag .aotp-shelf-link { cursor: grabbing; }
+.aotp-shelf--ring .aotp-shelf-card:not(.is-front) .aotp-shelf-link { cursor: pointer; }
+
+/* Below the ring: the front cover's name, then the controls. Fixed line counts, so the page does
+   not move as the names change. */
+.aotp-shelf--ring .aotp-shelf-region { position: relative; }
+.aotp-shelf--ring .aotp-shelf-caption {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: 560px;
+  margin: 6px auto 0;
+  padding: 0 16px;
+  text-align: center;
+}
+.aotp-shelf--ring .aotp-shelf-kicker {
+  display: block;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  font: 400 11px/1.3 var(--aotp-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--aotp-graphite);
+}
+.aotp-shelf--ring .aotp-shelf-title {
+  display: block;
+  box-sizing: border-box;
+  margin: 10px 0 0;
+  padding: 0;
+  max-width: none;
+  font: 400 clamp(23px, 2.1vw, 28px)/1.1 var(--aotp-display);
+  letter-spacing: -.03em;
+  color: var(--aotp-ink);
+  text-wrap: balance;
+}
+.aotp-shelf--ring .aotp-shelf-blurb {
+  display: block;
+  box-sizing: border-box;
+  margin: 8px 0 0;
+  padding: 0;
+  max-width: 46ch;
+  font: 400 15px/1.5 var(--aotp-text);
+  letter-spacing: -.005em;
+  color: var(--aotp-graphite);
+  text-wrap: pretty;
+}
+.aotp-shelf--ring .aotp-shelf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 14px;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.aotp-shelf--ring .aotp-shelf-count {
+  display: inline-block;
+  min-width: 64px;
+  margin: 0;
+  padding: 0;
+  font: 400 11px/1 var(--aotp-mono);
+  letter-spacing: .12em;
+  text-align: center;
+  color: var(--aotp-ink);
+  font-variant-numeric: tabular-nums;
+}
+.aotp-shelf--ring .aotp-shelf-pause .aotp-shelf-icon { width: 14px; height: 14px; }
+.aotp-shelf--ring .aotp-shelf-spacer { display: inline-block; width: 10px; height: 1px; }
+@container aotp-shelf (max-width: 559.98px) {
+  .aotp-shelf--ring .aotp-shelf-title { font-size: 22px; }
+  .aotp-shelf--ring .aotp-shelf-blurb { font-size: 14.5px; }
+  .aotp-shelf--ring .aotp-shelf-spacer { display: block; flex-basis: 100%; width: 0; height: 0; }
+}
+/* Without the script's motion (reduced motion): a calm, flat row. */
+.aotp-shelf--ring.is-still .aotp-shelf-stage { cursor: default; }
+
+/* ---- Featured (every email gate) ------------------------------------------------------------- */
+/* A flat version of the ring. This guide's cover is the biggest thing in the gate, in the middle, under a
+   "This guide" tag; the other guides sit smaller on both sides and turn toward it. The row is a native
+   scroller that snaps to each cover; the script sizes it (--aotp-feat-w, --aotp-card-w, --aotp-gap,
+   --aotp-edge) from the shelf's own width and sets each cover's turn as the row moves. */
+.aotp-shelf--featured .aotp-shelf-region { position: relative; }
+.aotp-shelf--featured .aotp-shelf-view {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  /* The row fades out at both ends, so a cover never stops dead at the edge. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--aotp-fade, 40px), #000 calc(100% - var(--aotp-fade, 40px)), transparent 100%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 var(--aotp-fade, 40px), #000 calc(100% - var(--aotp-fade, 40px)), transparent 100%);
+}
+.aotp-shelf--featured .aotp-shelf-track {
+  display: flex;
+  align-items: center;
+  gap: var(--aotp-gap, 12px);
+  box-sizing: border-box;
+  margin: 0;
+  /* Room above for the tag; the side padding lets the first and last covers reach the middle. */
+  padding: 42px var(--aotp-edge, 40%) 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  outline: none;
+}
+.aotp-shelf--featured .aotp-shelf-track::-webkit-scrollbar { display: none; }
+.aotp-shelf--featured .aotp-shelf-track.is-drag { scroll-snap-type: none; cursor: grabbing; }
+.aotp-shelf--featured .aotp-shelf-track.is-drag .aotp-shelf-link { cursor: grabbing; }
+/* The <li> is the snap target and must never be transformed: a snap area is the target's transformed box, so a
+   scroll-driven turn on it moves its own snap point and the row never comes to rest. The turn goes on
+   .aotp-shelf-turn inside it. */
+.aotp-shelf--featured .aotp-shelf-track > .aotp-shelf-item {
+  position: relative;
+  flex: 0 0 var(--aotp-card-w, 112px);
+  width: var(--aotp-card-w, 112px);
+  scroll-snap-align: center;
+}
+.aotp-shelf--featured .aotp-shelf-turn {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 0;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.aotp-shelf--featured .aotp-shelf-track > .aotp-shelf-item.is-feat {
+  flex-basis: var(--aotp-feat-w, 200px);
+  width: var(--aotp-feat-w, 200px);
+  z-index: 1;
+}
+.aotp-shelf--featured .aotp-shelf-face {
+  display: block;
+  margin: 0;
+  padding: 0;
+  transition: transform .8s cubic-bezier(.16, 1, .3, 1) var(--aotp-delay, 0s), opacity .55s ease var(--aotp-delay, 0s);
+}
+/* First sight: the others start tucked behind this guide, then slide out to their places. */
+.aotp-shelf--featured.is-intro .aotp-shelf-face { transform: translate3d(var(--aotp-dx, 0px), 0, 0) scale(.86); opacity: 0; transition: none; }
+.aotp-shelf--featured.is-intro .is-feat .aotp-shelf-face { transform: scale(.96); opacity: 0; }
+.aotp-shelf--featured .aotp-shelf-link { height: auto; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
+.aotp-shelf--featured .aotp-shelf-item:not(.is-feat) .aotp-shelf-link:hover { transform: translateY(-5px); }
+.aotp-shelf--featured .aotp-shelf-link:focus-visible { outline-offset: 2px; }
+.aotp-shelf--featured .aotp-shelf-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  box-sizing: border-box;
+  height: 26px;
+  margin: 0 0 10px;
+  padding: 0 11px;
+  border: 1px solid var(--aotp-ink);
+  border-radius: 5px;
+  background: transparent;
+  font: 400 10.5px/1 var(--aotp-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--aotp-ink);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+/* Under the row: an arrow, what the email opens, an arrow. */
+.aotp-shelf--featured .aotp-shelf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.aotp-shelf--featured .aotp-shelf-controls .aotp-shelf-label { justify-content: center; text-align: center; }
+@container aotp-shelf (max-width: 339.98px) {
+  .aotp-shelf--featured .aotp-shelf-controls .aotp-shelf-label { order: -1; flex-basis: 100%; }
+}
+/* On a phone the arrows go (DESIGN.md 10.7): the next cover peeks in from the edge and a swipe moves the row. */
+@media (max-width: 639.98px) {
+  .aotp-shelf--featured .aotp-shelf-controls .aotp-shelf-btn { display: none; }
+}
+
+/* ---- Motion and other modes ------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .aotp-shelf .aotp-shelf-link,
+  .aotp-shelf .aotp-shelf-btn,
+  .aotp-shelf .aotp-shelf-all,
+  .aotp-shelf--featured .aotp-shelf-face { transition: none; }
+  .aotp-shelf--ring .aotp-shelf-card.is-front .aotp-shelf-link:hover,
+  .aotp-shelf--featured .aotp-shelf-item:not(.is-feat) .aotp-shelf-link:hover { transform: none; }
+  .aotp-shelf--featured.is-intro .aotp-shelf-face,
+  .aotp-shelf--featured.is-intro .is-feat .aotp-shelf-face { transform: none; opacity: 1; }
+}
+/* Print and forced colours drop the sky action's gradient (DESIGN.md 10.1): an ink hairline pill with an ink
+   label instead. These selectors match the sky ones, and this block comes after them. */
+@media print, (forced-colors: active) {
+  .aotp-shelf .aotp-shelf-btn,
+  .aotp-shelf .aotp-shelf-btn:hover,
+  .aotp-shelf.is-sky .aotp-shelf-btn,
+  .aotp-shelf.is-sky .aotp-shelf-btn:hover,
+  .aotp-shelf.is-sky .aotp-shelf-btn[aria-disabled="true"],
+  .aotp-shelf .aotp-shelf-all,
+  .aotp-shelf .aotp-shelf-all:hover,
+  .aotp-shelf.is-sky .aotp-shelf-all,
+  .aotp-shelf.is-sky .aotp-shelf-all:hover { background: none; color: #08070B; border: 1px solid #08070B; }
+}
+@media (forced-colors: active) {
+  .aotp-shelf .aotp-shelf-link:focus-visible,
+  .aotp-shelf .aotp-shelf-btn:focus-visible,
+  .aotp-shelf .aotp-shelf-all:focus-visible { outline-color: Highlight; }
+  .aotp-shelf .aotp-shelf-btn,
+  .aotp-shelf.is-sky .aotp-shelf-btn,
+  .aotp-shelf .aotp-shelf-all,
+  .aotp-shelf.is-sky .aotp-shelf-all { border-color: ButtonText; color: ButtonText; }
+}
+@media print {
+  .aotp-shelf .aotp-shelf-btn,
+  .aotp-shelf .aotp-shelf-pause { display: none; }
+  /* Both intro rules, this guide's included (it carries one more class), so a gate printed before the
+     shelf has scrolled into view still shows every cover. */
+  .aotp-shelf--featured.is-intro .aotp-shelf-face,
+  .aotp-shelf--featured.is-intro .is-feat .aotp-shelf-face { transform: none; opacity: 1; }
+  .aotp-shelf--featured .aotp-shelf-view,
+  .aotp-shelf--ring .aotp-shelf-stage { -webkit-mask-image: none; mask-image: none; }
+}

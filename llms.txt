@@ -91,7 +91,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Both Kit](https://theaotp.com/both/): Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files, one skills folder and a context wiki.
 - [The Claude Code Rabbit Hole](https://theaotp.com/rabbit/): Twenty-five Claude Code slash commands in five levels, each with what it does and what it needs, checked against Anthropic's docs, plus three to learn first.
 - [The Clone Kit](https://theaotp.com/clone/): What the REA repo lets your AI agent do, how to try it on an app you own, and five projects that cloned software legally and added to it.
-- [The Cross Model Review Kit](https://theaotp.com/review/): A handover skill where Claude Code plans and reviews and OpenAI's Codex builds, in one shared folder, plus a one-command Codex review of your changes.
+- [The Cross Model Review Kit](https://theaotp.com/review/): Why AI models go easy on their own work, the one command that has Codex review Claude's changes, and a skill that hands work to the other model for review.
 - [The ECC Setup](https://theaotp.com/ecc/): How to install ECC, Affaan Mustafa's free Claude Code setup with 72 agents and 328 skills: the one command, the installer, a lighter install and removal.
 - [The Fix Kit](https://theaotp.com/fix/): Set up the free I Have ADHD skill so Claude leads with the next action and keeps your place. Prompts for Claude Code, the Claude app, Codex and Cursor.
 - [The Future of Jobs Kit](https://theaotp.com/future/): Anthropic's three AI economic scenarios for 2030 on one page: GDP, jobs, wages and who keeps the gains, with the exact figures and what to do about it.

@@ -114,3 +114,16 @@
 .gi-intro h2 { margin-bottom: 14px; max-width: 30ch; }
 .gi-from a { white-space: nowrap; }
 .gi-from a::after { content: " \2193"; }
+
+/* A long code line scrolls inside its own box on a phone instead of pushing the whole step past the screen edge.
+   The templates set .step (and .concept) to one 1fr column under 800px, and 1fr will not shrink below its widest
+   unbreakable line (10 Dec 2026: /switch/ and /review/ ran 110 px and /tokens/ 236 px off a 390 px phone). */
+.step>*,.concept>*{min-width:0}
+
+/* Inline commands marked .nw (no wrap) may wrap at their spaces on a phone rather than run off the edge
+   (/stars/ names two install commands inline, 404 and 445 px wide at 390). */
+@media(max-width:600px){#kit code.nw{white-space:normal}}
+
+/* A table of four or more columns tightens its cells on the narrowest phones so its last column stays on screen
+   (/instinct/'s funding table ran 16 px off a 360 px phone). */
+@media(max-width:400px){#kit table:has(tr>:nth-child(4)) td{padding-right:8px;font-size:13.5px}#kit table:has(tr>:nth-child(4)) th{padding-right:8px}}

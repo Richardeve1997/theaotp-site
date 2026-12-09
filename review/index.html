@@ -1,9 +1,8 @@
 <!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Claude Code Reviews, Codex Builds: Cross Model Review</title>
-<meta name="description" content="A handover skill where Claude Code plans and reviews and OpenAI&#x27;s Codex builds, in one shared folder, plus a one-command Codex review of your changes.">
+<title>Cross-Model Review: Codex and Claude Check Each Other</title>
+<meta name="description" content="Why AI models go easy on their own work, the one command that has Codex review Claude&#x27;s changes, and a skill that hands work to the other model for review.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:image" content="https://theaotp.com/media/kits/switch/setup-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -62,12 +61,18 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 <link rel="canonical" href="https://theaotp.com/review/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Art of the Possible">
-<meta property="og:title" content="Claude Code Reviews, Codex Builds: Cross Model Review">
-<meta property="og:description" content="A handover skill where Claude Code plans and reviews and OpenAI&#x27;s Codex builds, in one shared folder, plus a one-command Codex review of your changes.">
+<meta property="og:title" content="Cross-Model Review: Codex and Claude Check Each Other">
+<meta property="og:description" content="Why AI models go easy on their own work, the one command that has Codex review Claude&#x27;s changes, and a skill that hands work to the other model for review.">
 <meta property="og:url" content="https://theaotp.com/review/">
+<meta property="og:image" content="https://theaotp.com/guides/og/review.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to set up cross-model review with Claude Code and Codex. The cover of The Cross Model Review Kit, a free guide from Art of the Possible.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Claude Code Reviews, Codex Builds: Cross Model Review">
-<meta name="twitter:description" content="A handover skill where Claude Code plans and reviews and OpenAI&#x27;s Codex builds, in one shared folder, plus a one-command Codex review of your changes.">
+<meta name="twitter:image" content="https://theaotp.com/guides/og/review.jpg">
+<meta name="twitter:image:alt" content="How to set up cross-model review with Claude Code and Codex. The cover of The Cross Model Review Kit, a free guide from Art of the Possible.">
+<meta name="twitter:title" content="Cross-Model Review: Codex and Claude Check Each Other">
+<meta name="twitter:description" content="Why AI models go easy on their own work, the one command that has Codex review Claude&#x27;s changes, and a skill that hands work to the other model for review.">
 <link rel="stylesheet" href="/guides/extras.css">
 <script type="application/ld+json">
 {
@@ -76,13 +81,13 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   {
    "@type": "Article",
    "@id": "https://theaotp.com/review/#article",
-   "headline": "Stop using Opus 5 for everything.",
-   "description": "A handover skill where Claude Code plans and reviews and OpenAI's Codex builds, in one shared folder, plus a one-command Codex review of your changes.",
+   "headline": "Stop getting Claude to review Claude's work.",
+   "description": "Why AI models go easy on their own work, the one command that has Codex review Claude's changes, and a skill that hands work to the other model for review.",
    "url": "https://theaotp.com/review/",
    "mainEntityOfPage": "https://theaotp.com/review/",
    "inLanguage": "en",
    "datePublished": "2026-09-12",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-10",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -99,6 +104,12 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
      "@type": "ImageObject",
      "url": "https://theaotp.com/qualia-symbol.png"
     }
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://theaotp.com/guides/og/review.jpg",
+    "width": 1200,
+    "height": 630
    },
    "about": "use codex to review claude code changes",
    "isAccessibleForFree": false,
@@ -137,34 +148,18 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Can Claude Code and Codex work on the same project?",
+     "name": "What is self-preference bias in AI models?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Both run in a terminal, so you can open them side by side in VS Code in the same folder. Claude Code reads CLAUDE.md for instructions and Codex reads AGENTS.md, so the trick is to keep your real instructions in one file and have the other point at it. Codex also reads skills from .agents/skills, which can link to Claude's .claude/skills folder."
+      "text": "It's the habit AI models have of rating their own output higher than other text of the same quality. A 2024 paper by Panickssery, Bowman and Feng found that models such as GPT-4 and Llama 2 can recognise their own writing, and the better they recognise it, the more they favour it when grading. That's why asking a model to check its own work often gets you a pass."
      }
     },
     {
      "@type": "Question",
-     "name": "Which plans do I need for Claude Code and Codex?",
+     "name": "Does having a different AI model review the work help?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or an API account; the free Claude plan doesn't include it. Codex is included in every ChatGPT plan, from Free and Go up to Business and Enterprise, with different limits, or you can use an OpenAI API key."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What is cross-model review?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It means one AI model checks code or work written by a different model. A model reviewing its own output tends to repeat its own blind spots, so a second model is a cheap extra check. Here Claude writes the spec and reviews, Codex builds, and Codex can also review Claude's changes with codex exec review."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Do I need to know how to code to set this up?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No, but you need to be comfortable pasting commands into a terminal. The two prompts in the guide do the setup for you, and the first job is something you check by eye, like a page that updates when you change a spreadsheet."
+      "text": "In a July 2026 study on 116 coding problems, Claude reviewing Codex's code raised the pass rate from 71.6% to 89.7%, while Claude reviewing its own code left it unchanged at 91.4%. Direction mattered: Codex rewriting Claude's code lowered it to 82.8%. So use a different model, and have the reviewer report findings rather than rewrite."
      }
     },
     {
@@ -172,7 +167,23 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
      "name": "How do I get Codex to review my uncommitted changes?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "In the project folder, run codex exec review --uncommitted. Codex reviews your staged, unstaged and new files and reports what it finds. Paste the findings back into Claude Code and ask it to fix the ones that are real problems."
+      "text": "In the project folder, run codex review --uncommitted. Codex checks your staged, unstaged and new files and lists what it finds, most serious first, without changing anything. Inside a Codex session, type /review and pick Review uncommitted changes. The project needs to be in git for Codex to see what changed."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should Claude review Codex's work, or Codex review Claude's?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The July 2026 study backs Claude reviewing Codex. When Codex reviewed and rewrote Claude's code, results got worse. You can still ask Codex for a list of findings on Claude's work, then let Claude decide what to fix. Newer models have shipped since that study, so check which direction catches real problems in your own work."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is a second AI review worth the extra tokens?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "For changes that touch money, customer data, logins or messages to customers, or that are about to go live, usually yes. In the study's estimates, a Claude review took Codex's cost per problem from about 19 to 44 US cents and nearly tripled the time. Skip it for drafts you can check by eye in a minute."
      }
     }
    ]
@@ -186,17 +197,17 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 
 <header class="kit-head pad">
   <div class="eyebrow">The Cross Model Review Kit · Free guide</div>
-  <h1 style="margin-top:26px">Stop using Opus 5 <span class="muted">for everything.</span></h1>
-  <p class="dek">Have one AI model check another's work. Claude Code plans and reviews, OpenAI's Codex builds, and both share one folder of instructions and skills. You get the install, two setup prompts, a first job to try and a one-command review. No course, no upsell.</p>
+  <h1 style="margin-top:26px">Stop getting Claude <span class="muted">to review Claude's work.</span></h1>
+  <p class="dek">AI models go easy on their own work, so have a different model check it. You get the research behind that, a one-command review, the setup for Claude Code and OpenAI's Codex in one folder, a review handover skill and a review prompt. No course, no upsell.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Cross Model Review Kit</li></ol></nav>
   <h2 id="gi-intro-h">How to set up cross-model review with Claude Code and Codex</h2>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;review&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
-    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The install lines for Claude Code and Codex, and which plans include each</li><li>A prompt that builds one folder both tools read, with shared instructions and skills</li><li>A handover skill: Claude writes the spec, Codex builds, Claude reviews the real changes</li><li>A first job to run through the loop, with fixes for the usual snags</li><li>The one command that has Codex review changes Claude already made</li></ul></div>
-    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up for my weekly letter)</li><li>Install both tools and paste the two setup prompts</li><li>Run one small job through the loop, or use the one-command review on work you&#x27;ve already done</li></ol></div>
-    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">One model checking another&#x27;s work catches mistakes a model misses in its own. You get that review loop set up once, on the subscriptions you already pay for.</p></div>
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Why a model reviewing its own work goes easy on itself, and the two studies behind it</li><li>The one command that has Codex review Claude&#x27;s uncommitted changes, and the reverse</li><li>The install lines and a prompt that builds one folder both models read</li><li>A review handover skill that briefs the other model and brings back findings only</li><li>A review prompt, how to sort the findings, and which direction to run it</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up for my weekly letter)</li><li>Already use Claude Code? Run the one-command review on your next change</li><li>For the full setup, install both tools, paste the two prompts, then use the review prompt</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">A second model catches mistakes the first one waves through. You get a review you can run with one command today, and a skill that makes it part of every job.</p></div>
   </div>
   <p class="gi-start">Want this working in your business? <a href="/?g=review#work-with-me">Work with me</a></p>
 </section>
@@ -223,28 +234,52 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 
 <div id="kit" hidden data-nosnippet>
 
-<section class="step pad" id="install">
-  <div class="step-kicker"><span>01</span> · Install</div>
+<section class="step pad" id="why">
+  <div class="step-kicker"><span>01</span> · The problem</div>
   <div>
-    <h2>Get VS Code <span class="muted">and both CLIs.</span></h2>
-    <p class="lede">The chat apps lock you into one model at a time. You'll work in VS Code instead, with Claude Code and OpenAI's Codex running in its terminal, side by side, on the subscriptions you already pay for. Claude plans and checks the work. Codex does the building.</p>
-    <p><strong>What you need:</strong> a paid Claude plan (Pro or above), because the free plan doesn't include Claude Code, and any ChatGPT plan, because Codex is included in all of them, Free and Go too, with different limits.</p>
-    <p>Download <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer"><strong>VS Code</strong></a> (free), open it, then open its terminal (Terminal, then New Terminal) and install both CLIs. On a Mac or Linux, these are each company's own install lines:</p>
+    <h2>A model checking its own work <span class="muted">goes easy on itself.</span></h2>
+    <p class="lede">Ask Claude to check what Claude just wrote and you'll mostly get a pass. AI models rate their own output highly, so the mistakes they made the first time tend to survive the second look. That's how you end up going round in circles: you ask for a fix, it says it's fixed, nothing changes, and you've burnt more tokens.</p>
+    <p>Researchers have measured this. A 2024 paper found that models such as GPT-4 and Llama 2 can tell their own writing apart from other models' and from people's, and that the better a model was at recognising its own text, the more it favoured that text when grading. It's called self-preference bias. Source: Panickssery, Bowman and Feng, <a href="https://arxiv.org/abs/2404.13076" target="_blank" rel="noopener noreferrer">LLM Evaluators Recognize and Favor Their Own Generations</a>.</p>
+    <p>The fix is cross-model review: a different model checks the work. A July 2026 study tested it on 116 medium and hard problems from LiveCodeBench, a public set of competition-style coding tasks. When Codex wrote the code and Claude reviewed it, the share of solutions that passed the hidden tests went from 71.6% to 89.7%. When Claude reviewed its own code, its 91.4% stayed exactly where it was. Source: Xiang, Zhang, Zhang and Xu, <a href="https://arxiv.org/abs/2607.21656" target="_blank" rel="noopener noreferrer">Cross-Model LLM Code Review: Should you use Claude to review Codex or vice versa?</a></p>
+    <p>The same study has a warning in it, and the rest of this guide is built around it. When Codex reviewed Claude's code and was allowed to rewrite it, the pass rate fell from 91.4% to 82.8%. Codex broke 13 of Claude's working solutions and fixed 3, and in the examples the authors give, it threw out an approach that worked and started again. So in this setup the reviewer reports, and the model that wrote the work makes the fixes.</p>
+  </div>
+</section>
+
+<section class="step pad" id="quick-review">
+  <div class="step-kicker"><span>02</span> · Quick win</div>
+  <div>
+    <h2>Want a second opinion now? <span class="muted">One command.</span></h2>
+    <p class="lede">If Claude Code has already made a change in your project and you want another model to look at it, you don't need the full setup. Open a terminal in the project folder and run:</p>
+    <div class="cmd"><code>codex review --uncommitted</code></div>
+    <p>Codex reads everything you haven't committed yet (staged, unstaged and new files) and lists what it finds, most serious first. It doesn't touch your files. Paste its findings into Claude Code and ask which ones are real before anything gets fixed (section 08 shows how).</p>
+    <p>If you'd rather stay inside a Codex session, type <strong>/review</strong> and pick "Review uncommitted changes". To check a whole branch against your main one, run codex review --base main (use your own branch name if it isn't main).</p>
+    <p>It works the other way too. If Codex wrote the change, open claude in the same folder and type <strong>/code-review</strong>. Claude checks the current changes for bugs and reports back.</p>
+    <p>This needs two things: Codex installed and signed in (section 03 covers it), and the project in git, the free version-history tool that records what changed and when. If your folder isn't in git yet, ask Claude to "put this folder under git and make a first commit", then make your change and run the review.</p>
+  </div>
+</section>
+
+<section class="step pad" id="install">
+  <div class="step-kicker"><span>03</span> · Setup</div>
+  <div>
+    <h2>Leave the chat apps. <span class="muted">Work from one folder.</span></h2>
+    <p class="lede">For one model to review another's work, both have to see the same files. The Claude and ChatGPT apps each keep your work in their own window, so the second model never sees what the first one did. You fix that with one folder on your computer, opened in VS Code (a free code editor), with Claude Code and Codex both running in its terminal on the subscriptions you already have.</p>
+    <p>On plans: Claude Code needs a paid Claude plan (Pro or above), because the free plan doesn't include it. Codex comes with every ChatGPT plan, Free and Go included, with different usage limits on each.</p>
+    <p>Install <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer"><strong>VS Code</strong></a> and open it. Then open its terminal (Terminal, then New Terminal). On a Mac or Linux, paste each company's own install line:</p>
     <div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash
 curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></div>
-    <p>On Windows, or if you already use Node.js 22 or later, npm installs both instead:</p>
+    <p>On Windows, or if you already have Node.js 22 or later, npm installs both:</p>
     <div class="cmd"><code>npm install -g @anthropic-ai/claude-code@latest
 npm install -g @openai/codex</code></div>
-    <p>Close the terminal and open a new one so it finds the new commands. If it still says "command not found", Anthropic's <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener noreferrer">install troubleshooting page</a> covers the fixes.</p>
-    <p>Run <strong>claude</strong> and log in with your Claude account, then run <strong>codex</strong> and log in with your ChatGPT account. Two separate quotas, one project. That's the whole trick.</p>
+    <p>Open a fresh terminal so it picks up the new commands. Still getting "command not found"? Anthropic's <a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener noreferrer">install troubleshooting page</a> has the fixes.</p>
+    <p>Type <strong>claude</strong> and sign in with your Claude account, then type <strong>codex</strong> and sign in with your ChatGPT account. You now have models from two different companies working in the same project, each on its own usage limit.</p>
   </div>
 </section>
 
 <section class="step pad" id="video">
-  <div class="step-kicker"><span>02</span> · Watch</div>
+  <div class="step-kicker"><span>04</span> · Watch</div>
   <div>
-    <h2>See the file system <span class="muted">working.</span></h2>
-    <p class="lede">This video is the guidance for the whole setup: what the file system looks like, and how you run projects inside VS Code once it exists.</p>
+    <h2>The shared folder, <span class="muted">in use.</span></h2>
+    <p class="lede">Watch this before you paste the prompts. It shows what the shared folder looks like and how you run a project from VS Code once it's built.</p>
     <div class="embed-shell">
       <iframe src="https://www.instagram.com/p/DaSMR41J_1N/embed/" title="The setup video on Instagram" loading="lazy" allowfullscreen scrolling="no"></iframe>
     </div>
@@ -253,10 +288,10 @@ npm install -g @openai/codex</code></div>
 </section>
 
 <section class="step pad" id="prompt-1">
-  <div class="step-kicker"><span>03</span> · Prompt 1</div>
+  <div class="step-kicker"><span>05</span> · Prompt 1</div>
   <div>
-    <h2>Build the file system <span class="muted">both models can read.</span></h2>
-    <p class="lede">One folder, one source of truth. CLAUDE.md holds the instructions, AGENTS.md is a thin adapter that points Codex at it, and one shared skill tree serves both. Open a terminal in VS Code, start claude (or codex) in the folder you want as your workspace, and paste this.</p>
+    <h2>Give both models <span class="muted">the same instructions.</span></h2>
+    <p class="lede">A reviewer can only judge work against rules it knows. Claude Code reads a file called CLAUDE.md and Codex reads one called AGENTS.md, so this prompt keeps your real instructions in CLAUDE.md and makes AGENTS.md a short pointer to it. Both models then work from the same rules and one skills folder, and the folder goes into git so every change can be reviewed. Start claude in the folder you want to use and paste this.</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>You are setting up my personal AI file system: one folder that holds my context, skills, and
 instructions, and works with both Claude Code and the Codex CLI on the same project at the same
 time.
@@ -299,96 +334,127 @@ Once I answer, build this exact structure:
 
 7. `inbox/` for raw notes and ideas I drop in for AI to process later.
 
+8. Git. If the folder is not already a git repository, run `git init`, then commit everything
+   with the message "Starting point", so every later change can be reviewed as a diff.
+
 When you're done, verify your own work: confirm the symlink resolves, confirm AGENTS.md is under
-25 lines and contains no duplicated content, and print the folder tree with a one-line
-explanation of each entry. Then tell me the one-sentence rule for keeping this system healthy:
-every durable instruction lives in exactly one file, and both tools read the same files.</pre></div>
+25 lines and contains no duplicated content, confirm the first commit exists, and print the
+folder tree with a one-line explanation of each entry. Then tell me the one-sentence rule for
+keeping this system healthy: every durable instruction lives in exactly one file, and both tools
+read the same files.</pre></div>
   </div>
 </section>
 
 <section class="step pad" id="prompt-2">
-  <div class="step-kicker"><span>04</span> · Prompt 2</div>
+  <div class="step-kicker"><span>06</span> · Prompt 2</div>
   <div>
-    <h2>Create the skill that makes them <span class="muted">work together.</span></h2>
-    <p class="lede">Run this once, after Prompt 1. It creates a reusable handover skill: Claude plans and reviews, OpenAI's GPT models build through the Codex CLI, and each company's quota does the part it's best value for. From then on you just say "hand this to codex" and the whole workflow fires.</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Create a reusable skill called `handover` in my file system so Claude and the Codex CLI work
-together on any task without me retyping the workflow.
+    <h2>The review handover skill. <span class="muted">The context goes with the work.</span></h2>
+    <p class="lede">A reviewer that only sees the code doesn't know what it was meant to do. This skill writes a short review brief (the goal, what changed, what must not change, the questions to answer), hands it to the model that didn't write the work, and brings the findings back for you to decide on. Run this prompt once, after Prompt 1. From then on, say "get a second opinion on this".</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Create a reusable skill called `cross-review` in my file system. Its one job: hand a finished
+piece of work to a different AI model for review, with the context that model needs, and bring
+the findings back to me.
 
-Write `.claude/skills/handover/SKILL.md` with:
+Write `.claude/skills/cross-review/SKILL.md` with:
 
-1. Frontmatter: `name: handover` and a description tuned so the skill fires when I say things
-   like "hand this to codex", "have codex build this", "run the loop on X", "plan execute review
-   this", or "use both models on this".
+1. Frontmatter: `name: cross-review` and a description tuned so the skill fires when I say
+   things like "get a second opinion", "cross review this", "have codex review this",
+   "have claude review this", or "check this with the other model".
 
 2. The workflow the skill runs, exactly this shape:
 
-   STEP 1: PLAN. Claude writes a complete, self-contained spec to `specs/&lt;task-slug&gt;.md`.
-   Codex cannot see the conversation, so the file must stand entirely on its own: the goal, the
-   constraints, the files to create or change, what NOT to touch, and a numbered list of
-   acceptance checks that can be verified from the terminal. Show me the spec and wait for my
-   approval before continuing.
+   STEP 1: BRIEF. Write a review brief to `reviews/&lt;task-slug&gt;.md`. The reviewer cannot see
+   this conversation, so the brief must stand on its own: what the work is for and who uses it,
+   what changed (the file list, or "the uncommitted changes"), what must not change, how it has
+   been checked so far, and the questions I want answered. Never put passwords, API keys or
+   customer data in the brief. Show me the brief and wait for my go.
 
-   STEP 2: EXECUTE. Hand the spec to Codex:
-   `codex exec -s workspace-write "Read specs/&lt;task-slug&gt;.md and implement it exactly. Do not
-   expand scope. Do not refactor unrelated code. When you finish, list every file you changed
-   and how each acceptance check is met."`
-   Never edit files while Codex is running.
+   STEP 2: HAND OVER. Send the brief to the model that did NOT write the work, for findings only.
+   - Claude wrote it, so Codex reviews:
+     `codex exec -s read-only "Read reviews/&lt;task-slug&gt;.md and review the work it describes.
+     Check correctness, edge cases, security and missing tests. For each finding give severity,
+     file and line, what goes wrong, and the smallest fix. Report findings only. Do not edit any
+     file."`
+   - Codex wrote it, so Claude reviews:
+     `claude -p "Read reviews/&lt;task-slug&gt;.md and review the work it describes. Check
+     correctness, edge cases, security and missing tests. For each finding give severity, file
+     and line, what goes wrong, and the smallest fix. Report findings only." --permission-mode
+     plan --allowedTools "Bash(git diff *)"`
+   - No terminal available (for example, inside a chat app): give me the brief and the review
+     request as one block I can paste into the other model's app.
+   Save the reviewer's reply to `reviews/&lt;task-slug&gt;-findings.md`.
 
-   STEP 3: REVIEW. Ignore Codex's summary of its own work. Read the actual diff. Run every
-   acceptance check from the spec. Be adversarial: look for scope creep, broken edge cases, and
-   anything the spec asked for that quietly didn't happen.
+   STEP 3: TRIAGE. Check every finding against the actual code. Sort them into: real and worth
+   fixing now; real but not worth fixing yet; wrong, with the reason. Show me the three lists and
+   fix nothing until I say which to fix.
 
-   STEP 4: ITERATE. If the review fails, send precise, file-level feedback back into the same
-   Codex session: `codex exec resume --last "&lt;exactly what is wrong and what to change&gt;"`.
-   Maximum three iterations; after that, finish the remainder directly and say what was fixed.
+   STEP 4: FIX AND RECHECK. The model that wrote the work makes the approved fixes. Rerun the
+   checks from the brief. If the fixes were large, send them for one more review. Two review
+   rounds at most; after that, tell me where the two models still disagree.
 
-3. An effort dial: when I say "on low", "on medium", "on high", or "flat out", append
-   `-c model_reasoning_effort=&lt;low|medium|high|xhigh&gt;` to the codex command. Default to medium
-   for mechanical work and high for anything with design decisions.
+3. Standing rules inside the skill: the reviewer reports and never rewrites; the writer fixes;
+   every brief is a file that stands alone; one brief per piece of work; end with a short report
+   of what was found, what was fixed and what was left, with the reason for each.
 
-4. Standing rules inside the skill: specs are self-contained files; one spec per task; the
-   reviewer never rubber-stamps; report what shipped, what Codex built, and what was corrected,
-   with the acceptance checks and their results.
-
-Then verify `.agents/skills/handover/SKILL.md` resolves through the symlink so the Codex CLI
-discovers the same skill, and show me the finished SKILL.md.</pre></div>
-    <p class="note">Codex uses whichever OpenAI model it's set to. At the time of writing (December 2026) that's GPT-6.1 Sol for most accounts. Type /model inside codex to see or change it. The skill doesn't name a model, so it keeps working when OpenAI ships a new one.</p>
+Then verify `.agents/skills/cross-review/SKILL.md` resolves through the symlink so the Codex
+CLI discovers the same skill, and show me the finished SKILL.md.</pre></div>
+    <p>Want Codex to do the building as well, with Claude planning and checking? That's the companion guide, <a href="/switch/">the Switch Kit</a>.</p>
   </div>
 </section>
 
-<section class="step pad" id="first-job">
-  <div class="step-kicker"><span>05</span> · First job</div>
+<section class="step pad" id="review-prompt">
+  <div class="step-kicker"><span>07</span> · The ask</div>
   <div>
-    <h2>Run one small job <span class="muted">through it.</span></h2>
-    <p class="lede">Start with something you can check by eye in two minutes. A real example: a dental clinic wants a simple page that lists its opening hours and services from a spreadsheet, so the front desk can update the spreadsheet instead of the website.</p>
-    <div class="promptbox"><button type="button" class="copybtn" data-copy>Copy</button><pre>Hand this to codex: build [one small thing, for example a single web page that reads opening-hours.csv and shows our hours and services]. It's for [who uses it]. It's done when [how you'll check it, for example: I change a time in the spreadsheet, reload the page and see the new time].</pre></div>
+    <h2>What to ask <span class="muted">the reviewer.</span></h2>
+    <p class="lede">"Review this" gets you a long, vague list. A short checklist and a fixed format get you findings you can act on. Paste this into whichever model didn't write the work, from the project folder, or use it as the questions in your review brief.</p>
+    <div class="promptbox"><button type="button" class="copybtn" data-copy>Copy</button><pre>Review the uncommitted changes in this project (run git status and git diff to see them).
+The change is meant to: [what it should do, in one sentence].
+It must not: [anything that has to stay the same, for example change prices or email customers].
+
+First decide whether anything needs to change at all. If the work is correct, say so and stop.
+
+Otherwise check, in this order:
+1. Correctness: does it do what it's meant to do with normal inputs?
+2. Edge cases: empty fields, very large or negative numbers, duplicates, dates and time zones,
+   a slow or failed connection.
+3. Security and privacy: passwords, API keys or customer data exposed; inputs that aren't
+   checked; anyone able to see or change something they shouldn't.
+4. Missing tests: what should be tested and isn't, and the one test you'd add first.
+
+For each finding give: severity (high, medium or low), the file and line, what goes wrong and
+for whom, and the smallest fix.
+
+Do not edit any files and do not rewrite working code. Report findings only.</pre></div>
+    <p>Say a café owner has Claude add a pre-order form to the café's website. Before it goes live, Codex gets this prompt with "take pickup orders for tomorrow" as the goal and "never charge a card before the café confirms the order" as the rule. A useful finding looks like this: high severity, the form lets a customer pick a pickup time that has already passed, here's the file and line, here's the one-line fix. A vague finding ("consider improving validation") is the reviewer padding its list.</p>
+  </div>
+</section>
+
+<section class="step pad" id="findings">
+  <div class="step-kicker"><span>08</span> · Findings</div>
+  <div>
+    <h2>Sort the findings <span class="muted">before anything gets fixed.</span></h2>
+    <p class="lede">A reviewer will nearly always find something. Your job is to separate what's real from what isn't, then let the model that wrote the work make the fixes, because it knows why the code looks the way it does.</p>
     <ul>
-      <li><strong>Step 1:</strong> Claude writes the spec to specs/ and shows it to you. Read the acceptance checks. If one is vague, say so now. This is the step people skip, and it's where most bad builds start.</li>
-      <li><strong>Step 2:</strong> Codex builds it. Leave the files alone until it finishes.</li>
-      <li><strong>Step 3:</strong> Claude reads the actual changes and runs each check. Good output looks like a short report: each check, pass or fail, and what it fixed.</li>
-    </ul>
-    <p class="inst">If it doesn't work</p>
-    <ul>
-      <li><strong>Claude says it can't find codex:</strong> run codex once in the same terminal to check it's installed and signed in, then try again.</li>
-      <li><strong>Codex built the wrong thing:</strong> the spec was too loose. Ask Claude to tighten the acceptance checks and run it again.</li>
-      <li><strong>The skill doesn't fire:</strong> say "use the handover skill" by name, or check that .claude/skills/handover/SKILL.md exists.</li>
-      <li><strong>The symlink step fails on Windows:</strong> that's expected without developer mode. Prompt 1 already falls back to a README that points Codex at the shared folder.</li>
+      <li>Give the findings to the model that wrote the work and ask it to sort them into three lists: real and worth fixing now, real but fine to leave for later, and wrong. Ask it to point to the line in the code for each one.</li>
+      <li>Approve the first list only. If the writer calls a finding wrong, ask the reviewer about it once before you decide.</li>
+      <li>Check the result the way you checked it before: click through the page, rerun the tests, or repeat whatever proved it worked.</li>
+      <li>If the fixes were big, send them back for one more review. Stop after two rounds. If the two models still disagree after that, the call is yours.</li>
     </ul>
     <aside class="gi-help">
-      <p class="gi-help-k">Want this on your real systems?</p>
-      <p>A test folder is one thing. Pointing two models at your actual website, booking system or internal tools needs care with access and data. I help you pick the jobs worth handing over, then match the bigger builds with an AI engineer from my network.</p>
+      <p class="gi-help-k">Reviewing changes to real systems?</p>
+      <p>A second opinion on a test folder is easy. On your booking system, payments or anything holding customer data, you have to decide what each model can see and what counts as safe to ship. I help you set up those rules and the quick wins, then match the bigger builds with an AI engineer from my network.</p>
       <a class="gi-help-a" href="/?g=review#work-with-me">Work with me</a>
     </aside>
   </div>
 </section>
 
-<section class="step pad" id="quick-review">
-  <div class="step-kicker"><span>06</span> · Quick review</div>
+<section class="step pad" id="direction">
+  <div class="step-kicker"><span>09</span> · Direction and cost</div>
   <div>
-    <h2>Just want a second opinion? <span class="muted">One command.</span></h2>
-    <p class="lede">If Claude already wrote the change and you only want a different model to check it, you don't need the whole loop. In the project folder, run:</p>
-    <div class="cmd"><code>codex exec review --uncommitted</code></div>
-    <p>Codex reviews everything you haven't committed yet (staged, unstaged and new files) and reports what it finds. Paste its findings back to Claude and ask it to fix the ones that are real. A different model tends to miss different things from the one that wrote the code, which is why a cross-model review is worth the extra minute.</p>
+    <h2>Which way to run it, <span class="muted">and when it's worth it.</span></h2>
+    <p class="lede">Codex wrote it? Have Claude review it. That's the pairing the July study backed, taking Codex's pass rate from 71.6% to 89.7%. In Claude Code, type /code-review or paste the review prompt above.</p>
+    <p>Claude wrote it? You can still ask Codex for findings, but in the study Codex did more harm than good when it rewrote Claude's code. Keep Codex to a list of findings (codex review --uncommitted never edits your files) and let Claude decide what to change.</p>
+    <p>Treat the study as a starting point, not a rule for your business. It used Claude Opus 4.7 and GPT-5.5 on small, self-contained coding puzzles, and the reviewer couldn't run the code. Both companies have shipped newer models since, so keep an eye on which direction catches real problems in your own work.</p>
+    <p>A review costs extra tokens and time. In the study's estimates, Codex alone averaged about 19 US cents and 39 seconds a problem, and Codex plus a Claude review about 44 cents and 112 seconds. Spend that when a change touches money, customer data, logins or anything that sends emails or messages, when it's about to go live, or when you've asked the same model to fix the same thing twice and it still isn't fixed. Skip it for drafts you'll check by eye in a minute.</p>
   </div>
 </section>
 
@@ -397,11 +463,10 @@ discovers the same skill, and show me the finished SKILL.md.</pre></div>
   <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
-
 </div>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude Code and Codex work on the same project?</h3><p>Yes. Both run in a terminal, so you can open them side by side in VS Code in the same folder. Claude Code reads CLAUDE.md for instructions and Codex reads AGENTS.md, so the trick is to keep your real instructions in one file and have the other point at it. Codex also reads skills from .agents/skills, which can link to Claude&#x27;s .claude/skills folder.</p></div><div class="gi-qa"><h3>Which plans do I need for Claude Code and Codex?</h3><p>Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or an API account; the free Claude plan doesn&#x27;t include it. Codex is included in every ChatGPT plan, from Free and Go up to Business and Enterprise, with different limits, or you can use an OpenAI API key.</p></div><div class="gi-qa"><h3>What is cross-model review?</h3><p>It means one AI model checks code or work written by a different model. A model reviewing its own output tends to repeat its own blind spots, so a second model is a cheap extra check. Here Claude writes the spec and reviews, Codex builds, and Codex can also review Claude&#x27;s changes with codex exec review.</p></div><div class="gi-qa"><h3>Do I need to know how to code to set this up?</h3><p>No, but you need to be comfortable pasting commands into a terminal. The two prompts in the guide do the setup for you, and the first job is something you check by eye, like a page that updates when you change a spreadsheet.</p></div><div class="gi-qa"><h3>How do I get Codex to review my uncommitted changes?</h3><p>In the project folder, run codex exec review --uncommitted. Codex reviews your staged, unstaged and new files and reports what it finds. Paste the findings back into Claude Code and ask it to fix the ones that are real problems.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is self-preference bias in AI models?</h3><p>It&#x27;s the habit AI models have of rating their own output higher than other text of the same quality. A 2024 paper by Panickssery, Bowman and Feng found that models such as GPT-4 and Llama 2 can recognise their own writing, and the better they recognise it, the more they favour it when grading. That&#x27;s why asking a model to check its own work often gets you a pass.</p></div><div class="gi-qa"><h3>Does having a different AI model review the work help?</h3><p>In a July 2026 study on 116 coding problems, Claude reviewing Codex&#x27;s code raised the pass rate from 71.6% to 89.7%, while Claude reviewing its own code left it unchanged at 91.4%. Direction mattered: Codex rewriting Claude&#x27;s code lowered it to 82.8%. So use a different model, and have the reviewer report findings rather than rewrite.</p></div><div class="gi-qa"><h3>How do I get Codex to review my uncommitted changes?</h3><p>In the project folder, run codex review --uncommitted. Codex checks your staged, unstaged and new files and lists what it finds, most serious first, without changing anything. Inside a Codex session, type /review and pick Review uncommitted changes. The project needs to be in git for Codex to see what changed.</p></div><div class="gi-qa"><h3>Should Claude review Codex&#x27;s work, or Codex review Claude&#x27;s?</h3><p>The July 2026 study backs Claude reviewing Codex. When Codex reviewed and rewrote Claude&#x27;s code, results got worse. You can still ask Codex for a list of findings on Claude&#x27;s work, then let Claude decide what to fix. Newer models have shipped since that study, so check which direction catches real problems in your own work.</p></div><div class="gi-qa"><h3>Is a second AI review worth the extra tokens?</h3><p>For changes that touch money, customer data, logins or messages to customers, or that are about to go live, usually yes. In the study&#x27;s estimates, a Claude review took Codex&#x27;s cost per problem from about 19 to 44 US cents and nearly tripled the time. Skip it for drafts you can check by eye in a minute.</p></div></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
@@ -411,7 +476,7 @@ discovers the same skill, and show me the finished SKILL.md.</pre></div>
 <section class="gi gi-end pad" aria-labelledby="gi-end-h">
   <div class="gi-endcard"><div class="gi-label">Work with me</div>
   <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want a review loop on your real codebase or internal tools? I help you set up the quick wins and match the bigger builds with an AI engineer from my network.</p>
+  <p>Want cross-model review on your real website, booking system or internal tools? I help you decide what each model can see, set up the quick wins and match bigger builds with an AI engineer from my network.</p>
   <a class="gi-btn" href="/?g=review#work-with-me">Work with me</a></div>
 </section>
 
