@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Top 1% Reading List | Art of the Possible</title>
-<meta name="description" content="The ten concepts that separate people who use AI from people who ship it, each one explained plainly and paired with the single best article on it.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/top1/">
+<title>AI Engineering Concepts: The Top 1% Reading List</title>
+<meta name="description" content="Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go deeper and a question to ask.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Top 1% Reading List | Art of the Possible">
-<meta property="og:description" content="Ten concepts, ten articles. The vocabulary of the people building AI systems for a living.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -74,21 +69,158 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 [hidden]{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step,.concept{grid-template-columns:1fr;gap:18px}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/top1/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="AI Engineering Concepts: The Top 1% Reading List">
+<meta property="og:description" content="Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go deeper and a question to ask.">
+<meta property="og:url" content="https://theaotp.com/top1/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Engineering Concepts: The Top 1% Reading List">
+<meta name="twitter:description" content="Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go deeper and a question to ask.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/top1/#article",
+   "headline": "Ten concepts. Ten articles.",
+   "description": "Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go deeper and a question to ask.",
+   "url": "https://theaotp.com/top1/",
+   "mainEntityOfPage": "https://theaotp.com/top1/",
+   "inLanguage": "en",
+   "datePublished": "2026-08-14",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "ai engineering concepts to learn",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Top 1% Reading List",
+     "item": "https://theaotp.com/top1/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/top1/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is an agent harness in AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The harness is everything around the model: what context it sees on each step, which tools it can call, the guardrails, how many loops or tool calls it is allowed and what tells it the job is done. Two teams on the same model can get very different results because their harnesses differ."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are evals and why do AI systems need them?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An eval is a repeatable test of your AI system against real inputs with known-good answers. Because the same input can come back different each time, evals are how you know a change made things better rather than guessing. They include golden sets, regression tests, hostile inputs and, when a model grades a model, checking that grader against human judgement."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I fine-tune a model or use RAG?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start with examples in the prompt, which is free and instant. Use retrieval (RAG) when the model needs knowledge it doesn't have or facts that change. Fine-tuning teaches a behaviour or a format rather than facts, so reach for it later. A common mistake is fine-tuning to fix a knowledge gap that retrieval would close."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I know if an AI agency built my system properly?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ask them to show you their evals, how they replay a bad answer, what one run of each workflow costs and what stops the agent acting on instructions hidden in an email or web page. A good builder answers each in a sentence and can show you the evidence. The guide lists ten of these questions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is prompt injection?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Prompt injection is when text your AI reads, such as a web page, PDF, support ticket or email, contains instructions it then follows. The defence is architectural: treat retrieved content as data rather than commands, keep users' data apart, and limit what the agent can reach so it cannot do the damage even if it is fooled."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=top1#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Top 1% Reading List &middot; From the Reel</div>
+  <div class="eyebrow">The Top 1% Reading List &middot; Free guide</div>
   <h1 style="margin-top:26px">Ten concepts. <span class="muted">Ten articles.</span></h1>
-  <p class="dek">You commented "top 1%". Here it is. These are the ten disciplines that separate people who use AI from people who ship AI systems that survive contact with real users. Each one is explained here in plain English, then handed off to the single best article I found on it. No course, no upsell. Just the vocabulary, and where to go deep on each piece of it.</p>
+  <p class="dek">The ten disciplines that separate people who use AI from people who ship AI systems that hold up with real users. Each one explained in plain English, handed off to the single best article I found on it, plus ten questions to ask whoever builds AI for your business. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Top 1% Reading List</li></ol></nav>
+  <h2 id="gi-intro-h">Ten AI engineering concepts, in the order to learn them</h2>
+  <p class="gi-from">Came from my Reel? This is the list you commented &quot;top 1%&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Ten disciplines, from harness engineering and evals to cost attribution and fine-tuning</li><li>A plain-English explanation of each, with the terms you&#x27;ll hear in meetings</li><li>One article per concept, the clearest I found, linked to the original</li><li>Which two or three to start with, depending on where you are</li><li>Ten questions to ask whoever builds AI for your business</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full list opens on this page</li><li>Pick the starting point that matches you in the last section</li><li>Read one article, then find that concept in something you&#x27;ve already built or bought</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You get the vocabulary that separates using AI from shipping it, in an order that builds, and a way to check the work of anyone building AI for you without becoming an engineer.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=top1#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the list</div>
     <div>
-      <h2>Drop your email and the whole list unlocks on this page.</h2>
+      <h2>Drop your email and the Top 1% Reading List unlocks on this page.</h2>
       <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
@@ -102,7 +234,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   </div>
 </section>
 
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="how">
   <div class="step-kicker"><span>00</span> &middot; How to use this</div>
@@ -111,6 +243,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <h2>Read them <span class="muted">in order.</span></h2>
     <p class="lede">The ten are sequenced deliberately. One to five build the thing and tell you whether it works. Six to eight keep it alive in production. Nine and ten are the two that put you level with the people inside the labs.</p>
     <p>You do not need to read all ten this week. Read one, then go and find that concept inside something you have already built. The gap between knowing the word and recognising the thing in your own system is where the actual advantage sits.</p>
+    <p>If someone else builds your AI for you, an agency, a freelancer or your own developer, the list still pays off. Each concept is a question you can ask them, and there are ten of those questions in <a href="#next">the last section</a>.</p>
     <ol class="index">
       <li><span class="n">01</span><a href="#c1">Harness engineering</a></li>
       <li><span class="n">02</span><a href="#c2">Evaluations</a></li>
@@ -131,14 +264,15 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <div class="concept-num"><span>01</span> &middot; Build</div>
   <div>
     <h2>Harness <span class="muted">engineering.</span></h2>
-    <p class="lede">The model is maybe thirty percent of your system. The harness is everything wrapped around it, and that is where your quality actually comes from.</p>
+    <p class="lede">The model is only one part of your system. The harness is everything wrapped around it, and a lot of your quality comes from there.</p>
     <p>Two teams using the identical model get wildly different results, and people assume it is the prompt. It is not. It is the harness: what context gets assembled and in what order, which model handles which step, what the guardrails reject, how many loops the agent is allowed before it gives up, how many tool calls it can burn, and what condition tells it it is finished. Swap the model and a good harness stays good. Swap the harness and everything changes.</p>
     <p>This is the first concept because it reframes the whole job. You are not prompt engineering. You are building the machine the prompt runs inside.</p>
+    <p>You'll see "70 percent of performance lives outside the model" quoted a lot. Treat it as shorthand, not a measured split. Studies do show that changing the harness around the same model can move results more than you'd expect, and the article below gives an example: a coding agent went from about 30th place into the top five on a benchmark with only its harness changed.</p>
     <div class="chips"><span class="chip">context</span><span class="chip">model routing</span><span class="chip">guardrails</span><span class="chip">loop budgets</span><span class="chip">tool budgets</span><span class="chip">termination conditions</span></div>
     <div class="read">
-      <div class="src">Medium</div>
-      <h3>The Agent Harness: Why 70% of Your AI Agent's Performance Lives Outside the Model</h3>
-      <a href="https://medium.com/@tentenco/the-agent-harness-why-70-of-your-ai-agents-performance-lives-outside-the-model-5093cfe03df1" target="_blank" rel="noopener">Read it &rarr;</a>
+      <div class="src">Zyte &middot; Ayan Pahwa</div>
+      <h3>Harness Engineering, part 1: what is an agent harness and why it matters</h3>
+      <a href="https://www.zyte.com/blog/harness-engineering-part-1-what-is-an-agent-harness-and-why-it-matters/" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
   </div>
 </section>
@@ -153,7 +287,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="chips"><span class="chip">golden sets</span><span class="chip">regression tests</span><span class="chip">adversarial tests</span><span class="chip">LLM-as-judge</span><span class="chip">human grading alignment</span></div>
     <div class="read">
       <div class="src">Data Science at Microsoft</div>
-      <h3>Evaluating LLM systems: Metrics, challenges, and best practices</h3>
+      <h3>Evaluating Large Language Model (LLM) systems: Metrics, challenges, and best practices</h3>
       <a href="https://medium.com/data-science-at-microsoft/evaluating-llm-systems-metrics-challenges-and-best-practices-664ac25be7e5" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
   </div>
@@ -233,7 +367,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="chips"><span class="chip">per feature</span><span class="chip">per workflow</span><span class="chip">per tenant</span><span class="chip">per user journey</span><span class="chip">not just per model</span></div>
     <div class="read">
       <div class="src">Braintrust</div>
-      <h3>How to track LLM costs (2026): per-user, per-feature, per-agent-run attribution</h3>
+      <h3>How to track LLM costs (2026): A playbook for per-user, per-feature, and per-agent-run attribution</h3>
       <a href="https://www.braintrust.dev/articles/how-to-track-llm-costs-2026" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
   </div>
@@ -265,7 +399,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="chips"><span class="chip">latency</span><span class="chip">quality</span><span class="chip">cost</span><span class="chip">across the full inference stack</span></div>
     <div class="read">
       <div class="src">Medium</div>
-      <h3>The AI Engineer's Trilemma: Latency, Cost, and Accuracy</h3>
+      <h3>The AI Engineer's Trilemma When Integrating LLMs: Latency, Cost, and Accuracy</h3>
       <a href="https://medium.com/@pablo.julian.rosa/the-ai-engineers-trilemma-when-integrating-llms-latency-cost-and-accuracy-ab775cd25055" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
   </div>
@@ -281,7 +415,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="chips"><span class="chip">fine-tuning</span><span class="chip">in-context learning</span><span class="chip">RAG</span><span class="chip">distillation</span></div>
     <div class="read">
       <div class="src">Medium</div>
-      <h3>Fine-Tuning vs RAG vs Distillation: gym, library, or clone yourself</h3>
+      <h3>Fine-Tuning vs RAG vs Distillation: When LLMs Hit the Gym, the Library, or Just Clone Themselves</h3>
       <a href="https://medium.com/@vasraabijeeth/fine-tuning-vs-rag-vs-distillation-when-llms-hit-the-gym-the-library-or-just-clone-themselves-a19f3bb9f908" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
   </div>
@@ -300,6 +434,25 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       <li><strong>If you are in the room where the money is discussed:</strong> 07 and 09. Cost attribution and the iron triangle are the two that make you fluent with the business.</li>
     </ul>
     <p>Then use the words. Half of being in the top 1% is being able to say "that is a retrieval eval problem, not a model problem" in a meeting, and being right.</p>
+    <p class="lede">If someone builds AI for your business, ask them these ten questions.</p>
+    <p>You don't need to know how to build any of it to ask. A good builder answers each one in a sentence or two, with something they can show you. A vague answer tells you which concept to read up on first.</p>
+    <ol>
+      <li><strong>Harness:</strong> What does the agent see on each step, what can it touch, and what tells it the job is finished?</li>
+      <li><strong>Evals:</strong> Which real examples do you test every change against, and can I see the scores before and after?</li>
+      <li><strong>Retrieval:</strong> When it answers from our documents, how does it find the right passage, and how often does the index update?</li>
+      <li><strong>Retrieval evals:</strong> How do you know it fetched the right document, separately from whether the answer sounded right?</li>
+      <li><strong>Observability:</strong> If a customer gets a bad answer next Tuesday, can you replay exactly what happened?</li>
+      <li><strong>Safety:</strong> If an email or web page it reads contains instructions, what stops it acting on them, and what is it simply not allowed to reach?</li>
+      <li><strong>Cost:</strong> What does one run of each workflow cost, and what does each customer cost us a month?</li>
+      <li><strong>Failure modes:</strong> What happens when a tool call fails, the output is malformed, or it loops? Who finds out, and how?</li>
+      <li><strong>Trade-offs:</strong> Where did you trade speed, quality or cost against each other, and why that way for us?</li>
+      <li><strong>Adaptation:</strong> Are you fine-tuning, and if so, why not prompting or retrieval first?</li>
+    </ol>
+    <aside class="gi-help">
+      <p class="gi-help-k">Want a second pair of eyes?</p>
+      <p>If you're about to pay for an AI build, or you have one live and can't answer these yet, I can go through it with you, rank what to fix by effort and value, and match the bigger work with an engineer from my network.</p>
+      <a class="gi-help-a" href="/?g=top1#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -310,6 +463,22 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is an agent harness in AI?</h3><p>The harness is everything around the model: what context it sees on each step, which tools it can call, the guardrails, how many loops or tool calls it is allowed and what tells it the job is done. Two teams on the same model can get very different results because their harnesses differ.</p></div><div class="gi-qa"><h3>What are evals and why do AI systems need them?</h3><p>An eval is a repeatable test of your AI system against real inputs with known-good answers. Because the same input can come back different each time, evals are how you know a change made things better rather than guessing. They include golden sets, regression tests, hostile inputs and, when a model grades a model, checking that grader against human judgement.</p></div><div class="gi-qa"><h3>Should I fine-tune a model or use RAG?</h3><p>Start with examples in the prompt, which is free and instant. Use retrieval (RAG) when the model needs knowledge it doesn&#x27;t have or facts that change. Fine-tuning teaches a behaviour or a format rather than facts, so reach for it later. A common mistake is fine-tuning to fix a knowledge gap that retrieval would close.</p></div><div class="gi-qa"><h3>How do I know if an AI agency built my system properly?</h3><p>Ask them to show you their evals, how they replay a bad answer, what one run of each workflow costs and what stops the agent acting on instructions hidden in an email or web page. A good builder answers each in a sentence and can show you the evidence. The guide lists ten of these questions.</p></div><div class="gi-qa"><h3>What is prompt injection?</h3><p>Prompt injection is when text your AI reads, such as a web page, PDF, support ticket or email, contains instructions it then follows. The defence is architectural: treat retrieved content as data rather than commands, keep users&#x27; data apart, and limit what the agent can reach so it cannot do the damage even if it is fooled.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/upskill/"><img src="/guides/covers/upskill.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Upskill List</span><span class="gi-card-b">Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English…</span></span></a></li><li><a href="/ai-native/"><img src="/guides/covers/ai-native.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Native Reading List</span><span class="gi-card-b">Ten things a company needs before it can call itself AI native, from skills and knowledge bases to evals and cost…</span></span></a></li><li><a href="/101/"><img src="/guides/covers/101.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">AI Engineering 101</span><span class="gi-card-b">Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>If you&#x27;re about to pay for an AI build, or you have one live and want to know it will hold up, I can review it with you, rank the fixes by effort and value, and bring in an engineer from my network for the bigger work.</p>
+  <a class="gi-btn" href="/?g=top1#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

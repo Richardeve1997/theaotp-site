@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Edit | Art of the Possible</title>
-<meta name="description" content="The template of the pipeline behind the Reels: idea to finished vertical video, run by Claude Code or Codex skills. Repo plus the onboarding prompt that installs your brand.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/edit/">
+<title>Reel Studio: Edit Vertical Videos With Claude Code</title>
+<meta name="description" content="Free template repo of Claude Code skills that turns an idea and a phone take into a finished vertical video, plus an onboarding prompt that adds your brand.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="Edit | Art of the Possible">
-<meta property="og:description" content="The video pipeline template from the Reel, with the onboarding prompt that makes it yours.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -69,21 +64,158 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 [hidden]{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step{grid-template-columns:1fr;gap:18px}.gate-grid>*,.step>*{min-width:0}.promptbox pre{font-size:12px}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/edit/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Reel Studio: Edit Vertical Videos With Claude Code">
+<meta property="og:description" content="Free template repo of Claude Code skills that turns an idea and a phone take into a finished vertical video, plus an onboarding prompt that adds your brand.">
+<meta property="og:url" content="https://theaotp.com/edit/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reel Studio: Edit Vertical Videos With Claude Code">
+<meta name="twitter:description" content="Free template repo of Claude Code skills that turns an idea and a phone take into a finished vertical video, plus an onboarding prompt that adds your brand.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/edit/#article",
+   "headline": "The system that edits my videos. Now it's yours.",
+   "description": "Free template repo of Claude Code skills that turns an idea and a phone take into a finished vertical video, plus an onboarding prompt that adds your brand.",
+   "url": "https://theaotp.com/edit/",
+   "mainEntityOfPage": "https://theaotp.com/edit/",
+   "inLanguage": "en",
+   "datePublished": "2026-08-21",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to edit instagram reels with claude code",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Reel Studio",
+     "item": "https://theaotp.com/edit/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/edit/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Claude Code edit videos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with tools. Claude Code doesn't edit video on its own, but it can run ffmpeg and Python scripts on your computer. Reel Studio gives it skills and tools to transcribe a take, cut silences, burn captions, render animated cards from HTML and mix a music bed into one finished MP4."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to know how to code to use Reel Studio?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, but you need to be comfortable installing a few things. The onboarding prompt checks your computer for ffmpeg, Python 3.10 or newer, three Python packages and a headless Chromium, and gives you the exact command for anything missing. After that you talk to it in plain English."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Reel Studio post to Instagram for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It ends at one finished MP4 file per video, and you upload it yourself wherever you publish. It has no posting, scheduling, analytics or scraping. My Content Intelligence Kit, its successor, adds posting."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Reel Studio still maintained?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "At the time of writing (December 2026) the GitHub repo is archived, so it gets no more updates. You can still clone it and use it. Its successor is the free Content Intelligence Kit, which adds research, two video styles and posting to six platforms."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with Codex as well as Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The skills live in the .claude/skills folder and Codex finds the same files through .agents/skills, with AGENTS.md as the Codex adapter. You open the repo in either tool and paste the same onboarding prompt."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=edit#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">Edit &middot; From the Reel</div>
+  <div class="eyebrow">Reel Studio &middot; Free guide</div>
   <h1 style="margin-top:26px">The system that edits my videos. <span class="muted">Now it's yours.</span></h1>
-  <p class="dek">You commented "edit". This is the actual pipeline behind the Reels on this account: a set of Claude Code skills that takes an idea to a finished vertical video, with animated cards, karaoke captions, a music bed, and a review pass before anything ships. I stripped my brand out, wrote an onboarding prompt that installs yours, and put the whole thing on GitHub. No course, no upsell.</p>
+  <p class="dek">Reel Studio is the system I built to edit my own videos: a set of Claude Code skills that takes an idea to a finished vertical video, with animated cards, karaoke captions, a music bed and a review pass before anything ships. I stripped my brand out, wrote an onboarding prompt that installs yours, and put it on GitHub as a free template. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Reel Studio</li></ol></nav>
+  <h2 id="gi-intro-h">How to edit vertical videos with Claude Code skills</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;edit&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Reel Studio does, from ranked ideas to a finished MP4</li><li>The free template repo: nine skills and seven media tools</li><li>What you need installed and where people get stuck</li><li>The onboarding prompt that writes your brand files and runs a smoke test</li><li>Your first video, end to end, and what good output looks like</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Clone the repo and paste the onboarding prompt into Claude Code or Codex</li><li>Film one take on your phone and say &quot;assemble it&quot;</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You get a working video edit pipeline that cuts silences, burns word-by-word captions, adds branded cards and music, and checks its own output, all from plain English in Claude Code or Codex.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=edit#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the kit</div>
     <div>
-      <h2>Drop your email and the repo plus the onboarding prompt unlock on this page.</h2>
+      <h2>Drop your email and the Reel Studio repo plus the onboarding prompt unlock on this page.</h2>
       <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
@@ -98,7 +230,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; What this is</div>
@@ -109,6 +241,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <p>The loop it runs: ideas land as ranked concepts, one file each. You pick one and the script skill locks the spoken copy in your voice, then writes the film guide you shoot from. You film on your phone. The animate skill builds concept-diagram cards from your brand tokens and fetches real images for anything you name. The assemble skill cuts the silences, burns karaoke captions word by word, composites the cards, lays a music bed, and finishes one MP4. A caption QA gate and a vision review loop grade it before you post.</p>
     <p>It also learns. When you say "always do X" or "make this the new standard" mid-edit, the skill updates its own instructions and journals the change. Your standards compound; the tenth video inherits everything the first nine taught it.</p>
     <p>It works with Claude Code and Codex, and it never posts anything: the pipeline ends at a finished file you publish yourself.</p>
+    <p>Who it suits: a business owner who already talks to camera, or wants to. Say a physio clinic posting one exercise tip a week. The owner films two minutes on a phone between patients, and the pipeline does the cutting, captions, on-screen cards and music that would otherwise take an evening in an editing app.</p>
   </div>
 </section>
 
@@ -117,7 +250,8 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <div>
     <div class="rule"></div>
     <h2>Clone it. <span class="muted">It's free.</span></h2>
-    <p class="lede">Everything from the Reel is in one public template repo: the skills, the editing tools, the self-improvement hooks, and a brand sheet full of placeholders waiting for yours.</p>
+    <p class="lede">Everything is in one public template repo, MIT licensed: the skills, the editing tools, the self-improvement hooks, and a brand sheet full of placeholders waiting for yours.</p>
+    <div class="note">At the time of writing (December 2026) the repo is archived on GitHub. You can still clone it and everything on this page works, but it gets no more updates. Its successor is my free <a href="/intelligence/">Content Intelligence Kit</a>, which adds research on what's working, two video styles and posting to six platforms.</div>
     <div class="read">
       <div class="src">GitHub &middot; Template repository</div>
       <h3>reel-studio-template</h3>
@@ -139,7 +273,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <h2>A coding agent <span class="muted">and four installs.</span></h2>
     <p class="lede">The onboarding prompt checks all of this for you and hands you the exact fix for anything missing. For the curious, the full list:</p>
     <ul class="checks">
-      <li><span class="k">Claude Code</span><span>or Codex. The agent that runs the skills. This is the only paid thing, and you likely have it already.</span></li>
+      <li><span class="k">Claude Code</span><span>or Codex. The agent that runs the skills. This is the only paid thing: Claude Code needs a paid Claude plan, as the free plan doesn't include it.</span></li>
       <li><span class="k">ffmpeg</span><span>does every cut, burn, and encode. One brew or apt install.</span></li>
       <li><span class="k">Python 3.10+</span><span>plus three packages from requirements.txt: faster-whisper, pillow, playwright.</span></li>
       <li><span class="k">Chromium</span><span>one command via Playwright; renders the animated cards.</span></li>
@@ -147,6 +281,8 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       <li><span class="k">Optional</span><span>a folder of licensed music for the beds, and a short branded audio sting for the openings.</span></li>
       <li><span class="k">A phone</span><span>you film vertical takes; the pipeline does not need a camera setup.</span></li>
     </ul>
+    <h3>Where people get stuck</h3>
+    <ul><li><strong>brew isn't found:</strong> on a Mac, ffmpeg comes through Homebrew, so install Homebrew from brew.sh first, then run the ffmpeg line again.</li><li><strong>The cards show a plain system font instead of yours:</strong> the cards render offline, so a web font from a link never loads. Install the font file on your computer, or put the licensed file in the repo, and tell the agent where it is.</li><li><strong>The first transcription is slow:</strong> faster-whisper downloads its speech model the first time it runs. Let it finish once and the next runs start straight away.</li></ul>
   </div>
 </section>
 
@@ -265,6 +401,12 @@ Close by inviting them to start: &quot;Say: give me video ideas.&quot;</pre>
       <li>Watch the review loop grade your video, then post the MP4 yourself.</li>
       <li>From then on, correct it like an editor: "captions higher", "cut faster", "never use that transition". It remembers.</li>
     </ol>
+    <p>What good looks like on the first run: a vertical MP4 with your colours on the cards, captions that follow you word by word, no long pauses and music under your voice. If the review loop still flags problems after five rounds, fix the one it names most often by telling the agent what you want, then assemble again.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Need it built for you?</p>
+      <p>If you want a video system like this for your business, set up around your brand, your team and where you post, that's a build I can scope and get done with an engineer from my network.</p>
+      <a class="gi-help-a" href="/?g=edit#work-with-me">Work with me</a>
+    </aside>
     <div class="note">The template is the basics of my system, not a frozen copy of it. Mine keeps evolving because I keep correcting it; yours will too. That is the point.</div>
   </div>
 </section>
@@ -276,6 +418,22 @@ Close by inviting them to start: &quot;Say: give me video ideas.&quot;</pre>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude Code edit videos?</h3><p>Yes, with tools. Claude Code doesn&#x27;t edit video on its own, but it can run ffmpeg and Python scripts on your computer. Reel Studio gives it skills and tools to transcribe a take, cut silences, burn captions, render animated cards from HTML and mix a music bed into one finished MP4.</p></div><div class="gi-qa"><h3>Do I need to know how to code to use Reel Studio?</h3><p>No, but you need to be comfortable installing a few things. The onboarding prompt checks your computer for ffmpeg, Python 3.10 or newer, three Python packages and a headless Chromium, and gives you the exact command for anything missing. After that you talk to it in plain English.</p></div><div class="gi-qa"><h3>Does Reel Studio post to Instagram for me?</h3><p>No. It ends at one finished MP4 file per video, and you upload it yourself wherever you publish. It has no posting, scheduling, analytics or scraping. My Content Intelligence Kit, its successor, adds posting.</p></div><div class="gi-qa"><h3>Is Reel Studio still maintained?</h3><p>At the time of writing (December 2026) the GitHub repo is archived, so it gets no more updates. You can still clone it and use it. Its successor is the free Content Intelligence Kit, which adds research, two video styles and posting to six platforms.</p></div><div class="gi-qa"><h3>Does it work with Codex as well as Claude Code?</h3><p>Yes. The skills live in the .claude/skills folder and Codex finds the same files through .agents/skills, with AGENTS.md as the Codex adapter. You open the repo in either tool and paste the same onboarding prompt.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/intelligence/"><img src="/guides/covers/intelligence.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Content Intelligence Kit</span><span class="gi-card-b">A free kit for Claude Code or Codex that researches what works for creators you watch, edits your takes into Reels and…</span></span></a></li><li><a href="/hyper/"><img src="/guides/covers/hyper.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The HyperFrames Studio Kit</span><span class="gi-card-b">How to use HyperFrames Studio to edit AI-made videos by hand, eight templates with their install commands, and the…</span></span></a></li><li><a href="/effects/"><img src="/guides/covers/effects.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">20 Video Effects Built by Claude</span><span class="gi-card-b">Twenty talking-head video effects built in Claude Code without an editing app, each with a looping preview, the prompt…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>If you want a video system like this for your business, set up around your brand, your team and where you post, I can scope it and get it built with an engineer from my network.</p>
+  <a class="gi-btn" href="/?g=edit#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

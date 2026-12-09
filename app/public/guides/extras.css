@@ -1,0 +1,116 @@
+/* Guide extras (theaotp.com, 2026-12-09). Rich asked for every guide to stand alone, with a way to work with him at the
+   start and the end. This file styles what bin/assemble adds around each guide (the intro, the questions, related
+   guides and the Work with me box) and the gi-help asides inside a guide. Clear Sky: ink on sand and glacier, deep
+   ocean links, the sky action on the one button. Pages on the legacy paper template take the rules at the end. */
+
+.gi, .gi-help {
+  --gi-ink: var(--ink, #08070B);
+  --gi-body: var(--graphite, #39383D);
+  --gi-line: var(--ice, #BEC4D2);
+  --gi-card: var(--glacier-2, #F3F4F6);
+  --gi-link: var(--deep-ocean, #034C7C);
+  --gi-display: var(--display, 'Inter Tight', 'Helvetica Neue', Arial, sans-serif);
+  --gi-ui: var(--ui, Inter, 'Helvetica Neue', Arial, sans-serif);
+  --gi-mono: var(--mono, 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace);
+  --gi-action: var(--g-sky-action, linear-gradient(100deg, #034A7A 0%, #026AA1 50%, #027DBA 95%, #0A8FCF 100%));
+  --gi-action-hover: var(--g-sky-action-hover, linear-gradient(100deg, #043761 0%, #025F92 50%, #0274AD 95%, #0282C0 100%));
+}
+
+.gi { box-sizing: border-box; color: var(--gi-ink); font-family: var(--gi-ui); }
+.gi *, .gi *::before, .gi *::after { box-sizing: border-box; }
+.gi h2 { margin: 0; font: 400 clamp(28px, 3vw, 42px)/1.04 var(--gi-display); letter-spacing: -.03em; max-width: 22ch; text-wrap: balance; color: var(--gi-ink); }
+.gi h3 { margin: 0; font-family: var(--gi-display); font-weight: 400; color: var(--gi-ink); }
+.gi p { margin: 0; }
+.gi a { color: var(--gi-link); text-underline-offset: .18em; }
+.gi a:focus-visible, .gi-help a:focus-visible { outline: 2px solid var(--gi-link); outline-offset: 3px; }
+.gi-label { font: 400 11px/1.5 var(--gi-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gi-body); }
+.gi-label::before { content: "\2726"; margin-right: 8px; letter-spacing: 0; }
+.gi-sec-head { display: grid; gap: 14px; margin-bottom: clamp(22px, 3vw, 34px); }
+
+/* The intro: what the guide covers, how to use it and why, between the header and the gate. */
+.gi-intro { padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(30px, 4vw, 48px); }
+.gi-from { margin-bottom: 18px !important; font-size: 15px; line-height: 1.5; color: var(--gi-body); }
+.gi-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(22px, 3.5vw, 56px); padding-top: 26px; border-top: 1px solid var(--gi-line); }
+.gi-cols h3.gi-label { margin-bottom: 14px; }
+.gi-list, .gi-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--gi-body); }
+.gi-list li { position: relative; padding-left: 20px; }
+.gi-list li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--gi-link); }
+.gi-steps { counter-reset: gi-step; }
+.gi-steps li { position: relative; padding-left: 34px; counter-increment: gi-step; }
+.gi-steps li::before { content: counter(gi-step); position: absolute; left: 0; top: .1em; width: 23px; height: 23px; border-radius: 50%; border: 1px solid var(--gi-line); font: 400 12px/21px var(--gi-mono); text-align: center; color: var(--gi-ink); }
+.gi-value { font: 400 clamp(19px, 1.7vw, 22px)/1.35 var(--gi-display); letter-spacing: -.01em; color: var(--gi-ink); }
+.gi-start { margin-top: clamp(24px, 3vw, 34px) !important; font-size: 16px; color: var(--gi-body); }
+.gi-start a { font-weight: 500; white-space: nowrap; }
+.gi-start a::after, .gi-more::after { content: " \2192"; }
+
+/* Questions people ask: visible, in the order of the FAQ markup in the page's structured data. */
+.gi-faq { padding-top: clamp(40px, 4.5vw, 64px); padding-bottom: clamp(20px, 3vw, 36px); }
+.gi-qas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); }
+.gi-qa { padding: 22px 0 24px; border-top: 1px solid var(--gi-line); }
+.gi-qa h3 { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.25; letter-spacing: -.012em; margin-bottom: 10px; text-wrap: balance; }
+.gi-qa p { font-size: 16px; line-height: 1.6; color: var(--gi-body); max-width: 62ch; }
+
+/* Related guides: three covers, each linking to its guide. */
+.gi-related { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(20px, 3vw, 36px); }
+.gi-cards { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+.gi-cards a { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: start; height: 100%; padding: 14px; border-radius: 12px; background: var(--gi-card); color: var(--gi-ink); text-decoration: none; transition: box-shadow .2s ease; }
+.gi-cards a:hover { box-shadow: 0 0 0 1px var(--gi-line); }
+.gi-cards img { display: block; width: 88px; height: 110px; border-radius: 6px; object-fit: cover; background: #043761; }
+.gi-card-t { display: block; font: 400 19px/1.2 var(--gi-display); letter-spacing: -.012em; margin: 2px 0 8px; }
+.gi-card-b { display: block; font-size: 14px; line-height: 1.5; color: var(--gi-body); }
+.gi-more { display: inline-block; margin-top: 20px; font-weight: 500; }
+
+/* The Work with me box at the end, and the button it shares with the gi-help asides. */
+.gi-end { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(48px, 6vw, 88px); }
+.gi-endcard { display: grid; grid-template-columns: minmax(0, 1.3fr) auto; gap: 18px 40px; align-items: end; padding: clamp(24px, 3.5vw, 44px); border-radius: 12px; background: var(--gi-card); }
+.gi-endcard .gi-label, .gi-endcard h2, .gi-endcard p { grid-column: 1; }
+.gi-endcard p { font-size: 17px; line-height: 1.55; color: var(--gi-body); max-width: 58ch; }
+.gi-endcard .gi-btn { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+.gi-btn, .gi-help .gi-help-a {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 14px 34px; border-radius: 999px;
+  background: var(--gi-action); color: #FFFFFF !important; font: 500 16px/1.2 var(--gi-ui); letter-spacing: -.005em; text-decoration: none; white-space: nowrap;
+}
+.gi-btn:hover, .gi-help .gi-help-a:hover { background: var(--gi-action-hover); }
+.gi-btn:focus-visible { outline: 2px solid var(--gi-link); outline-offset: 3px; }
+
+/* gi-help: an advisory moment inside a guide, written by the guide's author. */
+.gi-help { box-sizing: border-box; display: grid; gap: 8px; max-width: 64ch; margin: 26px 0; padding: 20px 22px 22px; border-radius: 12px; background: var(--gi-card); border: 1px solid var(--gi-line); color: var(--gi-ink); font-family: var(--gi-ui); }
+.gi-help p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--gi-body); max-width: none; }
+.gi-help .gi-help-k { font: 400 11px/1.5 var(--gi-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gi-ink); }
+.gi-help .gi-help-k::before { content: "\2726"; margin-right: 8px; letter-spacing: 0; }
+.gi-help .gi-help-a { justify-self: start; min-height: 44px; padding: 11px 26px; margin-top: 8px; font-size: 15px; }
+
+@media (max-width: 900px) {
+  .gi-cols, .gi-qas, .gi-cards { grid-template-columns: minmax(0, 1fr); }
+  .gi-cols { gap: 28px; }
+  .gi-endcard { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .gi-endcard .gi-btn { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+@media (max-width: 520px) {
+  .gi-btn { width: 100%; }
+  .gi-cards a { grid-template-columns: 72px minmax(0, 1fr); }
+  .gi-cards img { width: 72px; height: 90px; }
+}
+
+/* Legacy paper template (28 guides): ink rules between sections and its own greys, like the page's steps. */
+[data-template="paper"] .gi, [data-template="paper"] .gi-help {
+  --gi-ink: var(--ink, #121210); --gi-body: var(--soft, #52524d); --gi-line: var(--rule, #e4e4e0); --gi-card: #F3F3F0; --gi-link: #034C7C;
+}
+[data-template="paper"] .gi-intro, [data-template="paper"] .gi-faq, [data-template="paper"] .gi-related { border-top: 1px solid var(--ink, #121210); }
+[data-template="paper"] .gi h2 { letter-spacing: -.038em; line-height: 1.01; }
+
+/* Print and forced colours drop backgrounds: the sky action becomes an outlined ink button (house rule). */
+@media print, (forced-colors: active) {
+  .gi .gi-btn, .gi-help .gi-help-a, [data-template] .gi .gi-btn { background: none; color: #08070B !important; border: 1px solid #08070B; }
+  .gi-list li::before { border: 1px solid; }
+}
+
+/* The breadcrumb that opens the intro (it matches the BreadcrumbList in the page's structured data). */
+.gi nav.gi-crumbs { display: block; min-height: 0; margin: 0; padding: 0; border: 0; background: none; }   /* the templates style bare nav as their top bar */
+.gi-crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 0 18px; padding: 0; list-style: none; font: 400 11px/1.5 var(--gi-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gi-body); }
+.gi-crumbs li + li::before { content: "/"; margin: 0 10px; color: var(--gi-line); }
+.gi-crumbs a { color: var(--gi-body); text-decoration: none; }
+.gi-crumbs a:hover { color: var(--gi-link); text-decoration: underline; }
+.gi-intro h2 { margin-bottom: 14px; max-width: 30ch; }
+.gi-from a { white-space: nowrap; }
+.gi-from a::after { content: " \2193"; }

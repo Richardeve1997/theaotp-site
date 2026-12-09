@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Level Up Kit | Art of the Possible</title>
-<meta name="description" content="The prompt from the Reel that turns your repeated AI work into skills and scheduled tasks, plus a list of common ones to consider.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/levelup/">
+<title>Turn Your AI Chat History into Skills and Tasks</title>
+<meta name="description" content="One prompt that reads your Claude, ChatGPT or Codex history, finds the work you repeat and builds it into skills and scheduled tasks. Plus 24 ideas.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Level Up Kit | Art of the Possible">
-<meta property="og:description" content="A prompt and a list of skills and scheduled tasks.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
@@ -119,15 +114,152 @@ td code{white-space:normal;overflow-wrap:anywhere}
 td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 .note a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/levelup/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Turn Your AI Chat History into Skills and Tasks">
+<meta property="og:description" content="One prompt that reads your Claude, ChatGPT or Codex history, finds the work you repeat and builds it into skills and scheduled tasks. Plus 24 ideas.">
+<meta property="og:url" content="https://theaotp.com/levelup/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turn Your AI Chat History into Skills and Tasks">
+<meta name="twitter:description" content="One prompt that reads your Claude, ChatGPT or Codex history, finds the work you repeat and builds it into skills and scheduled tasks. Plus 24 ideas.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/levelup/#article",
+   "headline": "Good AI users build skills. Great ones get AI to build them.",
+   "description": "One prompt that reads your Claude, ChatGPT or Codex history, finds the work you repeat and builds it into skills and scheduled tasks. Plus 24 ideas.",
+   "url": "https://theaotp.com/levelup/",
+   "mainEntityOfPage": "https://theaotp.com/levelup/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-29",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "what claude skills should i build for my business",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Level Up Kit",
+     "item": "https://theaotp.com/levelup/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/levelup/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the difference between a skill and a scheduled task?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A skill is a saved set of instructions the AI follows whenever you ask for a job, such as your proposal or weekly report. A scheduled task runs a prompt on its own at a set day and time, such as a Monday 8am week plan. Repeated work becomes a skill, routines tied to a time become tasks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Claude search my past chats?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on paid plans. Turn on \"Search and reference chats\" under Settings, in Your Claude or Memory depending on your layout. Free accounts have memory but not chat search, so the prompt will see less. In Claude Code or Codex it reads the files in the folder you start it in."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do Claude skills work on the free plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Skills work on Claude's free plan as long as code execution and file creation is switched on in Settings. Searching past chats and scheduled tasks need a paid plan, so free users should start with a skill from the list."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many skills should I build first?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two or three. Pick the items the prompt found most often, since something that came up six times is a safer bet than something it saw three times. Test each one on a real job before you build the next."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this prompt work in ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Turn on Reference chat history under Settings, Personalization, Memory if your account shows it, then paste the prompt into a new chat. ChatGPT can build skills and scheduled tasks where your workspace has them turned on, and otherwise gives you the files to set up."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=levelup#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Level Up Kit &middot; From the Reel</div>
+  <div class="eyebrow">The Level Up Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Good AI users build skills. <span class="muted">Great ones get AI to build them.</span></h1>
-  <p class="dek">You commented "LEVEL UP". Here it is. The prompt from the Reel, word for word. It works in any AI tool. Below it: how to run it, where the results go, and a list of common skills and scheduled tasks worth setting up. There's no course here and nothing to buy.</p>
+  <p class="dek">One prompt that reads your past AI chats, finds the work you keep doing by hand, and turns it into skills and scheduled tasks. It works in Claude, ChatGPT and Codex. Below it: how to run it, where the results go, and a list of 24 common skills and scheduled tasks worth setting up. There's no course here and nothing to buy.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Level Up Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to find which AI skills and scheduled tasks to build</h2>
+  <p class="gi-from">Came from my Reel? This is the prompt you commented &quot;LEVEL UP&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>One copy-ready prompt that reads your chat history and ranks what to automate</li><li>How to switch on chat history in Claude and ChatGPT so the prompt can see it</li><li>Where skills and scheduled tasks go in Claude, Claude Code, Codex and ChatGPT</li><li>An example of the ranked table, so you know what good output looks like</li><li>24 common skills and scheduled tasks for business owners and teams</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up to my weekly letter)</li><li>Switch on chat history using step 1 of section 02</li><li>Paste the prompt into a new chat and pick two or three items from its top 10</li><li>Let it build them, then test each one on a real job</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Instead of guessing which AI automations to set up, you get a ranked list drawn from your own work, then the skills and scheduled tasks built for you.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=levelup#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -148,7 +280,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The prompt</div>
@@ -200,11 +332,20 @@ Rules
     <h2>Four steps. <span class="muted">Then you pick.</span></h2>
     <p class="lede">The prompt can only find what it can see. So the first step is making sure it can see your history.</p>
     <ul class="lessons">
-      <li><strong><span class="k">1</span>Let it see your history.</strong>In Claude, searching past chats is on paid plans (Pro, Max, Team, Enterprise). Go to Settings &gt; Memory and check "Search and reference chats" is on. In ChatGPT, open Settings &gt; Personalization &gt; Memory and turn on "Reference chat history" if your account shows it. In Claude Code or Codex, start it in the folder you work in most, so it can read your files.</li>
+      <li><strong><span class="k">1</span>Let it see your history.</strong>In Claude, searching past chats is on paid plans only. Go to Settings &gt; Your Claude (Settings &gt; Memory in the older layout) and check "Search and reference chats" is on. In ChatGPT, open Settings &gt; Personalization &gt; Memory and turn on "Reference chat history" if your account shows it. In Claude Code or Codex, start it in the folder you work in most, so it can read your files.</li>
       <li><strong><span class="k">2</span>Paste the prompt into a new chat.</strong>Send it as it is. It tells you how far back it could read. If that's only a couple of weeks, the list will be short. Run it again in a month.</li>
       <li><strong><span class="k">3</span>Pick from the top 10.</strong>It stops with one table, ranked by hours saved a month, and a count of how often it found each one. Something it found six times beats something it found three. Pick two or three to start, not all ten.</li>
       <li><strong><span class="k">4</span>Approve the builds.</strong>For each one you pick, it writes a SKILL.md or the exact prompt for a scheduled task. If your tool lets it create them itself, it does. If not, it hands you the file. Where each one goes is below.</li>
     </ul>
+
+    <p class="inst">What a good table looks like</p>
+    <p>Here is the shape to expect, shown for a made-up bookkeeping practice. Each row names real work, a count and a conversation you can check. If your table reads like generic advice ("write better emails") with no counts, the prompt couldn't see your history: go back to step 1.</p>
+    <table>
+      <tr><th>Item</th><th>Type</th><th>Found</th><th>Saves a month</th></tr>
+      <tr><td>Month-end summary email to each client</td><td>Skill</td><td>9 times</td><td>About 4 hours</td></tr>
+      <tr><td>Chase missing receipts every Monday</td><td>Scheduled task</td><td>6 times</td><td>About 2 hours</td></tr>
+      <tr><td>New client welcome pack</td><td>Skill</td><td>4 times</td><td>About 1 hour</td></tr>
+    </table>
 
     <p class="inst">Where skills go</p>
     <table>
@@ -265,6 +406,11 @@ Rules
       <li><strong><span class="k">12</span>Folder tidy-up</strong>Every Friday at 5pm, sorts, renames and files everything in your downloads or shared folder. For everyone.</li>
     </ul>
     <div class="note">A scheduled task can only check the tools it can reach. In Claude, scheduled tasks use the connectors you've set up, so connect your calendar, email or CRM first. Tasks that need files on your computer only run locally, so the computer has to be on. If your tool's schedule picker has no monthly option, ask for "the 1st of each month" in plain words.</div>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a team?</p>
+      <p>Your history only shows your own work. Across a team the list is longer, and deciding what to build first is the hard part. You tell me everything you want AI to do, I rank it by effort and value, set you up with the quick wins, and bring in an engineer from my network for the bigger builds.</p>
+      <a class="gi-help-a" href="/?g=levelup#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -278,6 +424,8 @@ Rules
       <li><strong>If you use Claude or ChatGPT every day:</strong> check the history setting in section 02, paste the prompt, and build the top skill and the top scheduled task from its table.</li>
       <li><strong>If your history is thin:</strong> pick one skill and one task from section 03 and ask your AI to build them with you. Run the prompt again in a month.</li>
       <li><strong>If you live in Claude Code or Codex:</strong> tell it to write the skills straight into your skills folder and test each one on a real job before you keep it.</li>
+      <li><strong>If it says it can't read your history:</strong> export your chats from the tool's settings (Claude and ChatGPT both have a data export), unzip the file into a folder, open Claude Code or Codex in that folder and run the prompt there.</li>
+      <li><strong>If a skill you built gets ignored:</strong> the one line on when to use it is too vague. Rewrite it with the words you actually type when you ask for that job, then test it on a real one.</li>
       <li><strong>If you're on a free plan:</strong> skills work on Claude's free plan. Searching past chats and scheduled tasks need a paid plan in Claude, so start with a skill.</li>
     </ul>
   </div>
@@ -290,6 +438,22 @@ Rules
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is the difference between a skill and a scheduled task?</h3><p>A skill is a saved set of instructions the AI follows whenever you ask for a job, such as your proposal or weekly report. A scheduled task runs a prompt on its own at a set day and time, such as a Monday 8am week plan. Repeated work becomes a skill, routines tied to a time become tasks.</p></div><div class="gi-qa"><h3>Can Claude search my past chats?</h3><p>Yes, on paid plans. Turn on &quot;Search and reference chats&quot; under Settings, in Your Claude or Memory depending on your layout. Free accounts have memory but not chat search, so the prompt will see less. In Claude Code or Codex it reads the files in the folder you start it in.</p></div><div class="gi-qa"><h3>Do Claude skills work on the free plan?</h3><p>Yes. Skills work on Claude&#x27;s free plan as long as code execution and file creation is switched on in Settings. Searching past chats and scheduled tasks need a paid plan, so free users should start with a skill from the list.</p></div><div class="gi-qa"><h3>How many skills should I build first?</h3><p>Two or three. Pick the items the prompt found most often, since something that came up six times is a safer bet than something it saw three times. Test each one on a real job before you build the next.</p></div><div class="gi-qa"><h3>Does this prompt work in ChatGPT?</h3><p>Yes. Turn on Reference chat history under Settings, Personalization, Memory if your account shows it, then paste the prompt into a new chat. ChatGPT can build skills and scheduled tasks where your workspace has them turned on, and otherwise gives you the files to set up.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/skills/"><img src="/guides/covers/skills.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Self-improving skills</span><span class="gi-card-b">One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections…</span></span></a></li><li><a href="/monday/"><img src="/guides/covers/monday.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Monday Admin Kit</span><span class="gi-card-b">Three Claude scheduled tasks that run every Monday at 6 am: who&#x27;s waiting on a reply, last week&#x27;s sales in one line and…</span></span></a></li><li><a href="/five/"><img src="/guides/covers/five.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">5 Foundational Claude Skills</span><span class="gi-card-b">The five free Claude skills I&#x27;d install first, for engineering, design, writing, video and marketing, each with its…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>If you want this done across your whole business, you tell me everything you want AI to do, I rank it by effort and value and set up the quick wins, then the bigger builds.</p>
+  <a class="gi-btn" href="/?g=levelup#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The GLM Setup | Art of the Possible</title>
-<meta name="description" content="Run Claude Code on GLM-5.3-Flash: two lines in your terminal, the same harness, skills and MCP servers, at up to 100x less than Opus. The full setup from the Reel.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/glm/">
+<title>Run Claude Code on GLM-5.3-Flash: Setup and Costs</title>
+<meta name="description" content="How to point Claude Code at Z.ai&#x27;s GLM-5.3-Flash: the Coding Plan or an API key, the two-line setup, December 2026 prices next to Claude, and the trade-offs.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The GLM Setup | Art of the Possible">
-<meta property="og:description" content="Claude Code, 100x cheaper. Same Opus quality. The full GLM-5.3-Flash setup from the Reel.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -95,15 +90,152 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 .embed-shell iframe{display:block;width:100%;height:760px;border:0}
 .embed-fallback{font-size:13px;color:var(--muted);margin-top:10px}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/glm/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Run Claude Code on GLM-5.3-Flash: Setup and Costs">
+<meta property="og:description" content="How to point Claude Code at Z.ai&#x27;s GLM-5.3-Flash: the Coding Plan or an API key, the two-line setup, December 2026 prices next to Claude, and the trade-offs.">
+<meta property="og:url" content="https://theaotp.com/glm/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run Claude Code on GLM-5.3-Flash: Setup and Costs">
+<meta name="twitter:description" content="How to point Claude Code at Z.ai&#x27;s GLM-5.3-Flash: the Coding Plan or an API key, the two-line setup, December 2026 prices next to Claude, and the trade-offs.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/glm/#article",
+   "headline": "Claude Code, 100x cheaper. Same harness.",
+   "description": "How to point Claude Code at Z.ai's GLM-5.3-Flash: the Coding Plan or an API key, the two-line setup, December 2026 prices next to Claude, and the trade-offs.",
+   "url": "https://theaotp.com/glm/",
+   "mainEntityOfPage": "https://theaotp.com/glm/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-03",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to use glm with claude code",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The GLM Setup",
+     "item": "https://theaotp.com/glm/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/glm/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Claude Code use models other than Claude?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Claude Code reads its endpoint and key from environment variables. Set ANTHROPIC_BASE_URL to Z.ai's Anthropic-compatible endpoint (https://api.z.ai/api/anthropic) and ANTHROPIC_AUTH_TOKEN to your Z.ai key, and every request goes to GLM instead of Anthropic. Your CLAUDE.md, skills and MCP servers keep working."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does GLM-5.3-Flash cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On Z.ai's pricing page in December 2026, GLM-5.3-Flash is $0.15 per million input tokens and $0.50 per million output tokens. That is 40 times cheaper than Claude Opus 5.5 on output ($20) and 20 times cheaper than Claude Sonnet 5.5 ($10). Claude Haiku 5.5 is about the same price as Flash for prompts up to 100,000 tokens."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the GLM Coding Plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's Z.ai's subscription for coding tools such as Claude Code, Codex and OpenCode. Lite starts at $18 a month, with Pro and Max tiers above it. Every tier includes GLM-5.4, GLM-5.3 and GLM-5.3-Flash, with usage counted in credits that refill every five hours and every week."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is GLM-5.3-Flash as good as Claude Opus?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not across the board. Z.ai's launch numbers put Flash within about a point of Opus 4.8 on Terminal Bench 2.1, ahead on DeepSWE and AutomationBench, and behind on GDPVal and broad frontier evals. Those are the vendor's own figures, and Anthropic has since released Opus 5.5. Test it on a real task of yours before you switch."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe to use GLM for client work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on your contracts and the data. With this setup your prompts, code and any files Claude Code reads go to Z.ai's servers instead of Anthropic's. Read Z.ai's terms and privacy policy first. Many owners use it for internal tools and side projects and keep client work on the provider their contracts allow."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>®</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>®</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=glm#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The GLM Setup · From the Reel</div>
+  <div class="eyebrow">The GLM Setup &middot; Free guide</div>
   <h1 style="margin-top:26px">Claude Code, 100x cheaper. <span class="muted">Same harness.</span></h1>
-  <p class="dek">You commented "GLM". Here it is: the exact setup that points Claude Code at GLM-5.3-Flash, the two ways to get access, what changes in your day-to-day (nothing), and where the model actually lands against Opus. No course, no upsell. Z.ai does not pay me and none of these links earn me anything.</p>
+  <p class="dek">How to run Claude Code on GLM-5.3-Flash, a much cheaper model from Z.ai: the two ways to get access, the setup, what stays the same and where it lands against Claude. Updated with December 2026 prices. No course, no upsell. Z.ai does not pay me and none of these links earn me anything.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The GLM Setup</li></ol></nav>
+  <h2 id="gi-intro-h">How to run Claude Code on GLM-5.3-Flash</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;GLM&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Which GLM model is the cheap one, with December 2026 prices next to Claude Opus, Sonnet and Haiku</li><li>The two ways in: Z.ai&#x27;s GLM Coding Plan from $18 a month, or a pay-as-you-go API key</li><li>The setup: Z.ai&#x27;s guided helper, or two lines that keep your Anthropic account for other jobs</li><li>What stays the same in Claude Code, and what changes, including where your data goes</li><li>Z.ai&#x27;s benchmark numbers against Opus, and how to test it on your own work</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Pick an access option in section 02 and get your key</li><li>Run the setup in section 03, then run one real task from last week through it</li><li>Compare the result and the bill before you move more work over</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You keep Claude Code, your skills and your MCP servers, and run the long, token-heavy jobs on a model that costs a fraction of Opus. The guide is honest about where the saving is and where it isn&#x27;t.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=glm#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -123,24 +255,25 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
   </div>
 </section>
 
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="what">
   <div class="step-kicker"><span>01</span> · The model</div>
   <div>
     <h2>Which GLM, <span class="muted">and why it matters.</span></h2>
-    <p class="lede">The cheap one is GLM-5.3-Flash. Not GLM-5.3. The names are one word apart and the price is thirty times apart, so get this right before you paste anything.</p>
+    <p class="lede">The cheap one is GLM-5.3-Flash. Not GLM-5.3, and not the newer GLM-5.4. The names are one word apart and the price is about nine times apart, so get this right before you paste anything.</p>
     <p>GLM-5.3-Flash is the model Zhipu ran in stealth on OpenRouter as "Ox Alpha" from 20 August, then revealed on 26 August. It went to #1 on the OpenRouter weekly leaderboard, which OpenRouter called its biggest launch to date. It is 320B total parameters with 18B active, 1M context, natively multimodal, MIT licensed.</p>
-    <p>Plain GLM-5.3 is the older, bigger sibling at $1.4 in / $4.4 out per million tokens. Everything on this page uses Flash.</p>
+    <p>Plain GLM-5.3 is the bigger sibling at $1.40 in / $4.40 out per million tokens. Z.ai released GLM-5.4, its new coding flagship, on 23 November at the same price as GLM-5.3. Everything on this page uses Flash unless it says otherwise.</p>
     <table>
-      <tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th></tr>
-      <tr><td>GLM-5.3-Flash (promo to 9 Sep)</td><td>$0.075</td><td>$0.25</td></tr>
-      <tr><td>GLM-5.3-Flash (list)</td><td>$0.15</td><td>$0.50</td></tr>
-      <tr><td>Claude Sonnet 5</td><td>$2</td><td>$10</td></tr>
-      <tr><td>Claude Opus 4.8</td><td>$5</td><td>$25</td></tr>
+      <tr><th>Model (December 2026)</th><th>Input / 1M</th><th>Output / 1M</th></tr>
+      <tr><td>GLM-5.3-Flash</td><td>$0.15</td><td>$0.50</td></tr>
+      <tr><td>GLM-5.4</td><td>$1.40</td><td>$4.40</td></tr>
+      <tr><td>Claude Haiku 5.5 (prompts up to 100k tokens)</td><td>$0.10</td><td>$0.50</td></tr>
+      <tr><td>Claude Sonnet 5.5</td><td>$2</td><td>$10</td></tr>
+      <tr><td>Claude Opus 5.5</td><td>$4</td><td>$20</td></tr>
     </table>
-    <p>So the "100x" in the Reel is Opus output tokens at the promo price. At list price it is 50x. Against Sonnet it is 40x on output. Those are the honest numbers, and every one of them still turns a $500 month into single digits.</p>
-    <p>Sources: <a href="https://z.ai/blog/glm-5.3-flash" target="_blank" rel="noopener noreferrer">Z.ai launch post</a> · <a href="https://docs.z.ai/guides/overview/pricing" target="_blank" rel="noopener noreferrer">Z.ai pricing</a> · <a href="https://openrouter.ai/z-ai/glm-5.3-flash" target="_blank" rel="noopener noreferrer">OpenRouter model page</a> · <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener noreferrer">OpenRouter rankings</a></p>
+    <p>The "100x" in the heading was Opus 4.8 output tokens ($25 a million) against Flash's launch promo, which ended on 9 September. Today, at list prices, Flash is 40x cheaper than Opus 5.5 on output and 20x cheaper than Sonnet 5.5. Claude Haiku 5.5 now costs about the same per token as Flash, so the saving is against Anthropic's bigger models, not all of them.</p>
+    <p>Sources: <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic pricing</a> · <a href="https://z.ai/blog/glm-5.3-flash" target="_blank" rel="noopener noreferrer">Z.ai launch post</a> · <a href="https://docs.z.ai/guides/overview/pricing" target="_blank" rel="noopener noreferrer">Z.ai pricing</a> · <a href="https://openrouter.ai/z-ai/glm-5.3-flash" target="_blank" rel="noopener noreferrer">OpenRouter model page</a> · <a href="https://openrouter.ai/rankings" target="_blank" rel="noopener noreferrer">OpenRouter rankings</a></p>
   </div>
 </section>
 
@@ -149,8 +282,8 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
   <div>
     <h2>Two ways in. <span class="muted">Either is fine.</span></h2>
     <p class="lede">A subscription if you want a flat bill like your Claude plan, or an API key if you want to pay only for what the agent uses. At these prices the difference is small.</p>
-    <p><strong>Option A, the GLM Coding Plan.</strong> Z.ai's subscription, built for Claude Code. The Lite tier is $18 a month. Sign up at <a href="https://z.ai" target="_blank" rel="noopener noreferrer">z.ai</a>, then follow their <a href="https://docs.z.ai/devpack/tool/claude" target="_blank" rel="noopener noreferrer">Claude Code page</a> for the plan's own key. Their plan docs map every Claude model slot (Opus, Sonnet, Haiku) to GLM-5.3-Flash, so Claude Code's model switching just works.</p>
-    <p><strong>Option B, an API key.</strong> Create a key in the Z.ai console and pay per token at the prices above. The 50% promo runs until 24:00 on 9 September 2026, Singapore time. After that the list price still holds the 50x.</p>
+    <p><strong>Option A, the GLM Coding Plan.</strong> Z.ai's subscription for coding tools, including Claude Code and Codex. Lite starts at $18 a month (Pro and Max cost more and give more usage). Every tier includes GLM-5.4, GLM-5.3 and GLM-5.3-Flash. Usage is counted in credits that refill every five hours and every week, and Flash uses far fewer credits than GLM-5.4. Sign up at <a href="https://z.ai" target="_blank" rel="noopener noreferrer">z.ai</a>, then create your key under Personal Coding Plan, Plan Overview. Z.ai's <a href="https://docs.z.ai/devpack/tool/claude" target="_blank" rel="noopener noreferrer">Claude Code page</a> has the plan's own setup.</p>
+    <p><strong>Option B, an API key.</strong> Create a key in the Z.ai console and pay per token at the prices above. Good if you only want it for the odd long job.</p>
     <p>Whichever you pick, you end up with one token string. That is all the next step needs.</p>
   </div>
 </section>
@@ -162,7 +295,10 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <p class="lede">Claude Code reads its endpoint and token from two environment variables. Point them at Z.ai's Anthropic-compatible endpoint and the harness swaps the model under the hood. Nothing else changes.</p>
     <p>If you don't have Claude Code yet:</p>
     <div class="cmd"><code>npm install -g @anthropic-ai/claude-code</code></div>
-    <p>Then, in the terminal you run Claude Code from, paste your key into the second line and run:</p>
+    <p><strong>The easy way.</strong> Z.ai's guided helper asks for your key and writes the settings for you, on Mac, Windows or Linux:</p>
+    <div class="cmd"><code>npx @z_ai/coding-helper</code></div>
+    <p>The catch: it points every <code>claude</code> session at Z.ai. If you want to keep your Anthropic account for some jobs, use the two lines below instead.</p>
+    <p><strong>The two-line way.</strong> In the terminal you run Claude Code from, paste your key into the second line and run:</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>export ANTHROPIC_BASE_URL=https://api.z.ai/api/anthropic
 export ANTHROPIC_AUTH_TOKEN=YOUR_ZAI_KEY
 claude</pre></div>
@@ -174,10 +310,12 @@ claude</pre></div>
   claude "$@"
 }</pre></div>
     <p>Because the variables are set only for that one command, plain <code>claude</code> still runs on your Anthropic account. You get both, side by side, and you choose per task.</p>
-    <p><strong>Pinning the model slots.</strong> If Claude Code ever asks for a model name it doesn't recognise, Z.ai's docs give the three overrides that map its Opus, Sonnet and Haiku slots to Flash. Add them to the same block:</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>export ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5.3-flash
-export ANTHROPIC_DEFAULT_SONNET_MODEL=glm-5.3-flash
-export ANTHROPIC_DEFAULT_HAIKU_MODEL=glm-5.3-flash</pre></div>
+    <p><strong>Pinning the model slots.</strong> Claude Code has three model slots: Opus, Sonnet and Haiku. These three lines decide which GLM model sits in each. To keep everything on Flash, add them to the same block:</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>export ANTHROPIC_DEFAULT_OPUS_MODEL="glm-5.3-flash[1m]"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="glm-5.3-flash[1m]"
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="glm-5.3-flash[1m]"</pre></div>
+    <p>Z.ai's own example now puts GLM-5.4 in the Opus and Sonnet slots and Flash in Haiku. That costs more per task, but you get the stronger model when Claude Code reaches for its big slot. Swap <code>glm-5.3-flash[1m]</code> for <code>glm-5.4[1m]</code> in the first two lines if you want that. The <code>[1m]</code> on the end is how Z.ai's example asks for the long context window.</p>
+    <p><strong>If it doesn't work.</strong> A 401 or "invalid key" error means the key is wrong or has a space on the end. If changes don't take effect, close every Claude Code window and start a new one. If you used the helper and something is off, Z.ai's fix is to open <code>~/.claude/settings.json</code>, check the JSON is valid, and run the helper again.</p>
     <p>Reference: <a href="https://docs.z.ai/guides/develop/claude" target="_blank" rel="noopener noreferrer">docs.z.ai, Claude Code with GLM</a>. Never paste your key into a file you commit or share.</p>
   </div>
 </section>
@@ -189,6 +327,12 @@ export ANTHROPIC_DEFAULT_HAIKU_MODEL=glm-5.3-flash</pre></div>
     <p class="lede">This is the part people miss. You are not switching tools. You are swapping the engine inside the tool you already run.</p>
     <p>Your CLAUDE.md still loads. Every SKILL.md is untouched. Your MCP servers connect with the same config. Your workflows, hooks and slash commands run exactly as before, because Claude Code is the harness and the harness did not change. The same is true if you drive the Codex CLI or another harness: the model behind it is a setting, not an identity.</p>
     <p>What you should expect to change: cost, and the character of the model. GLM-5.3-Flash is a different model with different habits. Give it the same CLAUDE.md and skills and you'll get close, but read its first few plans before you let it run.</p>
+    <p>One more thing changes: where your work goes. With this setup your prompts, code and any files Claude Code reads are sent to Z.ai's servers, not Anthropic's. Read <a href="https://z.ai" target="_blank" rel="noopener noreferrer">Z.ai's</a> terms and privacy policy before you point it at client code, customer data or anything under contract. For your own side projects and internal tools it's an easy call. For client work, check first.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Choosing models for a team?</p>
+      <p>If you're weighing up which models your business can send which work to, on cost, quality and where the data goes, I help you rank the options and set up the routing. Bigger builds go to an AI engineer from my network.</p>
+      <a class="gi-help-a" href="/?g=glm#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -196,7 +340,7 @@ export ANTHROPIC_DEFAULT_HAIKU_MODEL=glm-5.3-flash</pre></div>
   <div class="step-kicker"><span>05</span> · What to expect</div>
   <div>
     <h2>Basically Opus quality. <span class="muted">Not exactly.</span></h2>
-    <p class="lede">On agentic coding the gap is under a point. On the broadest frontier evals Opus still leads. Know which one you're paying for.</p>
+    <p class="lede">At launch, Z.ai put Flash within a point of Opus 4.8 on agentic coding. On the broadest frontier evals Opus still led. Know which one you're paying for.</p>
     <table>
       <tr><th>Benchmark</th><th>GLM-5.3-Flash</th><th>Claude Opus 4.8</th></tr>
       <tr><td>Terminal Bench 2.1</td><td>84.3</td><td>85.0</td></tr>
@@ -204,7 +348,8 @@ export ANTHROPIC_DEFAULT_HAIKU_MODEL=glm-5.3-flash</pre></div>
       <tr><td>AutomationBench</td><td>48.8</td><td>41.0</td></tr>
       <tr><td>Z.ai Code Bench (max effort)</td><td>29.0</td><td>29.5</td></tr>
     </table>
-    <p>Those are Z.ai's own published numbers from the launch post, so read them as a vendor's best case. In the same post Flash trails Opus on GDPVal and the overall frontier set, and there is no official SWE-bench Verified figure for it, so don't quote one.</p>
+    <p>Those are Z.ai's own published numbers from the August launch post, so read them as a vendor's best case. They compare against Opus 4.8. Anthropic has released Opus 5.5 since, so treat the gap as wider today. In the same post Flash trails Opus on GDPVal and the overall frontier set, and there is no official SWE-bench Verified figure for it, so don't quote one.</p>
+    <p>The best benchmark is your own work. Pick one task you did last week with Claude, run it again with the <code>glm</code> command, and compare the result and the cost. If Flash gets it right, move that kind of task over.</p>
     <p>The practical split: run the long agentic loops that burn tokens, plans, refactors, test-and-fix cycles, on Flash. Keep Opus for the hardest judgement calls. That is exactly what the <code>glm</code> command above gives you, side by side.</p>
     <p>Source: <a href="https://z.ai/blog/glm-5.3-flash" target="_blank" rel="noopener noreferrer">Z.ai, GLM-5.3-Flash launch post</a> (LLM Performance Evaluation section).</p>
   </div>
@@ -213,8 +358,8 @@ export ANTHROPIC_DEFAULT_HAIKU_MODEL=glm-5.3-flash</pre></div>
 <section class="step pad" id="video">
   <div class="step-kicker"><span>06</span> · Watch</div>
   <div>
-    <h2>The Reel <span class="muted">this came from.</span></h2>
-    <p class="lede">Sixty seconds, the whole argument.</p>
+    <h2>The 60-second <span class="muted">version.</span></h2>
+    <p class="lede">The short video this guide started from. It was made at launch, so the prices in it are the launch promo.</p>
     <div class="embed-shell">
       <iframe src="https://www.instagram.com/reel/DcxnvgomQHw/embed/" title="Claude Code on GLM-5.3-Flash, the Reel" loading="lazy" allowfullscreen scrolling="no"></iframe>
     </div>
@@ -229,17 +374,33 @@ export ANTHROPIC_DEFAULT_HAIKU_MODEL=glm-5.3-flash</pre></div>
     <p class="lede">Reading this is not the outcome. Running one real task on it is.</p>
     <p><strong>If you already pay for Claude Code:</strong> get an API key (02, option B), add the <code>glm</code> function (03), and run your next mechanical task through it. Compare the bill at the end of the week.</p>
     <p><strong>If you don't have Claude Code yet:</strong> install it (03), take the $18 Coding Plan (02, option A), and you have an Opus-class agentic coder for less than a takeaway.</p>
-    <p><strong>If you're on a deadline:</strong> the promo ends 24:00 on 9 September, Singapore time. The list price is still 50x cheaper than Opus, so the setup is worth doing either way.</p>
+    <p><strong>If you run a small business, not a dev team:</strong> use it for internal tools, scripts and website changes where nothing private is in the files. Keep client work on the model your contracts allow.</p>
   </div>
 </section>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This kit was one of them.</p>
+  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude Code use models other than Claude?</h3><p>Yes. Claude Code reads its endpoint and key from environment variables. Set ANTHROPIC_BASE_URL to Z.ai&#x27;s Anthropic-compatible endpoint (https://api.z.ai/api/anthropic) and ANTHROPIC_AUTH_TOKEN to your Z.ai key, and every request goes to GLM instead of Anthropic. Your CLAUDE.md, skills and MCP servers keep working.</p></div><div class="gi-qa"><h3>How much does GLM-5.3-Flash cost?</h3><p>On Z.ai&#x27;s pricing page in December 2026, GLM-5.3-Flash is $0.15 per million input tokens and $0.50 per million output tokens. That is 40 times cheaper than Claude Opus 5.5 on output ($20) and 20 times cheaper than Claude Sonnet 5.5 ($10). Claude Haiku 5.5 is about the same price as Flash for prompts up to 100,000 tokens.</p></div><div class="gi-qa"><h3>What is the GLM Coding Plan?</h3><p>It&#x27;s Z.ai&#x27;s subscription for coding tools such as Claude Code, Codex and OpenCode. Lite starts at $18 a month, with Pro and Max tiers above it. Every tier includes GLM-5.4, GLM-5.3 and GLM-5.3-Flash, with usage counted in credits that refill every five hours and every week.</p></div><div class="gi-qa"><h3>Is GLM-5.3-Flash as good as Claude Opus?</h3><p>Not across the board. Z.ai&#x27;s launch numbers put Flash within about a point of Opus 4.8 on Terminal Bench 2.1, ahead on DeepSWE and AutomationBench, and behind on GDPVal and broad frontier evals. Those are the vendor&#x27;s own figures, and Anthropic has since released Opus 5.5. Test it on a real task of yours before you switch.</p></div><div class="gi-qa"><h3>Is it safe to use GLM for client work?</h3><p>It depends on your contracts and the data. With this setup your prompts, code and any files Claude Code reads go to Z.ai&#x27;s servers instead of Anthropic&#x27;s. Read Z.ai&#x27;s terms and privacy policy first. Many owners use it for internal tools and side projects and keep client work on the provider their contracts allow.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/usage/"><img src="/guides/covers/usage.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Make Your Claude Limit Last</span><span class="gi-card-b">What counts against your Claude usage limit and the habits that make it last longer, each in Anthropic&#x27;s own words with…</span></span></a></li><li><a href="/tokens/"><img src="/guides/covers/tokens.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Token Kit</span><span class="gi-card-b">Two copy-paste prompts that show how much of your Claude or Codex plan is left, live in the status line, with reset…</span></span></a></li><li><a href="/switch/"><img src="/guides/covers/switch.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Switch Kit</span><span class="gi-card-b">Set up Claude Code and OpenAI&#x27;s Codex in one VS Code folder, with shared instructions, one skills folder and a handover…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want to cut your AI bill without cutting quality? I help you work out which jobs can go to cheaper models, set up the routing, and bring in an AI engineer from my network for anything bigger.</p>
+  <a class="gi-btn" href="/?g=glm#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible®</span><span>New things are possible every day. · 2026</span></footer>
 </div>

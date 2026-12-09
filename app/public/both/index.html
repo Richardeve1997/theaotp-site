@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Both Kit | Art of the Possible</title>
-<meta name="description" content="Install VS Code, Claude Code and the Codex CLI, open them side by side, then paste three prompts that build the file system both models read.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/both/">
+<title>Run Claude Code and Codex Side by Side in VS Code</title>
+<meta name="description" content="Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files, one skills folder and a context wiki.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Both Kit | Art of the Possible">
-<meta property="og:description" content="Run Claude Code and Codex in the same project. The install steps with screenshots, plus the prompts that build the shared file system.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -78,15 +73,144 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 [hidden]{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step{grid-template-columns:1fr;gap:18px}.gate-grid>*,.step>*{min-width:0}.copybtn{position:static;display:inline-block;margin:0 0 0 28px}td:first-child{white-space:normal}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/both/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Run Claude Code and Codex Side by Side in VS Code">
+<meta property="og:description" content="Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files, one skills folder and a context wiki.">
+<meta property="og:url" content="https://theaotp.com/both/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run Claude Code and Codex Side by Side in VS Code">
+<meta name="twitter:description" content="Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files, one skills folder and a context wiki.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/both/#article",
+   "headline": "Run Claude and Codex in the same project.",
+   "description": "Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files, one skills folder and a context wiki.",
+   "url": "https://theaotp.com/both/",
+   "mainEntityOfPage": "https://theaotp.com/both/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-07",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "run claude code and codex in vs code",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Both Kit",
+     "item": "https://theaotp.com/both/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/both/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can I use Claude Code and Codex in VS Code at the same time?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Both run in a terminal, so open two terminals in VS Code's terminal panel, type claude in one and codex in the other, and both work on the same folder. Give them different jobs at the same time, or the same job in sequence, but never the same file at once."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I make Claude Code and Codex share the same instructions?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code reads CLAUDE.md and Codex reads AGENTS.md. Keep your real instructions in CLAUDE.md and make AGENTS.md a short adapter that tells Codex to read CLAUDE.md in full. For skills, keep them in .claude/skills and make .agents/skills a symlink to it, because that's where Codex looks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to pay for both Claude and ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or an API account. Codex is included in every ChatGPT plan, including Free and Go, with bigger limits on paid plans. Using both means two separate usage limits."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does codex exec review do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It runs a Codex code review on your project from the command line, without opening the Codex chat. Run it after Claude Code makes a change and Codex reviews the diff as a second pair of eyes. Add --uncommitted to review staged, unstaged and new files."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=both#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Both Kit &middot; From the Reel</div>
+  <div class="eyebrow">The Both Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Run Claude and Codex <span class="muted">in the same project.</span></h1>
-  <p class="dek">You commented "both". Here it is: the install steps with screenshots, how to run both CLIs side by side in VS Code, then three prompts that build the file system both models read. Instruction files, a shared skills folder, and a wiki that holds your context. No course, no upsell.</p>
+  <p class="dek">Run Claude Code and OpenAI's Codex side by side in VS Code, in one folder both can read. You get the install steps with screenshots, how to run two agents in two terminals, and three prompts that build the instruction files, one shared skills folder and a wiki that holds your context. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Both Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to run Claude Code and Codex in the same VS Code project</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;both&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Installing VS Code, Claude Code and the Codex CLI, with screenshots and what each plan includes</li><li>Running two agents in two terminals on the same folder without them clashing</li><li>Prompt 1: CLAUDE.md and AGENTS.md, so both read the same rules</li><li>Prompt 2: one skills folder both agents find, plus a check script</li><li>Prompt 3: a wiki that holds your context, and how to use cross-model review</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up for my weekly letter)</li><li>Do steps 01 to 04 until you have two terminals running</li><li>Paste the three prompts in order, answering each interview in rough notes</li><li>Run codex exec review on the next thing you build before you ship it</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Two AI models working from the same instructions, skills and context, so neither needs telling twice, and each can check the other&#x27;s work. It takes about an hour the first time.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=both#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -107,7 +231,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>00</span> &middot; The shape of it</div>
@@ -115,7 +239,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="rule"></div>
     <h2>One folder. <span class="muted">Two models. Any terminal.</span></h2>
     <p class="lede">The chat apps make you pick a model. VS Code with both CLIs in its terminal does not. You open a terminal, type <strong>claude</strong> or <strong>codex</strong>, and both read the same files.</p>
-    <p>This is the setup from the video. Part one installs the tools. Part two is the prompts that build the folder so it works with either model. Do it in order, it takes about an hour the first time.</p>
+    <p>This is the setup I use every day. Part one installs the tools. Part two is the prompts that build the folder so it works with either model. Do it in order, it takes about an hour the first time.</p>
     <ol class="index">
       <li><span class="n">01</span><a href="#vscode">Install VS Code and open a terminal</a></li>
       <li><span class="n">02</span><a href="#claude">Install Claude Code</a></li>
@@ -126,7 +250,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       <li><span class="n">07</span><a href="#prompt-3">Prompt 3: the wiki that holds your context</a></li>
       <li><span class="n">08</span><a href="#review">Cross model review</a></li>
     </ol>
-    <div class="note">Costs: Claude Code needs a Claude Pro or Max plan. Codex needs a ChatGPT Plus or Pro plan. Two subscriptions, two separate quotas, no API keys. The "am I in the loop" rule: subscriptions for the work you sit at, per token APIs only for things that run without you.</div>
+    <div class="note">Costs: Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise); the free Claude plan doesn't include it. Codex is included in every ChatGPT plan, Free and Go too, with bigger limits on the paid ones. Two subscriptions, two separate quotas, no API keys. The "am I in the loop" rule: subscriptions for the work you sit at, per token APIs only for things that run without you.</div>
   </div>
 </section>
 
@@ -150,7 +274,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <h2>Claude Code <span class="muted">in the terminal.</span></h2>
     <p class="lede">One line in the VS Code terminal. It installs a native binary and keeps itself updated.</p>
     <div class="cmd"><code>curl -fsSL https://claude.ai/install.sh | bash</code></div>
-    <p>Homebrew works too (<strong>brew install --cask claude-code</strong>), and so does npm if you already have Node 22 or later (<strong>npm install -g @anthropic-ai/claude-code</strong>). Any one of the three. Then check it took, and start it:</p>
+    <p>Homebrew works too (<strong>brew install --cask claude-code</strong>), and so does npm if you already have Node 22 or later (<strong>npm install -g @anthropic-ai/claude-code@latest</strong>). Any one of the three. Then check it took, and start it:</p>
     <div class="termshot"><span class="d">~/my-project</span> $ claude --version
 2.1.263 (Claude Code)
 <span class="d">~/my-project</span> $ claude</div>
@@ -184,7 +308,7 @@ sandbox_mode = "workspace-write"</code></div>
   <div class="step-kicker"><span>04</span> &middot; Run</div>
   <div>
     <h2>Two terminals, <span class="muted">one on each model.</span></h2>
-    <p class="lede">This is the whole trick from the video. Each terminal tab is a separate agent working on the same folder. You add one by opening another terminal and typing the other command.</p>
+    <p class="lede">This is the whole trick. Each terminal tab is a separate agent working on the same folder. You add one by opening another terminal and typing the other command.</p>
     <ol>
       <li>In the terminal panel click the <strong>+</strong> (or press <kbd>ctrl</kbd> + <kbd>shift</kbd> + <kbd>`</kbd>). A second terminal opens. The list on the right of the panel shows every open terminal.</li>
       <li>In terminal 1 type <strong>claude</strong>. In terminal 2 type <strong>codex</strong>.</li>
@@ -200,7 +324,7 @@ Fable 5.1 with medium effort · Claude Max
 <span class="g">OpenAI Codex</span> (v0.153.4)
 model:      gpt-6-astra high
 directory:  ~/my-project</div>
-    <figure class="shot"><img src="/media/kits/both/terminals.jpg" alt="Rich's VS Code with Claude Code running in the terminal and four terminal tabs listed on the right"><figcaption>Mine, from the video. Claude Code in the active terminal, four terminals listed on the right: Astra on the website, Codex on a video edit, Claude on the file system, and a spare Codex.</figcaption></figure>
+    <figure class="shot"><img src="/media/kits/both/terminals.jpg" alt="Rich's VS Code with Claude Code running in the terminal and four terminal tabs listed on the right"><figcaption>My own setup. Claude Code in the active terminal, four terminals listed on the right: Astra on the website, Codex on a video edit, Claude on the file system, and a spare Codex.</figcaption></figure>
     <div class="note">Both models are editing the same files. Give them different jobs at the same time (one reviews the website while the other updates docs), or the same job in sequence (one writes, the other reviews). Do not give two agents the same file at once.</div>
   </div>
 </section>
@@ -287,7 +411,7 @@ Do this:
 
 Finish by running the check script again and showing that every check passes, then print the
 new SKILL.md in full.</pre></div>
-    <div class="note">Test it from the other side: open a Codex terminal and ask it to list the skills it can see. If it names the one you just wrote, the link works.</div>
+    <div class="note">Test it from the other side: open a Codex terminal and ask it to list the skills it can see. If it names the one you just wrote, the link works. On Windows, making a symlink needs Developer Mode switched on (search for "developer settings" in the Start menu), or a terminal run as administrator. If the prompt stops at step 2, that's why.</div>
   </div>
 </section>
 
@@ -353,6 +477,12 @@ Finish by printing `wiki/index.md` and the folder tree.</pre></div>
       <tr><td>codex -m gpt-6-astra -c model_reasoning_effort=low</td><td>Start Codex on a specific model and effort for one session. Low for mechanical work saves your quota.</td></tr>
     </table>
     <p>The handoff that works: write the task as a file the other model can read on its own (it cannot see your chat), let it build, then review the actual diff yourself or with the other model. Never trust a model's summary of its own work.</p>
+    <p>A worked example: an online shop wants a script that flags orders with a shipping address that doesn't match the billing country. Claude writes the task to a file with three checks (it flags a known mismatched test order, it ignores a matched one, it never changes an order). Codex builds it. Claude then reviews the diff against those three checks, not against Codex's summary.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Setting this up for a team?</p>
+      <p>One shared folder works well for one person. A team needs the instructions, skills and wiki agreed once and kept in one place everyone's agents read. I help you set that up and pick the jobs worth handing to agents first.</p>
+      <a class="gi-help-a" href="/?g=both#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -373,11 +503,27 @@ Finish by printing `wiki/index.md` and the folder tree.</pre></div>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This kit was one of them.</p>
+  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can I use Claude Code and Codex in VS Code at the same time?</h3><p>Yes. Both run in a terminal, so open two terminals in VS Code&#x27;s terminal panel, type claude in one and codex in the other, and both work on the same folder. Give them different jobs at the same time, or the same job in sequence, but never the same file at once.</p></div><div class="gi-qa"><h3>How do I make Claude Code and Codex share the same instructions?</h3><p>Claude Code reads CLAUDE.md and Codex reads AGENTS.md. Keep your real instructions in CLAUDE.md and make AGENTS.md a short adapter that tells Codex to read CLAUDE.md in full. For skills, keep them in .claude/skills and make .agents/skills a symlink to it, because that&#x27;s where Codex looks.</p></div><div class="gi-qa"><h3>Do I need to pay for both Claude and ChatGPT?</h3><p>Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or an API account. Codex is included in every ChatGPT plan, including Free and Go, with bigger limits on paid plans. Using both means two separate usage limits.</p></div><div class="gi-qa"><h3>What does codex exec review do?</h3><p>It runs a Codex code review on your project from the command line, without opening the Codex chat. Run it after Claude Code makes a change and Codex reviews the diff as a second pair of eyes. Add --uncommitted to review staged, unstaged and new files.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/switch/"><img src="/guides/covers/switch.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Switch Kit</span><span class="gi-card-b">Set up Claude Code and OpenAI&#x27;s Codex in one VS Code folder, with shared instructions, one skills folder and a handover…</span></span></a></li><li><a href="/review/"><img src="/guides/covers/review.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Cross Model Review Kit</span><span class="gi-card-b">A handover skill where Claude Code plans and reviews and OpenAI&#x27;s Codex builds, in one shared folder, plus a…</span></span></a></li><li><a href="/brain/"><img src="/guides/covers/brain.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">GBrain Setup</span><span class="gi-card-b">A prompt to set up GBrain, Garry Tan&#x27;s free open-source memory system, in Claude Code or Codex.</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want this set up across your team, with shared instructions, skills and context? I rank where agents save the most time, set up the quick wins and bring in an AI engineer for bigger builds.</p>
+  <a class="gi-btn" href="/?g=both#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

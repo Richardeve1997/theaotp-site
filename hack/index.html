@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="clear"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Strix Pentest Kit | Art of the Possible</title>
-<meta name="description" content="The Strix repo, the one command that adds it to your coding tool, and the GitHub Action that pen-tests every pull request.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/hack/">
+<title>Strix: Free AI Pen Test for Your App, Setup Guide</title>
+<meta name="description" content="Set up Strix, the free open-source AI pentester: install it, pick a model that will run attacks, test behind your login and scan every pull request.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Strix Pentest Kit | Art of the Possible">
-<meta property="og:description" content="The Strix repo, the one command that adds it to your coding tool, and the GitHub Action that pen-tests every pull request.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <!--
@@ -278,20 +273,157 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 }
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/hack/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Strix: Free AI Pen Test for Your App, Setup Guide">
+<meta property="og:description" content="Set up Strix, the free open-source AI pentester: install it, pick a model that will run attacks, test behind your login and scan every pull request.">
+<meta property="og:url" content="https://theaotp.com/hack/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strix: Free AI Pen Test for Your App, Setup Guide">
+<meta name="twitter:description" content="Set up Strix, the free open-source AI pentester: install it, pick a model that will run attacks, test behind your login and scan every pull request.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/hack/#article",
+   "headline": "Let an AI hack your app first. Here's the setup.",
+   "description": "Set up Strix, the free open-source AI pentester: install it, pick a model that will run attacks, test behind your login and scan every pull request.",
+   "url": "https://theaotp.com/hack/",
+   "mainEntityOfPage": "https://theaotp.com/hack/",
+   "inLanguage": "en",
+   "datePublished": "2026-10-06",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to pen test my own app with AI",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Strix Pentest Kit",
+     "item": "https://theaotp.com/hack/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/hack/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Strix free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Strix is open source under the Apache 2.0 licence and runs on your own machine in Docker. You pay only for the AI model it uses, through your own API key, and you can cap that spend per scan with the --max-budget flag. The usestrix team also sells a hosted cloud and an enterprise plan, which you don't need for the open-source version."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which AI model should I use with Strix?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Start with GLM-5.3 through OpenRouter or Vercel AI Gateway, which the Strix README marks as recommended. Frontier models from Anthropic, OpenAI and Google block most attack work unless your account is in their security programme (the Cyber Verification Program for Claude, Daybreak for OpenAI, Fairwind for Gemini), so without that access they refuse and the scan finds little."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it legal to pen-test a website with AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only when you own it or have explicit written permission from the owner, and only inside the scope you agreed. Strix attacks whatever you point it at, and testing a system without permission is illegal in most countries. If someone else built or hosts your app, get their written OK and test a staging copy rather than the live site."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does a Strix scan take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Quick mode takes minutes and suits every pull request. Standard mode takes about 30 minutes to an hour. Deep mode, the default, takes one to four hours depending on the app. Start with quick mode and a budget cap so your first run is fast and cheap, then use deep scans before a big release."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does a passing Strix scan mean my app is secure?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. A pass means Strix found nothing it could prove in what it tested, and on a pull request a quick scan only covers the changed files. Treat it as an extra check that catches common holes early, and keep normal code reviews and, for sensitive data, a professional security review."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
-  <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+  <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=hack#work-with-me">Work with me</a></div></nav>
   <!-- Everything in the head is white on the deep sky. The heading left, the dek right from 900px; they stack on phones. -->
   <div class="kit-hero">
     <div>
-      <div class="eyebrow">The Strix Pentest Kit &middot; From the Reel</div>
+      <div class="eyebrow">The Strix Pentest Kit &middot; Free guide</div>
       <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
       <h1>Let an AI hack your app first.<br> Here's the setup.</h1>
     </div>
-    <p class="dek">You commented "Hack". Here it is. The Strix repo, the one command that adds it to your coding tool, and the GitHub Action that pen-tests every pull request. Strix is a free, open-source project from the usestrix team, not mine. No course, no upsell.</p>
+    <p class="dek">How to pen-test your own app with Strix, the free, open-source AI hacker: the install, the model to pick, the one command that adds it to your coding tool, and the GitHub Action that tests every pull request. Strix is made by the usestrix team, not me. No course, no upsell.</p>
   </div>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Strix Pentest Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to pen-test your app with Strix</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;Hack&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Strix is and why it only reports bugs it can prove with a working exploit</li><li>The install, the model settings and a first quick scan with a $10 spend cap</li><li>Which models will run security tests and which need a security programme first</li><li>Testing behind your login with a test account, using a clinic booking portal as the example</li><li>The GitHub Action that pen-tests every pull request, plus the flags to tune it</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Start with section 02 and run the quick scan on an app you own</li><li>Add the coding tool skills or the GitHub Action once the first scan works</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You get a working AI pen test on your own app today, for the price of the model it runs on, and a check that tests every change before it goes live.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=hack#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -313,7 +445,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <ol class="unlocks">
       <!-- Item 01 names this guide and two to four of its sections in plain words, never the payload itself. -->
       <li class="this"><span class="n">01</span><div><b>The Strix Pentest Kit <span class="now">Opens now</span></b><ul><li>The repo and what it does</li><li>Install it and add it to your coding tool</li><li>The GitHub Action, step by step</li></ul></div></li>
-      <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists from my other Reels. The same email opens them all.</div></li>
+      <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists on AI for your business. The same email opens them all.</div></li>
       <li><span class="n">03</span><div><b>The weekly letter</b>Five useful things I made with AI each week, with the prompts and workflows inside. Unsubscribe any time.</div></li>
     </ol>
     <div class="gate-act">
@@ -333,13 +465,14 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 <p class="subbed pad" id="subbed" hidden>You're subscribed, so every guide is open.<a href="#gate" id="gate-reset">Use a different email</a></p>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="repo">
   <div class="step-kicker"><span>01</span>The repo</div>
   <div>
-    <h2>The repo from the Reel.</h2>
+    <h2>The repo.</h2>
     <p class="lede">Strix is a free, open-source AI pentester. It finds the holes in your app before an attacker does.</p>
+    <p>A pen test (penetration test) is a hired attack on your own app: someone tries to break in so you can fix what they find. Doing it by hand usually means booking a security firm. Strix does a first pass with AI agents, on your machine, for the cost of the model it runs on.</p>
     <p>You point it at your app and it sends in a team of AI agents. They run the code, attack it the way a real hacker would, and only report a bug once they have proved it with a working exploit. Each finding comes with remediation guidance, so you know what to fix. The full documentation is at <a href="https://docs.strix.ai" target="_blank" rel="noopener">docs.strix.ai</a>.</p>
     <div class="read">
       <div class="src">GitHub &middot; Apache-2.0 licence</div>
@@ -347,7 +480,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <a href="https://github.com/usestrix/strix" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
     <div class="note">I didn't build Strix and I earn nothing from it. The usestrix team makes it, and the commands on this page come from their README, docs and skills. The team also offers a hosted cloud and an enterprise plan. This kit uses neither.</div>
-    <div class="note"><strong>Responsible use.</strong> Only test apps you own or have explicit written permission to test, and stay inside the scope you agreed. Strix attacks whatever you point it at, and testing without permission is illegal in most places.</div>
+    <div class="note"><strong>Responsible use.</strong> Only test apps you own or have explicit written permission to test, and stay inside the scope you agreed. Strix attacks whatever you point it at, and testing without permission is illegal in most places. If a developer or agency built your app, get their written OK and point Strix at a staging copy, not the live site your customers use.</div>
   </div>
 </section>
 
@@ -368,20 +501,34 @@ export LLM_API_KEY="your-api-key"</pre></div>
     <p><code>STRIX_LLM</code> is the model, written as provider/model-name. <code>LLM_API_KEY</code> is your key from that provider. Swap the placeholder for your own and never commit a real key to a repo. Strix saves your configuration in <code>~/.strix/cli-config.json</code>, so you don't have to enter it on every run. These are the models the docs recommend:</p>
     <table>
       <tr><th>Model</th><th>STRIX_LLM value</th></tr>
+      <tr><td>GLM-5.3 on Vercel AI Gateway</td><td><code>vercel_ai_gateway/zai/glm-5.3</code></td></tr>
       <tr><td>GLM-5.3 on OpenRouter</td><td><code>openrouter/z-ai/glm-5.3</code></td></tr>
-      <tr><td>GPT-5.4</td><td><code>openai/gpt-5.4</code></td></tr>
-      <tr><td>Claude Sonnet 4.6</td><td><code>anthropic/claude-sonnet-4-6</code></td></tr>
-      <tr><td>Gemini 3 Pro Preview</td><td><code>vertex_ai/gemini-3-pro-preview</code></td></tr>
+      <tr><td>DeepSeek V4.1 Flash on OpenRouter</td><td><code>openrouter/deepseek/deepseek-v4.1-flash-1017</code></td></tr>
       <tr><td>DeepSeek V4 Pro</td><td><code>deepseek/deepseek-v4-pro</code></td></tr>
-      <tr><td>Kimi K3</td><td><code>moonshot/kimi-k3</code></td></tr>
+      <tr><td>Kimi K3.1 Pro</td><td><code>moonshot/kimi-k3.1-pro</code></td></tr>
+      <tr><td>Claude Opus 5.5</td><td><code>anthropic/claude-opus-5-5</code></td></tr>
+      <tr><td>GPT-6.1 Sol</td><td><code>openai/gpt-6.1-sol</code></td></tr>
+      <tr><td>Gemini 4 Argon</td><td><code>vertex_ai/gemini-4-argon</code></td></tr>
     </table>
+    <p>The README marks the two GLM-5.3 lines as recommended, and they are the easiest place to start. The last three need more than an API key. Anthropic, OpenAI and Google block most attack work unless your account is in their security programme: the <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program" target="_blank" rel="noopener">Cyber Verification Program</a> for Claude, Daybreak for OpenAI and Fairwind for Gemini. Without it, the model refuses and the scan finds nothing. This is the step most people get stuck on.</p>
+    <p>If you pay for ChatGPT Plus or Pro, you can run Strix on that plan instead of a metered key: run <code>strix auth login chatgpt</code>, then set <code>STRIX_LLM</code> to <code>chatgpt/gpt-5.4</code>, the example in the README.</p>
     <p class="note">Local models work too, through Ollama or LM Studio. The <a href="https://docs.strix.ai/llm-providers/overview" target="_blank" rel="noopener">providers page</a> in the Strix docs lists the rest.</p>
 
     <p class="inst">3. Run a first scan</p>
     <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>strix --target ./your-app --scan-mode quick --max-budget 10</pre></div>
-    <p>Point <code>--target</code> at a folder, a GitHub repo URL or a live site. Strix runs in deep mode unless you say otherwise, and deep can take one to four hours, so a first run should use quick mode, which takes minutes. <code>--max-budget 10</code> caps the model spend at about $10 for the scan.</p>
+    <p>Point <code>--target</code> at a folder, a GitHub repo URL, a live site or an API spec file. Strix runs in deep mode unless you say otherwise, and deep can take one to four hours, so a first run should use quick mode, which takes minutes. <code>--max-budget 10</code> caps the model spend at about $10 for the scan.</p>
     <p>Results land in <code>strix_runs/&lt;run-name&gt;/</code>. Read <code>penetration_test_report.md</code> first, then open the files in <code>vulnerabilities/</code>, one per finding, each with the working exploit and remediation guidance. <code>strix view</code> opens the latest run in a dashboard on your own machine.</p>
     <div class="note">A local folder is mounted into the sandbox, and the agents can edit the files in it (not <code>.git</code>). Commit or stash your work before you run a scan on it.</div>
+
+    <p class="inst">4. Test behind the login</p>
+    <p>Most of what matters in a business app sits behind a login: customer records, bookings, invoices. Say a clinic has a patient booking portal on a staging site. Make a test account with fake data, then give Strix the login so it can check whether one patient can see another patient's bookings:</p>
+    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>strix --target https://[staging.your-app.com] --scan-mode quick --max-budget 10 --instruction "Perform authenticated testing using credentials: [test-user]:[test-password]. Focus on whether one account can see or change another account's data."</pre></div>
+    <p>Use a test account made for this, never a real customer's or your own admin login. Two test accounts are better than one, because access between accounts is where business apps most often leak.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Want help with this?</p>
+      <p>If your app holds customer, patient or payment data and you're not sure what's safe to test or how to read the findings, that's a call I help businesses make. I'll look at your setup with you and bring in an engineer from my network when the fix needs one.</p>
+      <a class="gi-help-a" href="/?g=hack#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -389,9 +536,9 @@ export LLM_API_KEY="your-api-key"</pre></div>
   <div class="step-kicker"><span>03</span>Your coding tool</div>
   <div>
     <h2>One command, nine skills.</h2>
-    <p class="lede">This is the command from the Reel. It teaches your coding agent how to run Strix for you.</p>
+    <p class="lede">One command teaches your coding agent how to run Strix for you.</p>
     <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>npx skills add usestrix/strix</pre></div>
-    <p>Run it from your project folder, in a regular terminal or inside your coding tool. It installs nine skills and works with Claude Code, Cursor, Codex, Gemini CLI, OpenCode and other agents that read the open SKILL.md format. The installer detects the coding agents on your machine. By default it installs into the current project, which for Claude Code means <code>.claude/skills</code>. Add <code>-g</code> to install for all your projects instead, or add <code>--skill</code> and a name to install just one.</p>
+    <p>Run it from your project folder, in a regular terminal or inside your coding tool. It installs nine skills and works with Claude Code, Cursor, Codex, Gemini CLI, OpenCode and other agents that read the open SKILL.md format. The installer detects the coding agents on your machine. By default it installs into the current project, which for Claude Code means <code>.claude/skills</code>. Add <code>-g</code> to install for all your projects instead, or add <code>--skill</code> and a name to install just one, for example <code>npx skills add usestrix/strix --skill penetration-testing-with-strix</code>.</p>
     <p>The skills tell your agent how to drive Strix. Strix itself still has to be installed, with Docker running and your model key set, so do section 02 first.</p>
     <ul class="try">
       <li><strong>penetration-testing-with-strix</strong>Run pentests against code, URLs, domains or IPs, with budget caps, and read the results.</li>
@@ -417,7 +564,7 @@ export LLM_API_KEY="your-api-key"</pre></div>
   <div class="step-kicker"><span>04</span>GitHub Actions</div>
   <div>
     <h2>A pen test on every pull request.</h2>
-    <p class="lede">This is the setup from the Reel: one workflow file, and every pull request gets pen-tested before it merges.</p>
+    <p class="lede">One workflow file, and every pull request gets pen-tested before it merges.</p>
     <ol>
       <li>Save the workflow below as <code>.github/workflows/security.yml</code> in your repo.</li>
       <li>Add two repository secrets, <code>STRIX_LLM</code> and <code>LLM_API_KEY</code>. In GitHub, go to Settings &rarr; Secrets and variables &rarr; Actions &rarr; New repository secret.</li>
@@ -466,11 +613,16 @@ jobs:
     <table>
       <tr><th>Scan mode</th><th>How long</th><th>Use it for</th></tr>
       <tr><td><code>quick</code></td><td>Minutes</td><td>Every pull request</td></tr>
-      <tr><td><code>standard</code></td><td>About 30 minutes</td><td>Nightly builds</td></tr>
+      <tr><td><code>standard</code></td><td>30 minutes to an hour</td><td>Nightly or weekly scans</td></tr>
       <tr><td><code>deep</code></td><td>1 to 4 hours</td><td>Release candidates</td></tr>
     </table>
     <div class="note">A pass means Strix found nothing it could prove in the files it tested. It is an extra check, not a guarantee, so keep your normal code reviews.</div>
     <div class="note">GitHub doesn't <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets" target="_blank" rel="noopener">pass repository secrets</a> to workflows triggered from forks, so this check can't scan pull requests that come from a fork. On GitLab, Jenkins or CircleCI, the Strix docs have the same setup on their <a href="https://docs.strix.ai/integrations/ci-cd" target="_blank" rel="noopener">CI/CD page</a>.</div>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a team?</p>
+      <p>Rolling scans out across several repos means choosing a model, a budget per run and who fixes what. I help teams set that up, then match the bigger fixes with an AI engineer from my network.</p>
+      <a class="gi-help-a" href="/?g=hack#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -485,10 +637,36 @@ jobs:
       <li><strong>If you ship every week:</strong> add the workflow in section 04, then make the check required.</li>
       <li><strong>If a scan finds something:</strong> paste the second prompt in section 03 and let your agent fix it and re-scan.</li>
     </ul>
+
+    <p class="inst">If it doesn't work</p>
+    <table>
+      <tr><th>What you see</th><th>What to do</th></tr>
+      <tr><td><code>strix: command not found</code></td><td>Open a new terminal so the PATH change takes effect, or add <code>~/.strix/bin</code> to your PATH yourself.</td></tr>
+      <tr><td>A Docker error on the first run</td><td>Start Docker Desktop and wait until it says it's running, then run the scan again.</td></tr>
+      <tr><td>The model refuses, or the scan ends with nothing tested</td><td>You're on a Claude, GPT or Gemini model without its security programme. Switch <code>STRIX_LLM</code> to one of the GLM-5.3 lines.</td></tr>
+      <tr><td>The scan stops early</td><td>It hit <code>--max-budget</code>. In headless mode that counts as stopped, not failed. Raise the cap or use quick mode.</td></tr>
+    </table>
+    <p>Each finding file has the exact request or exploit that proved it, so you or your developer can re-run it and see the hole before you fix it.</p>
   </div>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Is Strix free?</h3><p>Yes. Strix is open source under the Apache 2.0 licence and runs on your own machine in Docker. You pay only for the AI model it uses, through your own API key, and you can cap that spend per scan with the --max-budget flag. The usestrix team also sells a hosted cloud and an enterprise plan, which you don&#x27;t need for the open-source version.</p></div><div class="gi-qa"><h3>Which AI model should I use with Strix?</h3><p>Start with GLM-5.3 through OpenRouter or Vercel AI Gateway, which the Strix README marks as recommended. Frontier models from Anthropic, OpenAI and Google block most attack work unless your account is in their security programme (the Cyber Verification Program for Claude, Daybreak for OpenAI, Fairwind for Gemini), so without that access they refuse and the scan finds little.</p></div><div class="gi-qa"><h3>Is it legal to pen-test a website with AI?</h3><p>Only when you own it or have explicit written permission from the owner, and only inside the scope you agreed. Strix attacks whatever you point it at, and testing a system without permission is illegal in most countries. If someone else built or hosts your app, get their written OK and test a staging copy rather than the live site.</p></div><div class="gi-qa"><h3>How long does a Strix scan take?</h3><p>Quick mode takes minutes and suits every pull request. Standard mode takes about 30 minutes to an hour. Deep mode, the default, takes one to four hours depending on the app. Start with quick mode and a budget cap so your first run is fast and cheap, then use deep scans before a big release.</p></div><div class="gi-qa"><h3>Does a passing Strix scan mean my app is secure?</h3><p>No. A pass means Strix found nothing it could prove in what it tested, and on a pull request a quick scan only covers the changed files. Treat it as an extra check that catches common holes early, and keep normal code reviews and, for sensitive data, a professional security review.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/audit/"><img src="/guides/covers/audit.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Security Audit Setup</span><span class="gi-card-b">Install Cloudflare&#x27;s free security audit skill in Claude Code, run it with three prompts, read the report in plain…</span></span></a></li><li><a href="/mcp/"><img src="/guides/covers/mcp.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Five MCP Servers</span><span class="gi-card-b">Five MCP servers to add to Claude Code first: Playwright, Firecrawl, Perplexity, Chrome DevTools and Higgsfield, with…</span></span></a></li><li><a href="/review/"><img src="/guides/covers/review.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Cross Model Review Kit</span><span class="gi-card-b">A handover skill where Claude Code plans and reviews and OpenAI&#x27;s Codex builds, in one shared folder, plus a…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>If your app holds customer data and you want scans running across your repos, with someone to make the security calls and fix what they find, I set that up and bring in an engineer from my network for the bigger fixes.</p>
+  <a class="gi-btn" href="/?g=hack#work-with-me">Work with me</a></div>
+</section>
+
 
 <!-- The close and the footer are one block on the reversed sky, outside #kit so gated visitors get it too, everything
      in it white on the dark stretch. .close-kit only shows once #kit is unlocked (CSS: #kit[hidden]~.closeblock .close-kit). -->

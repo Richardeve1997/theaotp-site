@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Self-improving skills | Art of the Possible</title>
-<meta name="description" content="The one prompt that sets up a self-improving skills loop for Claude Code and Codex: a criteria file per skill, a self-check on every run, and your feedback folded back into the skill.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/skills/">
+<title>Self-Improving Claude Skills: One Setup Prompt</title>
+<meta name="description" content="One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections written back in. Free setup guide.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="Self-improving skills | Art of the Possible">
-<meta property="og:description" content="The setup prompt behind the WikiSkill Reel. Criteria per skill, self-check every run, feedback that compounds.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -79,15 +74,152 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 .shots2 .shot{margin:0}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step{grid-template-columns:1fr;gap:18px}.gate-grid>*,.step>*{min-width:0}.copybtn{position:static;display:inline-block;margin:0 0 0 28px}.promptbox pre{padding-right:28px}td:first-child{white-space:normal}.shots2{grid-template-columns:1fr}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/skills/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Self-Improving Claude Skills: One Setup Prompt">
+<meta property="og:description" content="One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections written back in. Free setup guide.">
+<meta property="og:url" content="https://theaotp.com/skills/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-Improving Claude Skills: One Setup Prompt">
+<meta name="twitter:description" content="One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections written back in. Free setup guide.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/skills/#article",
+   "headline": "Skills that get better every time you run them.",
+   "description": "One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections written back in. Free setup guide.",
+   "url": "https://theaotp.com/skills/",
+   "mainEntityOfPage": "https://theaotp.com/skills/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-09",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to make claude skills improve themselves",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Self-improving skills",
+     "item": "https://theaotp.com/skills/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/skills/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a Claude skill?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A skill is a folder with a SKILL.md file that tells the agent how to do one job, plus any scripts or reference files it needs. Claude loads it when the task matches. Skills work in Claude Code, in the Claude apps and in Codex, which reads the same format from its own skills folder."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does a self-improving skill actually change?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two plain Markdown files. When you correct how the job is done, the SKILL.md rule changes. When you describe what a good result looks like, a line goes into that skill's criteria file. The skill scores its output against the criteria before handing it back, so the correction holds on every later run."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to know how to code to set this up?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. You paste one prompt into Claude Code or Codex and approve the changes it proposes. You do need to be comfortable opening a project folder in one of those tools and reading a short diff before saying yes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this work in Codex as well as Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The skill files, criteria files and lessons journal are the same. Codex has no hook runner, so the prompt adds a note to AGENTS.md telling it to print the lessons digest itself at the start of each session and follow the same two rules."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is WikiSkill?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "WikiSkill is a Google Research paper from August 2026. One agent runs a skill, another writes lessons from the run into a wiki that never resets, a third proposes an edit to the skill, and a fourth tests the edit and keeps it only if the score improves. It is a paper, not a Google product."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=skills#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">Self-improving skills &middot; From the Reel</div>
+  <div class="eyebrow">Self-improving skills &middot; Free guide</div>
   <h1 style="margin-top:26px">Skills that get better <span class="muted">every time you run them.</span></h1>
-  <p class="dek">You commented "SKILLS". Here it is. One prompt that sets up the loop from the video inside your own Claude Code or Codex repo: a criteria file for every skill, a self-check on every run, and your feedback written back into the skill so it never forgets. Plus screenshots of the real thing running on my machine and the Google paper it borrows from. No course, no upsell.</p>
+  <p class="dek">One prompt that sets up a self-improving loop for the skills in your Claude Code or Codex repo: a criteria file for every skill, a self-check on every run, and your corrections written back into the skill so you stop repeating them. Plus screenshots of it running on my machine and the Google paper it borrows from. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Self-improving skills</li></ol></nav>
+  <h2 id="gi-intro-h">How to set up self-improving skills in Claude Code</h2>
+  <p class="gi-from">Came from my Reel? This is the setup you commented &quot;SKILLS&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The idea behind Google Research&#x27;s WikiSkill paper, redrawn as one diagram</li><li>My version: a skill file, a criteria file and your chat corrections written back in</li><li>The full setup prompt for Claude Code or Codex, step by step</li><li>Six screenshots of the loop running in a real repo, plus the paper&#x27;s own numbers</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up to my weekly letter)</li><li>Read sections 01 and 02 to see how the loop works</li><li>Open Claude Code or Codex in a repo that has a few skills, paste the prompt from 03 and check every diff</li><li>Give the agent one real correction and check the journal entry appears</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You stop correcting your agent for the same mistake twice. Each correction lands in the skill or its criteria file once, and every later run checks against it before you see the output.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=skills#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -108,7 +240,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The idea</div>
@@ -153,6 +285,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <h2>Your feedback is the training data, <span class="muted">not just the agent's.</span></h2>
     <p class="lede">WikiSkill learns from the agent watching itself. Mine learns from that and from every correction I type in chat. Two files carry it: the skill, and a criteria file that says what good looks like.</p>
     <p>Every skill in my repo has a criteria file next to it. When the skill runs, it scores its own output against those lines before it hands anything back, and it iterates until the checks pass. When I correct it in chat, the correction is split in two. If I said how the job should be done, the skill file changes. If I said what a good result looks like, the criteria file gets a line. Both write a dated entry into a lessons journal, and a short digest of the newest entries is injected into every new session, so the agent starts each day already knowing what I corrected yesterday.</p>
+    <p>Here is how that plays out in a business. Say an agency has a skill that drafts client proposals. You tell it in chat, "never quote a fixed price before the discovery call." That is about how the job is done, so it goes into SKILL.md. Later you say, "a good proposal fits on two pages." That is the bar, so criteria.md gets a line: <code>[verifiable] the proposal is two pages or fewer</code>, with the check that counts the pages. From the next run on, the skill checks both before you see the draft, and you never type either correction again.</p>
     <div class="diagram" aria-label="My loop: skill, criteria, feedback">
       <svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" font-family="Inter Tight, Helvetica Neue, Arial, sans-serif">
         <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#121210"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0096ff"/></marker></defs>
@@ -220,6 +353,11 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 
 Rules: plain Markdown only. Never invent a rule I did not give or that is not already in this repo. Show me every edit before you write it. When in doubt, journal instead of promoting.</pre></div>
     <div class="note">Read the diffs. Step 2 is where it matters most: the criteria it seeds should be things you would actually check, not a wish list. Delete anything you would not defend.</div>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a team?</p>
+      <p>When several people correct the same skills, someone has to decide which rules stick and where the shared files live. I set teams up with the skills worth having first and the loop around them, and bring in an engineer from my network when it needs a proper build.</p>
+      <a class="gi-help-a" href="/?g=skills#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -286,6 +424,8 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
       <li><strong>If you have no skills yet:</strong> write one first. Take the task you repeat most, ask the agent to write a SKILL.md for it, run it twice, then come back to 03.</li>
       <li><strong>If you use Codex, not Claude Code:</strong> everything works, only the hooks in step 6 are Claude-specific. The AGENTS.md note covers the gap, you run the digest yourself.</li>
       <li><strong>If it writes a rule you disagree with:</strong> that is what the /learnings skill in step 7 is for. Undo it, and blocklist the topic if it keeps coming back.</li>
+      <li><strong>If the hooks never seem to fire:</strong> type <code>/hooks</code> in Claude Code. It lists every hook it has loaded and where each one comes from, so you can see straight away if the two from step 6 are missing or sit in the wrong settings file. If the digest is empty, there are no journal entries yet: give the agent one real correction first.</li>
+      <li><strong>If the criteria file grows into a wish list:</strong> cut it back to lines you would check by hand. Ten honest lines beat forty vague ones, because the skill scores itself against every one of them on every run.</li>
     </ul>
   </div>
 </section>
@@ -297,6 +437,22 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is a Claude skill?</h3><p>A skill is a folder with a SKILL.md file that tells the agent how to do one job, plus any scripts or reference files it needs. Claude loads it when the task matches. Skills work in Claude Code, in the Claude apps and in Codex, which reads the same format from its own skills folder.</p></div><div class="gi-qa"><h3>What does a self-improving skill actually change?</h3><p>Two plain Markdown files. When you correct how the job is done, the SKILL.md rule changes. When you describe what a good result looks like, a line goes into that skill&#x27;s criteria file. The skill scores its output against the criteria before handing it back, so the correction holds on every later run.</p></div><div class="gi-qa"><h3>Do I need to know how to code to set this up?</h3><p>No. You paste one prompt into Claude Code or Codex and approve the changes it proposes. You do need to be comfortable opening a project folder in one of those tools and reading a short diff before saying yes.</p></div><div class="gi-qa"><h3>Does this work in Codex as well as Claude Code?</h3><p>Yes. The skill files, criteria files and lessons journal are the same. Codex has no hook runner, so the prompt adds a note to AGENTS.md telling it to print the lessons digest itself at the start of each session and follow the same two rules.</p></div><div class="gi-qa"><h3>What is WikiSkill?</h3><p>WikiSkill is a Google Research paper from August 2026. One agent runs a skill, another writes lessons from the run into a wiki that never resets, a third proposes an edit to the skill, and a fourth tests the edit and keeps it only if the score improves. It is a paper, not a Google product.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/learn/"><img src="/guides/covers/learn.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Learn From Any Creator Skill</span><span class="gi-card-b">A free Claude Code and Codex skill that reads a creator&#x27;s Instagram Reels and free guides, then writes the useful…</span></span></a></li><li><a href="/levelup/"><img src="/guides/covers/levelup.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Level Up Kit</span><span class="gi-card-b">One prompt that reads your Claude, ChatGPT or Codex history, finds the work you repeat and builds it into skills and…</span></span></a></li><li><a href="/skill-scan/"><img src="/guides/covers/skill-scan.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Skill Scan</span><span class="gi-card-b">Three free Claude skills that check GitHub for new skills, keep the ones that fit your work and customise them before…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>If you want skills that learn from your team&#x27;s corrections across real work, I can rank where they&#x27;d pay off, set up the first ones with you and bring in an engineer for the bigger builds.</p>
+  <a class="gi-btn" href="/?g=skills#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

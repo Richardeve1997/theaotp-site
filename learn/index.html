@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Learn From Any Creator Skill | Art of the Possible</title>
-<meta name="description" content="A Claude Code and Codex skill that turns any Instagram creator's Reels and free guides into skills for your own work, plus a tested prompt to try it on my page first.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/learn/">
+<title>Turn Any Creator&#x27;s Reels into Claude Skills | Art of the Possible</title>
+<meta name="description" content="A free Claude Code and Codex skill that reads a creator&#x27;s Instagram Reels and free guides, then writes the useful lessons into skills for your own work.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Learn From Any Creator Skill | Art of the Possible">
-<meta property="og:description" content="A skill that turns a creator's Reels and guides into skills for Claude Code and Codex.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
@@ -112,15 +107,152 @@ td code{white-space:normal;overflow-wrap:anywhere}
 td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 .note a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/learn/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Turn Any Creator&#x27;s Reels into Claude Skills">
+<meta property="og:description" content="A free Claude Code and Codex skill that reads a creator&#x27;s Instagram Reels and free guides, then writes the useful lessons into skills for your own work.">
+<meta property="og:url" content="https://theaotp.com/learn/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Turn Any Creator&#x27;s Reels into Claude Skills">
+<meta name="twitter:description" content="A free Claude Code and Codex skill that reads a creator&#x27;s Instagram Reels and free guides, then writes the useful lessons into skills for your own work.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/learn/#article",
+   "headline": "Any creator's Reels. Turned into skills you can use.",
+   "description": "A free Claude Code and Codex skill that reads a creator's Instagram Reels and free guides, then writes the useful lessons into skills for your own work.",
+   "url": "https://theaotp.com/learn/",
+   "mainEntityOfPage": "https://theaotp.com/learn/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-27",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to turn instagram reels into claude skills",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Learn From Any Creator Skill",
+     "item": "https://theaotp.com/learn/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/learn/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Claude watch Instagram Reels?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not directly. This skill downloads each Reel with yt-dlp and transcribes it with faster-whisper on your own computer, then Claude reads the transcript and caption. It drives Instagram itself through the Claude in Chrome extension, which needs a paid Claude plan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe to let Claude comment and like from my Instagram account?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It acts as you, so you carry the risk. Instagram's terms limit automated collection and it caps how often one account can follow, like and comment. The skill shows you every comment first and spaces them about a minute apart. Keep runs small and stop if Instagram warns you."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this work with Codex as well as Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Put the skill in ~/.agents/skills/learn-from-creator/ for Codex, or in .agents/skills inside one project. The skill writes new skills to the Claude folder by default, so tell Codex to write them to ~/.agents/skills instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do I need installed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ffmpeg, yt-dlp and the faster-whisper Python package, which the skill installs if they are missing, plus Chrome with the Claude in Chrome extension and your Instagram account logged in. Guide pages often ask for an email, so give it a real address you check."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will it make up lessons the creator never taught?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The skill tells Claude never to invent a lesson, step or link and never to guess a guide's address. Every skill it writes keeps the creator's exact prompts and a Why line citing the Reel or guide. If a guide says to install someone else's repo, it asks you first."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=learn#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Learn From Any Creator Skill &middot; From the Reel</div>
+  <div class="eyebrow">Learn From Any Creator &middot; Free guide</div>
   <h1 style="margin-top:26px">Any creator's Reels. <span class="muted">Turned into skills you can use.</span></h1>
-  <p class="dek">You commented "LEARN". Here it is. A skill for Claude Code and Codex that goes to any creator's Instagram page, downloads their Reels, pulls out what they teach, collects the guides they give away and writes the useful parts into skills in your setup. You also get the prompt I tested on my own page, so you can watch it work before you point it at anyone else. There's no course here and nothing to buy.</p>
+  <p class="dek">A skill for Claude Code and Codex that goes to any creator's Instagram page, downloads their Reels, pulls out what they teach, collects the guides they give away and writes the useful parts into skills in your setup. You also get the prompt I tested on my own page, so you can watch it work before you point it at anyone else. There's no course here and nothing to buy.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Learn From Any Creator Skill</li></ol></nav>
+  <h2 id="gi-intro-h">How to turn a creator&#x27;s Reels into Claude skills</h2>
+  <p class="gi-from">Came from my Reel? This is the skill you commented &quot;LEARN&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What the Learn From Any Creator skill does, in eight steps</li><li>How to install it in Claude Code or Codex, by prompt, terminal or download</li><li>The full SKILL.md, so you can read it before it touches your Instagram account</li><li>How to word your goal so it keeps the right lessons, with a worked example</li><li>A tested prompt to try it on my page first, and where it stops to ask you</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up to my weekly letter)</li><li>Read the skill in section 03 and the limits in section 06 before you install it</li><li>Run the prompt in section 05 on my page to watch it work, then point it at a creator you learn from</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You stop saving Reels you never come back to. What a creator teaches ends up as skills your agent uses on your own work, each one citing where it came from.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=learn#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -141,7 +273,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; What it does</div>
@@ -274,6 +406,12 @@ Tell me which skills you made, what each is for and where it came from. Then giv
       <tr><td>"Content"</td><td>"Writing hooks for short videos about personal finance"</td></tr>
       <tr><td>"Productivity"</td><td>"Automating the onboarding emails I send new clients"</td></tr>
     </table>
+    <p><strong>A worked example.</strong> Say you run a physio clinic and your goal is "replying to new patient enquiries on Instagram and email faster, without sounding like a robot". The skill keeps the lessons about reply templates, tone and booking links, and skips the ones about growing a following. A good result is one or two skills, such as an enquiry-reply skill with the creator's exact prompt inside and a <code>Why:</code> line pointing at the Reel it came from. If you get ten thin skills instead, your goal was too broad.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Want this from your own sources?</p>
+      <p>If the know-how your team needs sits in training videos, recorded calls or a supplier's docs rather than Instagram, the same idea works on those. I help you pick the sources worth turning into skills, set up the first ones, and bring in an engineer from my network for a bigger pipeline.</p>
+      <a class="gi-help-a" href="/?g=learn#work-with-me">Work with me</a>
+    </aside>
     <p><strong>No creator in mind?</strong> Leave the handle out and tell it what you want to learn. Step 1b searches Instagram and the web for creators who teach it and show their work, lists up to five with a Reel that proves each one, and lets you pick. You can ask in one line: "Find me creators who teach Claude Code for data analysis, then learn from the one I pick."</p>
   </div>
 </section>
@@ -347,7 +485,9 @@ Tell me which skills you made and which Reel or guide each came from. Then give 
       <li>Some creators' DMs ask you to tap an "I'm following" button. That button only shows in the Instagram app on your phone, and typing the words doesn't work, so Claude stops and asks you to tap it. The guide arrives in the same chat once you have.</li>
       <li>Guide pages need a real email. Most reject made-up addresses, so give it one you check.</li>
       <li>It shows you each comment before it posts, and leaves about a minute between comments so Instagram doesn't flag your account.</li>
+      <li>Claude in Chrome needs a paid Claude plan (Pro, Max, Team or Enterprise at the time of writing, December 2026). On the free plan, the browser steps won't run.</li>
     </ul>
+    <div class="note">Instagram's terms don't allow collecting information in an automated way without its permission, and it limits how often one account can follow, like and comment. This skill acts as you, from your own account, so keep each run small (the default of 20 Reels is plenty), run it on one creator at a time, and stop if Instagram shows a "try again later" warning. You carry that risk, so decide what you're comfortable with before step 1.</div>
     <div class="note">yt-dlp and faster-whisper are other people's open source projects. I didn't write them and I earn nothing from them. Credit goes to their maintainers: <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">github.com/yt-dlp/yt-dlp</a> and <a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener">github.com/SYSTRAN/faster-whisper</a>.</div>
   </div>
 </section>
@@ -363,6 +503,8 @@ Tell me which skills you made and which Reel or guide each came from. Then give 
       <li><strong>If you already learn from someone:</strong> install the skill (section 02) and say "learn from @theirhandle".</li>
       <li><strong>If you don't know who to learn from:</strong> install it and tell it what you want to get better at. It finds the creators for you.</li>
       <li><strong>If you use Codex:</strong> put the file in <code>~/.agents/skills/</code> and tell it to write the new skills there too.</li>
+      <li><strong>If the skill doesn't switch on:</strong> check the file sits at the exact path in the table in section 02, then restart Claude Code or Codex. Saying "use the learn-from-creator skill" by name also works.</li>
+      <li><strong>If the guides never arrive:</strong> the creator's automation may be paused, or it needs the follow button tapped on your phone. The skill moves on after a few minutes and checks again at the end, so you still get the skills from the transcripts.</li>
     </ul>
   </div>
 </section>
@@ -374,6 +516,22 @@ Tell me which skills you made and which Reel or guide each came from. Then give 
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude watch Instagram Reels?</h3><p>Not directly. This skill downloads each Reel with yt-dlp and transcribes it with faster-whisper on your own computer, then Claude reads the transcript and caption. It drives Instagram itself through the Claude in Chrome extension, which needs a paid Claude plan.</p></div><div class="gi-qa"><h3>Is it safe to let Claude comment and like from my Instagram account?</h3><p>It acts as you, so you carry the risk. Instagram&#x27;s terms limit automated collection and it caps how often one account can follow, like and comment. The skill shows you every comment first and spaces them about a minute apart. Keep runs small and stop if Instagram warns you.</p></div><div class="gi-qa"><h3>Does this work with Codex as well as Claude Code?</h3><p>Yes. Put the skill in ~/.agents/skills/learn-from-creator/ for Codex, or in .agents/skills inside one project. The skill writes new skills to the Claude folder by default, so tell Codex to write them to ~/.agents/skills instead.</p></div><div class="gi-qa"><h3>What do I need installed?</h3><p>ffmpeg, yt-dlp and the faster-whisper Python package, which the skill installs if they are missing, plus Chrome with the Claude in Chrome extension and your Instagram account logged in. Guide pages often ask for an email, so give it a real address you check.</p></div><div class="gi-qa"><h3>Will it make up lessons the creator never taught?</h3><p>The skill tells Claude never to invent a lesson, step or link and never to guess a guide&#x27;s address. Every skill it writes keeps the creator&#x27;s exact prompts and a Why line citing the Reel or guide. If a guide says to install someone else&#x27;s repo, it asks you first.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/skills/"><img src="/guides/covers/skills.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Self-improving skills</span><span class="gi-card-b">One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections…</span></span></a></li><li><a href="/levelup/"><img src="/guides/covers/levelup.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Level Up Kit</span><span class="gi-card-b">One prompt that reads your Claude, ChatGPT or Codex history, finds the work you repeat and builds it into skills and…</span></span></a></li><li><a href="/skill-scan/"><img src="/guides/covers/skill-scan.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Skill Scan</span><span class="gi-card-b">Three free Claude skills that check GitHub for new skills, keep the ones that fit your work and customise them before…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>If your team&#x27;s know-how lives in videos, calls or documents, I can help you turn the right sources into skills your agents use, and bring in an engineer for the bigger builds.</p>
+  <a class="gi-btn" href="/?g=learn#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="clear"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Gym Admin Automation | Art of the Possible</title>
-<meta name="description" content="The steps to build the gym admin setup from the Reel in n8n, node by node, each linked to its docs page, plus two free n8n templates to start from.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/gym/">
+<title>Gym Membership Automation in n8n, Step by Step</title>
+<meta name="description" content="Automate gym membership admin in n8n: a sign-up form, WhatsApp renewal reminders, Stripe payments and a daily report, node by node, plus two free templates.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Gym Admin Automation | Art of the Possible">
-<meta property="og:description" content="Build a gym membership diary in n8n: a sign-up form, WhatsApp reminders, Stripe payments and a morning report. Steps and two free templates, from the Reel.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <!--
@@ -310,20 +305,149 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 code.nw{white-space:nowrap}
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/gym/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Gym Membership Automation in n8n, Step by Step">
+<meta property="og:description" content="Automate gym membership admin in n8n: a sign-up form, WhatsApp renewal reminders, Stripe payments and a daily report, node by node, plus two free templates.">
+<meta property="og:url" content="https://theaotp.com/gym/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gym Membership Automation in n8n, Step by Step">
+<meta name="twitter:description" content="Automate gym membership admin in n8n: a sign-up form, WhatsApp renewal reminders, Stripe payments and a daily report, node by node, plus two free templates.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/gym/#article",
+   "headline": "Your gym's membership diary, run by n8n.",
+   "description": "Automate gym membership admin in n8n: a sign-up form, WhatsApp renewal reminders, Stripe payments and a daily report, node by node, plus two free templates.",
+   "url": "https://theaotp.com/gym/",
+   "mainEntityOfPage": "https://theaotp.com/gym/",
+   "inLanguage": "en",
+   "datePublished": "2026-11-30",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to automate gym membership reminders with n8n",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Gym Admin Automation",
+     "item": "https://theaotp.com/gym/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/gym/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can n8n send WhatsApp messages?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, through the WhatsApp Business Cloud node. You need a Meta business account, a business WhatsApp number and, for reminders you start, a message template Meta has approved. Outside Meta's 24-hour customer service window only approved templates can be sent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does n8n cost for a small gym?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The Community edition is free to self-host, though you pay for the server. On n8n Cloud the cheapest plan in December 2026 is Starter at 20 euros a month billed annually, with 2,500 executions a month. A small gym's daily reminder and report runs use only a few executions a day."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much do WhatsApp reminder messages cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Meta bills each delivered template message by its category and the recipient's country. A renewal reminder is normally a utility message, which costs less than marketing. Check Meta's current rate card for your country, and keep the wording plain so the template isn't reclassified as marketing."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to code to build this in n8n?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mostly no. Three of the four workflows use ready-made nodes you set up in forms. The morning report uses a short Code node to count members, and you can paste a prompt into Claude with your column names to get that code written for you."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
-  <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+  <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=gym#work-with-me">Work with me</a></div></nav>
   <!-- Everything in the head is white on the deep sky. The heading left, the dek right from 900px; they stack on phones. -->
   <div class="kit-hero">
     <div>
-      <div class="eyebrow">The Gym Admin Automation &middot; From the Reel</div>
+      <div class="eyebrow">The Gym Admin Automation &middot; Free guide</div>
       <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
       <h1>Your gym's membership diary, run by n8n.</h1>
     </div>
-    <p class="dek">You commented "GYM". Here it is. The steps to build the setup from the Reel in n8n, node by node, with the docs page for each node, plus two free n8n templates to start from. No course, no upsell.</p>
+    <p class="dek">How to run a gym's membership admin in n8n: new members into one Google Sheet, WhatsApp reminders before a membership ends, Stripe payments marked paid and a morning report to you. Every step is node by node with its docs page, plus two free n8n templates to start from. No course, no upsell.</p>
   </div>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Gym Admin Automation</li></ol></nav>
+  <h2 id="gi-intro-h">How to automate gym membership admin in n8n</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;GYM&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The whole flow in one picture: one Google Sheet and four small workflows</li><li>Each workflow node by node, linked to n8n&#x27;s own docs</li><li>A WhatsApp reminder template written to pass Meta&#x27;s approval</li><li>A copy-ready prompt for the morning report&#x27;s Code node</li><li>Two free n8n templates and what the setup costs to run</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Make the Google Sheet, then build the sign-up form workflow first</li><li>Test each workflow on your own phone and email before members see it</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You stop chasing renewals and payments by hand: members get a reminder before they lapse, card payments update themselves, and you start each day with the numbers.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=gym#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -345,7 +469,7 @@ code.nw{white-space:nowrap}
     <ol class="unlocks">
       <!-- Item 01 names this guide and two to four of its sections in plain words, never the payload itself. -->
       <li class="this"><span class="n">01</span><div><b>The Gym Admin Automation <span class="now">Opens now</span></b><ul><li>The flow in one picture</li><li>The four workflows, node by node</li><li>Two free n8n templates</li><li>What you need and what it costs</li></ul></div></li>
-      <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists from my other Reels. The same email opens them all.</div></li>
+      <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists on using AI in your business. The same email opens them all.</div></li>
       <li><span class="n">03</span><div><b>The weekly letter</b>Five useful things I made with AI each week, with the prompts and workflows inside. Unsubscribe any time.</div></li>
     </ol>
     <div class="gate-act">
@@ -365,7 +489,7 @@ code.nw{white-space:nowrap}
 <p class="subbed pad" id="subbed" hidden>You're subscribed, so every guide is open.<a href="#gate" id="gate-reset">Use a different email</a></p>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 <!--
   /gym/ kit page, built 2026-11-30. Reel: nr-gym-agent, comment word GYM. Every link, title, price and rule below was read live on 2026-11-30
   (n8n docs and template pages, vendor pricing pages, FCC and ACMA pages). Ledger: scratch sources/gym.md.
@@ -393,7 +517,7 @@ code.nw{white-space:nowrap}
   <div>
     <h2>One Google Sheet, four small workflows.</h2>
     <p class="lede">The sheet is the diary. Each workflow either writes to it or reads from it.</p>
-    <p>A form adds new members. A daily check sends a WhatsApp reminder two days before a membership ends. Stripe marks a payment as paid. Every morning you get an email with the counts. The 120-member gym in the Reel was an example, not a real gym.</p>
+    <p>A form adds new members. A daily check sends a WhatsApp reminder two days before a membership ends. Stripe marks a payment as paid. Every morning you get an email with the counts. It's sized for a gym of about 120 members, an example rather than a real gym, and the same shape fits a studio, a PT business or any membership with an end date.</p>
     <p>I wrote these steps from n8n's own docs pages and haven't run this exact build myself. Test each workflow with your own phone and email before you point it at members. Credit: I did not write n8n or any of the tools, templates or services on this page, and I earn nothing from them.</p>
     <figure class="viz"><svg viewBox="0 0 480 252" role="img" aria-label="The gym flow. A sign-up form and a Stripe payment both write to one Google Sheet. A daily check reads the sheet and sends a WhatsApp reminder two days before a membership ends. A morning report reads the sheet and emails you the counts."><defs><marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#39383D"/></marker></defs><rect class="bx" x="0" y="0" width="150" height="52" rx="8"/><text class="s l " x="12" y="22">Sign-up form</text><text class="m"  x="12" y="40">Append Row</text><rect class="bx" x="0" y="66" width="150" height="52" rx="8"/><text class="s l " x="12" y="88">Stripe payment</text><text class="m"  x="12" y="106">Update Row</text><rect class="bx" x="0" y="132" width="150" height="52" rx="8"/><text class="s l " x="12" y="154">Daily, 9am</text><text class="m"  x="12" y="172">If 2 days left</text><rect class="bx" x="0" y="198" width="150" height="52" rx="8"/><text class="s l " x="12" y="220">Every morning</text><text class="m"  x="12" y="238">Count rows</text><rect class="bx dk" x="190" y="0" width="100" height="250" rx="8"/><text class="s w" x="202" y="130"></text><text class="s w" x="206" y="118">Google</text><text class="s w" x="206" y="138">Sheet</text><text class="m" style="fill:#fff" x="206" y="160">The diary</text><line class="e" x1="150" y1="26" x2="188" y2="26" marker-end="url(#ga)"/><line class="e" x1="150" y1="92" x2="188" y2="92" marker-end="url(#ga)"/><line class="e" x1="150" y1="158" x2="188" y2="158" marker-end="url(#ga)"/><line class="e" x1="150" y1="224" x2="188" y2="224" marker-end="url(#ga)"/><rect class="bx" x="330" y="132" width="150" height="52" rx="8"/><text class="s l " x="342" y="154">WhatsApp</text><text class="m"  x="342" y="172">Send Template</text><rect class="bx" x="330" y="198" width="150" height="52" rx="8"/><text class="s l " x="342" y="220">Email to you</text><text class="m"  x="342" y="238">Gmail Send</text><line class="e" x1="290" y1="158" x2="328" y2="158" marker-end="url(#ga)"/><line class="e" x1="290" y1="224" x2="328" y2="224" marker-end="url(#ga)"/></svg>
 <figcaption>One sheet &middot; four workflows &middot; each box names its n8n step</figcaption>
@@ -417,6 +541,8 @@ code.nw{white-space:nowrap}
 <p><b>2. <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/" target="_blank" rel="noopener">Google Sheets</a>, operation Get Row(s).</b> It reads every member row.</p>
 <p><b>3. <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.if/" target="_blank" rel="noopener">If</a>.</b> It splits the rows into two branches on a condition you set. The rule is your own: the end date is exactly two days from today, and the status isn't already renewed. n8n has no ready-made "two days before" setting.</p>
 <p><b>4. <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.whatsapp/" target="_blank" rel="noopener">WhatsApp Business Cloud</a>, operation Send Template.</b> A reminder is a message you start, usually outside Meta's 24-hour window, and outside that window only an approved template can be sent. So write the reminder as a template in your Meta account, get it approved, then pick it here. Credentials setup is on n8n's <a href="https://docs.n8n.io/integrations/builtin/credentials/whatsapp/" target="_blank" rel="noopener">WhatsApp credentials</a> page.</p>
+<p>Keep the template plain so it's approved as a utility message. Something like this, where the numbered slots are filled from your sheet:</p>
+<div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Hi {{1}}, your {{2}} membership at [gym name] ends on {{3}}. To keep training, renew at the front desk or here: [renewal link]</pre></div>
 <p class="srcl">Docs: the four pages above. Window and template rule: <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">Meta, WhatsApp pricing</a>.</p></li>
 <li id="payment"><strong><span class="k">3</span>A payment marks the member paid</strong><span class="lab">The nodes, in order</span>
 <p><b>1. <a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.stripetrigger/" target="_blank" rel="noopener">Stripe Trigger</a>.</b> It starts the workflow when Stripe sends an event. Choose the event for a successful payment from the node's event list. The docs page I read doesn't list the events, so check the list in the node itself. If you set a signature secret on the <a href="https://docs.n8n.io/integrations/builtin/credentials/stripe/" target="_blank" rel="noopener">Stripe credential</a>, the node rejects requests that aren't really from Stripe, and n8n recommends you set one.</p>
@@ -425,7 +551,12 @@ code.nw{white-space:nowrap}
 <li id="report"><strong><span class="k">4</span>A morning report to you</strong><span class="lab">The nodes, in order</span>
 <p><b>1. <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/" target="_blank" rel="noopener">Schedule Trigger</a>.</b> Once a day, early.</p>
 <p><b>2. <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/" target="_blank" rel="noopener">Google Sheets</a>, operation Get Row(s).</b> It reads all rows.</p>
-<p><b>3. <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/" target="_blank" rel="noopener">Code</a>.</b> A few lines count how many members are active, how many end within the next few days, and how many still owe. You can ask Claude to write them from your column names.</p>
+<p><b>3. <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.code/" target="_blank" rel="noopener">Code</a>.</b> A few lines count how many members are active, how many end within the next few days, and how many still owe. You can ask Claude to write them from your column names:</p>
+<div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Write JavaScript for an n8n Code node set to "Run Once for All Items".
+Each incoming item is one member row from Google Sheets with these columns: [Name, Phone, Email, Plan, Start date, End date, Status].
+Dates look like [2026-12-31]. The Status words I use are [Active, Paid, Owing, Renewed].
+Return one item with three numbers: active members, members whose end date is in the next 7 days, and members whose status is Owing.
+Treat a blank or badly formatted date as unknown and count those separately, so I can fix them in the sheet.</pre></div>
 <p><b>4. <a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/" target="_blank" rel="noopener">Gmail</a>, operation Send a message.</b> Send the three counts to your own address.</p></li>
     </ul>
   </div>
@@ -435,16 +566,16 @@ code.nw{white-space:nowrap}
   <div class="step-kicker"><span>03</span>Free templates</div>
   <div>
     <h2>Two free templates to start from.</h2>
-    <p class="lede">Neither one is the Reel's exact flow. Both show a working layout you can copy and change.</p>
+    <p class="lede">Neither one is this exact flow. Both show a working layout you can copy and change.</p>
     <p>Both pages show "Use for free" and were open on 30 November 2026. Open a template in your own n8n, read every node, and swap in your own accounts before you switch it on.</p>
     <ul class="lessons">
 <li id="t20876"><strong><span class="k">1</span>Predict gym member churn and send WhatsApp win-backs with OpenAI and ClickUp</strong><span class="lab meta">By Rahul Joshi &middot; n8n template 20876 &middot; Use for free</span>
 <p>It reads member data from Google Sheets once a day at 7 AM, scores each member's chance of leaving, and sends WhatsApp win-back or renewal offers written by OpenAI. It also creates ClickUp tasks for trainers, sends a daily digest to the owner and handles replies that come in on WhatsApp.</p>
-<p><b>How it differs from the Reel:</b> it goes after members at risk of leaving, not members whose date is two days away, and it has no sign-up form and no Stripe step. It needs OpenAI and ClickUp accounts as well as WhatsApp, and your sheet needs tabs named Members, Checkins, Offer Log and Retention Daily.</p>
+<p><b>How it differs from this build:</b> it goes after members at risk of leaving, not members whose date is two days away, and it has no sign-up form and no Stripe step. It needs OpenAI and ClickUp accounts as well as WhatsApp, and your sheet needs tabs named Members, Checkins, Offer Log and Retention Daily.</p>
 <p class="srcl">Template: <a href="https://n8n.io/workflows/20876" target="_blank" rel="noopener">n8n.io/workflows/20876</a></p></li>
 <li id="t19487"><strong><span class="k">2</span>Manage subscription renewals with Supabase, Gmail, and a payment API</strong><span class="lab meta">By WeblineIndia &middot; n8n template 19487 &middot; Use for free</span>
 <p>Every day at 09:00 it checks a Supabase table for active subscriptions ending within three days and emails a reminder through Gmail. It also sends payment details to a payment endpoint you supply, then updates the subscription and sends a confirmation or a failure notice.</p>
-<p><b>How it differs from the Reel:</b> the reminder is an email, not WhatsApp, and it runs on a Supabase table instead of a Google Sheet. It tries to take the renewal payment itself, which the Reel's flow doesn't do, and it has no morning report to you.</p>
+<p><b>How it differs from this build:</b> the reminder is an email, not WhatsApp, and it runs on a Supabase table instead of a Google Sheet. It tries to take the renewal payment itself, which this build doesn't do, and it has no morning report to you.</p>
 <p class="srcl">Template: <a href="https://n8n.io/workflows/19487" target="_blank" rel="noopener">n8n.io/workflows/19487</a></p></li>
     </ul>
   </div>
@@ -458,13 +589,18 @@ code.nw{white-space:nowrap}
     <table>
       <thead><tr><th>You need</th><th>What it costs</th></tr></thead>
       <tbody>
-        <tr><td><b>n8n</b></td><td>Free to self-host: n8n's docs call the Community edition "the free edition", though you still pay for the server it runs on. On n8n Cloud, the cheapest plan on its <a href="https://n8n.io/pricing/" target="_blank" rel="noopener">pricing page</a> on 30 November 2026 is Starter at &euro;20 a month, billed annually, with 2,500 executions a month.</td></tr>
+        <tr><td><b>n8n</b></td><td>Free to self-host: n8n's docs call the Community edition "the free edition", though you still pay for the server it runs on. On n8n Cloud, the cheapest plan on its <a href="https://n8n.io/pricing/" target="_blank" rel="noopener">pricing page</a> in December 2026 is Starter at &euro;20 a month, billed annually, with 2,500 executions a month.</td></tr>
         <tr><td><b>Google account</b></td><td>A free one is enough for the sheet and Gmail.</td></tr>
         <tr><td><b>WhatsApp Business account from Meta</b></td><td>A Meta business account, a business WhatsApp number and a message template that Meta has approved. Meta bills each delivered template message by its category and the recipient's country, and its pricing page doesn't print the rates. Expect a fraction of a cent to about a cent per reminder, depending on country. Check Meta's rate card for yours.</td></tr>
         <tr><td><b>Stripe</b></td><td>A Stripe account. Stripe's own processing fees apply to each payment and are not covered here.</td></tr>
       </tbody>
     </table>
     <p>A daily reminder run and a daily report run use about two executions a day between them, plus one per sign-up and one per Stripe event. A gym this size should sit well under the 2,500 a month.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a real gym?</p>
+      <p>If your members already live in booking or billing software, the job is connecting to that rather than a sheet, and that's a bigger build. I scope it with you and match it with an AI engineer from my network of developers who've worked at top tech companies.</p>
+      <a class="gi-help-a" href="/?g=gym#work-with-me">Work with me</a>
+    </aside>
     <div class="note">Meta decides a template's category when it approves it. A reminder is normally a utility message, but a promotional tone can get it reclassified as marketing, which costs more. Keep the wording plain.</div>
   </div>
 </section>
@@ -485,6 +621,22 @@ code.nw{white-space:nowrap}
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can n8n send WhatsApp messages?</h3><p>Yes, through the WhatsApp Business Cloud node. You need a Meta business account, a business WhatsApp number and, for reminders you start, a message template Meta has approved. Outside Meta&#x27;s 24-hour customer service window only approved templates can be sent.</p></div><div class="gi-qa"><h3>How much does n8n cost for a small gym?</h3><p>The Community edition is free to self-host, though you pay for the server. On n8n Cloud the cheapest plan in December 2026 is Starter at 20 euros a month billed annually, with 2,500 executions a month. A small gym&#x27;s daily reminder and report runs use only a few executions a day.</p></div><div class="gi-qa"><h3>How much do WhatsApp reminder messages cost?</h3><p>Meta bills each delivered template message by its category and the recipient&#x27;s country. A renewal reminder is normally a utility message, which costs less than marketing. Check Meta&#x27;s current rate card for your country, and keep the wording plain so the template isn&#x27;t reclassified as marketing.</p></div><div class="gi-qa"><h3>Do I need to code to build this in n8n?</h3><p>Mostly no. Three of the four workflows use ready-made nodes you set up in forms. The morning report uses a short Code node to count members, and you can paste a prompt into Claude with your column names to get that code written for you.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/sales/"><img src="/guides/covers/sales.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Sales Team</span><span class="gi-card-b">Three free n8n templates that score leads, call them with an AI voice and follow up on WhatsApp, how to run them off…</span></span></a></li><li><a href="/monday/"><img src="/guides/covers/monday.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Monday Admin Kit</span><span class="gi-card-b">Three Claude scheduled tasks that run every Monday at 6 am: who&#x27;s waiting on a reply, last week&#x27;s sales in one line and…</span></span></a></li><li><a href="/menu/"><img src="/guides/covers/menu.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The WhatsApp QR Menu</span><span class="gi-card-b">Two Claude prompts that build a QR menu for your cafe, with orders sent to WhatsApp by table.</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want your member admin, bookings or billing running on their own? I rank what&#x27;s worth automating first, set up the quick wins, and match the bigger builds with an AI engineer from my network.</p>
+  <a class="gi-btn" href="/?g=gym#work-with-me">Work with me</a></div>
+</section>
+
 
 <!-- The close and the footer are one block on the reversed sky, outside #kit so gated visitors get it too, everything
      in it white on the dark stretch. .close-kit only shows once #kit is unlocked (CSS: #kit[hidden]~.closeblock .close-kit). -->

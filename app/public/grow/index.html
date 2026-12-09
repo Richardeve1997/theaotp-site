@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grow on LinkedIn Kit | Art of the Possible</title>
-<meta name="description" content="The repo behind the Reel (sergebulaev/linkedin-skills), install steps for Claude Code and Codex, the 11 skills, and the auto-post setup.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/grow/">
+<title>LinkedIn Skills for Claude Code and Codex: Setup</title>
+<meta name="description" content="Install 12 free LinkedIn marketing skills in Claude Code or Codex that write posts, comments and replies in your voice and wait for your approval.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="Grow on LinkedIn Kit | Art of the Possible">
-<meta property="og:description" content="The repo, the install steps for both agents, and the 11 skills. From the LinkedIn Reel.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -103,22 +98,151 @@ th{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06e
 td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right:24px}
 @media(max-width:800px){.concept>*{min-width:0}td:first-child{white-space:normal}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/grow/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="LinkedIn Skills for Claude Code and Codex: Setup">
+<meta property="og:description" content="Install 12 free LinkedIn marketing skills in Claude Code or Codex that write posts, comments and replies in your voice and wait for your approval.">
+<meta property="og:url" content="https://theaotp.com/grow/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LinkedIn Skills for Claude Code and Codex: Setup">
+<meta name="twitter:description" content="Install 12 free LinkedIn marketing skills in Claude Code or Codex that write posts, comments and replies in your voice and wait for your approval.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/grow/#article",
+   "headline": "A 24/7 ghostwriter for Claude and Codex.",
+   "description": "Install 12 free LinkedIn marketing skills in Claude Code or Codex that write posts, comments and replies in your voice and wait for your approval.",
+   "url": "https://theaotp.com/grow/",
+   "mainEntityOfPage": "https://theaotp.com/grow/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-14",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to use claude to write linkedin posts",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Grow on LinkedIn Kit",
+     "item": "https://theaotp.com/grow/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/grow/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Claude write LinkedIn posts in my voice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, if you give it material. The linkedin-skills bundle starts with an Interviewer skill that asks about your work, results and opinions and saves them in a Story Bank. The Post Writer then drafts from that, and marks [MY TAKE] where your opinion is missing instead of inventing one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do the LinkedIn skills post automatically?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not by default. Every skill drafts and waits for your approval, and you copy and paste the post. If you connect Publora, a publishing service with a free plan of 15 posts a month, Claude Code or Codex can publish to LinkedIn after you approve."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What do I need to run linkedin-skills?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code or Codex, or another agent that reads SKILL.md files. The repo says skills and plugins need a paid Claude plan (Pro, Max, Team or Enterprise) with code execution turned on. The skills are free and MIT licensed; Publora and Apify are optional add-ons."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will LinkedIn penalise AI-written posts?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Readers notice generic AI writing, which is why the bundle has a Humanizer and a Post Audit skill that check drafts for AI tells before you publish. The best protection is real material: your own stories, numbers and opinions from the Interviewer, edited by you before anything goes out."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=grow#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">Grow on LinkedIn Kit &middot; From the Reel</div>
+  <div class="eyebrow">Grow on LinkedIn Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">A 24/7 ghostwriter <span class="muted">for Claude and Codex.</span></h1>
-  <p class="dek">You commented "GROW". Here it is: the repo, the exact install steps for Claude Code AND Codex so it is set up properly in both, and the 11 skills it ships with. I did not write it and earn nothing from it. No course, no upsell.</p>
+  <p class="dek">A free set of 12 LinkedIn marketing skills for Claude Code and Codex that draft posts, comments and replies in your voice and wait for your OK before anything goes out. The repo, the exact install for both agents, what each skill does and the optional auto-post setup. I did not write it and earn nothing from it. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Grow on LinkedIn Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to set up the LinkedIn skills in Claude Code and Codex</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;GROW&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The free linkedin-skills repo and what its 12 skills do</li><li>The install for Claude Code and for Codex, plus the one command for other agents</li><li>Optional auto-posting through Publora, with the .env setup and current free plan</li><li>Where to start, depending on how you post today, and a worked example</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Install the skills in Claude Code or Codex with the commands shown</li><li>Run the Interviewer first, then ask for a seven-day plan and your first post</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">A LinkedIn writer that learns your stories, drafts in your voice, checks for AI tells and never posts without your OK, built from free, open-source skills.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=grow#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the kit</div>
     <div>
-      <h2>Drop your email and the repo, the install and the skills unlock on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <h2>Drop your email and the Grow on LinkedIn Kit unlocks on this page: the repo, the install and the skills.</h2>
+      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -131,7 +255,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
   </div>
 </section>
 
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The repo</div>
@@ -139,7 +263,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="rule"></div>
     <h2>sergebulaev/linkedin-skills. <span class="muted">LinkedIn marketing skills for Claude and Codex.</span></h2>
     <p class="lede">12 Claude Code and Codex skills that write LinkedIn posts, comments and replies in your voice, strip the AI tells, and wait for your approval before anything gets published.</p>
-    <p>MIT licensed, over 2,000 stars. The same author ships matching bundles for X, Instagram, YouTube, TikTok, Threads and Facebook, same voice engine, same approve-before-publish flow.</p>
+    <p>MIT licensed, with about 6,500 stars on GitHub when I checked on 9 December 2026. The same author ships matching bundles for X, Instagram, YouTube, TikTok, Threads and Facebook, same voice engine, same approve-before-publish flow.</p>
     <div class="read">
       <div class="src">GitHub</div>
       <h3>sergebulaev/linkedin-skills</h3>
@@ -173,22 +297,24 @@ codex plugin add linkedin-skills@linkedin-skills</code></div>
   <div class="step-kicker"><span>03</span> &middot; The skills</div>
   <div>
     <div class="rule"></div>
-    <h2>Eleven skills. <span class="muted">Two make the difference.</span></h2>
+    <h2>Twelve skills. <span class="muted">Two make the difference.</span></h2>
     <p class="lede">Everything drafts first and waits for your OK. Nothing publishes on its own unless you connect the optional auto-post step below.</p>
     <table>
       <tr><th>Skill</th><th>What it does</th></tr>
       <tr><td>Post Writer</td><td>Drafts posts using proven hook formulas, picked by your engagement goal</td></tr>
       <tr><td>Comment Drafter</td><td>Drafts a comment on any post from its URL</td></tr>
-      <tr><td>Reply Handler</td><td>Drafts replies across a whole thread in one batch</td></tr>
+      <tr><td>Reply Handler</td><td>Drafts a reply to one comment, or sweeps a whole thread and drafts the replies worth sending</td></tr>
       <tr><td>Post Audit</td><td>Checks a draft against algorithm rules and AI-detection patterns before you publish</td></tr>
       <tr><td>Humanizer</td><td>Removes the AI tells LinkedIn's slop filter and human readers react to</td></tr>
       <tr><td>Hook Extractor</td><td>Reverse-engineers the hook formula from any viral post into a blank template</td></tr>
       <tr><td>Content Planner</td><td>A 7-day plan: topics, formats, hooks, posting times, comment targets</td></tr>
-      <tr><td>Engagement Monitor</td><td>Tracks reply windows and groups likers/commenters by ICP fit</td></tr>
+      <tr><td>Engagement Monitor</td><td>Tracks your comment threads for replies and groups the people who liked or commented by how well they fit your ideal customer</td></tr>
       <tr><td>Profile Optimizer</td><td>Rewrites your headline, About and Experience for conversion</td></tr>
+      <tr><td>Employee Advocacy</td><td>Plans a LinkedIn program for your team: a 14-day launch, how often to post, brand rules and how to track the return</td></tr>
       <tr><td>Repurposer</td><td>Turns a tweet, thread or video into a native LinkedIn post</td></tr>
       <tr><td>Interviewer</td><td>Interviews you into a Story Bank every other skill reads from, so drafts stop asking for numbers mid-request</td></tr>
     </table>
+    <div class="note"><b>Reading posts for you.</b> Comment Drafter, Reply Handler, Hook Extractor and Engagement Monitor can fetch a post and its comments if you add an Apify token (its free tier comes with $5 of credit a month). Without one, they ask you to paste the text, which works fine to start.</div>
     <div class="note">If you are a founder, ask the Post Writer to use the founder angles, or ask the Content Planner for a "founder plan": it optimizes for trust with a small number of high-stakes readers instead of reach.</div>
   </div>
 </section>
@@ -204,9 +330,12 @@ codex plugin add linkedin-skills@linkedin-skills</code></div>
       <li>Click <strong>Channels</strong>, then <strong>Add Channel</strong>, pick LinkedIn, authorize</li>
       <li>Click your LinkedIn account under Channels and copy the Platform ID (looks like <code>linkedin-ABC123DEF</code>)</li>
       <li>Click <strong>Settings</strong> &rarr; <strong>API</strong> &rarr; <strong>Create Key</strong>, copy the <code>sk_...</code> string</li>
-      <li>Drop both into a <code>.env</code> file in the linkedin-skills folder</li>
+      <li>Drop both into a <code>.env</code> file in the linkedin-skills folder, like this:</li>
     </ol>
-    <div class="note">Free tier gives 15 posts a month. It is the layer under the skills; this bundle adds the reading, the writing craft and the approval flow on top.</div>
+    <div class="cmd"><code>PUBLORA_API_KEY=sk_paste_your_key_here
+LINKEDIN_PLATFORM_ID=linkedin-paste_your_id_here</code></div>
+    <p style="margin-top:22px">On claude.ai or in Claude Code you can connect Publora's own connector instead, so there's no key on disk at all. Keep the <code>.env</code> file private and never share it.</p>
+    <div class="note">At the time of writing (December 2026), Publora's free plan gives 15 posts a month across up to 3 accounts, and its Pro plan is $29.95 a month. It is the layer under the skills; this bundle adds the reading, the writing craft and the approval flow on top.</div>
   </div>
 </section>
 
@@ -221,7 +350,15 @@ codex plugin add linkedin-skills@linkedin-skills</code></div>
       <li><strong>If you post occasionally but inconsistently:</strong> ask the Content Planner for a 7-day plan today, then the Post Writer for day one.</li>
       <li><strong>If your main platform is Instagram, X or YouTube:</strong> start with the Repurposer. It is the fastest way to see output without writing anything new.</li>
       <li><strong>If you already post but it never goes anywhere:</strong> run Post Audit on your last draft before you publish it, then Hook Extractor on the best post in your niche this week.</li>
+      <li><strong>If you want your team posting too:</strong> ask Employee Advocacy for a plan, and give each person their own Interviewer session so the posts don't all sound the same.</li>
     </ul>
+    <p class="inst">A worked example</p>
+    <p>Say you run an accounting practice and want more small business clients from LinkedIn. Run the Interviewer for twenty minutes: the clients you've helped, the mistakes you see every tax season, what you'd tell a new business owner. Then ask: "Plan seven days of posts for small business owners who are behind on their books, founder plan." Ask the Post Writer for day one and run Post Audit on the draft. A good draft has one idea, a hook in the first line, a real example from your Story Bank and no number you didn't give it. Where it needs your opinion, it marks the gap with <code>[MY TAKE]</code> instead of making one up, so fill those in yourself.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a team?</p>
+      <p>If you want LinkedIn content running across your business, with each person's voice, a review step and posting connected to your own tools, I can help. I rank what's worth doing first, set up the quick wins and get any bigger build done.</p>
+      <a class="gi-help-a" href="/?g=grow#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -232,6 +369,22 @@ codex plugin add linkedin-skills@linkedin-skills</code></div>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude write LinkedIn posts in my voice?</h3><p>Yes, if you give it material. The linkedin-skills bundle starts with an Interviewer skill that asks about your work, results and opinions and saves them in a Story Bank. The Post Writer then drafts from that, and marks [MY TAKE] where your opinion is missing instead of inventing one.</p></div><div class="gi-qa"><h3>Do the LinkedIn skills post automatically?</h3><p>Not by default. Every skill drafts and waits for your approval, and you copy and paste the post. If you connect Publora, a publishing service with a free plan of 15 posts a month, Claude Code or Codex can publish to LinkedIn after you approve.</p></div><div class="gi-qa"><h3>What do I need to run linkedin-skills?</h3><p>Claude Code or Codex, or another agent that reads SKILL.md files. The repo says skills and plugins need a paid Claude plan (Pro, Max, Team or Enterprise) with code execution turned on. The skills are free and MIT licensed; Publora and Apify are optional add-ons.</p></div><div class="gi-qa"><h3>Will LinkedIn penalise AI-written posts?</h3><p>Readers notice generic AI writing, which is why the bundle has a Humanizer and a Post Audit skill that check drafts for AI tells before you publish. The best protection is real material: your own stories, numbers and opinions from the Interviewer, edited by you before anything goes out.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/linkedin/"><img src="/guides/covers/linkedin.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">LinkedIn Ghostwriter Kit</span><span class="gi-card-b">Set up Hat Tip LinkedIn OS, a free LinkedIn strategy and writing system in Claude, and add Zernio to schedule posts and…</span></span></a></li><li><a href="/trust/"><img src="/guides/covers/trust.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Humanizer setup guide</span><span class="gi-card-b">Install Humanizer, the free skill that removes signs of AI writing, in Claude, Claude Code or Codex, run it on…</span></span></a></li><li><a href="/zernio/"><img src="/guides/covers/zernio.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Zernio Setup</span><span class="gi-card-b">Connect Zernio to Claude or ChatGPT, set up an Instagram comment-to-DM rule in one sentence, and use prompts for…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want LinkedIn content running across your team, each in their own voice, with a review step and posting wired into your tools? I rank the opportunities and get it set up.</p>
+  <a class="gi-btn" href="/?g=grow#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

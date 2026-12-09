@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="sky"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GBrain Setup | Art of the Possible</title>
-<meta name="description" content="My prompt to set up GBrain, Garry Tan's open-source memory system, in the agent you already use, plus a guide to what it is doing and how to get the most from it.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/brain/">
+<title>GBrain Setup: Give Claude Code or Codex a Memory</title>
+<meta name="description" content="A prompt to set up GBrain, Garry Tan&#x27;s free open-source memory system, in Claude Code or Codex. What each step does, keyword vs vector search and daily use.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="GBrain Setup | Art of the Possible">
-<meta property="og:description" content="My prompt to set up GBrain, Garry Tan's open-source memory system, in the agent you already use, plus a guide to what it is doing and how to get the most from it.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <!--
@@ -247,19 +242,148 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   .lockup svg g,.close-row svg g{fill:var(--ink)}
 }
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/brain/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="GBrain Setup: Give Claude Code or Codex a Memory">
+<meta property="og:description" content="A prompt to set up GBrain, Garry Tan&#x27;s free open-source memory system, in Claude Code or Codex. What each step does, keyword vs vector search and daily use.">
+<meta property="og:url" content="https://theaotp.com/brain/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GBrain Setup: Give Claude Code or Codex a Memory">
+<meta name="twitter:description" content="A prompt to set up GBrain, Garry Tan&#x27;s free open-source memory system, in Claude Code or Codex. What each step does, keyword vs vector search and daily use.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/brain/#article",
+   "headline": "Give your agent a memory. Set up GBrain.",
+   "description": "A prompt to set up GBrain, Garry Tan's free open-source memory system, in Claude Code or Codex. What each step does, keyword vs vector search and daily use.",
+   "url": "https://theaotp.com/brain/",
+   "mainEntityOfPage": "https://theaotp.com/brain/",
+   "inLanguage": "en",
+   "datePublished": "2026-10-04",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to set up gbrain with claude code",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "GBrain Setup",
+     "item": "https://theaotp.com/brain/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/brain/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is GBrain?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "GBrain is Garry Tan's open-source memory system for AI agents. It indexes your markdown notes into a local database, links people and companies across pages, and lets an agent like Claude Code or Codex search it first and answer with sources. It's MIT licensed and free to self-host, with a hosted option at gbrain.io."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is GBrain free to use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The code is MIT licensed and the default self-hosted setup is keyless: a local PGLite brain with keyword search and a typed graph, no API key needed. Costs only come in if you add an embedding key for meaning search, a chat key for standalone answers, or use the hosted version."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I install GBrain in Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Install it from GitHub, never npm: bun install -g github:garrytan/gbrain#stable, which needs Bun 1.4.4 or newer on macOS or Linux. Then run gbrain setup claude-code, which creates a keyless local brain, connects it to Claude Code and adds hooks. Swap in codex for Codex."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does GBrain need an OpenAI or Voyage API key?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, not to start. Keyword search and the typed graph work with no keys. An embedding key, with Voyage as the default and OpenAI also supported, turns on hybrid keyword plus vector search. The text you index and your questions then go to that provider, so decide what goes in first."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
 <header class="kit-head sky pad">
   <div class="sky-hi">
-    <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+    <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=brain#work-with-me">Work with me</a></div></nav>
     <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
     <h1>Give your agent a memory.<br> Set up GBrain.</h1>
   </div>
   <div class="sky-lo">
-    <div class="eyebrow">GBrain Setup &middot; From the Reel</div>
-    <p class="dek">You commented "brain". Here it is. The prompt I made to set up GBrain, Garry Tan's free, open-source memory system, inside the agent you already use. Plus a guide to what each step does and how to get the most out of it. No course and no upsell.</p>
+    <div class="eyebrow">GBrain Setup &middot; Free guide</div>
+    <p class="dek">A prompt that sets up GBrain, Garry Tan's free, open-source memory system, inside the agent you already use, like Claude Code or Codex. Plus a plain guide to what each step does, keyword versus meaning search, and how to use it day to day. No course and no upsell.</p>
   </div>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">GBrain Setup</li></ol></nav>
+  <h2 id="gi-intro-h">How to set up GBrain as memory for your AI agent</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;brain&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What GBrain is and why Garry Tan, CEO of Y Combinator, built it</li><li>A copy-paste prompt that installs it in Claude Code or Codex, keyless and free</li><li>The five setup steps in plain words, plus the manual commands</li><li>Keyword search versus meaning search, and what turning on vectors costs</li><li>What to say to your agent day to day, with a worked example</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Paste the prompt into Claude Code or Codex and let it walk you through setup</li><li>Test it the README&#x27;s way: save a fact, open a new session and ask for it</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Your agent stops starting from zero. It checks a local memory of your notes, people and decisions first, and answers with sources, without paying for any API key to start.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=brain#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -281,7 +405,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <ol class="unlocks">
       <!-- Item 01 names this guide and two to four of its sections in plain words, never the payload itself. -->
       <li class="this"><span class="n">01</span><div><b>GBrain Setup <span class="now">Opens now</span></b><ul><li>The setup prompt</li><li>What each step does</li><li>Keyword vs vector search</li><li>How to use it day to day</li></ul></div></li>
-      <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists from my other Reels. The same email opens them all.</div></li>
+      <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists on using AI in your work. The same email opens them all.</div></li>
       <li><span class="n">03</span><div><b>The weekly letter</b>Five useful things I made with AI each week, with the prompts and workflows inside. Unsubscribe any time.</div></li>
     </ol>
     <div class="gate-act">
@@ -298,7 +422,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> The source</div>
@@ -306,7 +430,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <h2>Garry built it to run his own agents.</h2>
     <p class="lede">GBrain is Garry Tan's memory system for AI agents. He's the President and CEO of Y Combinator, and he built it for himself first.</p>
     <p>In his Startup School talk he put the problem like this: the question that decides whether your agent is a genius or a goldfish is who, or what, decides which three books are open on its desk. GBrain is his answer. He calls it the library plus the librarian.</p>
-    <p>His own brain holds 155,795 pages, 24,589 people and 5,340 companies. The code is MIT licensed and free, and the repo had 30.4k stars when I made the Reel.</p>
+    <p>His own brain holds 155,795 pages, 24,589 people and 5,340 companies. The code is MIT licensed and free to run yourself, and the repo had about 34,100 stars on GitHub on 9 December 2026. There is now also a hosted version at gbrain.io, if you'd rather not run it on your own machine.</p>
     <div class="read"><div class="src">YouTube &middot; Y Combinator &middot; 6 Aug 2026</div><h3>Garry Tan: Own Your Intelligence</h3><a href="https://www.youtube.com/watch?v=eRrc1pUY5oU" target="_blank" rel="noopener">Watch the talk &rarr;</a></div>
     <div class="read"><div class="src">Root Access &middot; Y Combinator &middot; 6 Aug 2026</div><h3>The official transcript of the talk</h3><a href="https://www.ycrootaccess.com/p/garry-tan-own-your-intelligence" target="_blank" rel="noopener">Read the transcript &rarr;</a></div>
     <div class="read"><div class="src">GitHub &middot; garrytan/gbrain &middot; MIT</div><h3>GBrain: the repo and README</h3><a href="https://github.com/garrytan/gbrain" target="_blank" rel="noopener">Open the repo &rarr;</a></div>
@@ -329,25 +453,26 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <div>
     <h2>Paste this into Claude Code or Codex.</h2>
     <p class="lede">It installs GBrain as memory for the agent you already use, and it explains every step before it runs it.</p>
-    <p>Open your agent in any folder and paste the whole block. It points the agent at Garry's own install instructions, keeps your current setup, starts free, and asks before anything costs money or deletes anything. You need Bun 1.3.11 or newer, and the agent can install that for you.</p>
+    <p>Open your agent in any folder and paste the whole block. It points the agent at Garry's own install instructions for agents, keeps your current setup, starts free, and asks before anything costs money or deletes anything. You need macOS or Linux and Bun 1.4.4 or newer, and the agent can install Bun for you.</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>I want to set up GBrain, Garry Tan's open-source memory system, as the memory for you, the agent I already use. Teach me as we go: before each step, tell me in one or two plain sentences what you are about to do and why, then do it.
 
 Read and follow:
 https://raw.githubusercontent.com/garrytan/gbrain/master/INSTALL_FOR_AGENTS.md
 
 Rules:
-1. Keep my current identity and instructions. Use the memory-only path. Do not create a personal-agent identity or a private repository.
-2. Install only from GitHub (bun install -g github:garrytan/gbrain). Never use the npm package called gbrain. It is unrelated and can shadow the real binary.
-3. Start keyless, with keyword search only. Preserve unrelated configuration. Ask me before anything destructive, and before adding any API key or anything that costs money.
-4. Show me the search-mode choice. Explain the difference between keyword search and semantic (vector) search, and what I would need to turn semantic search on later.
-5. Ask me which folder of notes, docs or exported chats should go into my brain first, then import it.
-6. Verify a unique remember / recall / correction / withdrawal round trip using observed GBrain calls. Then tell me how to check recall in a new conversation.
+1. Keep my current identity and instructions. Use the default keyless, self-hosted memory setup. Do not create a personal-agent identity or a private repository.
+2. Install only from GitHub (bun install -g github:garrytan/gbrain#stable). Never use the npm package called gbrain. It is unrelated.
+3. Start keyless, with keyword search only. Preserve unrelated configuration. Run any setup command as a dry run first and show me what it will change. Ask me before anything destructive, and before adding any API key or anything that costs money.
+4. Tell me which search mode is in effect. Explain the difference between keyword search and semantic (vector) search, and what I would need to turn semantic search on later.
+5. Tell me whether the conversation archive is on, what it stores, and how to turn it off.
+6. Ask me which folder of notes, docs or exported chats should go into my brain first, then import it.
+7. Verify a unique remember, recall and forget round trip using GBrain calls I can see. Then tell me how to check recall in a new conversation.
 
 When you are done, give me:
 - a short summary of what is now installed and where my brain lives
 - five things I can say to you to use it day to day
 - the next upgrade worth making, and what it would cost</pre></div>
-    <div class="note">Lines 1, 3 and 6 follow the install prompt in Garry's README word for word where they can. The teaching parts are mine.</div>
+    <div class="note">The rules follow Garry's install instructions for agents where they can. The teaching parts are mine. Those instructions change often, which is why the prompt has the agent read the current version rather than trusting a copy.</div>
   </div>
 </section>
 
@@ -357,18 +482,19 @@ When you are done, give me:
     <h2>Five steps, in plain words.</h2>
     <p class="lede">You'll see your agent do these in order. Knowing why each one happens is what makes the brain useful later.</p>
     <ul class="lessons">
-      <li><strong><span class="k">1</span>Install from GitHub.</strong>GBrain is not on npm. The npm package with the same name is someone else's. The README is blunt about it: install with <code>bun install -g github:garrytan/gbrain</code>, and if you got the wrong one, <code>gbrain doctor</code> spots it and prints the fix.</li>
-      <li><strong><span class="k">2</span>Create a keyless brain.</strong><code>gbrain init --pglite --no-embedding</code> makes a local brain on your machine. No server, no Docker, no API key. PGLite handles personal brains up to about 50K pages.</li>
-      <li><strong><span class="k">3</span>Connect it to your agent.</strong>For Claude Code that's <code>claude mcp add gbrain -- gbrain serve --surface verbs</code>. The verbs surface gives your agent seven memory moves: recall, remember, entity, synthesize, forget, context_pack and delta.</li>
+      <li><strong><span class="k">1</span>Install from GitHub.</strong>GBrain is not on npm. The npm package with the same name is someone else's. The README is blunt about it: install with <code>bun install -g github:garrytan/gbrain#stable</code>, and if you got the wrong one, remove it first.</li>
+      <li><strong><span class="k">2</span>Set up a keyless brain and connect your agent.</strong><code>gbrain setup claude-code</code> (or <code>codex</code>) creates a local brain on your machine with PGLite, connects it to your agent as an MCP server and adds the hooks that make the agent check the brain first. No server, no Docker, no API key. The README calls it reversible: <code>--remove</code> undoes it.</li>
+      <li><strong><span class="k">3</span>Check the search mode and the archive.</strong>The install picks a search mode based on the keys you have, and with no keys it stays on keyword search. It also turns on a conversation archive by default. If you'd rather it didn't keep one, <code>gbrain transcripts archive off</code> turns it off.</li>
       <li><strong><span class="k">4</span>Import your notes.</strong><code>gbrain import ~/notes/ --no-embed</code> indexes a markdown folder. Start with one folder you actually use, not everything you own.</li>
-      <li><strong><span class="k">5</span>Prove it remembers.</strong>The agent saves a fact, recalls it, corrects it and withdraws it. Then you open a fresh conversation and ask for it. If the answer came from GBrain calls you can see, it works.</li>
+      <li><strong><span class="k">5</span>Prove it remembers.</strong>The README's own test: say "Remember that the Q3 launch moved to October 12." Open a new session and ask "When is the Q3 launch?" It should answer with the fact and its source.</li>
     </ul>
-    <p>Prefer to do it by hand? These are the README's own commands for running GBrain with no agent at all.</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>bun install -g github:garrytan/gbrain
-gbrain init --pglite --no-embedding  # keyless; no server, no Docker
-gbrain doctor            # verify health
+    <p>Prefer to do it by hand? These follow the README's own commands. The demo line loads an offline sample brain of 15 company pages, so you can see cited answers before you touch your own files.</p>
+    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>bun install -g github:garrytan/gbrain#stable
+gbrain --version
+gbrain setup claude-code            # or: codex. Keyless local brain, wired to your agent
+gbrain sources demo company-brain   # offline sample brain, touches no personal files
 gbrain import ~/notes/ --no-embed   # index your markdown
-gbrain search "a phrase from a note" --json</pre></div>
+gbrain search "a phrase from a note"</pre></div>
   </div>
 </section>
 
@@ -376,9 +502,9 @@ gbrain search "a phrase from a note" --json</pre></div>
   <div class="step-kicker"><span>05</span> Hybrid retrieval</div>
   <div>
     <h2>Keyword first. Meaning when you need it.</h2>
-    <p class="lede">The Reel's big idea is hybrid retrieval: one search for exact words, one for meaning, blended into one ranked list.</p>
-    <p>The README describes <code>gbrain search</code> as "ranked by hybrid scoring (vector + keyword + RRF + source-tier boost + reranker)". The keyword half works with no key. The vector half, the meaning search, needs an embedding provider such as Voyage, OpenAI, Gemini, or a local model through Ollama. That's why the prompt starts keyless and asks before turning it on.</p>
-    <p>There are two ways to ask the brain. <code>gbrain search</code> returns the top pages. <code>gbrain think</code> writes a cited answer and says what the brain doesn't know yet. That second part, the gap note, is the one Garry says changes how you use it. It needs a configured chat model.</p>
+    <p class="lede">The big idea is hybrid retrieval: one search for exact words, one for meaning, blended into one ranked list.</p>
+    <p>Out of the box, GBrain runs keyword search and a typed graph of people, companies and links between pages, with no keys at all. The README says adding an embedding key turns on hybrid keyword plus vector ranking, the meaning half. Its default embedding provider is Voyage, and OpenAI works too. With a key, the text you index and the questions you ask go to that provider, so decide what goes in before you switch it on. That's why the prompt starts keyless and asks first.</p>
+    <p>There are two ways to ask the brain. <code>gbrain search</code> returns the top pages with their sources. A cited answer that also says what the brain doesn't know yet needs a model: your connected agent can write it, or <code>gbrain think</code> can on its own once you add an Anthropic or OpenAI key. That gap note is the part Garry says changes how you use it.</p>
   </div>
 </section>
 
@@ -387,15 +513,21 @@ gbrain search "a phrase from a note" --json</pre></div>
   <div>
     <h2>You talk. The agent uses the brain.</h2>
     <p class="lede">You never type GBrain commands yourself. You ask your agent, and it goes to the brain first.</p>
-    <p>These are the README's own examples of what to say:</p>
+    <p>Things to say once it's running:</p>
     <ul>
-      <li>"Remember this with its source."</li>
-      <li>"What do we know about acme-example?"</li>
-      <li>"Tell me about alice-example before my meeting tomorrow."</li>
+      <li>"Remember that the Q3 launch moved to October 12."</li>
+      <li>"What do we know about Acme before my call tomorrow?"</li>
+      <li>"What did we decide about pricing, and where did that come from?"</li>
       <li>"What search mode am I running?"</li>
-      <li>"Check my brain health and show me the repair plan before changing anything."</li>
+      <li>"Check my brain's health and show me the fix before changing anything."</li>
     </ul>
-    <p>When you want more, the README lists the next steps as separate opt-in choices: semantic search, email and calendar through your own Google OAuth, voice calls, and the overnight "dream cycle" that cleans up and enriches the brain while you sleep. Garry runs it all always-on with OpenClaw and Hermes on a server. That is the most expensive path, so feel it on your laptop first.</p>
+    <p>A worked example: a consultant imports a folder of meeting notes and proposals. Before a client call, they ask what's still open with that client. A good answer lists the open items with the note each one came from, and says plainly when the brain has nothing on a topic. If it answers without sources, ask it to show the GBrain call it made.</p>
+    <p>When you want more, the next options are semantic search (an embedding key), moving to Postgres for a bigger brain or one several people use at once (local PGLite takes one writer at a time), and the hosted version at gbrain.io. Garry runs his always-on with OpenClaw and Hermes on a server. That is the most expensive path, so feel it on your laptop first.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a team?</p>
+      <p>A shared brain for a business raises real calls: what goes in, who can see which pages, and whether any of it leaves your machines. I help you make those calls, set up the quick wins and get the bigger build done with an AI engineer from my network.</p>
+      <a class="gi-help-a" href="/?g=brain#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -406,7 +538,7 @@ gbrain search "a phrase from a note" --json</pre></div>
     <p class="lede">Reading about memory won't give your agent one. Half an hour of setup will. Garry puts the install at 30 minutes.</p>
     <ul>
       <li><strong>If you use Claude Code or Codex:</strong> paste the prompt in section 03 and let it walk you through.</li>
-      <li><strong>If you'd rather see every command:</strong> run the five lines at the end of section 04 yourself.</li>
+      <li><strong>If you'd rather see every command:</strong> run the lines at the end of section 04 yourself, starting with the sample brain.</li>
       <li><strong>If your notes already live in Obsidian or a markdown folder:</strong> import that folder first and ask your agent a question you know the answer to.</li>
       <li><strong>If keyword search starts missing things:</strong> that's the moment to add an embedding key and switch on the meaning half.</li>
     </ul>
@@ -414,6 +546,22 @@ gbrain search "a phrase from a note" --json</pre></div>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is GBrain?</h3><p>GBrain is Garry Tan&#x27;s open-source memory system for AI agents. It indexes your markdown notes into a local database, links people and companies across pages, and lets an agent like Claude Code or Codex search it first and answer with sources. It&#x27;s MIT licensed and free to self-host, with a hosted option at gbrain.io.</p></div><div class="gi-qa"><h3>Is GBrain free to use?</h3><p>Yes. The code is MIT licensed and the default self-hosted setup is keyless: a local PGLite brain with keyword search and a typed graph, no API key needed. Costs only come in if you add an embedding key for meaning search, a chat key for standalone answers, or use the hosted version.</p></div><div class="gi-qa"><h3>How do I install GBrain in Claude Code?</h3><p>Install it from GitHub, never npm: bun install -g github:garrytan/gbrain#stable, which needs Bun 1.4.4 or newer on macOS or Linux. Then run gbrain setup claude-code, which creates a keyless local brain, connects it to Claude Code and adds hooks. Swap in codex for Codex.</p></div><div class="gi-qa"><h3>Does GBrain need an OpenAI or Voyage API key?</h3><p>No, not to start. Keyword search and the typed graph work with no keys. An embedding key, with Voyage as the default and OpenAI also supported, turns on hybrid keyword plus vector search. The text you index and your questions then go to that provider, so decide what goes in first.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/projects/"><img src="/guides/covers/projects.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Project Memory Kit</span><span class="gi-card-b">A prompt that turns a Claude Project into a self-updating wiki, so your context carries over between chats.</span></span></a></li><li><a href="/notion/"><img src="/guides/covers/notion.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Notion AI Second Brain</span><span class="gi-card-b">Notion&#x27;s official setup prompt for a second brain that Claude, ChatGPT and your other agents share, how its co-founder…</span></span></a></li><li><a href="/agentic/"><img src="/guides/covers/agentic.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Agentic engineering kit</span><span class="gi-card-b">Install Matt Pocock&#x27;s free skills for Claude Code, Codex and other agents, then run his five-step workflow: grill…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want a shared AI memory across your business, with clear calls on what goes in and who sees what? I rank the opportunities and get it built.</p>
+  <a class="gi-btn" href="/?g=brain#work-with-me">Work with me</a></div>
+</section>
+
 
 <!-- The close and the footer are one block on the reversed sky, outside #kit so gated visitors get it too.
      .close-kit only shows once #kit is unlocked (CSS: #kit[hidden]~.closeblock .close-kit). -->

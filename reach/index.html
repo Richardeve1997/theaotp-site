@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Agent Reach Kit | Art of the Possible</title>
-<meta name="description" content="The Agent Reach repo from the Reel, how to set it up in Claude Code or Codex for Reddit, Instagram, LinkedIn and YouTube, and prompts to get the most out of it.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/reach/">
+<title>Agent Reach Setup: Let Claude Read Reddit and YouTube</title>
+<meta name="description" content="Install Agent Reach so Claude Code or Codex can read Reddit, YouTube, LinkedIn jobs, X and Instagram, then use five prompts for research, leads and insight.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Agent Reach Kit | Art of the Possible">
-<meta property="og:description" content="A setup guide for the Agent Reach repo.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
@@ -122,15 +117,152 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 .note a{text-decoration:none;border-bottom:2px solid var(--azure)}
 .promptbox.code pre{white-space:pre;overflow-wrap:normal}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/reach/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Agent Reach Setup: Let Claude Read Reddit and YouTube">
+<meta property="og:description" content="Install Agent Reach so Claude Code or Codex can read Reddit, YouTube, LinkedIn jobs, X and Instagram, then use five prompts for research, leads and insight.">
+<meta property="og:url" content="https://theaotp.com/reach/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent Reach Setup: Let Claude Read Reddit and YouTube">
+<meta name="twitter:description" content="Install Agent Reach so Claude Code or Codex can read Reddit, YouTube, LinkedIn jobs, X and Instagram, then use five prompts for research, leads and insight.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/reach/#article",
+   "headline": "Your agent gets blocked. This gets it back in.",
+   "description": "Install Agent Reach so Claude Code or Codex can read Reddit, YouTube, LinkedIn jobs, X and Instagram, then use five prompts for research, leads and insight.",
+   "url": "https://theaotp.com/reach/",
+   "mainEntityOfPage": "https://theaotp.com/reach/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-28",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to let claude code read reddit and youtube",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Agent Reach Kit",
+     "item": "https://theaotp.com/reach/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/reach/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can Claude Code read Reddit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not reliably on its own, because Reddit blocks most anonymous automated requests. With Agent Reach installed and its Reddit channel added, Claude Code can search Reddit, read posts with their comments and browse a subreddit, using a copy of your Reddit login in Agent Reach's own background browser. A spare account is the safer choice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Agent Reach free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Agent Reach is open source under the MIT licence and uses free tools underneath, so there are no paid APIs. You still pay for the agent you run it in, such as Claude Code or Codex, and turning YouTube audio into text needs a Groq or OpenAI key."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Agent Reach pull LinkedIn profiles?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not in version 1.6. Its LinkedIn channel searches jobs and reads job details. Public job ads need no login, and search inside LinkedIn needs one. For leads, that still helps: a company advertising a role is telling you it has that problem now."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will using Agent Reach get my account banned?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It can. Platforms may restrict accounts they see being used automatically, which is why the README recommends a secondary account for any platform that needs a login. Keep it read-only, go slowly, and stop when a platform asks for a captcha or starts limiting requests."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I install Agent Reach?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Paste one line into Claude Code or Codex: Install Agent Reach, followed by the link to docs/install.md in the Panniantong/Agent-Reach repo. Your agent installs uv, installs Agent Reach and runs setup. Don't install the agent-reach package from PyPI: the README says it is a different project."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=reach#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Agent Reach Kit &middot; From the Reel</div>
+  <div class="eyebrow">The Agent Reach Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Your agent gets blocked. <span class="muted">This gets it back in.</span></h1>
-  <p class="dek">You commented "REACH". Here it is. The Agent Reach repo from the Reel, how to install it in Claude Code or Codex, how to set up Reddit, Instagram, LinkedIn and YouTube, and five prompts that put it to work on research, leads and customer insight. There's no course here and nothing to buy.</p>
+  <p class="dek">Agent Reach is a free, open-source tool that lets an AI agent like Claude Code or Codex read Reddit, YouTube, LinkedIn jobs, X and Instagram. This guide covers the install, the setup for each platform, and five prompts that put it to work on research, leads and customer insight. There's no course here and nothing to buy.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Agent Reach Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to set up Agent Reach for your AI agent</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;REACH&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Agent Reach is and which platforms your agent can read with it</li><li>The one-line install for Claude Code or Codex, and the manual route</li><li>How logins work for Reddit, LinkedIn, X, Instagram and Facebook</li><li>Five prompts for research, leads from job ads and Reddit, and customer insight</li><li>How to use it without putting your main accounts at risk</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Paste the install line from section 02 into your agent</li><li>Add only the channels you need in section 03, then run one prompt from section 04</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Your agent stops getting blocked on the places your customers actually talk. You get research, leads and customer quotes from Reddit, YouTube and LinkedIn without paying for an API.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=reach#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -151,36 +283,35 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The repo</div>
   <div>
     <div class="rule"></div>
     <h2>Agent Reach. <span class="muted">One install, most of the internet.</span></h2>
-    <p class="lede">Agent Reach gives your agent a working route into platforms that normally block it: Reddit, Instagram, LinkedIn, YouTube, X and more. No paid APIs.</p>
-    <p>It doesn't do the reading itself. For each platform it picks the most reliable free tool, installs it, checks it works, and keeps a fallback ready for when that tool breaks. Your agent then calls those tools directly. Run <code>agent-reach doctor</code> and it tells you which route each platform is using right now.</p>
+    <p class="lede">Agent Reach gives your agent a read-only route into places it normally can't get to: Reddit threads, YouTube subtitles, LinkedIn jobs, X, Instagram and more. No paid APIs.</p>
+    <p>It doesn't do the reading itself. For each platform it keeps an ordered list of free tools, installs and tests them, and moves to the next one when a tool fails. Your agent runs one command, <code>agent-reach</code>, and gets clean results back. Sites that need a login go through Agent Reach's own browser, which runs in the background on your computer.</p>
     <div class="read">
       <div class="src">Panniantong &middot; GitHub &middot; MIT licence</div>
       <h3>Agent Reach: give your AI agent one-click access to the entire internet</h3>
       <a href="https://github.com/Panniantong/Agent-Reach" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
-    <p style="margin-top:22px">It had 85,808 stars on GitHub when I checked on 28 September 2026. The README carries a Trendshift badge for GitHub Trending's #1 Repository of the Day. It needs Python 3.10 or newer.</p>
+    <p style="margin-top:22px">At the time of writing (December 2026) it has about 119,000 stars on GitHub, and the latest release is 1.6.1 from 1 November 2026. Version 1.6 changed how it installs and how logins work. If you set it up before November, read "Coming from an older version" in section 02.</p>
     <p class="inst">What your agent can reach</p>
     <table>
       <tr><th>Platform</th><th>What your agent gets</th><th>Setup</th></tr>
-      <tr><td>Any web page</td><td>Any URL as clean Markdown</td><td>None</td></tr>
-      <tr><td>Web search</td><td>Semantic search through Exa</td><td>Set up during install</td></tr>
-      <tr><td>YouTube</td><td>Subtitles, video details and search. Comments on a best-effort basis</td><td>None</td></tr>
-      <tr><td>Reddit</td><td>Search, plus full posts with their comments</td><td>Log in (section 03)</td></tr>
-      <tr><td>Instagram</td><td>User search, profiles, a user's recent posts, Explore</td><td>Log in, desktop only</td></tr>
-      <tr><td>LinkedIn</td><td>Public pages straight away. Full profiles, companies, people search and job search after setup</td><td>Optional login</td></tr>
-      <tr><td>Twitter/X</td><td>Search, timelines, tweets, articles</td><td>Browser cookie</td></tr>
-      <tr><td>Facebook</td><td>Search, profiles, your feed, your groups list</td><td>Log in, desktop only</td></tr>
-      <tr><td>GitHub, RSS</td><td>Read and search repos, any RSS or Atom feed</td><td>None</td></tr>
+      <tr><td>Any web page</td><td>Web search, and any URL as clean text</td><td>None</td></tr>
+      <tr><td>YouTube</td><td>Search, video details and subtitles. Speech to text when a video has none</td><td>None. Speech to text needs a Groq or OpenAI key</td></tr>
+      <tr><td>GitHub</td><td>Search repos, read READMEs, issues and pull requests with comments</td><td>None</td></tr>
+      <tr><td>Reddit</td><td>Search posts, read posts with comments, browse a subreddit</td><td>Add the channel, then log in</td></tr>
+      <tr><td>LinkedIn</td><td>Search jobs and read job details</td><td>Public jobs need nothing. Search inside LinkedIn needs a login</td></tr>
+      <tr><td>Twitter/X</td><td>Search posts, profiles, a user's posts, threads</td><td>Log in. Experimental</td></tr>
+      <tr><td>Instagram</td><td>User search, profiles, a user's posts</td><td>Log in. Experimental</td></tr>
+      <tr><td>Facebook</td><td>Search, profiles</td><td>Log in. Experimental</td></tr>
     </table>
-    <p>It also covers V2EX, Bilibili, XiaoHongShu, Xueqiu and Xiaoyuzhou podcasts, which matters if your market is in China.</p>
-    <div class="note">I didn't build this and I earn nothing from it. It's by <a href="https://github.com/Panniantong" target="_blank" rel="noopener">Panniantong</a>, released under the MIT licence, and it stands on a stack of other people's open-source tools (yt-dlp, Jina Reader, OpenCLI and more, all credited in the README). The sponsors listed in the README are theirs, not mine.</div>
+    <p>Experimental means it works, but the platform fights automation harder and it can break at any time. It also covers V2EX, Bilibili, XiaoHongShu, Xueqiu, Boss Zhipin and Xiaoyuzhou podcasts, which matters if your market is in China.</p>
+    <div class="note">I didn't build this and I earn nothing from it. It's by <a href="https://github.com/Panniantong" target="_blank" rel="noopener">Panniantong</a>, released under the MIT licence, and it stands on a stack of other people's open-source tools (OpenCLI, yt-dlp, Jina Reader, Exa and more, all credited in the README). The sponsors listed in the README are theirs, not mine.</div>
   </div>
 </section>
 
@@ -191,25 +322,25 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
     <h2>Paste one line. <span class="muted">Your agent does the rest.</span></h2>
     <p class="lede">You don't install this by hand. You give your agent the install guide and it works through it.</p>
     <p class="inst"><span>1</span> &middot; Paste this into Claude Code or Codex</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Install Agent Reach: https://raw.githubusercontent.com/Panniantong/agent-reach/main/docs/install.md</pre></div>
-    <p>The link points at the repo's install guide, which is written for agents. Yours installs the Python package, checks your machine and tells you what's ready. By default it only checks. Anything that touches your system needs a <code>--system</code> flag, and the guide tells the agent to ask you first. Say yes when you're happy with what it lists.</p>
-    <p>The README names Claude Code, OpenClaw, Cursor and Windsurf, and says it works with any agent that can run commands. It doesn't mention Codex by name, but Codex runs shell commands, so the same line works there.</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Install Agent Reach: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md</pre></div>
+    <p>The link points at the repo's install guide, which is written for agents. Yours installs uv first if it's missing (a small tool that installs command-line programs, with no admin password needed), then installs Agent Reach and runs its setup. Setup turns on the default channels and adds the Agent Reach skill to your agent. At the end your agent shows you a report of what works now and what you can add.</p>
+    <p>The README says it works with any agent that can run terminal commands, and names Claude Code, Codex, Hermes Agent and OpenClaw. If your agent says it can't run commands, switch that on in its settings and ask again.</p>
     <p class="inst"><span>2</span> &middot; Check what's working</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach doctor</pre></div>
-    <p>This lists every platform as ready, needs setup, or broken, with the fix. Web pages, YouTube, GitHub and RSS work straight after install, and web search is set up during it. Reddit, Instagram, LinkedIn and X need the setup in section 03.</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>How is Agent Reach doing?</pre></div>
+    <p>Your agent runs the status check below and tells you which channels work right now, and which worked before but have broken since. Web, YouTube and GitHub work straight after install. Reddit, LinkedIn search, X, Instagram and Facebook need section 03.</p>
+    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach doctor --text</pre></div>
     <p class="inst">Prefer to do it yourself?</p>
-    <p>The repo's install guide recommends pipx:</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>pipx install https://github.com/Panniantong/agent-reach/archive/main.zip
-agent-reach install --env=auto</pre></div>
-    <p>That second command only checks. Once you've read its list, this one installs the missing pieces:</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach install --env=auto --system</pre></div>
-    <p>On a Mac with Homebrew Python you might see an <code>externally-managed-environment</code> error. That's Python's own protection, not a bug in the tool. Use pipx as above, or install inside a virtual environment.</p>
-    <p class="inst">Add it as a skill</p>
-    <p>The README also ships it as a skill for Claude Code and any agent with skills support. Once the skill is in, your agent checks for the <code>agent-reach</code> command and installs it if it's missing.</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>npx skills add Panniantong/Agent-Reach@agent-reach</pre></div>
+    <p>With uv installed, these two lines in your terminal are the whole install:</p>
+    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip
+agent-reach setup</pre></div>
+    <p>If the terminal then says <code>agent-reach</code> is not found, run <code>uv tool update-shell</code> and open a new terminal window.</p>
+    <div class="note">Don't install it from PyPI. The README warns that the PyPI package called <code>agent-reach</code> is a different project. Use the GitHub address above.</div>
+    <p class="inst">Coming from an older version</p>
+    <p>Version 1.5 and earlier installed with pipx and had a separate skill step. Version 1.6 installs with uv and adds the skill for you. Paste the install line from step 1 again: the guide tells your agent how to move you across, and it keeps your keys and settings.</p>
     <p class="inst">Keep it current</p>
-    <p>Tools break when platforms change. When something stops working, paste this into your agent:</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Update Agent Reach: https://raw.githubusercontent.com/Panniantong/agent-reach/main/docs/update.md</pre></div>
+    <p>Tools break when platforms change. When something stops working, tell your agent:</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Upgrade Agent Reach</pre></div>
+    <p>It runs <code>agent-reach update</code>, which updates the program, every channel's tools and the skill in one go, then tells you anything that's left for you to do.</p>
   </div>
 </section>
 
@@ -218,39 +349,27 @@ agent-reach install --env=auto</pre></div>
   <div>
     <div class="rule"></div>
     <h2>Unlock what you need. <span class="muted">Skip the rest.</span></h2>
-    <p class="lede">Every channel past the basics is optional. Set up the ones you'll use and ignore the others.</p>
-    <p>You can ask for them all in one go. Your agent reads the install guide, installs what each platform needs and tells you which steps only you can do.</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Set up the Reddit, Instagram and LinkedIn channels in Agent Reach. Follow the install guide, tell me each step I have to do myself, then run agent-reach doctor and show me the result.</pre></div>
+    <p class="lede">Every channel past the defaults is optional. Set up the ones you'll use and ignore the others.</p>
+    <p>One sentence switches a channel on. Your agent adds it, installs whatever it needs, and tells you the one step only you can do, which is usually logging in.</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Add the Reddit and LinkedIn channels to Agent Reach. Tell me each step I have to do myself, then check both channels and show me the result.</pre></div>
 
     <p class="inst">YouTube &middot; nothing to set up</p>
-    <p>YouTube works straight after install. Paste a link and ask what the video covers. Under the hood your agent pulls the subtitles with yt-dlp:</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>yt-dlp --write-sub --write-auto-sub --skip-download -o "/tmp/%(id)s" "URL"</pre></div>
-    <p>It can search YouTube too, and it can pull comments, though the repo's own docs call comment extraction best-effort. If a video has no subtitles, <code>agent-reach transcribe "URL"</code> downloads the audio and transcribes it with Whisper. That needs a free Groq API key.</p>
+    <p>YouTube works straight after install. Paste a link and ask what the video covers, or ask your agent to search YouTube for a topic. Under the hood it runs commands like these:</p>
+    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach youtube search "[topic]"
+agent-reach read "[YouTube link]"</pre></div>
+    <p>If a video has no subtitles, Agent Reach can turn the audio into text. That needs a Groq or OpenAI key. Type it into your own terminal, never into a chat. For a Groq key:</p>
+    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach configure groq-key</pre></div>
 
-    <p class="inst">Reddit and Instagram &middot; one Chrome extension</p>
-    <p>Both run through OpenCLI, which reuses the session in your own Chrome. So you log in the normal way and your agent reads what you can see. Instagram only works on a desktop, not on a server.</p>
+    <p class="inst">Reddit, LinkedIn, X, Instagram, Facebook &middot; how logins work</p>
+    <p>These go through Agent Reach's own browser. It runs in the background with no window and closes after 10 idle minutes. The first time it uses a site, it copies that one site's login from your Chrome, if Chrome has the OpenCLI extension connected. It doesn't change your Chrome and never reads your saved passwords. If there's nothing to copy, or the login expires, it opens a window and you log in yourself. Your agent never logs in for you.</p>
     <ul class="lessons">
-      <li><strong><span class="k">1</span>Install OpenCLI.</strong>Your agent runs this after you approve it:<div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach install --system --channels opencli</pre></div></li>
-      <li><strong><span class="k">2</span>Add the Chrome extension.</strong>This is the one step your agent can't do for you, because Chrome won't allow it. Add <a href="https://chromewebstore.google.com/detail/opencli/ildkmabpimmkaediidaifkhjpohdnifk" target="_blank" rel="noopener">OpenCLI from the Chrome Web Store</a>.</li>
-      <li><strong><span class="k">3</span>Check the connection.</strong>Run <code>opencli doctor</code>. You want to see "Extension: connected".</li>
-      <li><strong><span class="k">4</span>Log in.</strong>Open reddit.com and instagram.com in that Chrome and log in. For Instagram, the install guide also has your agent run:<div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach install --system --channels facebook,instagram</pre></div></li>
+      <li><strong><span class="k">1</span>Add the channel.</strong>Your agent runs this when you ask for Reddit:<div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach add reddit</pre></div></li>
+      <li><strong><span class="k">2</span>Log in, if it asks.</strong>A window opens and you log in to the site yourself:<div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach login reddit</pre></div></li>
+      <li><strong><span class="k">3</span>Switch to a second account.</strong>The login it copies is usually your main account. Tell your agent "switch accounts on Reddit" and log in to a spare account in the window that opens.</li>
+      <li><strong><span class="k">4</span>Test it.</strong>This runs a real request on that channel and tells you whether it worked:<div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>agent-reach check reddit --text</pre></div></li>
     </ul>
-    <p>What your agent runs once that's done:</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>opencli reddit search "query" -f yaml
-opencli reddit read POST_ID -f yaml
-opencli instagram search "query" -f yaml
-opencli instagram user nasa -f yaml</pre></div>
-    <div class="note">Reddit has no zero-setup route. The README says its anonymous endpoints are blocked, so it needs a logged-in session either way. On a server with no browser, the install guide falls back to a tool called rdt-cli and your agent will switch to it. Instagram search finds users, not posts by keyword. To read posts, give your agent a username. If Instagram starts returning 429 or login errors, log in again in Chrome and slow down.</div>
-
-    <p class="inst">LinkedIn &middot; public pages now, full profiles after one login</p>
-    <p>Public LinkedIn pages work straight away through Jina Reader. For full profiles, company pages, people search and job search, tell your agent:</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>help me set up LinkedIn</pre></div>
-    <p>It installs a LinkedIn MCP server (<a href="https://github.com/stickerdaniel/linkedin-mcp-server" target="_blank" rel="noopener">linkedin-mcp-server</a>) and then asks you to log in once:</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>uvx mcp-server-linkedin@latest --login</pre></div>
-    <p>A browser opens and you log in to LinkedIn yourself. The session is saved in <code>~/.linkedin-mcp/profile/</code>. The docs list profiles, companies, people search and job search. They don't list reading post comments, so don't count on that.</p>
-
-    <p class="inst">Twitter/X &middot; a cookie export</p>
-    <p>Tell your agent "help me configure Twitter cookies". It walks you through exporting your login from the <a href="https://chromewebstore.google.com/detail/cookie-editor/hlkenndednhfkekhgcdicdfddnkalmdm" target="_blank" rel="noopener">Cookie-Editor</a> extension: log in to x.com, click the extension, then Export, then Header String, and paste it to your agent.</p>
+    <p>Swap <code>reddit</code> for <code>linkedin</code>, <code>twitter</code>, <code>instagram</code> or <code>facebook</code> to do the same for those.</p>
+    <div class="note">Three things that catch people out. LinkedIn covers jobs, not people: it searches jobs and reads job details, so it won't pull profiles. Instagram finds users and their posts, not posts by keyword, so give your agent a username. And if a platform asks for a captcha or starts limiting requests, Agent Reach stops and pauses that channel instead of retrying. Sort it out on the platform's own page, wait, then try again.</div>
   </div>
 </section>
 
@@ -260,24 +379,31 @@ opencli instagram user nasa -f yaml</pre></div>
     <div class="rule"></div>
     <h2>Five prompts. <span class="muted">Research, leads, insight.</span></h2>
     <p class="lede">Installing it is the easy part. The value comes from asking for things your agent couldn't reach before.</p>
-    <p>Swap the brackets for your own topic, market or product. Each prompt names the platforms it needs, so set those up first.</p>
+    <p>Swap the brackets for your own topic, market or product. Each prompt names the channels it needs, so set those up first.</p>
 
-    <p class="inst"><span>1</span> &middot; Deeper research &middot; Reddit, YouTube, web search</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Using agent-reach, research [topic]. Search Reddit for the most discussed threads on it and read the full threads with their comments. Find the most relevant YouTube videos on it and pull their subtitles. Search the web with Exa for recent articles. Then tell me what people agree on, where they disagree, and which claims only appear in one source. Link the source for every point.</pre></div>
+    <p class="inst"><span>1</span> &middot; Deeper research &middot; Reddit, YouTube, web</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Using agent-reach, research [topic]. Search Reddit for the most discussed threads on it and read the full threads with their comments. Find the most relevant YouTube videos on it and pull their subtitles. Search the web for recent articles. Then tell me what people agree on, where they disagree, and which claims only appear in one source. Link the source for every point.</pre></div>
 
-    <p class="inst"><span>2</span> &middot; Finding leads &middot; LinkedIn</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Using agent-reach with the LinkedIn channel, search for people with the title [role] in [location]. For the ten best matches, pull their profile experience and their company's profile. Give me a table with name, role, company, and one line on why they might need [what I sell]. Read only. Don't message or connect with anyone.</pre></div>
+    <p class="inst"><span>2</span> &middot; Finding leads &middot; LinkedIn jobs</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Using agent-reach with the LinkedIn channel, search for jobs with the title [role] in [location]. Read the details of the 15 most relevant ads. Give me a table with the company, the role, the link, and one line on what the ad says they're struggling with that [what I sell] could help with. Read only. Don't apply for anything or message anyone.</pre></div>
+    <p>A company hiring for a role is telling you it has that problem right now. If you sell bookkeeping, search for "accounts assistant". If you sell IT support, search for "IT administrator".</p>
 
     <p class="inst"><span>3</span> &middot; Finding leads &middot; Reddit</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Using agent-reach, search Reddit for posts where people ask for help with [problem I solve]. Read each thread with its comments. List the ten posts where the person sounds ready to pay for a fix: the subreddit, the link, and their problem in their own words. Read only. Don't reply to anything.</pre></div>
 
     <p class="inst"><span>4</span> &middot; Customer insight &middot; Reddit, YouTube</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Using agent-reach, read the top Reddit threads about [product or competitor] and the comments on the most-watched YouTube reviews of it. Group what people complain about and what they wish it did into themes. For each theme, give me three exact quotes with links, and tell me how often it came up.</pre></div>
+    <p>Good output is four to eight themes, each with real quotes you can click through to. If a quote has no link, ask your agent where it came from before you use it.</p>
 
     <p class="inst"><span>5</span> &middot; Competitor scan &middot; Instagram</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Using agent-reach with the Instagram channel, pull the recent posts from @[account 1], @[account 2] and @[account 3]. For each account, list the topics they keep coming back to and the formats they repeat. If the output includes like or comment counts, rank the posts by them. Go slowly between accounts.</pre></div>
 
-    <div class="note">The repo's skill file tells your agent to say which platform and route it's using before it starts. If it doesn't mention agent-reach, it's probably using its normal web tools. Ask it to use agent-reach.</div>
+    <div class="note">The skill tells your agent to use its own web tools first for public pages and to reach for Agent Reach when those can't get what you asked for. If the results come back thin and your agent never mentions agent-reach, ask it to use agent-reach.</div>
+    <aside class="gi-help">
+      <p class="gi-help-k">Want this running every week?</p>
+      <p>If you'd rather get a lead list or a customer insight report every Monday than run prompts by hand, I can set it up as a scheduled task, and connect it to your CRM or shared drive if that's where your team works.</p>
+      <a class="gi-help-a" href="/?g=reach#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -287,13 +413,9 @@ opencli instagram user nasa -f yaml</pre></div>
     <div class="rule"></div>
     <h2>Your account. <span class="muted">Your call.</span></h2>
     <p class="lede">For the platforms that block agents, this works through your own login. So the risk sits with your account.</p>
-    <p>Here's how it gets in, from the repo's own docs. Reddit, Instagram and Facebook go through your logged-in Chrome session via OpenCLI. X uses cookies you export yourself. LinkedIn saves a login session on your machine. The README says cookies stay local and are never uploaded.</p>
-    <p>The install guide itself recommends a separate account, not your main one, for any platform that needs cookies or a browser session. It gives two reasons:</p>
-    <ul>
-      <li>Your account can be restricted or banned. Platforms may spot requests that don't come from a normal browser.</li>
-      <li>Cookies give full access to the account. If they leak, a secondary account limits the damage.</li>
-    </ul>
-    <p>Automated reading while logged in can break a platform's terms of service, and each platform's terms are yours to check. Keep it read-only, go slowly, and back off when a platform starts returning errors. The skill file itself says it's for fetching content, not for posting, commenting or liking.</p>
+    <p>Here's how it gets in, from the repo's own docs. Reddit, LinkedIn search, X, Instagram and Facebook go through Agent Reach's own browser, using a copy of that site's login. The browser is open to your computer only, so other machines can't connect to it. Everything it installs, including logins and settings, sits in one folder on your machine, <code>~/.agent-reach/</code>. Keys go in through your own terminal, not the chat.</p>
+    <p>The README recommends a secondary account, not your main one, for any platform that needs a login, because platforms may restrict accounts they see being used automatically.</p>
+    <p>Automated reading while logged in can break a platform's terms of service, and each platform's terms are yours to check. Keep it read-only, go slowly, and back off when a platform starts returning errors. Agent Reach itself only searches and reads: it never posts, comments, likes or sends messages.</p>
     <div class="note">One more from the README: Agent Reach has no token, coin or crypto project. If something using its name asks you to connect a wallet or claim fees, it isn't them.</div>
   </div>
 </section>
@@ -306,11 +428,11 @@ opencli instagram user nasa -f yaml</pre></div>
     <p class="lede">Install it, then point it at one real question you have this week.</p>
     <ul>
       <li><strong>If you just want to see it work:</strong> do section 02, paste a YouTube link and ask what the video covers. No setup needed.</li>
-      <li><strong>If you do research:</strong> set up Reddit in section 03, then run prompt 1.</li>
-      <li><strong>If you need leads:</strong> set up LinkedIn, then run prompts 2 and 3.</li>
-      <li><strong>If you want to know your customers better:</strong> set up Reddit, then run prompt 4 on your own product, then on a competitor.</li>
-      <li><strong>If your agent runs on a server:</strong> Instagram and Facebook won't work there. Start with YouTube, web search and Reddit through the server fallback.</li>
-      <li><strong>If something breaks:</strong> run <code>agent-reach doctor</code>, then paste the update line from section 02.</li>
+      <li><strong>If you do research:</strong> add Reddit in section 03, then run prompt 1.</li>
+      <li><strong>If you need leads:</strong> add LinkedIn and run prompt 2, then add Reddit and run prompt 3.</li>
+      <li><strong>If you want to know your customers better:</strong> add Reddit, then run prompt 4 on your own product, then on a competitor.</li>
+      <li><strong>If something breaks:</strong> ask "How is Agent Reach doing?", then "Upgrade Agent Reach".</li>
+      <li><strong>If you want it gone:</strong> say "Uninstall Agent Reach". It lists what it would remove and waits for your yes, and it only removes its own files.</li>
     </ul>
   </div>
 </section>
@@ -322,6 +444,22 @@ opencli instagram user nasa -f yaml</pre></div>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude Code read Reddit?</h3><p>Not reliably on its own, because Reddit blocks most anonymous automated requests. With Agent Reach installed and its Reddit channel added, Claude Code can search Reddit, read posts with their comments and browse a subreddit, using a copy of your Reddit login in Agent Reach&#x27;s own background browser. A spare account is the safer choice.</p></div><div class="gi-qa"><h3>Is Agent Reach free?</h3><p>Yes. Agent Reach is open source under the MIT licence and uses free tools underneath, so there are no paid APIs. You still pay for the agent you run it in, such as Claude Code or Codex, and turning YouTube audio into text needs a Groq or OpenAI key.</p></div><div class="gi-qa"><h3>Can Agent Reach pull LinkedIn profiles?</h3><p>Not in version 1.6. Its LinkedIn channel searches jobs and reads job details. Public job ads need no login, and search inside LinkedIn needs one. For leads, that still helps: a company advertising a role is telling you it has that problem now.</p></div><div class="gi-qa"><h3>Will using Agent Reach get my account banned?</h3><p>It can. Platforms may restrict accounts they see being used automatically, which is why the README recommends a secondary account for any platform that needs a login. Keep it read-only, go slowly, and stop when a platform asks for a captcha or starts limiting requests.</p></div><div class="gi-qa"><h3>How do I install Agent Reach?</h3><p>Paste one line into Claude Code or Codex: Install Agent Reach, followed by the link to docs/install.md in the Panniantong/Agent-Reach repo. Your agent installs uv, installs Agent Reach and runs setup. Don&#x27;t install the agent-reach package from PyPI: the README says it is a different project.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/last30days/"><img src="/guides/covers/last30days.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Intelligence Pipeline</span><span class="gi-card-b">Set up the free last30days skill so Claude writes you a weekly brief on your industry from Reddit, X, YouTube, Hacker…</span></span></a></li><li><a href="/brain/"><img src="/guides/covers/brain.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">GBrain Setup</span><span class="gi-card-b">A prompt to set up GBrain, Garry Tan&#x27;s free open-source memory system, in Claude Code or Codex.</span></span></a></li><li><a href="/mcp/"><img src="/guides/covers/mcp.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Five MCP Servers</span><span class="gi-card-b">Five MCP servers to add to Claude Code first: Playwright, Firecrawl, Perplexity, Chrome DevTools and Higgsfield, with…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want research or a lead list landing every week without running prompts by hand? I set it up as a scheduled task, connect it to the tools your team uses, and bring in an engineer for anything bigger.</p>
+  <a class="gi-btn" href="/?g=reach#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

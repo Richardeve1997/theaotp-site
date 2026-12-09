@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The AI Agent Launch Playbook | Art of the Possible</title>
-<meta name="description" content="The cfo.ai launch links and a practical plan for demonstrating your own agent in public.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/cfo/">
+<title>How to Launch an AI Agent: The cfo.ai Playbook</title>
+<meta name="description" content="How cfo.ai launched its finance agent by answering questions in public, plus a step-by-step plan, a worksheet and a reply prompt to launch your own AI agent.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The AI Agent Launch Playbook | Art of the Possible">
-<meta property="og:description" content="The launch playbook from the Reel.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -92,22 +87,151 @@ th{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06e
 td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right:24px}
 @media(max-width:800px){.copybtn{position:static;display:inline-block;margin:0 0 0 28px}td:first-child{white-space:normal}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/cfo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="How to Launch an AI Agent: The cfo.ai Playbook">
+<meta property="og:description" content="How cfo.ai launched its finance agent by answering questions in public, plus a step-by-step plan, a worksheet and a reply prompt to launch your own AI agent.">
+<meta property="og:url" content="https://theaotp.com/cfo/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Launch an AI Agent: The cfo.ai Playbook">
+<meta name="twitter:description" content="How cfo.ai launched its finance agent by answering questions in public, plus a step-by-step plan, a worksheet and a reply prompt to launch your own AI agent.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/cfo/#article",
+   "headline": "Let your agent show what it can do.",
+   "description": "How cfo.ai launched its finance agent by answering questions in public, plus a step-by-step plan, a worksheet and a reply prompt to launch your own AI agent.",
+   "url": "https://theaotp.com/cfo/",
+   "mainEntityOfPage": "https://theaotp.com/cfo/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-18",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to launch an ai agent product",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The AI Agent Launch Playbook",
+     "item": "https://theaotp.com/cfo/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/cfo/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is cfo.ai?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "cfo.ai is an AI finance platform for companies. Its agent, Ari, connects to accounting, payroll and bank data, keeps a live financial model current, and builds forecasts, hiring scenarios and board packs. It reads those systems without writing back to them. At the time of writing it offers a 14-day free trial."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How did cfo.ai launch its AI agent?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Founder Siqi Chen gave the agent, Ari, its own public account on X. People asked questions in the replies, and Ari answered with financial models they could inspect and links into the product. Every useful answer doubled as a demo for the next reader."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I launch my own AI agent?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Pick one audience and one question your agent answers well. Prepare three realistic examples, make a place to try the result without much setup, and write the launch post around one result. Check every answer before it goes public, and measure completed first tasks rather than views."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should an AI agent reply to people automatically in public?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Be careful. A wrong public answer costs trust and can't be taken back. Have a person check each output before it's shared, explain the assumptions, and ask for missing context. Only join conversations where the agent's answer is genuinely useful, and link to the specific result."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=cfo#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The AI Agent Launch Playbook &middot; From the Reel</div>
+  <div class="eyebrow">The AI Agent Launch Playbook &middot; Free guide</div>
   <h1 style="margin-top:26px">Let your agent <span class="muted">show what it can do.</span></h1>
-  <p class="dek">You commented "CFO". Here it is. The original launch links, the examples behind the video, and a practical plan for applying the approach to your own product. No course, no upsell.</p>
+  <p class="dek">How cfo.ai launched its finance agent, Ari, by answering people's questions in public with work they could inspect, and a step-by-step plan to launch your own agent the same way. The original launch links, a worksheet, a worked example and a reply prompt. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The AI Agent Launch Playbook</li></ol></nav>
+  <h2 id="gi-intro-h">How to launch an AI agent the way cfo.ai did</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;CFO&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What cfo.ai and its agent Ari do, with the original launch links</li><li>The five moves worth copying: one job, shown work, a short path into the product</li><li>A seven-step launch plan for your own agent</li><li>A worksheet, a filled-in example for a bookkeeping firm and a prompt for public replies</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Study the launch links, then fill in the worksheet for your own product</li><li>Build three examples and launch around one real customer question</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">A launch that shows your agent doing real work for real people, so the first post earns trust and points straight at something they can try.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=cfo#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the playbook</div>
     <div>
-      <h2>Drop your email and the playbook unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <h2>Drop your email and the AI Agent Launch Playbook unlocks on this page.</h2>
+      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -121,10 +245,10 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
-<section class="step pad" id="first"><div class="step-kicker">01 &middot; Start with the source</div><div><div class="rule"></div><h2>The launch. <span class="muted">The working product.</span></h2><p class="lede">Study what people could actually try, then work backwards to the launch.</p><p>Siqi Chen's company, cfo.ai, gave its financial agent Ari a public identity. People asked questions in the replies. Ari answered with models they could inspect and links into the product.</p><ul class="index"><li><span class="n">01</span><a href="https://x.com/blader/status/2098142732443386194" target="_blank" rel="noopener">Siqi Chen's original launch post</a></li><li><span class="n">02</span><a href="https://x.com/arithecfo/with_replies" target="_blank" rel="noopener">Ari's public replies</a></li><li><span class="n">03</span><a href="https://cfo.ai/" target="_blank" rel="noopener">The cfo.ai product</a></li><li><span class="n">04</span><a href="https://cfo.ai/pricing" target="_blank" rel="noopener">Current plans and trial details</a></li></ul><div class="note">The product and original launch belong to cfo.ai and Siqi Chen. This is my breakdown of their approach. The source links are not affiliate links. X may ask you to sign in.</div></div></section>
-<section class="step pad" id="mechanism"><div class="step-kicker">02 &middot; What to copy</div><div><h2>Useful answers <span class="muted">become public demos.</span></h2><p class="lede">Every answer should help the person who asked and show the next reader what the product can do.</p><ul class="lessons"><li><strong>Give it a specific job.</strong> Ari has a clear role: financial modelling. Choose one customer problem your agent handles well enough to demonstrate repeatedly.</li><li><strong>Show the work.</strong> The examples in the Reel include a solo consulting runway model and an ERP onboarding ROI response. The useful part is the output someone can inspect, not a claim that the agent is clever.</li><li><strong>Connect the answer to the product.</strong> Let a reader open the result, change an assumption or try a related task. Keep the next step close to the thing that made them curious.</li><li><strong>Join a relevant conversation.</strong> Ari also responded to a post about engineering with its own analysis. Look for a question your product can genuinely answer. A generic promotional reply adds nothing.</li><li><strong>Make the first try small.</strong> Ask for only what the first useful result requires. Show an example before asking someone to connect their whole business.</li></ul><p>These are mechanisms worth testing. Public views and replies do not tell us how many paying customers the launch produced.</p></div></section>
+<section class="step pad" id="first"><div class="step-kicker">01 &middot; Start with the source</div><div><div class="rule"></div><h2>The launch. <span class="muted">The working product.</span></h2><p class="lede">Study what people could actually try, then work backwards to the launch.</p><p>cfo.ai is an AI finance platform for companies. Its agent, Ari, connects to your books, payroll and bank, keeps a live financial model up to date, and builds forecasts, hiring scenarios and board packs. For the launch, Siqi Chen gave Ari its own public account on X. People asked questions in the replies. Ari answered with models they could inspect and links into the product.</p><p>At the time of writing (December 2026), cfo.ai offers a 14-day free trial and its plans start at $375 a month billed annually. Check the pricing link below for the current plans.</p><ul class="index"><li><span class="n">01</span><a href="https://x.com/blader/status/2098142732443386194" target="_blank" rel="noopener">Siqi Chen's original launch post</a></li><li><span class="n">02</span><a href="https://x.com/arithecfo/with_replies" target="_blank" rel="noopener">Ari's public replies</a></li><li><span class="n">03</span><a href="https://cfo.ai/" target="_blank" rel="noopener">The cfo.ai product</a></li><li><span class="n">04</span><a href="https://cfo.ai/pricing" target="_blank" rel="noopener">Current plans and trial details</a></li></ul><div class="note">The product and original launch belong to cfo.ai and Siqi Chen. This is my breakdown of their approach. The source links are not affiliate links. X may ask you to sign in.</div></div></section>
+<section class="step pad" id="mechanism"><div class="step-kicker">02 &middot; What to copy</div><div><h2>Useful answers <span class="muted">become public demos.</span></h2><p class="lede">Every answer should help the person who asked and show the next reader what the product can do.</p><ul class="lessons"><li><strong>Give it a specific job.</strong> Ari has a clear role: financial modelling. Choose one customer problem your agent handles well enough to demonstrate repeatedly.</li><li><strong>Show the work.</strong> Examples from the launch include a runway model for a solo consultant and a return-on-investment answer about onboarding a new ERP system. The useful part is the output someone can inspect, not a claim that the agent is clever.</li><li><strong>Connect the answer to the product.</strong> Let a reader open the result, change an assumption or try a related task. Keep the next step close to the thing that made them curious.</li><li><strong>Join a relevant conversation.</strong> Ari also responded to a post about engineering with its own analysis. Look for a question your product can genuinely answer. A generic promotional reply adds nothing.</li><li><strong>Make the first try small.</strong> Ask for only what the first useful result requires. Show an example before asking someone to connect their whole business.</li></ul><p>These are mechanisms worth testing. Public views and replies do not tell us how many paying customers the launch produced.</p></div></section>
 <section class="step pad" id="plan"><div class="step-kicker">03 &middot; Your launch plan</div><div><h2>Build one demo. <span class="muted">Then invite real questions.</span></h2><p class="lede">You do not need to copy the financial product. Copy the short path from a customer's problem to a useful result.</p><ol><li><strong>Choose one audience and one question.</strong> Write: “For [customer], our agent turns [input] into [useful output].” If the answer needs three paragraphs, narrow the task.</li><li><strong>Prepare three examples.</strong> Use realistic inputs. Show the answer, the assumptions and what a person can change. Make at least one example easy to understand without an account.</li><li><strong>Create the place to try it.</strong> A shared result, small interactive demo or trial page is enough. Test the full path on your phone before announcing it.</li><li><strong>Write the launch post around a result.</strong> Show one example and ask people for a specific question the agent can handle. Link directly to the working demo.</li><li><strong>Answer the early replies carefully.</strong> Check the outputs before sharing them. Explain uncertainty and ask for missing context. Save the best questions for future examples.</li><li><strong>Find adjacent conversations.</strong> Contribute only when the agent can produce a useful answer. Link to the relevant result, not the same generic homepage in every reply.</li><li><strong>Review what people did.</strong> Track demo opens, completed first tasks and returning users alongside comments and views. Fix the step where people stop.</li></ol></div></section>
 <section class="step pad" id="worksheet"><div class="step-kicker">04 &middot; Fill this in</div><div><h2>Make the plan <span class="muted">specific to your company.</span></h2><p class="lede">Copy this into your notes before you write the launch post.</p><div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Our first customer:
 The question they already ask:
@@ -136,8 +260,20 @@ What a human checks before we share an answer:
 Where those customers already discuss this problem:
 The first action we want a visitor to complete:
 How we will measure that action:
-The person responsible for replying on launch day:</pre></div><p>This is a planning worksheet, not cfo.ai's internal launch document or an automation setup.</p></div></section>
-<section class="step pad" id="next"><div class="step-kicker">05 &middot; What to do now</div><div><div class="rule"></div><h2>Start with <span class="muted">one real question.</span></h2><p class="lede">Find a question from an actual potential customer and make the result worth sharing.</p><ul><li><strong>If the product already works:</strong>  make one result public and test the route into the product.</li><li><strong>If the product is still rough:</strong>  check three examples manually before inviting strangers to try it.</li><li><strong>If you have no audience yet:</strong>  find an existing conversation where the answer would be useful, and contribute that answer.</li></ul></div></section>
+The person responsible for replying on launch day:</pre></div><p>This is a planning worksheet, not cfo.ai's internal launch document or an automation setup.</p><p class="inst">A filled-in example</p><p>A bookkeeping firm with an agent that reads a small business's bank export. First customer: owners of cafés and shops with one to ten staff. The question they already ask: "How many months can I keep going if sales drop?" Minimum input: a CSV of the last six months. Public output: a one-page runway chart with the assumptions written under it. Human check: a bookkeeper reads every answer before it's posted. Where they talk: local business groups and the firm's own Instagram comments. First action: upload a CSV and see your own chart. Measure: completed uploads, not likes.</p>
+<p class="inst">Draft a public reply</p><p>Use this with your own agent or with Claude, then check it yourself before it goes out.</p>
+<div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Someone asked this question in public: [paste the question]
+
+Our product: [one line on what it does and who it's for]
+The result our agent produced: [paste the output or describe it]
+
+Write a reply of 80 words or fewer that:
+1. Answers their question first, with the one number or finding that matters.
+2. States the main assumption in plain words.
+3. Says what they could change to see a different result.
+4. Ends with the direct link to this result: [link]
+No hype, no "great question", no claims the result doesn't support.</pre></div></div></section>
+<section class="step pad" id="next"><div class="step-kicker">05 &middot; What to do now</div><div><div class="rule"></div><h2>Start with <span class="muted">one real question.</span></h2><p class="lede">Find a question from an actual potential customer and make the result worth sharing.</p><aside class="gi-help"><p class="gi-help-k">Need it built for you?</p><p>If you have the customer question but not yet an agent that answers it well, that's the part I help with. I work out what's worth building first, then match the build with an AI engineer from my network of developers who've worked at top tech companies.</p><a class="gi-help-a" href="/?g=cfo#work-with-me">Work with me</a></aside><ul><li><strong>If the product already works:</strong>  make one result public and test the route into the product.</li><li><strong>If the product is still rough:</strong>  check three examples manually before inviting strangers to try it.</li><li><strong>If you have no audience yet:</strong>  find an existing conversation where the answer would be useful, and contribute that answer.</li></ul></div></section>
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
   <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This playbook was one of them.</p>
@@ -145,6 +281,22 @@ The person responsible for replying on launch day:</pre></div><p>This is a plann
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is cfo.ai?</h3><p>cfo.ai is an AI finance platform for companies. Its agent, Ari, connects to accounting, payroll and bank data, keeps a live financial model current, and builds forecasts, hiring scenarios and board packs. It reads those systems without writing back to them. At the time of writing it offers a 14-day free trial.</p></div><div class="gi-qa"><h3>How did cfo.ai launch its AI agent?</h3><p>Founder Siqi Chen gave the agent, Ari, its own public account on X. People asked questions in the replies, and Ari answered with financial models they could inspect and links into the product. Every useful answer doubled as a demo for the next reader.</p></div><div class="gi-qa"><h3>How do I launch my own AI agent?</h3><p>Pick one audience and one question your agent answers well. Prepare three realistic examples, make a place to try the result without much setup, and write the launch post around one result. Check every answer before it goes public, and measure completed first tasks rather than views.</p></div><div class="gi-qa"><h3>Should an AI agent reply to people automatically in public?</h3><p>Be careful. A wrong public answer costs trust and can&#x27;t be taken back. Have a person check each output before it&#x27;s shared, explain the assumptions, and ask for missing context. Only join conversations where the agent&#x27;s answer is genuinely useful, and link to the specific result.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/cal/"><img src="/guides/covers/cal.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Cal AI playbook</span><span class="gi-card-b">How Cal AI grew past $30 million a year: one narrow feature, rented models, paid creators and tested onboarding.</span></span></a></li><li><a href="/hype/"><img src="/guides/covers/hype.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Launch Video Kit</span><span class="gi-card-b">Six steps to make a product launch video with Claude Opus 5.5 and HyperFrames or Remotion, with real examples, the…</span></span></a></li><li><a href="/viral/"><img src="/guides/covers/viral.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Viral launch video kit</span><span class="gi-card-b">How to use Prompt Motion to find launch videos made with Claude Opus 5.5, copy the prompt behind each one and adapt it…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Have the customer question but not yet an agent that answers it well? I work out what&#x27;s worth building and get it built with an AI engineer from my network.</p>
+  <a class="gi-btn" href="/?g=cfo#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

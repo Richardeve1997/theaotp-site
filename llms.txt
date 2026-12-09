@@ -1,0 +1,131 @@
+# Art of the Possible
+
+> Free AI guides for business owners by Rich Eve: setups, prompts, Claude skills, agents and automations to use in your own business. Each guide opens in full on its page once you leave an email.
+
+Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Instagram. He helps business owners put AI to work. They tell him all the ways they want to use AI, he ranks them by effort and value, sets them up with the quick wins (skills, scheduled tasks and more), then gets the bigger builds done by matching each job with an AI engineer from his network.
+
+## Work with Rich
+
+- [Work with me](https://theaotp.com/#work-with-me): tell Rich about your business and what you want AI to do for it
+- [Tools](https://theaotp.com/partners/): the AI tools Rich uses and partners with, each free to start or discounted through his link
+- [All guides](https://theaotp.com/guides/): every guide on one page
+
+## Guides
+
+- [10 videos for AI product managers](https://theaotp.com/stier/): The ten videos to watch to win at AI product management, on prototyping, agents, evals and PM careers, each with timestamps and what to take from it.
+- [20 Claude Cowork Tips](https://theaotp.com/cowork/): Twenty Claude Cowork tips from Anthropic's Felix Rieseberg, each cued to the moment in the video, plus an interview summary and three prompts to paste.
+- [20 Video Effects Built by Claude](https://theaotp.com/effects/): Twenty talking-head video effects built in Claude Code without an editing app, each with a looping preview, the prompt to build it and the setup prompt.
+- [5 Foundational Claude Skills](https://theaotp.com/five/): The five free Claude skills I'd install first, for engineering, design, writing, video and marketing, each with its install command and a first prompt.
+- [5 PM Resources](https://theaotp.com/hired/): Five product management resources for getting hired at an AI company: Inspired, AI Engineering, The Mom Test, AI evals and Cracking the PM Interview.
+- [50 commands](https://theaotp.com/commands/): Fifty commands, keys and shortcuts for Claude Code, the Claude app, ChatGPT and Codex, checked against the official docs in December 2026.
+- [66 Film Styles](https://theaotp.com/film/): Lemo-Opuscar is a free Claude skill that makes films in code. See 66 of its styles with stills, install it in two commands and make a style your own.
+- [AgentCraft setup guide](https://theaotp.com/agentcraft/): Set up AgentCraft, the free open-source Minecraft studio where a team of Claude agents codes on your project. What you need, what it costs, every command.
+- [Agentic coding plugins setup guide](https://theaotp.com/plugins/): Set up five free plugins for Claude Code and Codex: Matt Pocock's skills, Archify, Ponytail, OmniRoute and Claude Mem, with install steps and a daily plan.
+- [Agentic engineering kit](https://theaotp.com/agentic/): Install Matt Pocock's free skills for Claude Code, Codex and other agents, then run his five-step workflow: grill, spec, tickets, implement and code review.
+- [AI Engineering 101](https://theaotp.com/101/): Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation, monitoring and guardrails set the cost.
+- [Anthropic's own playbook](https://theaotp.com/anthropic-gap/): How Anthropic's own teams use Claude Code, in plain English: five habits, what Marketing and Legal built and a prompt to hand Claude a whole job.
+- [Apple design skill kit](https://theaotp.com/steve/): Emil Kowalski's free apple-design skill for Claude Code: how to install and use it, a side-by-side test with cost, and two animated component libraries.
+- [Applied AI in Four Steps](https://theaotp.com/applied/): Build an AI agent for a local business with LangGraph, test it with evals, improve it with LangSmith Engine, then sell it. Free tools, prompts and scripts.
+- [Archify guide](https://theaotp.com/archify/): Archify turns your codebase into an interactive architecture diagram. Install it in Claude Code, read your map and point Claude at the right part.
+- [ArtCraft and REA guide](https://theaotp.com/artcraft/): Links to ArtCraft's free, open-source rebuilds of Photoshop, Excel, Word and more, how to connect GridCraft to Claude, and what the REA repo can and can't do.
+- [Boris Cherny's 5 Habits](https://theaotp.com/steal/): Five habits from Boris Cherny, who built Claude Code, from his YC talk, each cued to the second, with a prompt for invoices, newsletters and client work.
+- [Boris on Opus 5.5](https://theaotp.com/boris/): How Claude Code's creator Boris Cherny and his team work with Opus 5.5, from his own posts and talks: a five-step workflow, /goal, auto mode and his setup.
+- [Cal AI playbook](https://theaotp.com/cal/): How Cal AI grew past $30 million a year: one narrow feature, rented models, paid creators and tested onboarding. Sourced, with steps for your business.
+- [ChatGPT Money Dashboard](https://theaotp.com/dashboard/): Five ChatGPT prompts that turn your bank statements into a budget report, find costs to cut and build a private dashboard you refresh every month.
+- [ChatGPT Work Setups](https://theaotp.com/setup/): Five example ChatGPT Work setups for finance, ops, marketing, sales and engineering, using Space, Sites, dots and shared pages, with prompts to paste.
+- [Cinematic Sites with Opus 5.5](https://theaotp.com/sites/): A four-step workflow to build a cinematic, on-brand website with Claude Opus 5.5: brand template, foundations prompt, AI hero video and scroll prompt.
+- [Claude Connectors Setup](https://theaotp.com/plug/): Switch on the Gmail, Google Calendar, Google Drive and Stripe connectors in Claude in about five minutes, then test all four with one setup prompt.
+- [Claude in Four Switches](https://theaotp.com/settings/): Set up Claude in ten minutes: what to type in your instructions, how to check memory is on, a skill built from three of your emails, and your files connected.
+- [Colour Reveal Skill](https://theaotp.com/reveal/): A free Claude Code skill that turns a finished website into a three-step colour reveal video, filmed or faceless, with setup, costs and the prompts.
+- [Content Intelligence Kit](https://theaotp.com/intelligence/): A free kit for Claude Code or Codex that researches what works for creators you watch, edits your takes into Reels and schedules them. Setup guide inside.
+- [Decision model kit](https://theaotp.com/decision/): What TypeSafe's Jev decision model does, six real builds from its first week, and a prompt that finds the decisions in your business a model could make.
+- [Design Skills and Prompts](https://theaotp.com/design/): Three free Claude Code design skills (Taste, Emil Kowalski's skills, Impeccable), the install line for each and three prompts to build and polish a page.
+- [Finance Agents setup guide](https://theaotp.com/finance/): Set up Anthropic's ten free finance agents for Claude: what each does, what you need, the install steps in Claude Desktop or Claude Code, and the real costs.
+- [Find Skills Kit](https://theaotp.com/find-skills/): Install Vercel's free find-skills in one line so Claude finds the right skill for any job, plus a goal-first prompt and the checks to run before installing.
+- [Five AI courses and Architect study notes](https://theaotp.com/courses/): Five AI courses from first app to production agents, with links, lengths and costs, plus study notes for Anthropic's Claude Certified Architect exam.
+- [Five Jobs for Claude](https://theaotp.com/five-jobs/): Five copy-paste Claude prompts for small business admin: email replies, quotes from call notes, meeting actions, Google review replies and a Monday report.
+- [Five MCP Servers](https://theaotp.com/mcp/): Five MCP servers to add to Claude Code first: Playwright, Firecrawl, Perplexity, Chrome DevTools and Higgsfield, with install lines, costs and safety.
+- [Floor Plan to 3D House](https://theaotp.com/plan/): The Claude prompt that turns a floor plan picture into a 3D house you can walk through in a browser, with our test house, the steps and what to check.
+- [Free AI Tools](https://theaotp.com/tools/): Six free AI tools that replace Wispr Flow, Granola, Grammarly, Notion, Gamma and ElevenLabs, plus one prompt that has Claude or ChatGPT install them all.
+- [GBrain Setup](https://theaotp.com/brain/): A prompt to set up GBrain, Garry Tan's free open-source memory system, in Claude Code or Codex. What each step does, keyword vs vector search and daily use.
+- [Grow on LinkedIn Kit](https://theaotp.com/grow/): Install 12 free LinkedIn marketing skills in Claude Code or Codex that write posts, comments and replies in your voice and wait for your approval.
+- [Handy setup kit](https://theaotp.com/handy/): Handy is free, open-source dictation that runs offline on Mac, Windows and Linux. A prompt that has Claude install it, plus the cost next to Wispr Flow.
+- [Human Email Kit](https://theaotp.com/email-tells/): The 12 signs a customer can tell AI wrote your email, as one Claude prompt, where to put it so it runs on every email, and a worked example to copy.
+- [Humanizer setup guide](https://theaotp.com/trust/): Install Humanizer, the free skill that removes signs of AI writing, in Claude, Claude Code or Codex, run it on everything you write and match your voice.
+- [Legal Agents setup guide](https://theaotp.com/law/): Set up Anthropic's free Claude for Legal plugins: what you need, the install, four plugins for small businesses, the setup interview, first runs and cost.
+- [LinkedIn Ghostwriter Kit](https://theaotp.com/linkedin/): Set up Hat Tip LinkedIn OS, a free LinkedIn strategy and writing system in Claude, and add Zernio to schedule posts and answer comments. One prompt inside.
+- [Make Your Claude Limit Last](https://theaotp.com/usage/): What counts against your Claude usage limit and the habits that make it last longer, each in Anthropic's own words with a link, plus a handover prompt.
+- [Monday Admin Kit](https://theaotp.com/monday/): Three Claude scheduled tasks that run every Monday at 6 am: who's waiting on a reply, last week's sales in one line and every calendar clash. Prompts inside.
+- [Nine Fast-Growing Repos](https://theaotp.com/stars/): Nine of GitHub's fastest growing AI repos, each with what it does for a business, the catch, and the install line from its own README. Free to download.
+- [Nine Open Source Swaps](https://theaotp.com/swaps/): Nine free, open-source apps that replace Intercom, Calendly, Notion, Loom, Semrush and more, with each licence, the running costs and what to check first.
+- [Paperclip setup guide](https://theaotp.com/team/): Install Paperclip, connect Claude Code, Codex or another model, then build an AI agent team with an org chart, skills and budgets. Free, step by step.
+- [Penpot setup guide](https://theaotp.com/penpot/): Set up Penpot, the free open-source alternative to Figma: cost next to Figma, setup in your browser or with Docker, importing Figma files, connecting Claude.
+- [PM 101 kit](https://theaotp.com/human/): Product management 101: the three-step research, build and measure loop, 25 free PM skills from Lenny's Podcast for Claude, and a knowledge base you can ask.
+- [PM kit](https://theaotp.com/pm/): Install Awesome PM Skills 2.0, 25 free product management skills for Claude Code, Codex and Cursor from Lenny's Podcast, plus a knowledge base you can ask.
+- [Product Builder: 10 Resources](https://theaotp.com/builder/): Ten books and courses to become an AI product builder, in order: what each teaches, why it sits where it does, and what it costs. Free options marked.
+- [Prompting Claude Fable 5.2](https://theaotp.com/fable/): Anthropic's guide to prompting Claude Fable 5.2 in plain English: nine rules, six prompts to paste, what Anthropic measured, and a clean-up prompt.
+- [Reel Studio](https://theaotp.com/edit/): Free template repo of Claude Code skills that turns an idea and a phone take into a finished vertical video, plus an onboarding prompt that adds your brand.
+- [Rent the Compute](https://theaotp.com/rent/): Have Claude Code rent a RunPod graphics card by the second for a heavy job, then delete it. Setup, the exact prompt, real costs and a shutdown check.
+- [Security Audit Setup](https://theaotp.com/audit/): Install Cloudflare's free security audit skill in Claude Code, run it with three prompts, read the report in plain English and fix what it confirms.
+- [Self-improving skills](https://theaotp.com/skills/): One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections written back in. Free setup guide.
+- [September models kit](https://theaotp.com/new/): The eight AI models from September 2026, including Claude Opus 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, with prices, vendor tips and local setup steps.
+- [Seven Claude Skills That Feel Illegal](https://theaotp.com/legal/): Seven Claude skills for competitor ads, growth teardowns, Reddit buyers, design systems and data brokers, plus NVIDIA's scanner to run before installing.
+- [Seven Fastest Growing Skills](https://theaotp.com/fastest/): Seven fast-growing free Claude skills on GitHub, from Cloudflare's security audit to Matt Pocock's pack, each with what it does and its install line.
+- [Seven Free AI Courses](https://theaotp.com/badges/): Seven free AI courses from Google and Anthropic, easiest to hardest, with links, lengths, badges, what coding each needs and a one-a-day plan for a week.
+- [Seven Repos for Claude](https://theaotp.com/seven/): Seven free GitHub repos that add skills to Claude: Humanizer, Google Workspace CLI, HyperFrames, Open SEO and more, with install lines from each README.
+- [Six Fast-Growing Repos](https://theaotp.com/repos/): Six fast-growing GitHub repos for AI work, including last30days, Nod and Open Code Review, each with its install line and the first thing to try.
+- [Skill Scan](https://theaotp.com/skill-scan/): Three free Claude skills that check GitHub for new skills, keep the ones that fit your work and customise them before they install. Setup steps inside.
+- [Skills Repo Kit](https://theaotp.com/files/): How to switch on Anthropic's free document skills so Claude hands you real Word docs, decks and spreadsheets, with a test prompt for each file type.
+- [Tech stack guide](https://theaotp.com/stack/): Eleven AI tools, in order, to test a product idea in two weeks: what each does and costs, from validating the idea to a landing page, MVP and payments.
+- [The 30 Claude Plugins](https://theaotp.com/30/): 30 free Claude plugins and skills in five rows by job: research, code, design, writing and video, and token savers. Links, licences and how to install one.
+- [The 38 Minute Ranking Guide](https://theaotp.com/rank/): How a new LinkedIn article ranked first on Google 38 minutes after posting: the six steps, the Claude prompt, the daily AI version and the risks to know.
+- [The Agent Reach Kit](https://theaotp.com/reach/): Install Agent Reach so Claude Code or Codex can read Reddit, YouTube, LinkedIn jobs, X and Instagram, then use five prompts for research, leads and insight.
+- [The Agents Kit](https://theaotp.com/agents/): LangChain's managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and an instruction for Claude or Codex.
+- [The AI Agent Launch Playbook](https://theaotp.com/cfo/): How cfo.ai launched its finance agent by answering questions in public, plus a step-by-step plan, a worksheet and a reply prompt to launch your own AI agent.
+- [The AI Council Guide](https://theaotp.com/shopify/): Set up your own AI council like Shopify's Tobi Lütke: a chief of staff prompt, several models on one decision and six ways to keep token costs down.
+- [The AI Learning Loop](https://theaotp.com/loop/): A two-step prompt that makes Claude Code, Codex or Cursor ask questions and explain its plan before it builds, so you learn as it works. Setup steps inside.
+- [The AI Native Reading List](https://theaotp.com/ai-native/): Ten things a company needs before it can call itself AI native, from skills and knowledge bases to evals and cost tracking, each with one source to read.
+- [The AI Product Manager Kit](https://theaotp.com/ai-pm/): Three free videos on the core product manager skills, from Teresa Torres, Gibson Biddle and Wes Kao, with timestamps, framework summaries and AI prompts.
+- [The AI Sales Team](https://theaotp.com/sales/): Three free n8n templates that score leads, call them with an AI voice and follow up on WhatsApp, how to run them off one form, the costs and a consent check.
+- [The Anthropic Fellowship](https://theaotp.com/fellow/): How to apply for the Anthropic Fellows Program Economics and Policy track: the link, weekly stipend, January 2027 start, who can apply and what to prepare.
+- [The Both Kit](https://theaotp.com/both/): Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files, one skills folder and a context wiki.
+- [The Claude Code Rabbit Hole](https://theaotp.com/rabbit/): Twenty-five Claude Code slash commands in five levels, each with what it does and what it needs, checked against Anthropic's docs, plus three to learn first.
+- [The Clone Kit](https://theaotp.com/clone/): What the REA repo lets your AI agent do, how to try it on an app you own, and five projects that cloned software legally and added to it.
+- [The Cross Model Review Kit](https://theaotp.com/review/): A handover skill where Claude Code plans and reviews and OpenAI's Codex builds, in one shared folder, plus a one-command Codex review of your changes.
+- [The ECC Setup](https://theaotp.com/ecc/): How to install ECC, Affaan Mustafa's free Claude Code setup with 72 agents and 328 skills: the one command, the installer, a lighter install and removal.
+- [The Fix Kit](https://theaotp.com/fix/): Set up the free I Have ADHD skill so Claude leads with the next action and keeps your place. Prompts for Claude Code, the Claude app, Codex and Cursor.
+- [The Future of Jobs Kit](https://theaotp.com/future/): Anthropic's three AI economic scenarios for 2030 on one page: GDP, jobs, wages and who keeps the gains, with the exact figures and what to do about it.
+- [The Future Thinking Skill](https://theaotp.com/future-thinking/): A free Claude skill that catches busy work and the wrong way of doing a task, offers to take the steps and leaves you the judgement. Setup and prompts.
+- [The GLM Setup](https://theaotp.com/glm/): How to point Claude Code at Z.ai's GLM-5.3-Flash: the Coding Plan or an API key, the two-line setup, December 2026 prices next to Claude, and the trade-offs.
+- [The Gym Admin Automation](https://theaotp.com/gym/): Automate gym membership admin in n8n: a sign-up form, WhatsApp renewal reminders, Stripe payments and a daily report, node by node, plus two free templates.
+- [The HyperFrames Studio Kit](https://theaotp.com/hyper/): How to use HyperFrames Studio to edit AI-made videos by hand, eight templates with their install commands, and the workflow and prompt I use for each video.
+- [The Instinct Launch File](https://theaotp.com/instinct/): Every founder post, investor take, news story and privacy test on Instinct's launch, sorted founder first, with the $1B Series C added in December 2026.
+- [The Intelligence Pipeline](https://theaotp.com/last30days/): Set up the free last30days skill so Claude writes you a weekly brief on your industry from Reddit, X, YouTube, Hacker News and the web. Install to schedule.
+- [The jcode Setup](https://theaotp.com/jcode/): How to install jcode, the free open-source coding agent, on Mac, Linux and Windows, sign in, run several agents at once, and read its own benchmark numbers.
+- [The Job Ad Prompt](https://theaotp.com/job-ads/): A free Claude prompt for business owners: it interviews you about the real job, writes a specific job ad, cuts generic lines and drafts screening questions.
+- [The Launch Video Kit](https://theaotp.com/hype/): Six steps to make a product launch video with Claude Opus 5.5 and HyperFrames or Remotion, with real examples, the setup and the brief to paste in.
+- [The Learn From Any Creator Skill](https://theaotp.com/learn/): A free Claude Code and Codex skill that reads a creator's Instagram Reels and free guides, then writes the useful lessons into skills for your own work.
+- [The Level Up Kit](https://theaotp.com/levelup/): One prompt that reads your Claude, ChatGPT or Codex history, finds the work you repeat and builds it into skills and scheduled tasks. Plus 24 ideas.
+- [The Matt and Lauren Kit](https://theaotp.com/eng/): Install Matt Pocock's agent skills and Lauren Tan's pstack in Claude Code, Codex or Cursor, where to start, and two habits from their live stream.
+- [The Notion AI Second Brain](https://theaotp.com/notion/): Notion's official setup prompt for a second brain that Claude, ChatGPT and your other agents share, how its co-founder runs his, and 10 tips for businesses.
+- [The Project Memory Kit](https://theaotp.com/projects/): A prompt that turns a Claude Project into a self-updating wiki, so your context carries over between chats. Setup steps and three messages to keep it current.
+- [The Simplify Kit](https://theaotp.com/simplify/): Ponytail, the free skill that makes Claude Code and Codex write less code: the seven-rung ladder, the author's benchmark numbers and the install for both.
+- [The Solo Founder Stack](https://theaotp.com/solo/): Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with installs and a first-week plan.
+- [The Strix Pentest Kit](https://theaotp.com/hack/): Set up Strix, the free open-source AI pentester: install it, pick a model that will run attacks, test behind your login and scan every pull request.
+- [The Switch Kit](https://theaotp.com/switch/): Set up Claude Code and OpenAI's Codex in one VS Code folder, with shared instructions, one skills folder and a handover skill where Codex builds.
+- [The Token Kit](https://theaotp.com/tokens/): Two copy-paste prompts that show how much of your Claude or Codex plan is left, live in the status line, with reset times and colour warnings. Free kit.
+- [The Top 1% Reading List](https://theaotp.com/top1/): Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go deeper and a question to ask.
+- [The Two Dollar Website](https://theaotp.com/launch/): Build a site in Claude Design, publish it free on Netlify and point a $1.63 .top domain at it, with three free skills and Kit and Clarity added.
+- [The Upskill List](https://theaotp.com/upskill/): Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English with one link that teaches it.
+- [The Weekend Quote Plan](https://theaotp.com/quotes/): A one-weekend plan for trades and service businesses: write down how you price, test Claude on last month's jobs, then make a quote skill. Prompts included.
+- [The WhatsApp QR Menu](https://theaotp.com/menu/): Two Claude prompts that build a QR menu for your cafe, with orders sent to WhatsApp by table. A demo to try, free hosting steps and the catches to know.
+- [Three Design Skills](https://theaotp.com/taste/): Three free design skills for Claude Code (Emil Kowalski's skills, Taste and Impeccable) with the exact install lines and the commands to run before you ship.
+- [Three Focus Skills](https://theaotp.com/focus/): Three free skills for Claude Code, Codex or the Claude app that nudge you to practise unlearning, systems and relationships, with a weekly habit each.
+- [Three free AI courses for your team](https://theaotp.com/free-courses/): Three free AI courses from Anthropic, OpenAI Academy and Elements of AI, who on your team should take each, and a one-a-month plan to train a small team.
+- [Twenty CRM setup guide](https://theaotp.com/twenty/): Set up Twenty, the free open-source CRM: cloud or Docker, importing contacts from a CSV or Salesforce, a deal pipeline, workflows, AI and the real cost.
+- [Viral launch video kit](https://theaotp.com/viral/): How to use Prompt Motion to find launch videos made with Claude Opus 5.5, copy the prompt behind each one and adapt it to your own business.
+- [Website workflow](https://theaotp.com/websites/): Start from a template, make it yours with Pinterest references, AI images and motion, then give Claude the prompt that has it interview you before it builds.
+- [Weekend guide](https://theaotp.com/weekend/): Five Claude projects for business owners: a content engine, a website, a second brain, an admin dashboard and a weekly review agent, step by step.
+- [Wispr Flow's UGC Playbook](https://theaotp.com/ugc/): How Wispr Flow runs 500 to 600 creator ads a month: paying a percent of ad spend, finding creators by hand, no scripts and the exact DM, with clips.
+- [Your marketing system](https://theaotp.com/win/): One prompt that installs Corey Haines's free Marketing Skills in Claude Code or Codex, interviews you and writes your strategy, brand bible and design system.
+- [Zernio Setup](https://theaotp.com/zernio/): Connect Zernio to Claude or ChatGPT, set up an Instagram comment-to-DM rule in one sentence, and use prompts for scheduling, publishing and leads.

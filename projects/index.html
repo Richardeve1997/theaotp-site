@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Project Memory Kit | Art of the Possible</title>
-<meta name="description" content="The Claude Projects memory prompt from the Reel, plus a step-by-step guide to set it up so your context carries over from chat to chat.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/projects/">
+<title>Claude Projects Memory: Keep Context Between Chats</title>
+<meta name="description" content="A prompt that turns a Claude Project into a self-updating wiki, so your context carries over between chats. Setup steps and three messages to keep it current.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Project Memory Kit | Art of the Possible">
-<meta property="og:description" content="A prompt and setup guide for Claude Projects.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
@@ -115,22 +110,151 @@ td code{white-space:normal;overflow-wrap:anywhere}
 td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 .note a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/projects/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Claude Projects Memory: Keep Context Between Chats">
+<meta property="og:description" content="A prompt that turns a Claude Project into a self-updating wiki, so your context carries over between chats. Setup steps and three messages to keep it current.">
+<meta property="og:url" content="https://theaotp.com/projects/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Projects Memory: Keep Context Between Chats">
+<meta name="twitter:description" content="A prompt that turns a Claude Project into a self-updating wiki, so your context carries over between chats. Setup steps and three messages to keep it current.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/projects/#article",
+   "headline": "Claude forgets. Your project doesn't have to.",
+   "description": "A prompt that turns a Claude Project into a self-updating wiki, so your context carries over between chats. Setup steps and three messages to keep it current.",
+   "url": "https://theaotp.com/projects/",
+   "mainEntityOfPage": "https://theaotp.com/projects/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-28",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to make claude remember context between chats in a project",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Project Memory Kit",
+     "item": "https://theaotp.com/projects/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/projects/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does Claude remember previous chats in a project?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Partly. Each Claude project has its own memory, and paid plans can search past chats within the same project. But project files are the most reliable way to carry context: Claude reads them in every chat. This guide keeps those files as a short index and topic summaries you've checked."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are Claude Projects available on the free plan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Anthropic's help centre says projects are available to all users, and free users can create up to five. On paid plans, when project files get close to the context limit, Claude switches to RAG mode and searches the files instead of reading them all."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Claude edit files in a Claude Project?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In a standard project, Anthropic's help pages don't say Claude can edit your project files from a chat, so Claude gives you the updated file and you swap it in. The new version of projects, in beta, collects the files Claude produces alongside the ones you add."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Andrej Karpathy's LLM wiki?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A pattern Karpathy shared in a GitHub gist: raw sources that never change, a wiki of markdown pages the model writes and maintains, and a schema that tells it how the wiki is organised. An index is read first, and a regular lint pass checks for contradictions and stale claims."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=projects#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Project Memory Kit &middot; From the Reel</div>
+  <div class="eyebrow">The Project Memory Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Claude forgets. <span class="muted">Your project doesn't have to.</span></h1>
-  <p class="dek">You commented "PROJECTS". Here it is. The prompt from the Reel, word for word, plus a step-by-step guide to setting it up in Claude's Projects feature: where to paste it, what to upload, and the three messages that keep it up to date. Projects work on the free plan too. There's no course here and nothing to buy.</p>
+  <p class="dek">A prompt that turns a Claude Project into a small wiki Claude keeps up to date, so your clients, offers and decisions carry over from chat to chat. Plus a step-by-step setup: where to paste it, what to upload, and the three messages that keep it current. Projects work on the free plan too. There's no course here and nothing to buy.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Project Memory Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to give a Claude Project a memory that stays up to date</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;PROJECTS&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>One prompt for your project instructions that keeps your files in an index and short summaries</li><li>Setting up the project, step by step, on any Claude plan</li><li>The first-chat, save-back and weekly review messages, ready to copy</li><li>Where Claude&#x27;s own project memory fits, and why checked files still matter</li><li>The idea behind it: Andrej Karpathy&#x27;s LLM wiki</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Create a project, paste the prompt into its instructions and upload your main documents</li><li>Send the first-chat message, then save back after every useful chat</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Stop explaining your business to Claude in every new chat. Your project holds a short, checked record of clients, offers and decisions that Claude reads first.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=projects#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the prompt</div>
     <div>
-      <h2>Drop your email and the prompt and guide unlock on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <h2>Drop your email and the Project Memory Kit unlocks on this page: the prompt and the setup guide.</h2>
+      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -144,7 +268,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The prompt</div>
@@ -198,7 +322,7 @@ Rules
       <li><strong><span class="k">2</span>Paste the prompt into the instructions.</strong>On the project page, click "Set project instructions". In the newer layout it's the pencil next to Instructions. Paste the prompt from section 01 and click "Save instructions".</li>
       <li><strong><span class="k">3</span>Add your main documents.</strong>Click the "+" next to Files. Choose "Upload from device" for files, or "Add text content" to paste text in. Start with the things you explain to Claude over and over: your offer, your clients, your brand, the plan you're working to.</li>
     </ul>
-    <div class="note">Why the rest of this guide exists: Anthropic's help centre says context is not shared between chats in a project unless it's added to the project knowledge. Your files carry over from chat to chat. The chats themselves don't.</div>
+    <div class="note">Why the rest of this guide exists: your project files carry over from chat to chat, but the chats themselves don't. Claude's built-in memory helps (each project now has its own memory, and paid plans can search past chats in the same project), but that memory is a summary Claude writes for itself. The files in this setup are facts you've checked, in a structure you can read and correct.</div>
     <p>On a paid plan, once your files get close to the context limit, Claude switches on RAG and searches your files instead of reading them all. Anthropic's advice for that mode is clear, descriptive file names. A short index and one summary per topic give it exactly that.</p>
   </div>
 </section>
@@ -211,6 +335,7 @@ Rules
     <p class="lede">Start a new chat inside the project and send this. Claude reads what you uploaded and shows you the structure before anything gets saved.</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Read every file in this project's knowledge. Using the structure in your instructions, plan index.md and one short summary file per topic. Show me the index and the list of summaries first. Once I say go, give me each file in full with its exact file name so I can add it to the project.</pre></div>
     <p>Read the index it shows you. Merge topics that belong together, rename anything unclear, then tell it to go.</p>
+ <p>What good looks like: for a small agency, an index of six to ten lines, such as "clients.md: who we work with, what each one buys, open issues" and "pricing.md: current rates, discounts, last changed". Each summary should fit on one screen. If you get thirty topics, or a summary that copies a whole document, ask it to merge and shorten.</p>
     <p>Save each file it gives you under the name it used (index.md, clients.md and so on) and add it with "Upload from device". If you'd rather paste, "Add text content" in the same menu works too. Leave your original documents where they are. The prompt tells Claude never to delete one.</p>
   </div>
 </section>
@@ -230,7 +355,7 @@ Rules
       <li><strong><span class="k">2</span>Remove the old version.</strong>Delete that file from Files on the project page. Only the summary or index it replaces, never an original document.</li>
       <li><strong><span class="k">3</span>Add the new one under the same name.</strong>Use "Upload from device" or "Add text content", same as before.</li>
     </ul>
-    <div class="note">Anthropic is also rolling out a new version of projects in beta, starting with Claude Code for some Pro and Max users. There, the project's Library collects the files you add and the files Claude produces. If your setup lets Claude write to the project's files, the prompt tells it to do that itself.</div>
+    <div class="note">At the time of writing (December 2026), Anthropic is rolling out a new version of projects in beta to Pro, Max and Ultra users, and to Team and Enterprise workspaces where the owner switches it on. There, the project's Context collects the files you add and the files Claude produces. If your setup lets Claude write to the project's files, the prompt tells it to do that itself.</div>
   </div>
 </section>
 
@@ -280,7 +405,13 @@ Rules
       <li><strong>If you already have a project full of files:</strong> paste the prompt into its instructions and send the first-chat message. Your existing files become the raw sources.</li>
       <li><strong>If you're on the free plan:</strong> you get five projects, so start with the one you open most.</li>
       <li><strong>If it's already running:</strong> save the section 04 and 05 messages somewhere you'll see them. The system only works if you send them.</li>
-    </ul>
+ <li><strong>If the whole team uses the project:</strong> pick one person to own the weekly review, so two people don't swap in different versions of the same file.</li>
+ </ul>
+ <aside class="gi-help">
+ <p class="gi-help-k">Doing this for a team?</p>
+ <p>If you want a shared memory like this across your business, kept up to date from your own documents and tools rather than by hand, I can help. I rank what's worth doing first, set up the quick wins and get the bigger build done with an AI engineer from my network.</p>
+ <a class="gi-help-a" href="/?g=projects#work-with-me">Work with me</a>
+ </aside>
   </div>
 </section>
 
@@ -291,6 +422,22 @@ Rules
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Does Claude remember previous chats in a project?</h3><p>Partly. Each Claude project has its own memory, and paid plans can search past chats within the same project. But project files are the most reliable way to carry context: Claude reads them in every chat. This guide keeps those files as a short index and topic summaries you&#x27;ve checked.</p></div><div class="gi-qa"><h3>Are Claude Projects available on the free plan?</h3><p>Yes. Anthropic&#x27;s help centre says projects are available to all users, and free users can create up to five. On paid plans, when project files get close to the context limit, Claude switches to RAG mode and searches the files instead of reading them all.</p></div><div class="gi-qa"><h3>Can Claude edit files in a Claude Project?</h3><p>In a standard project, Anthropic&#x27;s help pages don&#x27;t say Claude can edit your project files from a chat, so Claude gives you the updated file and you swap it in. The new version of projects, in beta, collects the files Claude produces alongside the ones you add.</p></div><div class="gi-qa"><h3>What is Andrej Karpathy&#x27;s LLM wiki?</h3><p>A pattern Karpathy shared in a GitHub gist: raw sources that never change, a wiki of markdown pages the model writes and maintains, and a schema that tells it how the wiki is organised. An index is read first, and a regular lint pass checks for contradictions and stale claims.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/brain/"><img src="/guides/covers/brain.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">GBrain Setup</span><span class="gi-card-b">A prompt to set up GBrain, Garry Tan&#x27;s free open-source memory system, in Claude Code or Codex.</span></span></a></li><li><a href="/notion/"><img src="/guides/covers/notion.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Notion AI Second Brain</span><span class="gi-card-b">Notion&#x27;s official setup prompt for a second brain that Claude, ChatGPT and your other agents share, how its co-founder…</span></span></a></li><li><a href="/settings/"><img src="/guides/covers/settings.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Claude in Four Switches</span><span class="gi-card-b">Set up Claude in ten minutes: what to type in your instructions, how to check memory is on, a skill built from three of…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want a shared AI memory across your business, kept current from your own documents and tools instead of by hand? I rank the opportunities and get it built.</p>
+  <a class="gi-btn" href="/?g=projects#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

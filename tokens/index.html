@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Token Kit | Art of the Possible</title>
-<meta name="description" content="The prompt that puts a live usage bar in your Claude Code and Codex setup, so you can see what you're spending before you spend it.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/tokens/">
+<title>Claude Code Usage Bar: See Your Plan Limit Live</title>
+<meta name="description" content="Two copy-paste prompts that show how much of your Claude or Codex plan is left, live in the status line, with reset times and colour warnings. Free kit.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Token Kit | Art of the Possible">
-<meta property="og:description" content="You need to understand token economics. Here's the prompt that puts a live usage bar in your Claude Code and Codex setup.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -63,22 +58,151 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 [hidden]{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step{grid-template-columns:1fr;gap:18px}.copybtn{position:static;display:inline-block;margin:0 0 0 28px}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/tokens/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Claude Code Usage Bar: See Your Plan Limit Live">
+<meta property="og:description" content="Two copy-paste prompts that show how much of your Claude or Codex plan is left, live in the status line, with reset times and colour warnings. Free kit.">
+<meta property="og:url" content="https://theaotp.com/tokens/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code Usage Bar: See Your Plan Limit Live">
+<meta name="twitter:description" content="Two copy-paste prompts that show how much of your Claude or Codex plan is left, live in the status line, with reset times and colour warnings. Free kit.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/tokens/#article",
+   "headline": "You need to understand token economics.",
+   "description": "Two copy-paste prompts that show how much of your Claude or Codex plan is left, live in the status line, with reset times and colour warnings. Free kit.",
+   "url": "https://theaotp.com/tokens/",
+   "mainEntityOfPage": "https://theaotp.com/tokens/",
+   "inLanguage": "en",
+   "datePublished": "2026-08-11",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to see claude code usage limit in status line",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Token Kit",
+     "item": "https://theaotp.com/tokens/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/tokens/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I check my Claude Code usage limit?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Type /usage in Claude Code to see how much of your plan you have used. To see it all the time, add a status line: Claude Code sends your 5-hour and 7-day usage to status line scripts on Pro, Max and Ultra plans, and the prompt in this kit builds one that shows what's left with reset times."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the usage bar read my Claude login token?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Claude Code already passes rate-limit data to status line scripts, so the prompt reads only that and tells Claude not to touch your token, the Keychain or any API. That keeps your credentials out of the script entirely."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why doesn't my status line show plan usage?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Claude Code includes rate limits only for claude.ai Pro, Max and Ultra subscribers, and only after the first reply in a session. If you sign in with an API key you pay per token, so there is no plan quota to show. Send one message and check again."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Codex show my rate limits in its status line?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Codex has a footer you configure with the /statusline picker or tui.status_line in ~/.codex/config.toml, but no hook that runs your own script. Recent versions can show limits there. If yours can't, Prompt 2 builds a small command that reads the rate limits Codex writes to its session logs."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=tokens#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Token Kit &middot; From the Reel</div>
+  <div class="eyebrow">The Token Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">You need to understand <span class="muted">token economics.</span></h1>
-  <p class="dek">You commented "tokens". Here it is: one prompt that puts a live usage bar in your Claude Code status line, and a second that does the same job for the Codex CLI. Paste, verify, done. You stop guessing how much of your plan is left.</p>
+  <p class="dek">One prompt that puts a live plan-usage bar in your Claude Code status line, and a second that does the same job for the Codex CLI. Paste, check, done. You stop guessing how much of your plan is left, and you learn which jobs eat it.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Token Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to add a plan-usage bar to Claude Code and Codex</h2>
+  <p class="gi-from">Came from my Reel? This is the kit you commented &quot;tokens&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>A prompt that adds your 5-hour and weekly plan usage to the Claude Code status line</li><li>A prompt for Codex that checks the built-in footer first, then builds a usage command if needed</li><li>How to read the bar and what to change when it turns amber or red</li><li>Four things that go wrong and how to fix each one</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full kit opens on this page</li><li>Copy Prompt 1 and paste it into Claude Code, then let it verify its own work</li><li>If you use Codex too, paste Prompt 2 into Codex</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You see how much of your plan is left on every turn, so you learn which jobs are expensive and change course before the week runs out, not after.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=tokens#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the kit</div>
     <div>
-      <h2>Drop your email and everything unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <h2>Drop your email and the Token Kit unlocks on this page.</h2>
+      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -91,16 +215,17 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   </div>
 </section>
 
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="what">
   <div class="step-kicker"><span>01</span> &middot; What you get</div>
   <div>
     <h2>A quota readout <span class="muted">on every turn.</span></h2>
-    <p class="lede">Not a token counter. A plan-quota bar: how much of your session and your week you have left, in the status line you're already looking at, refreshed as you work.</p>
-    <div class="termshot">Opus 5  main  ctx:14%  Session <span class="g">62% left</span> <span class="d">(14:30)</span> | Week <span class="y">28%</span> <span class="d">(Thu)</span> | Opus wk <span class="r">9%</span></div>
+    <p class="lede">Not a token counter. A plan-quota bar: how much of your 5-hour session and your week you have left, in the status line you're already looking at, refreshed as you work.</p>
+    <div class="termshot">Opus 5.5  main  ctx:14%  Session <span class="g">62% left</span> <span class="d">(14:30)</span> | Week <span class="y">28% left</span> <span class="d">(Thu)</span></div>
     <p>Green above 30% left, amber at 30 and under, red at 10 and under. The point isn't the number, it's the intuition you build by seeing it a hundred times a day. You learn which tasks are expensive before the week runs out, not after.</p>
-    <div class="note"><strong>Before you start:</strong> these prompts write to <code>~/.claude/</code> and read your OAuth token from the macOS Keychain. Both prompts are written to never print, log, or copy that token. Read what they build before you run it, the same as you should with anything that touches credentials.</div>
+    <p>Here's how to use it. Say the week bar turns amber on a Tuesday. That's your cue to move the routine jobs (summaries, renames, small fixes) to a smaller model with <code>/model</code> and keep the big model for planning and hard problems. If the session bar goes red, check its reset time: a 20-minute wait can be cheaper than starting the hard part on a nearly empty window. My <a href="/usage/">limit guide</a> has more habits that make a plan last.</p>
+    <div class="note"><strong>Before you start:</strong> Claude Code already hands your plan usage to status line scripts, so Prompt 1 reads only that. It never touches your sign-in token. The bar shows on Claude Pro, Max and Ultra plans, from the first reply in a session. Signed in with an API key, there's no plan quota, so you get the rest of the line without it.</div>
   </div>
 </section>
 
@@ -108,119 +233,79 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <div class="step-kicker"><span>02</span> &middot; Prompt 1</div>
   <div>
     <h2>The Claude Code <span class="muted">usage bar.</span></h2>
-    <p class="lede">Open Claude Code anywhere and paste this whole thing. It builds the reader, the wrapper, wires up your settings, and then proves to you that it works before it claims to be done.</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Add a live usage bar to my Claude Code status line so I can see how much of my plan I
-have left without running /usage.
+    <p class="lede">Open Claude Code anywhere and paste this whole thing. It builds the script, wires up your settings, and then proves to you that it works before it claims to be done.</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Add a live plan-usage bar to my Claude Code status line so I can see how much of my
+plan I have left without running /usage.
 
-Build it exactly as specified below. Verify each step before moving to the next one.
-Never print, log, echo, or copy my access token into any file or any output.
+Use only the data Claude Code already sends to status line scripts. Do not read my
+sign-in token, do not touch the Keychain or ~/.claude/.credentials.json, and do not
+call any API. Claude Code passes my rate limits in the status line's JSON input.
 
-## What you are building
+## Step 1 - check the docs
 
-A status line that renders on every turn and shows, left to right: the model name, the
-git branch, the context-window percentage, then how much of my plan quota is left for
-the current session and the current week.
+Read https://code.claude.com/docs/en/statusline and confirm the field names below
+against it. If the docs differ, follow the docs and tell me what changed.
 
-## Step 1 - the usage reader
+## Step 2 - the data
 
-Create `~/.claude/statusline-usage.py`. Python 3, standard library only (json, os,
-subprocess, sys, time, urllib.request, datetime). No pip installs.
+Claude Code pipes a JSON object into the script on stdin on every update. Use:
 
-It must:
+- `model.display_name`
+- `workspace.current_dir`
+- `context_window.used_percentage`
+- `rate_limits.five_hour.used_percentage` and `rate_limits.five_hour.resets_at`
+- `rate_limits.seven_day.used_percentage` and `rate_limits.seven_day.resets_at`
 
-1. Read the OAuth access token WITHOUT ever printing it. Try the macOS Keychain first:
-   run `security find-generic-password -s "Claude Code-credentials" -w`, parse stdout
-   as JSON, take `["claudeAiOauth"]["accessToken"]`. If that fails for any reason, fall
-   back to reading `~/.claude/.credentials.json` and taking the same nested key. If
-   neither works, return None and degrade gracefully. On Linux the Keychain call will
-   always fail and the file fallback is the real path, so keep both branches.
+The percentages are USED, so remaining is `100 - used_percentage`. `resets_at` is
+Unix epoch seconds. `rate_limits` only appears for Pro, Max and Ultra subscribers,
+only after the first reply in a session, and either window can be missing. Treat
+every field as optional.
 
-2. Call `GET https://api.anthropic.com/api/oauth/usage` with exactly two headers:
-   `Authorization: Bearer &lt;token&gt;` and `anthropic-beta: oauth-2025-04-20`.
-   Use a 5 second timeout. This is the same endpoint the /usage command reads.
+## Step 3 - the script
 
-3. Cache aggressively. The status line re-renders constantly and must never hammer the
-   API. Write the response to `~/.claude/.usage-statusline-cache.json` in the shape
-   `{"fetched_at": &lt;unix time&gt;, "data": &lt;response&gt;}` and chmod it 0600. Serve from
-   cache whenever it is under 60 seconds old. On ANY fetch failure, serve the stale
-   cache rather than showing nothing. A network blip must never break my status line.
+Create `~/.claude/statusline-usage.py`. Python 3, standard library only. No pip
+installs. It must:
 
-4. Parse the response. It contains a `limits` array. Each entry has:
-   - `kind`: one of `session`, `weekly_all`, `weekly_scoped`
-   - `percent`: the percentage USED, so remaining is `100 - percent`
-   - `resets_at`: an ISO timestamp
-   - `group`: `weekly` on the weekly limits
-   - `scope.model.display_name`: present only on `weekly_scoped`, naming the model
-     that limit applies to
+1. Read the JSON from stdin. If it is empty or will not parse, print what it can
+   (or nothing) and never a traceback.
+2. Print the model name, dimmed; the git branch if the current directory is inside a
+   repo (`git -C "&lt;dir&gt;" rev-parse --abbrev-ref HEAD` with a 1 second timeout,
+   nothing if it fails); and `ctx:NN%` rounded to a whole number.
+3. For each rate-limit window present, add a segment, joined by ` | `:
+   - five_hour -&gt; `Session 62% left (14:30)`
+   - seven_day -&gt; `Week 28% left (Thu)`
+   Convert reset times into MY local time zone. Session always shows HH:MM. Week
+   shows the weekday abbreviation when the reset falls on another day, otherwise
+   HH:MM.
+4. Colour each remaining percentage with raw ANSI escapes: green `\033[32m` above 30%
+   left, yellow `\033[33m` at 30 or below, red `\033[31m` at 10 or below. Dim
+   `\033[2m` the model name and the reset times. Emit reset `\033[0m` after every
+   coloured span.
+5. With no rate limits yet, print the rest of the line without them.
 
-5. Render one segment per limit, joined by ` | `:
-   - `session`       -&gt; `Session 62% left (resets 14:30)`
-   - `weekly_all`    -&gt; `Week 41% (Thu)`
-   - `weekly_scoped` -&gt; `Opus wk 23%`
-   Convert reset times into MY local timezone. For weekly limits show the weekday
-   abbreviation when the reset falls on a different day, otherwise HH:MM. For the
-   session limit always show HH:MM. If a timestamp will not parse, show `?` rather
-   than raising.
-
-6. Colour each percentage with raw ANSI escapes: green `\033[32m` above 30% left,
-   yellow `\033[33m` at 30 or below, red `\033[31m` at 10 or below. Dim `\033[2m` the
-   model name and the reset times. Emit reset `\033[0m` after every coloured span.
-
-7. Read the Claude Code JSON payload from stdin and pull `model.display_name` to prefix
-   the line. If stdin is empty or unparseable, carry on without the model name rather
-   than failing.
-
-8. If there is no usable data at all, print `&lt;model&gt; | usage unavailable` dimmed,
-   rather than crashing or printing an empty line.
-
-## Step 2 - the status line wrapper
-
-Create `~/.claude/statusline-command.sh`, bash. Claude Code pipes a JSON object into it
-on every render. Using `jq`, pull out:
-
-- `.model.display_name`, falling back to "Unknown Model"
-- `.workspace.current_dir`
-- `.context_window.used_percentage`
-
-Assemble the line from: the model name; the current git branch if the working directory
-is inside a repo (resolve it with `git -C "$cwd" rev-parse --abbrev-ref HEAD`, and emit
-nothing if that fails); `ctx:NN%` from the context percentage rounded to a whole number;
-and finally the Python script from Step 1, called as
-
-    usage=$(echo '{}' | python3 "$HOME/.claude/statusline-usage.py" 2&gt;/dev/null)
-
-Append the usage segment only when it came back non-empty, so any failure degrades to a
-shorter line instead of a broken one. Finish with `printf '%s'` rather than echo so no
-trailing newline is emitted.
-
-## Step 3 - wire it up
+## Step 4 - wire it up
 
 Edit `~/.claude/settings.json`, preserving every existing key. Read the file, parse it
-as JSON, add the key below, write it back formatted. If the file does not exist, create
-it containing only this:
+as JSON, add the key below, write it back formatted. If the file does not exist,
+create it containing only this:
 
     "statusLine": {
       "type": "command",
-      "command": "bash /Users/&lt;me&gt;/.claude/statusline-command.sh"
+      "command": "python3 ~/.claude/statusline-usage.py"
     }
 
-Use my real absolute home path, not a tilde. Tilde does not expand here.
+## Step 5 - verify before you tell me it works
 
-## Step 4 - verify before you tell me it works
+Do not report success until all four pass, and show me the output of each:
 
-Do not report success until all five of these pass, and show me the output of each:
+1. A sample payload with rate limits renders correctly:
+   `echo '{"model":{"display_name":"Opus 5.5"},"workspace":{"current_dir":"'$PWD'"},"context_window":{"used_percentage":12.4},"rate_limits":{"five_hour":{"used_percentage":38,"resets_at":'$(( $(date +%s) + 7200 ))'},"seven_day":{"used_percentage":72,"resets_at":'$(( $(date +%s) + 259200 ))'}}}' | python3 ~/.claude/statusline-usage.py`
+2. The same payload without `rate_limits` still shows the model, branch and ctx.
+3. `echo '' | python3 ~/.claude/statusline-usage.py` prints no error.
+4. `~/.claude/settings.json` still parses as JSON and kept every key it had.
 
-1. `chmod +x` both scripts.
-2. `echo '{}' | python3 ~/.claude/statusline-usage.py` prints real percentages, not
-   "usage unavailable". If it does print that, diagnose it: token not found, endpoint
-   unreachable, or an unexpected response shape. Say which.
-3. A realistic payload through the wrapper renders correctly:
-   `echo '{"model":{"display_name":"Opus 5"},"workspace":{"current_dir":"'$PWD'"},"context_window":{"used_percentage":12.4}}' | bash ~/.claude/statusline-command.sh`
-4. `~/.claude/.usage-statusline-cache.json` exists and is mode 600.
-5. My token appears in NO file you created and in none of your output. Grep to confirm.
-
-Then tell me the exact line I will see, and remind me the status line only redraws on a
-new turn, so I need to press enter once in an open session before it appears.</pre></div>
+Then tell me the exact line I will see, and remind me the usage part fills in after
+the first reply in a session.</pre></div>
   </div>
 </section>
 
@@ -228,13 +313,20 @@ new turn, so I need to press enter once in an open session before it appears.</p
   <div class="step-kicker"><span>03</span> &middot; Prompt 2</div>
   <div>
     <h2>The same thing <span class="muted">for Codex.</span></h2>
-    <p class="lede">The Codex CLI has no status-line hook, so this one works differently, and the prompt is written to stop the model inventing a config option that doesn't exist. Codex does write its rate limits to disk. This reads them.</p>
+    <p class="lede">Codex has a footer you pick items for, but no hook that runs your own script, so this one works differently. The prompt checks whether your Codex already shows your limits in the footer first. If it doesn't, it builds a small command that reads the rate limits Codex writes to disk.</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Add a usage readout for the Codex CLI.
 
-Important, and do not work around it: unlike Claude Code, the Codex CLI has NO
-status-line hook. There is nothing to configure in `~/.codex/config.toml` for this. Do
-not invent a setting, and do not add one speculatively. Codex does write its rate-limit
-state to disk, so build a standalone command instead.
+Important: unlike Claude Code, the Codex CLI has no hook that runs my own script in
+the status line. It has a footer with built-in items, set by `tui.status_line` in
+`~/.codex/config.toml` (the `/statusline` command opens a picker for it). Do not
+invent a setting.
+
+## Step 0 - check the built-in footer first
+
+Check whether my installed Codex version offers built-in rate-limit items for the
+footer (look at its docs or the `/statusline` picker; do not guess item names). If it
+does, tell me which items to add and stop there. If it does not, build the standalone
+command below. Codex writes its rate-limit state to disk.
 
 ## Where the data actually lives
 
@@ -292,7 +384,7 @@ number for a current one. Do not smooth this over or round it away.
 
 ## Verify
 
-Run it, and show me its output next to what `codex` itself reports for rate limits, so
+Run it, and show me its output next to what `/status` or `/usage` in Codex reports for rate limits, so
 I can confirm the two agree. Then tell me the single line I could add to my shell config
 to put it in my prompt, but do NOT edit my shell config unless I say yes.</pre></div>
   </div>
@@ -303,12 +395,17 @@ to put it in my prompt, but do NOT edit my shell config unless I say yes.</pre><
   <div>
     <h2>Four things <span class="muted">that go wrong.</span></h2>
     <ul>
-      <li><strong>Nothing appears.</strong> The status line only redraws on a new turn. Press enter once in an open session.</li>
-      <li><strong>"usage unavailable".</strong> The token lookup failed. Run <code>echo '{}' | python3 ~/.claude/statusline-usage.py</code> on its own and read the error. Usually it means you're signed in with an API key rather than a Claude subscription, and there's no plan quota to report.</li>
-      <li><strong>The tilde didn't expand.</strong> <code>settings.json</code> needs the real absolute path to the script. <code>~</code> is not expanded there.</li>
+      <li><strong>Nothing appears.</strong> The status line updates on events in the session. Send a message in an open session and it redraws.</li>
+      <li><strong>No Session or Week segment.</strong> Claude Code only sends plan usage to Pro, Max and Ultra subscribers, and only after the first reply in a session. Signed in with an API key, there's no plan quota to show. Run <code>/usage</code> to see what your account reports.</li>
+      <li><strong>A broken line or an error.</strong> Run the test in step 5 of Prompt 1 on its own and paste the output back into Claude Code. It's usually a field name that changed, which the docs link in the prompt will show.</li>
       <li><strong>Codex numbers look frozen.</strong> They are. They only update when Codex next talks to the API. That's why the prompt makes it print how old the reading is.</li>
     </ul>
-    <p>Both scripts fail soft by design. If the endpoint is down or your token rotates, you lose the usage segment and keep the rest of the status line. Nothing blocks your session.</p>
+    <p>Both scripts fail soft by design. If a field is missing, you lose the usage segment and keep the rest of the line. Nothing blocks your session.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Running AI across a team?</p>
+      <p>When a whole team shares plans and models, which plan each person needs and which model does which job adds up fast. I map out where your AI spend goes and set the team up so the limits last.</p>
+      <a class="gi-help-a" href="/?g=tokens#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -319,6 +416,22 @@ to put it in my prompt, but do NOT edit my shell config unless I say yes.</pre><
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>How do I check my Claude Code usage limit?</h3><p>Type /usage in Claude Code to see how much of your plan you have used. To see it all the time, add a status line: Claude Code sends your 5-hour and 7-day usage to status line scripts on Pro, Max and Ultra plans, and the prompt in this kit builds one that shows what&#x27;s left with reset times.</p></div><div class="gi-qa"><h3>Does the usage bar read my Claude login token?</h3><p>No. Claude Code already passes rate-limit data to status line scripts, so the prompt reads only that and tells Claude not to touch your token, the Keychain or any API. That keeps your credentials out of the script entirely.</p></div><div class="gi-qa"><h3>Why doesn&#x27;t my status line show plan usage?</h3><p>Claude Code includes rate limits only for claude.ai Pro, Max and Ultra subscribers, and only after the first reply in a session. If you sign in with an API key you pay per token, so there is no plan quota to show. Send one message and check again.</p></div><div class="gi-qa"><h3>Can Codex show my rate limits in its status line?</h3><p>Codex has a footer you configure with the /statusline picker or tui.status_line in ~/.codex/config.toml, but no hook that runs your own script. Recent versions can show limits there. If yours can&#x27;t, Prompt 2 builds a small command that reads the rate limits Codex writes to its session logs.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/usage/"><img src="/guides/covers/usage.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Make Your Claude Limit Last</span><span class="gi-card-b">What counts against your Claude usage limit and the habits that make it last longer, each in Anthropic&#x27;s own words with…</span></span></a></li><li><a href="/commands/"><img src="/guides/covers/commands.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">50 commands</span><span class="gi-card-b">Fifty commands, keys and shortcuts for Claude Code, the Claude app, ChatGPT and Codex, checked against the official…</span></span></a></li><li><a href="/both/"><img src="/guides/covers/both.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Both Kit</span><span class="gi-card-b">Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want to know where your team&#x27;s AI spend goes and which plans and models each person really needs? I map it out, set up the quick wins and keep the limits lasting.</p>
+  <a class="gi-btn" href="/?g=tokens#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

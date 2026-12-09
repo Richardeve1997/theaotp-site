@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Agents Kit | Art of the Possible</title>
-<meta name="description" content="LangChain's Managed Deep Agents, explained: the blocks, the quickstart commands, the tutorials, and the instruction to hand Claude or Codex.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/agents/">
+<title>LangSmith Managed Agents: Ship an AI Agent Fast</title>
+<meta name="description" content="LangChain&#x27;s managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and an instruction for Claude or Codex.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Agents Kit | Art of the Possible">
-<meta property="og:description" content="Everything behind the Managed Deep Agents Reel, in one page.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -93,15 +88,144 @@ th{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06e
 td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right:24px;font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13px}
 @media(max-width:800px){.copybtn{position:static;display:inline-block;margin:0 0 0 28px}td:first-child{white-space:normal}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/agents/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="LangSmith Managed Agents: Ship an AI Agent Fast">
+<meta property="og:description" content="LangChain&#x27;s managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and an instruction for Claude or Codex.">
+<meta property="og:url" content="https://theaotp.com/agents/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LangSmith Managed Agents: Ship an AI Agent Fast">
+<meta name="twitter:description" content="LangChain&#x27;s managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and an instruction for Claude or Codex.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/agents/#article",
+   "headline": "Never build an agent from scratch again.",
+   "description": "LangChain's managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and an instruction for Claude or Codex.",
+   "url": "https://theaotp.com/agents/",
+   "mainEntityOfPage": "https://theaotp.com/agents/",
+   "inLanguage": "en",
+   "datePublished": "2026-08-15",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to deploy an ai agent with langchain managed deep agents",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Agents Kit",
+     "item": "https://theaotp.com/agents/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/agents/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is LangSmith Managed Agents?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is LangChain's hosted platform for running AI agents, first launched as Managed Deep Agents. The Deep Agents harness runs the agent loop (planning, tools, files, subagents) and LangSmith's Agent Server hosts it, with sessions, sandboxes, schedules, memory and channels such as Slack supplied as configuration. At the time of writing (December 2026) it is in beta."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I create a managed agent project?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "With uv installed, run uvx --from managed-deepagents mda init followed by your project name. Add your model provider key and LANGSMITH_API_KEY to .env, edit instructions.md and agent.py, then run uv sync, uv run mda dev to test locally and uv run mda deploy to deploy. The deployment URL prints when it finishes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which AI models can a LangSmith managed agent use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The quickstart defaults to OpenAI and lists Anthropic, Google and Azure OpenAI as alternatives. You set the model in agent.py and put the matching API key in the project's .env file, so switching providers is a change to two lines."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can Claude Code or Codex build a managed agent for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Give your coding agent an instruction that points it at LangChain's docs, tells it to use the platform's blocks instead of building its own loop, scheduler or memory, and asks it to list the blocks it needs before writing code. LangChain also publishes a langchain-managed-deep-agents skill you can install with npx skills add."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=agents#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Agents Kit &middot; From the Reel</div>
+  <div class="eyebrow">The Agents Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Never build an agent <span class="muted">from scratch again.</span></h1>
-  <p class="dek">You commented "agents". Here it is. LangChain's own overviews and tutorials for Managed Deep Agents, plus the block-by-block breakdown from the Reel, the exact commands to ship one, and the instruction to paste into Claude or Codex so it builds on this instead of inventing an architecture. No course, no upsell, no affiliate links.</p>
+  <p class="dek">LangChain's managed agent platform, explained block by block: their own overviews and tutorials, the exact commands to ship an agent, and the instruction to paste into Claude or Codex so it builds on this instead of inventing an architecture. No course, no upsell, no affiliate links.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Agents Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to build and deploy an agent on LangSmith Managed Agents</h2>
+  <p class="gi-from">Came from my Reel? This is the kit you commented &quot;agents&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What LangSmith Managed Agents (first called Managed Deep Agents) is, in two layers</li><li>Every project block, from instructions.md to schedules/, and what it replaces</li><li>The quickstart commands, from an empty folder to a deployed agent</li><li>LangChain&#x27;s playbooks tutorial and how a clinic, agency or shop would use it</li><li>A copy-ready instruction so Claude or Codex builds on the platform</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full kit opens on this page</li><li>Watch LangChain&#x27;s 20 minute explainer, then run the quickstart exactly as written</li><li>Paste the instruction into Claude or Codex and describe the job your agent should do</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You skip the weeks of building session storage, schedulers, sandboxes and memory yourself, and get an agent that runs on its own, from LangChain&#x27;s own docs in plain English.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=agents#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -122,7 +246,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>00</span> &middot; The sources</div>
@@ -130,6 +254,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="rule"></div>
     <h2>Everything here <span class="muted">comes from these three.</span></h2>
     <p class="lede">LangChain's own documentation and their two videos. Watch them here, and treat the rest of this page as my notes on top.</p>
+    <p>One name change to know about. LangChain launched this as Managed Deep Agents and now calls it LangSmith Managed Agents. The docs addresses and the coding-agent skill still say managed deep agents, so both names point at the same thing. At the time of writing (December 2026) it is in beta on LangSmith Cloud and on your own cloud.</p>
     <div class="read">
       <div class="src">LangChain Docs</div>
       <h3>Managed Deep Agents overview</h3>
@@ -140,7 +265,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
         <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/yi-XZnAVFJg" title="Managed Deep Agents explained in 20 minutes" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
         <p class="src">LangChain &middot; YouTube</p>
         <h3>Managed Deep Agents explained in 20 minutes</h3>
-        <p>The full architecture, end to end. This is the one the Reel was built from. The walkthrough starts around <a href="https://www.youtube.com/watch?v=yi-XZnAVFJg&amp;t=398s" target="_blank" rel="noopener">6:38</a>.</p>
+        <p>The full architecture, end to end, and the best single explainer on the platform. The walkthrough starts around <a href="https://www.youtube.com/watch?v=yi-XZnAVFJg&amp;t=398s" target="_blank" rel="noopener">6:38</a>.</p>
       </div>
       <div class="vid">
         <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/OpFXXSsEIBo" title="Build a social media agent with Managed Deep Agents" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
@@ -190,7 +315,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
   <div class="concept-num"><span>03</span> &middot; The blocks</div>
   <div>
     <h2>Every block, <span class="muted">and what it replaces.</span></h2>
-    <p class="lede">This is the diagram from the Reel, written out. Each capability is a file or a directory in the project, which is why a coding agent can assemble it for you.</p>
+    <p class="lede">LangChain's architecture diagram, written out. Each capability is a file or a directory in the project, which is why a coding agent can assemble it for you.</p>
     <p>Read this table as a checklist of decisions you no longer have to make. The left column is what you write. The right column is the thing you would otherwise have built yourself, badly, on a deadline.</p>
     <table>
       <thead><tr><th>You write</th><th>It gives you</th></tr></thead>
@@ -199,7 +324,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
         <tr><td>instructions.md</td><td>The system prompt that defines how the agent behaves</td></tr>
         <tr><td>skills/</td><td>Task-specific playbooks the agent pulls in when relevant</td></tr>
         <tr><td>tools/</td><td>Custom functions and integrations with external services</td></tr>
-        <tr><td>connectors/</td><td>MCP connectors: remote servers that hand the agent more tools</td></tr>
+        <tr><td>tools/mcp.py</td><td>MCP connectors: remote servers that hand the agent more tools</td></tr>
         <tr><td>middleware/</td><td>Your own logic wrapped around model and tool calls</td></tr>
         <tr><td>sandbox/</td><td>An isolated filesystem and shell so the agent can run code safely</td></tr>
         <tr><td>memory.py</td><td>Durable preferences and knowledge that survive the session</td></tr>
@@ -219,23 +344,18 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="rule"></div>
     <h2>Ship one <span class="muted">in about ten minutes.</span></h2>
     <p class="lede">This is LangChain's quickstart, condensed to the commands, so you can see how short the distance is before you commit an afternoon to it.</p>
-    <p>Install the CLI and scaffold a project:</p>
-    <div class="cmd"><code>uv tool install managed-deepagents
-mda init research-assistant
+    <p>You need <code>uv</code> (the Python package manager), a LangSmith account and an API key from your model provider. Scaffold a project with the CLI through <code>uvx</code>:</p>
+    <div class="cmd"><code>uvx --from managed-deepagents mda init research-assistant
 cd research-assistant</code></div>
-    <p>Put two keys in <code>.env</code>: your model provider key and your LangSmith key. Then edit <code>instructions.md</code>, which is the system prompt, and point <code>agent.py</code> at the model you want:</p>
-    <div class="cmd"><code>from managed_deepagents import define_deep_agent
-
-agent = define_deep_agent(
-    name="research-assistant",
-    model="openai:gpt-5.5",
-    tools=[{"type": "web_search"}],
-)</code></div>
+    <p>Put two keys in <code>.env</code>: your model provider key (<code>OPENAI_API_KEY</code> by default, or <code>ANTHROPIC_API_KEY</code> or <code>GOOGLE_API_KEY</code>) and your <code>LANGSMITH_API_KEY</code>. Then edit <code>instructions.md</code>, which is the system prompt, and point <code>agent.py</code> at the model you want. The quickstart's example uses OpenAI's model and its built-in web search:</p>
+    <div class="cmd"><code>model="openai:gpt-6.1-sol",
+tools=[{"type": "web_search"}],</code></div>
     <p>Run it locally, then deploy it. The deployment URL prints when it finishes:</p>
     <div class="cmd"><code>uv sync
-mda dev .
+uv run mda dev
 
-mda deploy .</code></div>
+uv run mda deploy</code></div>
+    <p>If <code>mda</code> isn't found, you skipped <code>uv sync</code> or you're outside the project folder. If the agent starts but every answer fails, check the key names in <code>.env</code> match the provider in <code>agent.py</code>.</p>
     <div class="read">
       <div class="src">LangChain Docs</div>
       <h3>Managed Deep Agents quickstart</h3>
@@ -248,13 +368,18 @@ mda deploy .</code></div>
   <div class="concept-num"><span>05</span> &middot; The tutorial</div>
   <div>
     <h2>Tool, memory, schedule: <span class="muted">the part that matters.</span></h2>
-    <p class="lede">The quickstart gives you a deployed agent. This tutorial gives you one that remembers what it learned and shows up on its own on a weekday morning.</p>
-    <p>It picks up the quickstart project and does four things in order. It swaps the built-in provider search for a Tavily tool you author yourself, so you control the API and its parameters. It extends the instructions to say what is worth remembering. It adds a memory declaration at the project root so that knowledge persists across conversations and across deployments. Then it schedules a cron job that runs the agent at 8am Pacific on weekdays to summarise what it knows and flag the open questions.</p>
-    <p>Do this one with your own domain in place of research. The daily digest pattern, an agent that wakes up, reads what it has accumulated, and tells you what it still does not know, is the single most useful shape in the whole platform.</p>
-    <div class="chips"><span class="chip">Custom Tavily tool</span><span class="chip">Durable memory</span><span class="chip">Weekday cron</span><span class="chip">Deploy and inspect</span></div>
+    <p class="lede">The quickstart gives you a deployed agent. LangChain's tutorial gives you one that remembers each person's settings and shows up on its own, on their schedule.</p>
+    <p>The tutorial builds a Watchlist playbook. You write the workflow once as a shared skill in <code>skills/watchlist/SKILL.md</code>. Each person then adopts it in a Slack direct message ("watch this topic for me"), and the agent saves their settings in user memory declared in <code>memory.py</code>. Schedule tools let it run for each person in their own timezone, twice every weekday by default (the cron is <code>0 9,15 * * 1-5</code>). It reports only what changed since the last check, with source links, and stays silent when nothing is new. When you improve the shared skill and redeploy, everyone gets the better version on their next run and keeps their own settings.</p>
+    <p>Do this one with your own business in place of the watchlist. A clinic could watch for changes in health fund rules. An agency could watch each client's competitors. An online shop could watch supplier price pages. The shape is the same: one skill written once, adopted by each person on the team, reporting only what's new.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a team?</p>
+      <p>A shared agent that reads your own systems and messages your staff in Slack raises real choices about data and access. I help you decide what it should touch, then match the build with an AI engineer from my network of developers who've worked at top tech companies.</p>
+      <a class="gi-help-a" href="/?g=agents#work-with-me">Work with me</a>
+    </aside>
+    <div class="chips"><span class="chip">Shared playbook skill</span><span class="chip">Per-user memory</span><span class="chip">Weekday schedules</span><span class="chip">Slack channel</span></div>
     <div class="read">
       <div class="src">LangChain Docs</div>
-      <h3>Add a custom search tool, memory, and a schedule</h3>
+      <h3>Build adoptable playbooks</h3>
       <a href="https://docs.langchain.com/langsmith/python/managed-deep-agents-tutorial" target="_blank" rel="noopener">Follow it &rarr;</a>
     </div>
   </div>
@@ -265,7 +390,7 @@ mda deploy .</code></div>
   <div>
     <div class="rule"></div>
     <h2>Tell your coding agent <span class="muted">to use it.</span></h2>
-    <p class="lede">This is the thing from the Reel. Left alone, Claude or Codex will invent an architecture for you, and it will be worse than this one. Paste this at the top of the session instead.</p>
+    <p class="lede">Left alone, Claude or Codex will invent an architecture for you, and it will be worse than this one. Paste this at the top of the session instead.</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>We are building an agent on LangChain's Managed Deep Agents (MDA), not from scratch.
 
 Before you write anything, read these:
@@ -277,23 +402,25 @@ Rules:
 1. Do not hand-roll an agent loop, a session store, a scheduler, a code
    sandbox, a memory layer, an auth layer, or a Slack integration. MDA
    provides all of these. Use them.
-2. Scaffold with `uv tool install managed-deepagents` and `mda init <name>`.
+2. Scaffold with `uvx --from managed-deepagents mda init <name>`.
    Work inside that project structure.
 3. Put behaviour in instructions.md and skills/, not in Python control flow.
-4. Custom capability goes in tools/ or connectors/ (MCP). Cross-cutting
+4. Custom capability goes in tools/, MCP connectors in tools/mcp.py. Cross-cutting
    logic goes in middleware/.
 5. Anything worth remembering between runs goes in memory.py, not in a
    file you invented.
 6. If it should run without me, add it to schedules/. If a human needs to
    talk to it, add a channel.
-7. Run locally with `mda dev .` and deploy with `mda deploy .`.
+7. Run locally with `uv run mda dev` and deploy with `uv run mda deploy`.
 
 Here is what the agent needs to do:
 [describe the job, the inputs, the outputs, and who it is for]
 
 Start by telling me which MDA blocks this job needs and which it does not,
 and wait for me to confirm before you generate any code.</pre></div>
-    <div class="note">The last line is the part people delete, and it is the part that saves you. A coding agent that lists the blocks first will catch a wrong assumption in one sentence rather than in four hundred lines.</div>
+    <p>Want your coding agent to know the platform before it starts? LangChain publishes a skill for it. In Claude Code or another agent that reads skills, run:</p>
+    <div class="cmd"><code>npx skills add langchain-ai/langchain-skills --skill langchain-managed-deep-agents --yes</code></div>
+    <div class="note">The last line of the instruction is the part people delete, and it is the part that saves you. A coding agent that lists the blocks first will catch a wrong assumption in one sentence rather than in four hundred lines.</div>
   </div>
 </section>
 
@@ -319,6 +446,22 @@ and wait for me to confirm before you generate any code.</pre></div>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is LangSmith Managed Agents?</h3><p>It is LangChain&#x27;s hosted platform for running AI agents, first launched as Managed Deep Agents. The Deep Agents harness runs the agent loop (planning, tools, files, subagents) and LangSmith&#x27;s Agent Server hosts it, with sessions, sandboxes, schedules, memory and channels such as Slack supplied as configuration. At the time of writing (December 2026) it is in beta.</p></div><div class="gi-qa"><h3>How do I create a managed agent project?</h3><p>With uv installed, run uvx --from managed-deepagents mda init followed by your project name. Add your model provider key and LANGSMITH_API_KEY to .env, edit instructions.md and agent.py, then run uv sync, uv run mda dev to test locally and uv run mda deploy to deploy. The deployment URL prints when it finishes.</p></div><div class="gi-qa"><h3>Which AI models can a LangSmith managed agent use?</h3><p>The quickstart defaults to OpenAI and lists Anthropic, Google and Azure OpenAI as alternatives. You set the model in agent.py and put the matching API key in the project&#x27;s .env file, so switching providers is a change to two lines.</p></div><div class="gi-qa"><h3>Can Claude Code or Codex build a managed agent for me?</h3><p>Yes. Give your coding agent an instruction that points it at LangChain&#x27;s docs, tells it to use the platform&#x27;s blocks instead of building its own loop, scheduler or memory, and asks it to list the blocks it needs before writing code. LangChain also publishes a langchain-managed-deep-agents skill you can install with npx skills add.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/team/"><img src="/guides/covers/team.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Paperclip setup guide</span><span class="gi-card-b">Install Paperclip, connect Claude Code, Codex or another model, then build an AI agent team with an org chart, skills…</span></span></a></li><li><a href="/review/"><img src="/guides/covers/review.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Cross Model Review Kit</span><span class="gi-card-b">A handover skill where Claude Code plans and reviews and OpenAI&#x27;s Codex builds, in one shared folder, plus a…</span></span></a></li><li><a href="/both/"><img src="/guides/covers/both.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Both Kit</span><span class="gi-card-b">Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want an agent like this running in your business? I help you pick the job worth automating first, set up the quick wins, and match the bigger build with an AI engineer from my network.</p>
+  <a class="gi-btn" href="/?g=agents#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

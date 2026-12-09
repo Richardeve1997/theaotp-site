@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Decision model kit | Art of the Possible</title>
-<meta name="description" content="The Jev use cases from the Reel, linked to the people who built them, plus a prompt that finds where a decision model fits in your own work.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/decision/">
+<title>Jev Decision Model: Use Cases and a Prompt to Find Yours</title>
+<meta name="description" content="What TypeSafe&#x27;s Jev decision model does, six real builds from its first week, and a prompt that finds the decisions in your business a model could make.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="Decision model kit | Art of the Possible">
-<meta property="og:description" content="Six things people built with Jev, and a prompt to find where a decision model fits in your work.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -75,15 +70,152 @@ th{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06e
 td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right:24px}
 @media(max-width:800px){.copybtn{position:static;display:inline-block;margin:0 0 0 28px}td:first-child{white-space:normal}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/decision/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Jev Decision Model: Use Cases and a Prompt to Find Yours">
+<meta property="og:description" content="What TypeSafe&#x27;s Jev decision model does, six real builds from its first week, and a prompt that finds the decisions in your business a model could make.">
+<meta property="og:url" content="https://theaotp.com/decision/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jev Decision Model: Use Cases and a Prompt to Find Yours">
+<meta name="twitter:description" content="What TypeSafe&#x27;s Jev decision model does, six real builds from its first week, and a prompt that finds the decisions in your business a model could make.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/decision/#article",
+   "headline": "Six builds on Jev. One prompt to find yours.",
+   "description": "What TypeSafe's Jev decision model does, six real builds from its first week, and a prompt that finds the decisions in your business a model could make.",
+   "url": "https://theaotp.com/decision/",
+   "mainEntityOfPage": "https://theaotp.com/decision/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-24",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "what is a decision model in ai",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Decision model kit",
+     "item": "https://theaotp.com/decision/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/decision/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a decision model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A decision model takes a situation and a fixed set of possible answers, and returns one of them with a confidence score. It doesn't write text. TypeSafe calls Jev a System One model, after the fast, automatic kind of human thinking. It suits jobs like sorting enquiries, qualifying leads or flagging spam, where the answer is one of a few known options."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does Jev cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TypeSafe lists Jev at $42 per billion input tokens, which is $0.042 per million. Its launch post says output tokens are free. Those are TypeSafe's own figures; if you call Jev through Vercel AI Gateway, it's billed there with your other model calls, so check the rate on your account before you budget."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When should I use a decision model instead of ChatGPT or Claude?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use a decision model when the answer is one of a small, known set: a category, a yes or no, or a score. Use an LLM like ChatGPT or Claude when the answer is open ended, such as writing a reply, planning or reasoning across steps. Many workflows use both: the decision model sorts, and the LLM or a person handles what's left."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get access to Jev?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Jev is in early access through TypeSafe's API console and docs. It's also available on Vercel AI Gateway under the model ID typesafe-ai/jev, called through the AI SDK, a TypeSafe client or an HTTP API. Either way you'll need some code or a developer to connect it to your own systems."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does a confidence threshold do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It sets how sure the model must be before its answer is acted on automatically. Answers above the threshold go straight through; answers below it go to a person or a slower model with more context. A higher threshold means fewer mistakes but more items for people to check."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=decision#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">Decision model kit &middot; From the Reel</div>
+  <div class="eyebrow">Decision model kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Six builds on Jev. <span class="muted">One prompt to find yours.</span></h1>
-  <p class="dek">You commented "DECISION". Here it is. Every use case from the Reel, linked to the person who built it so you can try it yourself, and a prompt you give Claude or ChatGPT to find where a decision model would save you money, time and mistakes in your own work. No course, no upsell.</p>
+  <p class="dek">Decision models like Jev pick one answer from a list you set, with a confidence score, far faster and cheaper than a chatbot. Here are six real builds from Jev's first week, linked to the people who made them, plus a prompt for Claude or ChatGPT that finds where a decision model would save you money, time and mistakes in your own work. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Decision model kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to find where a decision model fits in your business</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;DECISION&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Jev is, how it differs from a chatbot, and TypeSafe&#x27;s price and speed figures</li><li>Six builds from Jev&#x27;s first week, each linked to the person who made it</li><li>A copy-ready prompt that audits your work and ranks the decisions worth automating</li><li>A worked example for a clinic inbox, and what good output from the prompt looks like</li><li>How to try Jev on your top pick, with or without a developer</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Skim the use cases in 02 to see the kind of job a decision model does</li><li>Paste the prompt from 03 into Claude or ChatGPT and answer its questions</li><li>Test its number one pick on 10 real examples this week</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Most businesses pay chatbot prices for jobs that only need a label: sort this, approve that, score this lead. This shows you which of your jobs those are and how to test a cheaper, faster way.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=decision#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -104,7 +236,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; What Jev is</div>
@@ -120,7 +252,9 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       <tr><td>Response time</td><td>70 to 500 ms</td></tr>
       <tr><td>First 24 hours on Vercel AI Gateway</td><td>About 13% of paid teams used it: 2x the GPT-5.6 family, 6x Fable 5.1</td></tr>
     </table>
-    <div class="note">The price and speed figures are TypeSafe's own. The adoption figure is Vercel's. Read both posts before you build on them.</div>
+    <div class="note">The price and speed figures are TypeSafe's own, from its launch post and home page (still $42 per billion input tokens in December 2026). The adoption figure is Vercel's. Read both posts before you build on them.</div>
+    <h3>A worked example: a physio clinic's inbox</h3>
+    <p>Say a clinic gets 300 messages a week through its website form. Each one needs sorting: new booking, reschedule, cancel, billing question, clinical question, or spam. That's a fixed list of six answers, so it's decision-model shaped. Jev picks one with a confidence score. Above the threshold the message goes straight to the right queue. Below it, or anything marked clinical, goes to a person. Writing the reply is a different job, and that part still needs an LLM or a human.</p>
     <div class="read">
       <div class="src">TypeSafe &middot; the launch post</div>
       <h3>Introducing System One Models &amp; Jev</h3>
@@ -205,7 +339,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="rule"></div>
     <h2>Find the decisions <span class="muted">in your own work.</span></h2>
     <p class="lede">Paste this into Claude or ChatGPT. It asks you a few questions, then ranks where a decision model would save you the most.</p>
-    <p>It works best in a chat that already knows your work, like a Claude project or ChatGPT with memory on. If it doesn't know enough, it interviews you first.</p>
+    <p>It works best in a chat that already knows your work, like a Claude project or ChatGPT with memory on. If it doesn't know enough, it interviews you first. The prompt doesn't need Jev to run: any good chat model can do the audit. You only need Jev when you build the step it picks.</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>I want to find the places in my work where a decision model would do a better job than a large language model (LLM).
 
 Some context first. A decision model, like Jev from TypeSafe, does not write text. You give it a situation and a fixed set of possible answers, and it returns one of three things, each with a calibrated confidence score:
@@ -243,6 +377,18 @@ Rules:
 - Don't invent facts about my work. If you're guessing, say so and ask.
 - Keep every answer set small, and make sure it covers every case.
 - Keep it practical. I want things I can test this week, not a strategy deck.</pre></div>
+    <p><strong>What good output looks like.</strong> A table of real steps with small answer sets, like "enquiry type: booking, reschedule, cancel, billing, other" with a volume of "about 300 a week". If a row says something vague like "improve customer experience", or the answer set has 30 options, push back and ask it to split the step or narrow the list.</p>
+    <h3>How to try Jev on your top pick</h3>
+    <ul>
+      <li><strong>No code:</strong> try Rob Hallam's Tweet Tester in 02 to feel how fast a scored decision is.</li>
+      <li><strong>With a developer:</strong> Jev is in early access through TypeSafe's <a href="https://console.typesafe.ai" target="_blank" rel="noopener">API console</a> and <a href="https://docs.typesafe.ai/introduction" target="_blank" rel="noopener">docs</a>. It's also on Vercel AI Gateway as <code>typesafe-ai/jev</code>, billed with your other model calls (<a href="https://vercel.com/changelog/ai-gateway-now-supports-typesafe-clients-and-an-http-api-for-jev" target="_blank" rel="noopener">Vercel's changelog</a>).</li>
+      <li><strong>Test before you switch:</strong> run the 10 example inputs the prompt asked you to collect, and check every answer by hand before anything acts on its own.</li>
+    </ul>
+    <aside class="gi-help">
+      <p class="gi-help-k">Need it built for you?</p>
+      <p>Wiring a decision model into your inbox, forms or CRM, with a sensible fallback to a person, is a small build but it has to be right. I help you pick the step worth automating first, and an AI engineer from my network builds it.</p>
+      <a class="gi-help-a" href="/?g=decision#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -264,11 +410,27 @@ Rules:
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This kit was one of them.</p>
+  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is a decision model?</h3><p>A decision model takes a situation and a fixed set of possible answers, and returns one of them with a confidence score. It doesn&#x27;t write text. TypeSafe calls Jev a System One model, after the fast, automatic kind of human thinking. It suits jobs like sorting enquiries, qualifying leads or flagging spam, where the answer is one of a few known options.</p></div><div class="gi-qa"><h3>How much does Jev cost?</h3><p>TypeSafe lists Jev at $42 per billion input tokens, which is $0.042 per million. Its launch post says output tokens are free. Those are TypeSafe&#x27;s own figures; if you call Jev through Vercel AI Gateway, it&#x27;s billed there with your other model calls, so check the rate on your account before you budget.</p></div><div class="gi-qa"><h3>When should I use a decision model instead of ChatGPT or Claude?</h3><p>Use a decision model when the answer is one of a small, known set: a category, a yes or no, or a score. Use an LLM like ChatGPT or Claude when the answer is open ended, such as writing a reply, planning or reasoning across steps. Many workflows use both: the decision model sorts, and the LLM or a person handles what&#x27;s left.</p></div><div class="gi-qa"><h3>How do I get access to Jev?</h3><p>Jev is in early access through TypeSafe&#x27;s API console and docs. It&#x27;s also available on Vercel AI Gateway under the model ID typesafe-ai/jev, called through the AI SDK, a TypeSafe client or an HTTP API. Either way you&#x27;ll need some code or a developer to connect it to your own systems.</p></div><div class="gi-qa"><h3>What does a confidence threshold do?</h3><p>It sets how sure the model must be before its answer is acted on automatically. Answers above the threshold go straight through; answers below it go to a person or a slower model with more context. A higher threshold means fewer mistakes but more items for people to check.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/usage/"><img src="/guides/covers/usage.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Make Your Claude Limit Last</span><span class="gi-card-b">What counts against your Claude usage limit and the habits that make it last longer, each in Anthropic&#x27;s own words with…</span></span></a></li><li><a href="/five-jobs/"><img src="/guides/covers/five-jobs.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Five Jobs for Claude</span><span class="gi-card-b">Five copy-paste Claude prompts for small business admin: email replies, quotes from call notes, meeting actions, Google…</span></span></a></li><li><a href="/sales/"><img src="/guides/covers/sales.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Sales Team</span><span class="gi-card-b">Three free n8n templates that score leads, call them with an AI voice and follow up on WhatsApp, how to run them off…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want decisions in your business sorted automatically, with a person still in the loop where it matters? I help you rank where AI fits, set up the quick wins, and bring in an AI engineer from my network for the build.</p>
+  <a class="gi-btn" href="/?g=decision#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

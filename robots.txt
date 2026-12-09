@@ -1,0 +1,7 @@
+# theaotp.com
+# /app/ holds copies of the site's pages for another host: the originals at the root are the ones to index.
+User-agent: *
+Allow: /
+Disallow: /app/
+
+Sitemap: https://theaotp.com/sitemap.xml

@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>50 commands | Art of the Possible</title>
-<meta name="description" content="Fifty commands and shortcuts for Claude, ChatGPT and Codex, each checked against the official docs.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/commands/">
+<title>50 Claude, ChatGPT and Codex Commands and Shortcuts</title>
+<meta name="description" content="Fifty commands, keys and shortcuts for Claude Code, the Claude app, ChatGPT and Codex, checked against the official docs in December 2026.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="50 commands | Art of the Possible">
-<meta property="og:description" content="Fifty commands and shortcuts for Claude, ChatGPT and Codex, each checked against the official docs.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -107,22 +102,159 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 .step p code,.step li code,.cmdlist p code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.9em;background:#f3f3ef;padding:1px 5px;color:var(--ink)}
 @media(max-width:800px){.where{display:block;margin:8px 0 0}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/commands/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="50 Claude, ChatGPT and Codex Commands and Shortcuts">
+<meta property="og:description" content="Fifty commands, keys and shortcuts for Claude Code, the Claude app, ChatGPT and Codex, checked against the official docs in December 2026.">
+<meta property="og:url" content="https://theaotp.com/commands/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="50 Claude, ChatGPT and Codex Commands and Shortcuts">
+<meta name="twitter:description" content="Fifty commands, keys and shortcuts for Claude Code, the Claude app, ChatGPT and Codex, checked against the official docs in December 2026.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/commands/#article",
+   "headline": "50 commands for Claude, ChatGPT and Codex.",
+   "description": "Fifty commands, keys and shortcuts for Claude Code, the Claude app, ChatGPT and Codex, checked against the official docs in December 2026.",
+   "url": "https://theaotp.com/commands/",
+   "mainEntityOfPage": "https://theaotp.com/commands/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-25",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "claude code commands list",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "50 commands",
+     "item": "https://theaotp.com/commands/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/commands/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does /insights do in Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It builds an HTML report on your recent Claude Code sessions on that machine: which projects you work in, how you use Claude Code, where things go wrong and features worth trying. It isn't available in cloud sessions. Running it once a month is a quick way to spot habits that waste time or context."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I see how full my context is in Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Type /context. It shows the context window as a coloured grid with suggestions for what is taking up space. When it's getting full, /compact summarises the conversation so far, and you can tell it what to keep, for example /compact keep the pricing decisions. Use /clear to start fresh between unrelated tasks."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I start deep research in ChatGPT?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Type /Deepresearch in the ChatGPT prompt box, or start it from the + tools menu. ChatGPT plans the research, works through sources and writes a documented report, and you can edit the plan before it starts. For a quick web answer instead, type @ in the message box and pick Web search."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does ultrathink still work in Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Put the word ultrathink anywhere in a prompt to ask for deeper reasoning on that one turn without changing your effort setting. Claude Code's docs say phrases like think, think hard and think more are passed through as ordinary text and aren't keywords. To change effort for the whole session, use /effort."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is ChatGPT agent mode still available?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. OpenAI's help centre says ChatGPT agent mode is no longer available, so /agent no longer starts it. For longer, multi-step tasks that end in a finished deliverable, select Work instead of Chat at the top of the ChatGPT app or on the web."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=commands#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">50 commands &middot; From the Reel</div>
+  <div class="eyebrow">50 commands &middot; Free guide</div>
   <h1 style="margin-top:26px">50 commands <span class="muted">for Claude, ChatGPT and Codex.</span></h1>
-  <p class="dek">You commented "INSIGHTS" (or "CODES"). Here it is. Fifty commands, keys and shortcuts across Claude Code, the Claude app, ChatGPT and Codex, each one checked against the official docs. Most of them are for research, writing and planning, not just code. It is a list, not a course, and there is nothing to buy.</p>
+  <p class="dek">Fifty commands, keys and shortcuts for Claude Code, the Claude app, ChatGPT and Codex, each one checked against the official docs in December 2026. Most of them are for research, writing and planning, not just code, and the five worth learning first are at the top. It is a list, not a course, and there is nothing to buy.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">50 commands</li></ol></nav>
+  <h2 id="gi-intro-h">The Claude, ChatGPT and Codex commands worth knowing</h2>
+  <p class="gi-from">Came from my Reel? This is the list you commented &quot;INSIGHTS&quot; or &quot;CODES&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The five commands worth learning first, including /insights and /context</li><li>Sixteen Claude Code slash commands that work on any folder, not just code</li><li>Keys and prompt words like Shift+Tab, Esc Esc and ultrathink</li><li>ChatGPT and Claude app settings and shortcuts for memory, research and projects</li><li>Codex commands for long jobs, plus a worked example from an agency proposal</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full list opens on this page</li><li>Start with the five in section 01, then the section for the app you use most</li><li>Tap Copy on any command and try one or two this week</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You stop treating these apps as a blank chat box. A handful of commands gives them memory, research and a plan, and each one here is checked against the official docs.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=commands#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the list</div>
     <div>
-      <h2>Drop your email and all 50 unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <h2>Drop your email and all 50 commands unlock on this page.</h2>
+      <p>The same email opens every other guide on the site, and you'll get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -136,7 +268,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; Start here</div>
@@ -175,7 +307,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       <li><span class="n">18</span><div><button class="kc" type="button" data-copy-text="/copy" aria-label="Copy /copy"><code>/copy</code><span class="cp">Copy</span></button><p><strong>Copies the last response</strong> to your clipboard, and <code>/copy 2</code> grabs the one before it. If the answer has code blocks, it lets you pick one.</p></div></li>
       <li><span class="n">19</span><div><button class="kc" type="button" data-copy-text="/usage" aria-label="Copy /usage"><code>/usage</code><span class="cp">Copy</span></button><p>Shows <strong>session cost, plan usage limits and activity stats</strong>. <code>/cost</code> and <code>/stats</code> open the same screen.</p></div></li>
       <li><span class="n">20</span><div><button class="kc" type="button" data-copy-text="/add-dir" aria-label="Copy /add-dir"><code>/add-dir</code><span class="cp">Copy</span></button><p>Gives the session <strong>access to another folder</strong>. Pull in a folder of research notes or client documents without moving anything.</p></div></li>
-      <li><span class="n">21</span><div><button class="kc" type="button" data-copy-text="/schedule" aria-label="Copy /schedule"><code>/schedule</code><span class="cp">Copy</span></button><p>Sets up <strong>routines that run in the cloud</strong> on a schedule, and Claude walks you through it in plain English. Good for anything you currently do by hand every week.</p></div></li>
+      <li><span class="n">21</span><div><button class="kc" type="button" data-copy-text="/schedule" aria-label="Copy /schedule"><code>/schedule</code><span class="cp">Copy</span></button><p>Sets up <strong>scheduled tasks that run in the cloud</strong> (they used to be called routines), and Claude walks you through it in plain English. Good for anything you currently do by hand every week, like a Monday summary of open client jobs.</p></div></li>
     </ol>
   </div>
 </section>
@@ -203,9 +335,9 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <p class="lede">ChatGPT only has a few real slash commands, so this list mixes those with the settings and shortcuts that change how it works for you.</p>
     <p>Nothing here is a made-up slash command. If it starts with <code>/</code>, OpenAI's help centre documents it.</p>
     <ol class="cmdlist">
-      <li><span class="n">30</span><div><button class="kc" type="button" data-copy-text="/ then Search" aria-label="Copy / then Search"><code>/ then Search</code><span class="cp">Copy</span></button><p>Type <code>/</code> in the message box and pick Search to make ChatGPT <strong>search the web and cite its sources</strong>. Open the citations: OpenAI's own help centre says results can be incomplete, outdated or wrong.</p></div></li>
-      <li><span class="n">31</span><div><button class="kc" type="button" data-copy-text="/agent" aria-label="Copy /agent"><code>/agent</code><span class="cp">Copy</span></button><p>Type it in the composer to start <strong>agent mode</strong>, where ChatGPT carries out a task step by step and stops to ask when it needs clarification or confirmation.</p></div></li>
-      <li><span class="n">32</span><div><button class="kc" type="button" data-copy-text="Settings &gt; Personalization" aria-label="Copy Settings &gt; Personalization"><code>Settings &gt; Personalization</code><span class="cp">Copy</span></button><p>This is where <strong>custom instructions</strong> live: tell ChatGPT who you are and how you want answers. They apply to every chat straight away, existing ones included. On iOS and Android it is Settings &gt; Customize ChatGPT.</p></div></li>
+      <li><span class="n">30</span><div><button class="kc" type="button" data-copy-text="@ then Web search" aria-label="Copy @ then Web search"><code>@ then Web search</code><span class="cp">Copy</span></button><p>Type <code>@</code> in the message box and pick Web search (or use + then Web search) to make ChatGPT <strong>search the web and cite its sources</strong>. Open the citations: OpenAI's own help centre says results and citations can be incomplete, outdated or incorrect.</p></div></li>
+      <li><span class="n">31</span><div><button class="kc" type="button" data-copy-text="Work" aria-label="Copy Work"><code>Work</code><span class="cp">Copy</span></button><p>Select Work instead of Chat (the toggle at the top in the desktop app, or Work on the web and mobile) for <strong>longer, multi-step jobs that end in a finished deliverable</strong>. It replaced the old agent mode and <code>/agent</code>, which OpenAI's help centre now says is no longer available.</p></div></li>
+      <li><span class="n">32</span><div><button class="kc" type="button" data-copy-text="Settings &gt; Personalization" aria-label="Copy Settings &gt; Personalization"><code>Settings &gt; Personalization</code><span class="cp">Copy</span></button><p>This is where <strong>custom instructions</strong> live (then Custom instructions): tell ChatGPT who you are and how you want answers. They apply to every chat straight away, existing ones included. On iOS and Android it is Settings &gt; Customize ChatGPT.</p></div></li>
       <li><span class="n">33</span><div><button class="kc" type="button" data-copy-text="Remember that" aria-label="Copy Remember that"><code>Remember that</code><span class="cp">Copy</span></button><p>Ask ChatGPT to <strong>remember</strong> a preference or detail and it saves it for future chats. Ask it to <strong>forget</strong> one, or delete it in Memory settings.</p></div></li>
       <li><span class="n">34</span><div><button class="kc" type="button" data-copy-text="New project" aria-label="Copy New project"><code>New project</code><span class="cp">Copy</span></button><p>Select New project in the sidebar to keep <strong>related chats, files and instructions together</strong>. Add your reference files once and stop pasting the same background into every chat.</p></div></li>
       <li><span class="n">35</span><div><button class="kc" type="button" data-copy-text="Temporary" aria-label="Copy Temporary"><code>Temporary</code><span class="cp">Copy</span></button><p>Open a new chat and select Temporary. It <strong>stays out of your chat history</strong> and is not used to improve OpenAI's models while it stays temporary. OpenAI may keep a copy for up to 30 days for safety.</p></div></li>
@@ -219,10 +351,10 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <h2>The Claude app, <span class="muted">set up properly.</span></h2>
     <p class="lede">Most people use the Claude app as a blank chat box. These features give it context, memory and a way to do real research.</p>
     <ol class="cmdlist">
-      <li><span class="n">37</span><div><button class="kc" type="button" data-copy-text="Settings &gt; Instructions for Claude" aria-label="Copy Settings &gt; Instructions for Claude"><code>Settings &gt; Instructions for Claude</code><span class="cp">Copy</span></button><p>Account-wide instructions that <strong>apply to every conversation</strong>: your role, the terms you use and how you like answers laid out.</p></div></li>
+      <li><span class="n">37</span><div><button class="kc" type="button" data-copy-text="Settings &gt; Your Claude &gt; Instructions" aria-label="Copy Settings &gt; Your Claude &gt; Instructions"><code>Settings &gt; Your Claude &gt; Instructions</code><span class="cp">Copy</span></button><p>Account-wide instructions that <strong>apply to every conversation</strong>: your role, the terms you use and how you like answers laid out. In the older settings layout it is Settings &gt; Account &gt; Instructions for Claude.</p></div></li>
       <li><span class="n">38</span><div><button class="kc" type="button" data-copy-text="What did we discuss about" aria-label="Copy What did we discuss about"><code>What did we discuss about</code><span class="cp">Copy</span></button><p>On paid plans, ask Claude to <strong>search your past conversations</strong> and it pulls that context back in. Try "What did we discuss about the pricing page?"</p></div></li>
-      <li><span class="n">39</span><div><button class="kc" type="button" data-copy-text="remember this" aria-label="Copy remember this"><code>remember this</code><span class="cp">Copy</span></button><p>Tell Claude to <strong>remember this</strong> and it saves the detail to memory straight away. Turn memory on or pause it in Settings &gt; Memory.</p></div></li>
-      <li><span class="n">40</span><div><button class="kc" type="button" data-copy-text="+ &gt; Research" aria-label="Copy + &gt; Research"><code>+ &gt; Research</code><span class="cp">Copy</span></button><p>On paid plans, click + then Research and Claude runs <strong>several searches that build on each other</strong>, across the web and connected tools like Gmail, Calendar and Google Docs, then answers with citations. Web search has to be switched on.</p></div></li>
+      <li><span class="n">39</span><div><button class="kc" type="button" data-copy-text="remember this" aria-label="Copy remember this"><code>remember this</code><span class="cp">Copy</span></button><p>Tell Claude to <strong>remember this</strong> and it saves the detail to memory straight away. Memory is on by default on Free, Pro, Max and Ultra. Switch it off or on in Settings &gt; Your Claude (Settings &gt; Memory in the older layout).</p></div></li>
+      <li><span class="n">40</span><div><button class="kc" type="button" data-copy-text="+ &gt; Research" aria-label="Copy + &gt; Research"><code>+ &gt; Research</code><span class="cp">Copy</span></button><p>On paid plans, click + then Research and Claude runs <strong>several searches that build on each other</strong>, across the web and connected tools like Gmail, Calendar and Google Docs, then answers with citations. Web search has to be switched on, and a research run uses your limit faster than a normal chat.</p></div></li>
       <li><span class="n">41</span><div><button class="kc" type="button" data-copy-text="Ghost icon" aria-label="Copy Ghost icon"><code>Ghost icon</code><span class="cp">Copy</span></button><p>Click the ghost icon on a new chat for an <strong>incognito chat</strong>. It is not saved to your history or to memory and is not used for training. It is not available inside projects.</p></div></li>
       <li><span class="n">42</span><div><button class="kc" type="button" data-copy-text="Double-tap Option" aria-label="Copy Double-tap Option"><code>Double-tap Option</code><span class="cp">Copy</span></button><p>On Claude Desktop for Mac, turn on quick entry and this <strong>opens Claude from any app</strong>, so you can ask a question or share a screenshot or window without switching.</p></div></li>
       <li><span class="n">43</span><div><button class="kc" type="button" data-copy-text="Caps Lock" aria-label="Copy Caps Lock"><code>Caps Lock</code><span class="cp">Copy</span></button><p>In quick entry, once you switch on the voice shortcut, press Caps Lock to <strong>dictate your message</strong> and press it again to stop. It is off by default because it takes over the key.</p></div></li>
@@ -238,11 +370,10 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       <li><span class="n">44</span><div><button class="kc" type="button" data-copy-text="/init" aria-label="Copy /init"><code>/init</code><span class="cp">Copy</span></button><p>Creates an <strong>AGENTS.md file</strong>, the standing instructions Codex reads for that folder. Write your rules once instead of repeating them every session.</p></div></li>
       <li><span class="n">45</span><div><button class="kc" type="button" data-copy-text="/plan" aria-label="Copy /plan"><code>/plan</code><span class="cp">Copy</span></button><p>Switches to <strong>plan mode</strong> so Codex proposes a plan before it starts work. Add a prompt and it sends it straight away.</p></div></li>
       <li><span class="n">46</span><div><button class="kc" type="button" data-copy-text="/goal" aria-label="Copy /goal"><code>/goal</code><span class="cp">Copy</span></button><p>Sets a <strong>goal Codex keeps tracking</strong> while a long task runs. You can edit, pause, resume or clear it.</p></div></li>
-      <li><span class="n">47</span><div><button class="kc" type="button" data-copy-text="/side" aria-label="Copy /side"><code>/side</code><span class="cp">Copy</span></button><p>Opens an <strong>ephemeral side chat</strong> for a quick question without disturbing the main transcript.</p></div></li>
+      <li><span class="n">47</span><div><button class="kc" type="button" data-copy-text="/side" aria-label="Copy /side"><code>/side</code><span class="cp">Copy</span></button><p>Opens a <strong>side chat</strong> for a quick question without disturbing the main transcript. <code>/btw</code> does the same, as in Claude Code.</p></div></li>
       <li><span class="n">48</span><div><button class="kc" type="button" data-copy-text="/compact" aria-label="Copy /compact"><code>/compact</code><span class="cp">Copy</span></button><p><strong>Summarises the visible chat to free tokens</strong> after a long run, so Codex keeps the key points without hitting the context limit.</p></div></li>
       <li><span class="n">49</span><div><button class="kc" type="button" data-copy-text="/resume" aria-label="Copy /resume"><code>/resume</code><span class="cp">Copy</span></button><p><strong>Resumes a saved chat</strong> from your session list, so you keep working without starting over.</p></div></li>
       <li><span class="n">50</span><div><button class="kc" type="button" data-copy-text="/status" aria-label="Copy /status"><code>/status</code><span class="cp">Copy</span></button><p>Shows the active model, the approval policy and <strong>how much context you have left</strong>, plus token usage.</p></div></li>
-      <li><span class="n">51</span><div><button class="kc" type="button" data-copy-text="/personality" aria-label="Copy /personality"><code>/personality</code><span class="cp">Copy</span></button><p>Picks a <strong>communication style</strong>: more concise, more explanatory or more collaborative, without touching your instructions.</p></div></li>
     </ol>
   </div>
 </section>
@@ -254,11 +385,17 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <p class="lede">Reading a list of fifty commands changes nothing. Using two of them this week will.</p>
     <ul>
       <li><strong>If you use Claude Code:</strong> run <code>/insights</code> today, then check <code>/context</code> before your next long task (01, 02).</li>
-      <li><strong>If you mostly use ChatGPT:</strong> set your custom instructions, then try <code>/Deepresearch</code> on a question you would normally spend an afternoon on (31, 04).</li>
-      <li><strong>If you mostly use the Claude app:</strong> make one project for your main piece of work and turn on Research for the next big question (05, 39).</li>
-      <li><strong>If you use Codex:</strong> run <code>/init</code> in your project, then give your next long task a <code>/goal</code> (43, 45).</li>
+      <li><strong>If you mostly use ChatGPT:</strong> set your custom instructions, then try <code>/Deepresearch</code> on a question you would normally spend an afternoon on (32, 04).</li>
+      <li><strong>If you mostly use the Claude app:</strong> make one project for your main piece of work and turn on Research for the next big question (05, 40).</li>
+      <li><strong>If you use Codex:</strong> run <code>/init</code> in your project, then give your next long task a <code>/goal</code> (44, 46).</li>
     </ul>
-    <div class="note">Apps change fast. Every command here was checked against the official docs from Anthropic and OpenAI, and the Claude Code and Codex ones against the installed apps, on 25 September 2026. Some need a paid plan or a specific app, and the entry says so where that applies.</div>
+    <p><strong>A worked example.</strong> Say you run a small marketing agency and you're writing a proposal for a new client. Make a Claude project for the client and upload their brief and last year's report (05). Ask Research for a scan of their three biggest competitors (40). Open the client folder in Claude Code, start with <code>/plan draft the proposal outline</code> (14), check <code>/context</code> when the session gets long (02) and <code>/compact keep the pricing decisions</code> when it starts to drift (03). Finish with <code>/export</code> to keep a record of what you decided (09). That's six of the fifty, and it covers a whole job.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a team?</p>
+      <p>Getting everyone on the same instructions, projects and shortcuts is where teams save the most time. I help you list the ways you want to use AI, set up the quick wins, then bring in an engineer from my network for the bigger builds.</p>
+      <a class="gi-help-a" href="/?g=commands#work-with-me">Work with me</a>
+    </aside>
+    <div class="note">Apps change fast. Every command here was checked against the official docs from Anthropic and OpenAI on 9 December 2026. Some need a paid plan or a specific app, and the entry says so where that applies.</div>
   </div>
 </section>
 
@@ -269,6 +406,22 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What does /insights do in Claude Code?</h3><p>It builds an HTML report on your recent Claude Code sessions on that machine: which projects you work in, how you use Claude Code, where things go wrong and features worth trying. It isn&#x27;t available in cloud sessions. Running it once a month is a quick way to spot habits that waste time or context.</p></div><div class="gi-qa"><h3>How do I see how full my context is in Claude Code?</h3><p>Type /context. It shows the context window as a coloured grid with suggestions for what is taking up space. When it&#x27;s getting full, /compact summarises the conversation so far, and you can tell it what to keep, for example /compact keep the pricing decisions. Use /clear to start fresh between unrelated tasks.</p></div><div class="gi-qa"><h3>How do I start deep research in ChatGPT?</h3><p>Type /Deepresearch in the ChatGPT prompt box, or start it from the + tools menu. ChatGPT plans the research, works through sources and writes a documented report, and you can edit the plan before it starts. For a quick web answer instead, type @ in the message box and pick Web search.</p></div><div class="gi-qa"><h3>Does ultrathink still work in Claude Code?</h3><p>Yes. Put the word ultrathink anywhere in a prompt to ask for deeper reasoning on that one turn without changing your effort setting. Claude Code&#x27;s docs say phrases like think, think hard and think more are passed through as ordinary text and aren&#x27;t keywords. To change effort for the whole session, use /effort.</p></div><div class="gi-qa"><h3>Is ChatGPT agent mode still available?</h3><p>No. OpenAI&#x27;s help centre says ChatGPT agent mode is no longer available, so /agent no longer starts it. For longer, multi-step tasks that end in a finished deliverable, select Work instead of Chat at the top of the ChatGPT app or on the web.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/usage/"><img src="/guides/covers/usage.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Make Your Claude Limit Last</span><span class="gi-card-b">What counts against your Claude usage limit and the habits that make it last longer, each in Anthropic&#x27;s own words with…</span></span></a></li><li><a href="/settings/"><img src="/guides/covers/settings.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Claude in Four Switches</span><span class="gi-card-b">Set up Claude in ten minutes: what to type in your instructions, how to check memory is on, a skill built from three of…</span></span></a></li><li><a href="/rabbit/"><img src="/guides/covers/rabbit.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Claude Code Rabbit Hole</span><span class="gi-card-b">Twenty-five Claude Code slash commands in five levels, each with what it does and what it needs, checked against…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>If you want your whole team using the same instructions, projects and shortcuts, I rank the ways you want to use AI, set up the quick wins, then bring in an engineer from my network for the bigger builds.</p>
+  <a class="gi-btn" href="/?g=commands#work-with-me">Work with me</a></div>
+</section>
+
 
 <!-- SOURCES (verified 2026-09-25). Full list: content-intelligence/pipeline/5-script/assets/claude-insights-command/sources/COMMANDS_SOURCES.md
   01-03, 06-20 Claude Code commands: https://code.claude.com/docs/en/commands (+ installed claude 2.1.273 command registry)

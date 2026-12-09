@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Solo Founder Stack | Art of the Possible</title>
-<meta name="description" content="Five GitHub skill repos, one per business function, with the install for Claude Code and Codex and a setup that puts all five in one project.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/solo/">
+<title>AI Agent Skills for Solo Founders: Five Repos</title>
+<meta name="description" content="Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with installs and a first-week plan.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Solo Founder Stack | Art of the Possible">
-<meta property="og:description" content="Five skill repos for a one-person business, with install steps for Claude Code and Codex.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
@@ -97,22 +92,159 @@ code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;backgrou
 .try strong{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:14.5px;color:var(--ink);margin-right:6px}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step,.concept{grid-template-columns:1fr;gap:18px}.gate-grid>*,.step>*,.concept>*{min-width:0}.copybtn{position:static;display:inline-block;margin:0 0 0 28px}.promptbox pre{padding-right:28px}.index li{flex-wrap:wrap;gap:4px 18px}.index .st{margin-left:44px;width:100%}code{white-space:normal;overflow-wrap:anywhere}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/solo/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="AI Agent Skills for Solo Founders: Five Repos">
+<meta property="og:description" content="Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with installs and a first-week plan.">
+<meta property="og:url" content="https://theaotp.com/solo/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Agent Skills for Solo Founders: Five Repos">
+<meta name="twitter:description" content="Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with installs and a first-week plan.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/solo/#article",
+   "headline": "Five repos. One person running the whole business.",
+   "description": "Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with installs and a first-week plan.",
+   "url": "https://theaotp.com/solo/",
+   "mainEntityOfPage": "https://theaotp.com/solo/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-26",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "best claude code skills for running a one person business",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Solo Founder Stack",
+     "item": "https://theaotp.com/solo/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/solo/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a Claude skill?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A skill is a folder with a SKILL.md file in it that tells your AI agent how to do one job well, such as pricing a product or auditing a website's SEO. Claude Code reads project skills from .claude/skills and Codex reads them from .agents/skills. The agent loads a skill when your request matches what the skill says it's for."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need to be technical to use these skills?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "You need to be comfortable pasting commands into a terminal and running Claude Code or Codex, both of which work in plain English once installed. The skills themselves are written instructions, so you can read each SKILL.md on GitHub before you install it. Matt Pocock's engineering skills exist to give non-engineers a proper process for building software with an agent."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are these skill repos free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. All five are free GitHub repos and none needs a paid account of its own. You still need a plan for the agent that runs them, such as a Claude plan for Claude Code or a ChatGPT plan for Codex, and some skills work with outside services if you choose to connect them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I install all five at once?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No need. Start with the function that's holding your business back: product if you have an idea but no product, engineering if what you build keeps breaking, design if it looks generic, marketing if nobody knows you exist, support if customers already email you. Add the others when you have a job for them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are GitHub skills safe to install?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A skill is instructions your agent may act on later, so read the SKILL.md before you install it, especially anything that runs scripts or connects to other services. The support library tags its customer-support skill risk: critical for that reason. Stick to repos with an active maintainer and a clear README."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=solo#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Solo Founder Stack &middot; From the Reel</div>
+  <div class="eyebrow">The Solo Founder Stack &middot; Free guide</div>
   <h1 style="margin-top:26px">Five repos. <span class="muted">One person running the whole business.</span></h1>
-  <p class="dek">You commented "SOLO". Here it is. Five GitHub repos of agent skills, one for each part of a business: product, engineering, design, marketing and customer support. For each one you get the exact install for Claude Code and for Codex, the skills to try first, and then a short setup that puts all five into one project. There's no course here and nothing to buy.</p>
+  <p class="dek">Five free GitHub repos of AI agent skills, one for each part of a business: product, engineering, design, marketing and customer support. For each one you get the install for Claude Code and for Codex and the skills to try first, then a short setup that puts all five in one project and plans your first week. There's no course here and nothing to buy.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Solo Founder Stack</li></ol></nav>
+  <h2 id="gi-intro-h">How to set up the Solo Founder Stack in Claude Code or Codex</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;SOLO&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Five GitHub skill repos, one each for product, engineering, design, marketing and customer support</li><li>The current install for each one in Claude Code and in Codex, checked against its README</li><li>The two or three skills from each repo to try first</li><li>One script per agent that puts all five in a single project</li><li>A prompt that checks the install and plans your first week, one function a day</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Pick Claude Code or Codex and run that agent&#x27;s install block</li><li>Paste the first-week prompt, or install just the one repo your business needs most</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">One agent that can help with every part of a small business, built from free playbooks other people have tested, plus the habit that makes them yours: fix a skill every time it gets your business wrong.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=solo#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the stack</div>
     <div>
-      <h2>Drop your email and the whole stack unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <h2>Drop your email and the Solo Founder Stack unlocks on this page.</h2>
+      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -126,7 +258,7 @@ code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;backgrou
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The stack</div>
@@ -136,13 +268,13 @@ code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;backgrou
     <p class="lede">On its own, an AI model is still pretty limited. Give it the right skills and one person can do the work of 50 to 100 people.</p>
     <p>A skill is a folder with a <code>SKILL.md</code> file in it that tells your agent how to do one job well. Claude Code reads project skills from <code>.claude/skills/</code>. Codex reads them from <code>.agents/skills/</code>. Every install below puts the files in one of those two places, or adds them as a Claude Code plugin.</p>
     <ol class="index">
-      <li><span class="n">02</span><a href="#c1">Product: menkesu/awesome-pm-skills</a><span class="st">406 stars</span></li>
-      <li><span class="n">03</span><a href="#c2">Engineering: mattpocock/skills</a><span class="st">269.6k stars</span></li>
-      <li><span class="n">04</span><a href="#c3">Design: nextlevelbuilder/ui-ux-pro-max-skill</a><span class="st">130.6k stars</span></li>
-      <li><span class="n">05</span><a href="#c4">Marketing: coreyhaines31/marketingskills</a><span class="st">51.5k stars</span></li>
-      <li><span class="n">06</span><a href="#c5">Customer support: sickn33/agentic-awesome-skills</a><span class="st">46.9k stars</span></li>
+      <li><span class="n">02</span><a href="#c1">Product: menkesu/awesome-pm-skills</a><span class="st">478 stars</span></li>
+      <li><span class="n">03</span><a href="#c2">Engineering: mattpocock/skills</a><span class="st">343.2k stars</span></li>
+      <li><span class="n">04</span><a href="#c3">Design: nextlevelbuilder/ui-ux-pro-max-skill</a><span class="st">161.4k stars</span></li>
+      <li><span class="n">05</span><a href="#c4">Marketing: coreyhaines31/marketingskills</a><span class="st">65.3k stars</span></li>
+      <li><span class="n">06</span><a href="#c5">Customer support: sickn33/agentic-awesome-skills</a><span class="st">51.2k stars</span></li>
     </ol>
-    <div class="note">I didn't write any of these repos and I earn nothing from them. The credit goes to their authors, linked in each section. Star counts are from GitHub on 26 September 2026. A skill is a set of instructions your agent may act on later, so read a <code>SKILL.md</code> before you install it.</div>
+    <div class="note">I didn't write any of these repos and I earn nothing from them. The credit goes to their authors, linked in each section. Star counts and install lines are from GitHub on 9 December 2026. A skill is a set of instructions your agent may act on later, so read a <code>SKILL.md</code> before you install it.</div>
   </div>
 </section>
 
@@ -150,28 +282,28 @@ code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;backgrou
   <div class="concept-num"><span>02</span> &middot; Product</div>
   <div>
     <h2>Product. <span class="muted">Pick the problems worth solving.</span></h2>
-    <p class="lede">28 product management skills built from Lenny's Podcast transcripts, so your agent helps you work out which customer problems are worth solving before you build anything.</p>
-    <div class="shot"><img src="img/product.webp" width="1024" height="506" alt="Awesome PM Skills banner: 28 skills built from Lenny's Podcast" loading="lazy"></div>
-    <p>This is the number one skill of the future. Developing your own taste around which customer problems are worth solving is the whole game right now. The skills carry frameworks from guests like Brian Chesky, Shreyas Doshi, Marty Cagan and Teresa Torres. Built by Udi Menkes.</p>
-    <p>The README has no install command. Each skill is a top-level folder with a <code>SKILL.md</code> inside, so you clone the repo and copy those folders across. The loop skips the <code>images</code> folder.</p>
-    <p class="inst"><span>Claude Code</span> &middot; into .claude/skills</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>git clone https://github.com/menkesu/awesome-pm-skills.git
-mkdir -p .claude/skills
-for d in awesome-pm-skills/*/; do [ -f "$d/SKILL.md" ] &amp;&amp; cp -R "${d%/}" .claude/skills/; done</pre></div>
+    <p class="lede">25 product management skills built from 340 episodes of Lenny's Podcast, so your agent helps you work out which customer problems are worth solving before you build anything.</p>
+    <div class="shot"><img src="img/product.webp" width="1024" height="506" alt="Awesome PM Skills banner: skills built from Lenny's Podcast" loading="lazy"></div>
+    <p>This is the number one skill of the future. Developing your own taste around which customer problems are worth solving is the whole game right now. Each skill carries frameworks from the podcast's guests, such as April Dunford on positioning, Teresa Torres on customer interviews and Annie Duke on decisions, and turns them into something you fill in: a pricing plan, a shaped spec, a decision memo. Built by Udi Menkes.</p>
+    <p>Version 2.0 is a Claude Code plugin, and the skills sit in the repo's <code>skills/</code> folder, so Codex is a clone and copy.</p>
+    <p class="inst"><span>Claude Code</span> &middot; two commands inside a session</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>/plugin marketplace add menkesu/awesome-pm-skills
+/plugin install awesome-pm-skills@awesome-pm-skills</pre></div>
+    <p>Plugin skills carry the plugin's name, so you call them like <code>/awesome-pm-skills:price</code>, or just describe the job.</p>
     <p class="inst"><span>Codex</span> &middot; into .agents/skills</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>git clone https://github.com/menkesu/awesome-pm-skills.git
 mkdir -p .agents/skills
-for d in awesome-pm-skills/*/; do [ -f "$d/SKILL.md" ] &amp;&amp; cp -R "${d%/}" .agents/skills/; done</pre></div>
-    <div class="note">The loop also copies <code>one-step-better-ai-pm</code>, which needs a free GenAI PM subscription and a <code>GENAIPM_EMAIL</code> environment variable. Delete that folder if you don't want it. Once the copy is done you can delete the cloned <code>awesome-pm-skills</code> folder too.</div>
+cp -R awesome-pm-skills/skills/* .agents/skills/</pre></div>
+    <div class="note">The README warns that copying can overwrite folders with the same name, so check <code>.agents/skills</code> first if you already have skills there. Once the copy is done you can delete the cloned <code>awesome-pm-skills</code> folder.</div>
     <p class="inst">Try these first</p>
     <ul class="try">
-      <li><strong>zero-to-launch</strong> The idea-to-prototype playbook. Start here for anything new.</li>
-      <li><strong>strategic-build</strong> The LNO framework, which asks whether a task is leverage work or just busywork.</li>
-      <li><strong>continuous-discovery</strong> Weekly customer contact and opportunity solution trees, from Teresa Torres.</li>
+      <li><strong>validate-idea</strong> Your riskiest assumptions and the cheapest test for each. Start here for anything new.</li>
+      <li><strong>price</strong> Bring your pricing page and get a pricing model, tiers and a plan to test what people will pay.</li>
+      <li><strong>prioritize</strong> Bring a roadmap with too much on it and get a scored sequence with the tradeoffs spelled out.</li>
     </ul>
-    <p>You don't call them by name. Tell your agent what you're working on ("I'm starting a new AI feature") and it pulls in the right ones.</p>
+    <p>Bring the real thing: your pricing page, your interview notes, your roadmap. The skill asks up to four questions about what's missing, then works towards the deliverable.</p>
     <div class="read">
-      <div class="src">GitHub &middot; 406 stars</div>
+      <div class="src">GitHub &middot; 478 stars</div>
       <h3>menkesu/awesome-pm-skills</h3>
       <a href="https://github.com/menkesu/awesome-pm-skills" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
@@ -184,23 +316,24 @@ for d in awesome-pm-skills/*/; do [ -f "$d/SKILL.md" ] &amp;&amp; cp -R "${d%/}"
     <h2>Engineering. <span class="muted">Stop vibe coding.</span></h2>
     <p class="lede">Small, composable engineering skills that give your agent a proper development process, so you can do agentic engineering even if you're not technical.</p>
     <div class="shot"><img src="img/engineering.webp" width="738" height="388" alt="Skills for Real Engineers banner from Matt Pocock's skills repo" loading="lazy"></div>
-    <p>Matt Pocock uses these every day. They make the agent question you before it builds, write a failing test before it writes code, and keep the codebase easy to change. The README gives two ways in. Pick one: installing both leaves you with every skill twice.</p>
+    <p>From Matt Pocock. They make the agent question you before it builds, write a failing test before it writes code, and keep the codebase easy to change. The README gives two ways in. Pick one: installing both leaves you with every skill twice.</p>
     <p class="inst"><span>Claude Code</span> &middot; official plugin, updates itself</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>claude plugins install mattpocock-skills</pre></div>
-    <p>Or from inside a session: <code>/plugin install mattpocock-skills</code>. It's in Claude Code's official marketplace, so there's nothing to add first.</p>
-    <p class="inst"><span>Codex</span> &middot; editable files in your project</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>npx skills@latest add mattpocock/skills</pre></div>
-    <p>The installer asks which skills you want and which agent to install them on. Choose Codex, and make sure <code>setup-matt-pocock-skills</code> is one of the skills you take.</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>claude plugin install mattpocock-skills@claude-plugins-official</pre></div>
+    <p>It's in Claude Code's official marketplace, so there's nothing to add first, and it updates itself.</p>
+    <p class="inst"><span>Codex</span> &middot; official plugin, updates at startup</p>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock</pre></div>
+    <p>Want editable files in your project instead? <code>npx skills@latest add mattpocock/skills</code> asks which skills to take. Include <code>setup-matt-pocock-skills</code>.</p>
     <p><strong>Then, in either agent:</strong> run <code>/setup-matt-pocock-skills</code> once per repo. It asks which issue tracker you use (GitHub, Linear or local files), which labels you use for triage, and where to save the docs it creates.</p>
     <p class="inst">Try these first</p>
     <ul class="try">
-      <li><strong>/grill-with-docs</strong> The agent interviews you about what you're building before it starts, and writes down the shared vocabulary in <code>CONTEXT.md</code>. Matt says to use it every time you make a change.</li>
+      <li><strong>/grill-with-docs</strong> The agent interviews you about what you're building before it starts, and writes the shared vocabulary into <code>GLOSSARY.md</code> and the hard decisions into short decision records.</li>
       <li><strong>/tdd</strong> Red, green, refactor. The agent writes a failing test first, then makes it pass.</li>
       <li><strong>/diagnosing-bugs</strong> A step-by-step debugging loop for hard bugs, ending in a regression test.</li>
     </ul>
     <p>Not sure which one fits? <code>/ask-matt</code> routes you to the right skill.</p>
     <div class="read">
-      <div class="src">GitHub &middot; 269.6k stars</div>
+      <div class="src">GitHub &middot; 343.2k stars</div>
       <h3>mattpocock/skills</h3>
       <a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
@@ -231,7 +364,7 @@ uipro init --ai codex</pre></div>
 python3 .claude/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design-system --persist -p "MyApp" --page "dashboard"</pre></div>
     <p>Those paths assume the CLI install for Claude Code. On Codex, swap <code>.claude/skills</code> for <code>.agents/skills</code>.</p>
     <div class="read">
-      <div class="src">GitHub &middot; 130.6k stars</div>
+      <div class="src">GitHub &middot; 161.4k stars</div>
       <h3>nextlevelbuilder/ui-ux-pro-max-skill</h3>
       <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
@@ -242,7 +375,7 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "SaaS dashboard" --design
   <div class="concept-num"><span>05</span> &middot; Marketing</div>
   <div>
     <h2>Marketing. <span class="muted">Run your growth.</span></h2>
-    <p class="lede">50 marketing skills covering SEO, copywriting, conversion and paid ads, and all of them read one shared document about your product, so the advice fits your business.</p>
+    <p class="lede">More than 50 marketing skills covering SEO, copywriting, conversion and paid ads, and all of them read one shared document about your product, so the advice fits your business.</p>
     <div class="shot"><img src="img/marketing.webp" width="1200" height="630" alt="Marketing Skills: AI agent skills for conversion, copywriting, SEO, analytics, ads and growth" loading="lazy"></div>
     <p>Built by Corey Haines. The <code>product-marketing</code> skill is the foundation. Every other skill checks it first to learn your product, audience and positioning.</p>
     <p class="inst"><span>Claude Code</span> &middot; into .claude/skills</p>
@@ -254,12 +387,12 @@ mkdir -p .agents/skills
 cp -r marketingskills/skills/* .agents/skills/</pre></div>
     <p class="inst">Try these first</p>
     <ul class="try">
-      <li><strong>product-marketing</strong> Run this one first. It writes the context file about your product that the other skills read.</li>
+      <li><strong>product-marketing</strong> Run this one first. It writes the context file about your product (<code>.agents/product-marketing.md</code>) that the other skills read.</li>
       <li><strong>seo-audit</strong> Audits your site and diagnoses SEO problems.</li>
-      <li><strong>ads</strong> Paid campaigns on Google Ads, Meta, LinkedIn and X.</li>
+      <li><strong>ads</strong> Plan, run or fix paid ads on Google, Meta and LinkedIn.</li>
     </ul>
     <div class="read">
-      <div class="src">GitHub &middot; 51.5k stars</div>
+      <div class="src">GitHub &middot; 65.3k stars</div>
       <h3>coreyhaines31/marketingskills</h3>
       <a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
@@ -270,25 +403,25 @@ cp -r marketingskills/skills/* .agents/skills/</pre></div>
   <div class="concept-num"><span>06</span> &middot; Customer support</div>
   <div>
     <h2>Support. <span class="muted">The basics of a support chatbot.</span></h2>
-    <p class="lede">One customer support skill from a library of more than 2,400, which gives your agent a support specialist's playbook for setting up a chatbot, ticketing and a help centre.</p>
+    <p class="lede">One customer support skill from a library of more than 3,300, which gives your agent a support specialist's playbook for setting up a chatbot, ticketing and a help centre.</p>
     <div class="shot"><img src="img/support.webp" width="1200" height="400" alt="Agentic Awesome Skills README hero image" loading="lazy"></div>
     <p class="cap">The repo was renamed from antigravity-awesome-skills. Its banner still carries the old name.</p>
-    <p>You don't need the whole library for this. Install the one skill, <code>customer-support</code>. It covers chatbot setup, ticket routing and auto-tagging, and building a knowledge base and FAQ from what customers actually ask. The library's installer takes <code>--skills</code> to pick exact skills and <code>--path</code> to choose the folder. Add <code>--dry-run</code> to preview first, then run it again without it.</p>
+    <p>You don't need the whole library for this. The one skill you want, <code>customer-support</code>, is a single <code>SKILL.md</code> file. It covers chatbot setup, ticket routing and auto-tagging, and building a knowledge base and FAQ from what customers actually ask.</p>
+    <div class="note">At the time of writing (December 2026), the library has paused publishing new versions to npm and says to install from GitHub. So these commands download the one file straight from the repo. The library tags this skill <code>risk: critical</code>, so <a href="https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/customer-support/SKILL.md" target="_blank" rel="noopener">read it on GitHub</a> before you install it.</div>
     <p class="inst"><span>Claude Code</span> &middot; into .claude/skills</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>npx agentic-awesome-skills --path .claude/skills --skills customer-support --dry-run
-npx agentic-awesome-skills --path .claude/skills --skills customer-support</pre></div>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>mkdir -p .claude/skills/customer-support
+curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/skills/customer-support/SKILL.md -o .claude/skills/customer-support/SKILL.md</pre></div>
     <p class="inst"><span>Codex</span> &middot; into .agents/skills</p>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>npx agentic-awesome-skills --path .agents/skills --skills customer-support --dry-run
-npx agentic-awesome-skills --path .agents/skills --skills customer-support</pre></div>
-    <div class="note">The library tags this skill <code>risk: critical</code>. Before you install, run its audit, which reads the skill without running it.</div>
-    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>npx agentic-awesome-skills audit --skills customer-support</pre></div>
+    <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>mkdir -p .agents/skills/customer-support
+curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/skills/customer-support/SKILL.md -o .agents/skills/customer-support/SKILL.md</pre></div>
+    <p>If you have a recent GitHub CLI with <code>gh skill</code>, the README's own route works too: <code>gh skill install sickn33/agentic-awesome-skills skills/customer-support/SKILL.md --agent claude-code</code> (or <code>--agent codex</code>).</p>
     <p class="inst">Try these first</p>
     <ul class="try">
       <li><strong>customer-support</strong> Ask it to plan your first support chatbot: which questions it answers, when it hands over to you, and how tickets get logged.</li>
-      <li><strong>helpdesk-automation</strong> Only if you use HelpDesk. It manages tickets, views and canned responses through Composio's Rube MCP.</li>
+      <li><strong>Your FAQ</strong> Paste your last 20 customer emails and ask it to group them by question and draft a help page that answers the top five.</li>
     </ul>
     <div class="read">
-      <div class="src">GitHub &middot; 46.9k stars</div>
+      <div class="src">GitHub &middot; 51.2k stars</div>
       <h3>sickn33/agentic-awesome-skills</h3>
       <a href="https://github.com/sickn33/agentic-awesome-skills" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
@@ -303,7 +436,7 @@ npx agentic-awesome-skills --path .agents/skills --skills customer-support</pre>
     <p class="lede">Put every function in the same project folder, so one agent can see the whole business at once.</p>
     <ol>
       <li>Open a terminal where you keep your projects. The first line of each block below makes a <code>my-business</code> folder and moves into it.</li>
-      <li>Pick one agent: Claude Code or Codex. Run the block for that agent below. Two installers stop to ask you questions (Matt's skills in Codex, and the marketing skills), so answer them as you go.</li>
+      <li>Pick one agent: Claude Code or Codex. Run the block for that agent below. The marketing installer stops to ask you questions, so answer them as you go. On Claude Code, the product skills go in with two commands inside a session, shown as comments in the block.</li>
       <li>Open your agent in that folder and run <code>/setup-matt-pocock-skills</code> once.</li>
       <li>Paste the prompt at the bottom of this section. It checks the install and plans your first week.</li>
     </ol>
@@ -311,12 +444,12 @@ npx agentic-awesome-skills --path .agents/skills --skills customer-support</pre>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>mkdir -p my-business &amp;&amp; cd my-business &amp;&amp; git init
 mkdir -p .claude/skills
 
-# 1. Product
-git clone https://github.com/menkesu/awesome-pm-skills.git
-for d in awesome-pm-skills/*/; do [ -f "$d/SKILL.md" ] &amp;&amp; cp -R "${d%/}" .claude/skills/; done
+# 1. Product (two commands inside a Claude Code session)
+#    /plugin marketplace add menkesu/awesome-pm-skills
+#    /plugin install awesome-pm-skills@awesome-pm-skills
 
 # 2. Engineering
-claude plugins install mattpocock-skills
+claude plugin install mattpocock-skills@claude-plugins-official
 
 # 3. Design
 npm install -g ui-ux-pro-max-cli
@@ -326,18 +459,19 @@ uipro init --ai claude
 npx skills add coreyhaines31/marketingskills -a claude-code
 
 # 5. Customer support
-npx agentic-awesome-skills audit --skills customer-support
-npx agentic-awesome-skills --path .claude/skills --skills customer-support</pre></div>
+mkdir -p .claude/skills/customer-support
+curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/skills/customer-support/SKILL.md -o .claude/skills/customer-support/SKILL.md</pre></div>
     <p class="inst"><span>Codex</span> &middot; the whole stack</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>mkdir -p my-business &amp;&amp; cd my-business &amp;&amp; git init
 mkdir -p .agents/skills
 
 # 1. Product
 git clone https://github.com/menkesu/awesome-pm-skills.git
-for d in awesome-pm-skills/*/; do [ -f "$d/SKILL.md" ] &amp;&amp; cp -R "${d%/}" .agents/skills/; done
+cp -R awesome-pm-skills/skills/* .agents/skills/
 
-# 2. Engineering (choose Codex, and take setup-matt-pocock-skills)
-npx skills@latest add mattpocock/skills
+# 2. Engineering
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
 
 # 3. Design
 npm install -g ui-ux-pro-max-cli
@@ -348,13 +482,13 @@ git clone https://github.com/coreyhaines31/marketingskills.git
 cp -r marketingskills/skills/* .agents/skills/
 
 # 5. Customer support
-npx agentic-awesome-skills audit --skills customer-support
-npx agentic-awesome-skills --path .agents/skills --skills customer-support</pre></div>
+mkdir -p .agents/skills/customer-support
+curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main/skills/customer-support/SKILL.md -o .agents/skills/customer-support/SKILL.md</pre></div>
     <p>Once everything is copied you can delete the cloned <code>awesome-pm-skills</code> and <code>marketingskills</code> folders.</p>
     <p class="inst">Then paste this into Claude Code or Codex</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>You are my operating partner for a one-person business. This project should have five sets of skills installed:
 
-- Product: awesome-pm-skills (zero-to-launch, strategic-build, continuous-discovery and the rest)
+- Product: awesome-pm-skills (validate-idea, price, prioritize and the rest)
 - Engineering: mattpocock/skills (grill-with-docs, tdd, diagnosing-bugs and the rest)
 - Design: ui-ux-pro-max
 - Marketing: marketingskills (product-marketing, seo-audit, ads and the rest)
@@ -369,12 +503,19 @@ npx agentic-awesome-skills --path .agents/skills --skills customer-support</pre>
 4. Finish by telling me what to note at the end of each day about what worked and what didn't, so we can improve the skills themselves next week.</pre></div>
     <p class="inst">If you only install one</p>
     <ul>
-      <li><strong>If you have an idea but no product:</strong> start with product and run zero-to-launch.</li>
+      <li><strong>If you have an idea but no product:</strong> start with product and run validate-idea.</li>
       <li><strong>If you're building and it keeps breaking:</strong> start with engineering and use /tdd.</li>
       <li><strong>If it works but looks generic:</strong> start with design and persist a design system.</li>
       <li><strong>If nobody knows your product exists:</strong> start with marketing and run product-marketing.</li>
       <li><strong>If customers already email you:</strong> start with customer support.</li>
     </ul>
+    <p class="inst">What a good first week looks like</p>
+    <p>Say you run a small physio clinic and want online bookings for a new class. A good plan from the prompt reads like this: Monday, validate-idea on whether current patients would book it. Tuesday, a simple booking page built test first. Wednesday, a design system so the page matches your brand. Thursday, product-marketing, then an email to your patient list. Friday, the five questions people will ask, answered on the page. Each day ends with something you can show someone. If the plan you get is vaguer than that, ask it to name the file or page you'll have by 5pm each day.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Need it built for you?</p>
+      <p>If you'd rather have this stack set up around your own business, with skills tuned to your customers and connected to the tools you already use, that's what I do. I rank what's worth doing first, set up the quick wins, then bring in an AI engineer from my network for the bigger builds.</p>
+      <a class="gi-help-a" href="/?g=solo#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -396,6 +537,22 @@ npx agentic-awesome-skills --path .agents/skills --skills customer-support</pre>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is a Claude skill?</h3><p>A skill is a folder with a SKILL.md file in it that tells your AI agent how to do one job well, such as pricing a product or auditing a website&#x27;s SEO. Claude Code reads project skills from .claude/skills and Codex reads them from .agents/skills. The agent loads a skill when your request matches what the skill says it&#x27;s for.</p></div><div class="gi-qa"><h3>Do I need to be technical to use these skills?</h3><p>You need to be comfortable pasting commands into a terminal and running Claude Code or Codex, both of which work in plain English once installed. The skills themselves are written instructions, so you can read each SKILL.md on GitHub before you install it. Matt Pocock&#x27;s engineering skills exist to give non-engineers a proper process for building software with an agent.</p></div><div class="gi-qa"><h3>Are these skill repos free?</h3><p>Yes. All five are free GitHub repos and none needs a paid account of its own. You still need a plan for the agent that runs them, such as a Claude plan for Claude Code or a ChatGPT plan for Codex, and some skills work with outside services if you choose to connect them.</p></div><div class="gi-qa"><h3>Should I install all five at once?</h3><p>No need. Start with the function that&#x27;s holding your business back: product if you have an idea but no product, engineering if what you build keeps breaking, design if it looks generic, marketing if nobody knows you exist, support if customers already email you. Add the others when you have a job for them.</p></div><div class="gi-qa"><h3>Are GitHub skills safe to install?</h3><p>A skill is instructions your agent may act on later, so read the SKILL.md before you install it, especially anything that runs scripts or connects to other services. The support library tags its customer-support skill risk: critical for that reason. Stick to repos with an active maintainer and a clear README.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/win/"><img src="/guides/covers/win.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Your marketing system</span><span class="gi-card-b">One prompt that installs Corey Haines&#x27;s free Marketing Skills in Claude Code or Codex, interviews you and writes your…</span></span></a></li><li><a href="/agentic/"><img src="/guides/covers/agentic.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Agentic engineering kit</span><span class="gi-card-b">Install Matt Pocock&#x27;s free skills for Claude Code, Codex and other agents, then run his five-step workflow: grill…</span></span></a></li><li><a href="/five/"><img src="/guides/covers/five.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">5 Foundational Claude Skills</span><span class="gi-card-b">The five free Claude skills I&#x27;d install first, for engineering, design, writing, video and marketing, each with its…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want an AI setup like this tuned to your own business, with skills that know your customers and connect to your tools? I rank the opportunities, set up the quick wins and get the bigger builds done.</p>
+  <a class="gi-btn" href="/?g=solo#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

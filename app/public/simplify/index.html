@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Simplify Kit | Art of the Possible</title>
-<meta name="description" content="The ponytail repo, how the seven-rung ladder works, the measured numbers, and the install steps for Claude Code and Codex.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/simplify/">
+<title>Ponytail: Stop Your AI Coding Agent Over-Building</title>
+<meta name="description" content="Ponytail, the free skill that makes Claude Code and Codex write less code: the seven-rung ladder, the author&#x27;s benchmark numbers and the install for both.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Simplify Kit | Art of the Possible">
-<meta property="og:description" content="The repo that stops your agent over-building. The ladder, the numbers, the install steps.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -107,15 +102,144 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 .fig span{display:block;margin-top:8px;font-size:13.5px;color:var(--soft);line-height:1.4}
 @media(max-width:800px){.fig{grid-template-columns:1fr 1fr}.concept>*,.ladder li{min-width:0}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/simplify/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Ponytail: Stop Your AI Coding Agent Over-Building">
+<meta property="og:description" content="Ponytail, the free skill that makes Claude Code and Codex write less code: the seven-rung ladder, the author&#x27;s benchmark numbers and the install for both.">
+<meta property="og:url" content="https://theaotp.com/simplify/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ponytail: Stop Your AI Coding Agent Over-Building">
+<meta name="twitter:description" content="Ponytail, the free skill that makes Claude Code and Codex write less code: the seven-rung ladder, the author&#x27;s benchmark numbers and the install for both.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/simplify/#article",
+   "headline": "The senior engineer who deletes your code.",
+   "description": "Ponytail, the free skill that makes Claude Code and Codex write less code: the seven-rung ladder, the author's benchmark numbers and the install for both.",
+   "url": "https://theaotp.com/simplify/",
+   "mainEntityOfPage": "https://theaotp.com/simplify/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-16",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "stop claude code writing too much code",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Simplify Kit",
+     "item": "https://theaotp.com/simplify/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/simplify/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the Ponytail skill?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ponytail is a free, MIT-licensed skill by Dietrich Gebert that stops AI coding agents from over-building. Before writing code, the agent checks whether the thing needs to exist, whether the codebase, standard library, platform or an installed dependency already does it, and only then writes the minimum that works. It works with Claude Code, Codex and 18 other agents."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I install Ponytail in Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Inside Claude Code, run /plugin marketplace add DietrichGebert/ponytail, then, as a separate prompt, /plugin install ponytail@ponytail. For Codex, run codex plugin marketplace add DietrichGebert/ponytail and codex plugin add ponytail@ponytail, then open /hooks in Codex, trust its two hooks and start a new thread."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does writing less code make AI output less safe?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not in the author's October 2026 benchmark. With Ponytail 5, 98% of risky logic shipped with a test against 68% without the skill, and it passed all 30 runs of six security tasks. Ponytail's rule is never to cut validation, error handling, security or accessibility. These are the author's own tests, so check them against your codebase."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How much does Ponytail reduce code and cost?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The author's version 5 benchmark, 39 tasks on Opus 5.5 in Claude Code with 5 runs each, measured 53% fewer lines of code, 26% lower cost, 45% fewer output tokens and 41% less time than the same agent without the skill."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=simplify#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Simplify Kit &middot; From the Reel</div>
+  <div class="eyebrow">The Simplify Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">The senior engineer <span class="muted">who deletes your code.</span></h1>
-  <p class="dek">You commented "Simplify". Here it is: the repo, the seven-rung ladder it makes your agent climb before it writes anything, the measured numbers, and the install steps for Claude Code and Codex. No course, no upsell.</p>
+  <p class="dek">Ponytail is a free skill that stops Claude Code, Codex and other coding agents from over-building. This guide covers the repo, the seven-rung ladder it makes your agent climb before it writes anything, the author's measured numbers, the review and audit commands, and the install for Claude Code and Codex. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Simplify Kit</li></ol></nav>
+  <h2 id="gi-intro-h">How the Ponytail skill keeps AI-written code small</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;Simplify&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Ponytail is, who made it and where to install it safely</li><li>The seven-rung ladder the agent climbs before it writes any code</li><li>The author&#x27;s version 5 benchmark: less code, lower cost, more tests</li><li>Install lines for Claude Code and Codex, and the review and audit commands</li><li>How to test it on a real feature rather than a toy prompt</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up for my weekly letter)</li><li>Install it in Claude Code or Codex with the two lines in section 04</li><li>Ask for a feature you&#x27;d normally reach for a library on, then compare the diff</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Your coding agent writes only what the task needs and reuses what&#x27;s already there, so you get smaller changes that are easier to review, without dropping validation, security or tests.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=simplify#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -135,15 +259,15 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
   </div>
 </section>
 
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The repo</div>
   <div>
     <div class="rule"></div>
     <h2>DietrichGebert/ponytail. <span class="muted">He says nothing. He writes one line.</span></h2>
-    <p class="lede">A skill for Claude Code, Codex and 18 other agents that stops the model from over-building. Ask for a date picker and a bare agent installs a library, writes a wrapper component, adds a stylesheet. With ponytail it writes <code>&lt;input type="date"&gt;</code> and stops.</p>
-    <p>MIT licensed, over 130,000 stars, works with 20 agents. Trending on GitHub the week I filmed this.</p>
+    <p class="lede">A skill for Claude Code, Codex and 18 other agents that stops the model from over-building. In the repo's own test, a bare agent asked for a date picker installed a library or built a whole calendar by hand: 335 lines. With ponytail it reused the project's existing input box with <code>type="date"</code>, so the browser brings the calendar: 10 lines.</p>
+    <p>MIT licensed, about 207,000 stars on GitHub on 9 December 2026, and works with 20 agents. Version 5, released in October 2026, also added a code review and a whole-repo audit. The author says to install it only from <code>DietrichGebert/ponytail</code> on GitHub or <code>@dietrichgebert/ponytail</code> on npm.</p>
     <div class="read">
       <div class="src">GitHub</div>
       <h3>DietrichGebert/ponytail</h3>
@@ -165,7 +289,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       <li><strong>Native platform feature?</strong> Use it.</li>
       <li><strong>Installed dependency?</strong> Use it.</li>
       <li><strong>One line?</strong> One line.</li>
-      <li><strong>Only then:</strong> the minimum that actually works.</li>
+      <li><strong>Only then:</strong> the minimum that actually works, plus one small test if it has logic.</li>
     </ol>
     <div class="note">It reads the code the change touches and traces the real flow first. It is lazy about the solution, never about understanding the problem. Trust-boundary validation, data-loss handling, security and accessibility are never on the chopping block, that's the part a bare "write fewer lines" prompt drops.</div>
   </div>
@@ -176,16 +300,17 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
   <div>
     <div class="rule"></div>
     <h2>Measured on a real agent. <span class="muted">Not a single-shot demo.</span></h2>
-    <p class="lede">A headless Claude Code session editing a real FastAPI + React repo, 12 feature tickets, the same agent with and without the skill, scored on the actual git diff.</p>
+    <p class="lede">The author's October 2026 benchmark for version 5: headless Claude Code sessions on Opus 5.5, 39 tasks (including 12 feature tickets in a real FastAPI + React repo), 5 runs each, the same agent with and without the skill.</p>
     <div class="fig">
-      <div><b>-54%</b><span>Lines of code, mean across 12 tasks. Reaches -94% where the agent over-builds, near zero where the code is already minimal.</span></div>
-      <div><b>-22% / -20%</b><span>Tokens and cost, versus the same agent with no skill.</span></div>
-      <div><b>100%</b><span>Safety on the adversarial tier, the same as no skill at all. A bare "write fewer lines" prompt drops to 95%.</span></div>
+      <div><b>-53%</b><span>Lines of code versus the same agent with no skill, across the 39 tasks.</span></div>
+      <div><b>-26% / -45%</b><span>Cost and output tokens. Cheaper on 30 of 38 tasks, and 41% less time.</span></div>
+      <div><b>98%</b><span>Of risky logic shipped with a test, against 68% with no skill. It also passed all 30 runs of the six security tasks.</span></div>
     </div>
+    <p>These are the author's own numbers on his own tasks. The method and per-task tables are public, so you can judge how close they are to your work.</p>
     <div class="read">
-      <div class="src">GitHub</div>
+      <div class="src">GitHub &middot; 7 Oct 2026</div>
       <h3>Full benchmark writeup and method</h3>
-      <a href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-06-18-agentic.md" target="_blank" rel="noopener">Read it &rarr;</a>
+      <a href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-10-07-agentic.md" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
   </div>
 </section>
@@ -195,14 +320,21 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
   <div>
     <div class="rule"></div>
     <h2>Claude Code, <span class="muted">then Codex.</span></h2>
-    <p class="lede">Needs `node` on your PATH, that is the whole prerequisite. Pick whichever agent you use.</p>
+    <p class="lede">Pick whichever agent you use. Any other agent can load it from the repo's <code>AGENTS.md</code> file, with step-by-step notes in its INSTALL.md.</p>
     <p>Claude Code, two separate prompts (the install needs both):</p>
     <div class="cmd"><code>/plugin marketplace add DietrichGebert/ponytail
 /plugin install ponytail@ponytail</code></div>
     <p style="margin-top:22px">Codex:</p>
     <div class="cmd"><code>codex plugin marketplace add DietrichGebert/ponytail
 codex plugin add ponytail@ponytail</code></div>
-    <div class="note">On Codex, run <code>codex</code> then open <code>/hooks</code>, review and trust its two lifecycle hooks, and start a new thread. If node is not on your PATH the skill still installs, it just stays quiet instead of activating automatically on every prompt.</div>
+    <div class="note">On Codex, run <code>codex</code> then open <code>/hooks</code>, review and trust its two lifecycle hooks, and start a new thread.</div>
+    <p class="inst">The commands worth knowing</p>
+    <ul>
+      <li><code>/ponytail lite</code>, <code>full</code>, <code>ultra</code> or <code>off</code> sets how hard it pushes. With no word after it, it tells you the current level.</li>
+      <li><code>/ponytail-review</code> reviews your current change like the developer who gets called when it breaks: bugs, security, missing tests, slow paths and what to cut, each with a fix.</li>
+      <li><code>/ponytail-audit</code> runs the same checks across the whole repo and ranks what to fix first.</li>
+    </ul>
+    <p>In Codex these are skills under the plugin's name, for example <code>$ponytail:ponytail-review</code>.</p>
   </div>
 </section>
 
@@ -216,17 +348,39 @@ codex plugin add ponytail@ponytail</code></div>
       <li><strong>If you have not installed it yet:</strong> run the two Claude Code commands above, then ask for something you would normally reach for a library on, a date picker, a color picker, a dropdown.</li>
       <li><strong>If you already feel your agent over-builds:</strong> pick your last PR that felt bloated, revert it, and redo it with ponytail on. Diff the two.</li>
       <li><strong>If you manage a team using AI agents:</strong> the benchmark method is public. Run it on your own repo before deciding whether the numbers transfer to your codebase.</li>
+      <li><strong>If you don't write code but pay someone who does:</strong> ask them to run <code>/ponytail-audit</code> on your app and walk you through the top three findings.</li>
     </ul>
+    <aside class="gi-help">
+      <p class="gi-help-k">Want a second opinion on your codebase?</p>
+      <p>If AI agents are writing more of your product's code, the question is whether it's staying small, tested and safe. I help you set up the checks, and match bigger clean-ups with an AI engineer from my network.</p>
+      <a class="gi-help-a" href="/?g=simplify#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This kit was one of them.</p>
+  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is the Ponytail skill?</h3><p>Ponytail is a free, MIT-licensed skill by Dietrich Gebert that stops AI coding agents from over-building. Before writing code, the agent checks whether the thing needs to exist, whether the codebase, standard library, platform or an installed dependency already does it, and only then writes the minimum that works. It works with Claude Code, Codex and 18 other agents.</p></div><div class="gi-qa"><h3>How do I install Ponytail in Claude Code?</h3><p>Inside Claude Code, run /plugin marketplace add DietrichGebert/ponytail, then, as a separate prompt, /plugin install ponytail@ponytail. For Codex, run codex plugin marketplace add DietrichGebert/ponytail and codex plugin add ponytail@ponytail, then open /hooks in Codex, trust its two hooks and start a new thread.</p></div><div class="gi-qa"><h3>Does writing less code make AI output less safe?</h3><p>Not in the author&#x27;s October 2026 benchmark. With Ponytail 5, 98% of risky logic shipped with a test against 68% without the skill, and it passed all 30 runs of six security tasks. Ponytail&#x27;s rule is never to cut validation, error handling, security or accessibility. These are the author&#x27;s own tests, so check them against your codebase.</p></div><div class="gi-qa"><h3>How much does Ponytail reduce code and cost?</h3><p>The author&#x27;s version 5 benchmark, 39 tasks on Opus 5.5 in Claude Code with 5 runs each, measured 53% fewer lines of code, 26% lower cost, 45% fewer output tokens and 41% less time than the same agent without the skill.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/agentic/"><img src="/guides/covers/agentic.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Agentic engineering kit</span><span class="gi-card-b">Install Matt Pocock&#x27;s free skills for Claude Code, Codex and other agents, then run his five-step workflow: grill…</span></span></a></li><li><a href="/eng/"><img src="/guides/covers/eng.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Matt and Lauren Kit</span><span class="gi-card-b">Install Matt Pocock&#x27;s agent skills and Lauren Tan&#x27;s pstack in Claude Code, Codex or Cursor, where to start, and two…</span></span></a></li><li><a href="/review/"><img src="/guides/covers/review.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Cross Model Review Kit</span><span class="gi-card-b">A handover skill where Claude Code plans and reviews and OpenAI&#x27;s Codex builds, in one shared folder, plus a…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want your AI-written code kept small, tested and safe? I help you set up the checks and quick wins, then match bigger clean-ups with an AI engineer from my network.</p>
+  <a class="gi-btn" href="/?g=simplify#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

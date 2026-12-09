@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="sky"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>September models kit | Art of the Possible</title>
-<meta name="description" content="Every model from the September Reel, linked to the company that made it, with tips from each vendor's docs and step-by-step setup for the ones you can run yourself.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/new/">
+<title>New AI Models, September 2026: How to Use Each One</title>
+<meta name="description" content="The eight AI models from September 2026, including Claude Opus 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, with prices, vendor tips and local setup steps.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="September models kit | Art of the Possible">
-<meta property="og:description" content="Every model from the September Reel, with local setup for the open ones.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <!--
@@ -191,18 +186,155 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 @media(max-width:380px){.gate button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/new/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="New AI Models, September 2026: How to Use Each One">
+<meta property="og:description" content="The eight AI models from September 2026, including Claude Opus 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, with prices, vendor tips and local setup steps.">
+<meta property="og:url" content="https://theaotp.com/new/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="New AI Models, September 2026: How to Use Each One">
+<meta name="twitter:description" content="The eight AI models from September 2026, including Claude Opus 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, with prices, vendor tips and local setup steps.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/new/#article",
+   "headline": "Eight new models. Here's how to use them.",
+   "description": "The eight AI models from September 2026, including Claude Opus 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, with prices, vendor tips and local setup steps.",
+   "url": "https://theaotp.com/new/",
+   "mainEntityOfPage": "https://theaotp.com/new/",
+   "inLanguage": "en",
+   "datePublished": "2026-10-02",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "which new ai model should i use",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "September models kit",
+     "item": "https://theaotp.com/new/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/new/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the difference between Claude Opus 5.5 and Sonnet 5.5?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anthropic builds Opus 5.5 for complex work that needs careful judgment and Sonnet 5.5 for well-scoped everyday tasks. Opus 5.5 costs $4 per million input tokens and $20 output; Sonnet 5.5 costs $2 and $10. Sonnet 5.5 is faster and strong at fixing bugs and making documents, slides and spreadsheets."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I run an AI model on my own laptop?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Ternary Bonsai 2 27B from PrismML fits a 27B model into 5.9 GB and runs on a Mac, on Windows or Linux with a GPU, or on a CPU alone. PrismML's demo repo installs it with one setup script, then you chat in your browser and your prompts stay on your machine."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use Qwen-Image-2.1 for commercial work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not under its default licence. Qwen-Image-2.1 is released under the Qwen Research License, which covers research and evaluation. Commercial use needs a separate licence from Qwen, and the licence file in the repo explains how to ask. Use it to test ideas, not for client work, unless you get that licence."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the cheapest capable AI model for high-volume jobs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Among the September 2026 models, GPT-6 Luna costs $0.10 per million input tokens and $0.50 output, and DeepSeek V4.1 Flash costs $0.15 input and $0.60 output off-peak. Both suit jobs that run many times, like sorting or summarising. Test accuracy on your own examples before you rely on either."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happened to Gemini 4 Argon?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Google announced Gemini 4 Argon on 30 September 2026 at an intro price of $2 and $10 per million tokens. Its pricing page now lists it at $4 and $20 and marks it deprecated. From 15 December 2026, requests to gemini-4-argon route to Gemini 4 Carbon at Carbon's rates."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
 <header class="kit-head sky pad">
   <div class="sky-hi">
-    <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+    <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=new#work-with-me">Work with me</a></div></nav>
     <h1>Eight new models.<br> Here's how to use them.</h1>
   </div>
   <div class="sky-lo">
-    <div class="eyebrow">September models kit &middot; From the Reel</div>
-    <p class="dek">You commented "NEW". Here it is. Every model from the Reel is here, linked to the company that made it, along with how to get the most out of each one and step-by-step setup for the ones you can run on your own machine. I added the two big releases that landed after I filmed it, too. No course, no upsell.</p>
+    <div class="eyebrow">September models kit &middot; Free guide</div>
+    <p class="dek">The eight AI models released in September 2026, from Claude Opus 5.5 to DeepSeek V4.1 Flash, each linked to the company that made it, with tips from each vendor's docs and step-by-step setup for the three you can run yourself. Rechecked in December 2026, with what has changed since and which one to start with. No course, no upsell.</p>
   </div>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">September models kit</li></ol></nav>
+  <h2 id="gi-intro-h">How to use the new AI models from September 2026</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;NEW&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>All eight September 2026 models with prices, each linked to its maker&#x27;s launch post</li><li>A quick table of which model to start with for common business jobs</li><li>Step-by-step setup for Bonsai 2, Qwen-Image-2.1 and DeepSeek V4.1 Flash</li><li>Tips from each vendor&#x27;s own docs for Grok 4.7, GPT-6 Sol and Luna, and Claude 5.5</li><li>What changed by December 2026, including Gemini 4 Argon&#x27;s replacement</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Start with the table in 01 to find the model that fits your job</li><li>Jump to that model&#x27;s section for setup and tips</li><li>Run one real task from last week through two models and compare</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">One page that sorts a crowded month of AI releases into what each model is for, what it costs and how to start, so you can pick one and put real work through it today.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=new#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
@@ -222,21 +354,31 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <noscript><p class="gate-small">This page needs JavaScript to unlock. Or just subscribe on <a href="/">the homepage</a> and reply to any letter for the kit.</p></noscript>
       <div class="inside">
         <div class="lbl">What unlocks</div>
-        <ul><li>All eight models, linked to the source</li><li>Local setup for Bonsai 2, Qwen-Image-2.1 and DeepSeek</li><li>How to get the most out of each one</li><li>What landed after I filmed it</li></ul>
+        <ul><li>All eight models, linked to the source</li><li>Local setup for Bonsai 2, Qwen-Image-2.1 and DeepSeek</li><li>How to get the most out of each one</li><li>What has changed since</li></ul>
       </div>
     </div>
   </div>
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> The list</div>
   <div>
     <h2>One month. Eight models.</h2>
-    <p class="lede">Here's every model I named in the Reel, in release order, each linked to the launch post from the company that made it.</p>
-    <p>The dates are the ones each company printed on its own launch page. Prices are per million tokens. You can download three of these and run them yourself. The other five you use through an app or an API.</p>
+    <p class="lede">Eight models came out in September 2026. Here they are in release order, each linked to the launch post from the company that made it.</p>
+    <p>The dates are the ones each company printed on its own launch page. Prices are per million tokens, in US dollars. You can download three of these and run them yourself. The other five you use through an app or an API. I rechecked every price and link on 9 December 2026, and section 08 has what has changed since.</p>
+    <h3>If you only read one thing</h3>
+    <p>Most business owners don't need eight models. They need one good assistant for everyday work, and maybe one cheap model for jobs that run hundreds of times. A rough guide, from each company's own description of its models:</p>
+    <table>
+      <tr><th>Your job</th><th>Start with</th><th>Section</th></tr>
+      <tr><td>Everyday writing, documents, slides and spreadsheets</td><td>Claude Sonnet 5.5, or GPT-6.1 Sol if your team lives in ChatGPT</td><td>07, 08</td></tr>
+      <tr><td>Complex work that needs careful judgment</td><td>Claude Opus 5.5</td><td>07</td></tr>
+      <tr><td>High-volume, low-cost jobs through an API</td><td>GPT-6 Luna or DeepSeek V4.1 Flash</td><td>06, 04</td></tr>
+      <tr><td>Private chat that never leaves your laptop</td><td>Bonsai 2</td><td>02</td></tr>
+      <tr><td>Images, for research and testing only</td><td>Qwen-Image-2.1</td><td>03</td></tr>
+    </table>
     <ol class="index">
       <li><span class="n">01</span><span><a class="sk" href="https://api-docs.deepseek.com/news/news260910/" target="_blank" rel="noopener">DeepSeek V4.1 Flash</a>DeepSeek. Open weights under MIT, a 1M-token context, and $0.15 per million input tokens off-peak.</span><span class="st">Sep 10 &middot; Open weights</span></li>
       <li><span class="n">02</span><span><a class="sk" href="https://prismml.com/news/bonsai-2-27b" target="_blank" rel="noopener">Ternary Bonsai 2 27B</a>PrismML. A 27B model in 5.9 GB that runs on a laptop or a single GPU. Apache 2.0.</span><span class="st">Sep 17 &middot; Local</span></li>
@@ -306,7 +448,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
   <div>
     <h2>Qwen-Image-2.1. Images and edits on your own GPU.</h2>
     <p class="lede">Qwen-Image-2.1 makes and edits images in one model, including images with transparent backgrounds, and the weights are free to download.</p>
-    <p>In the Reel I called it Qwen Image 2.5. The release is Qwen-Image-2.1, so search for that name. The image generation part has 7B parameters and makes 2K images natively. It takes up to 10 reference images, so you can turn six portraits into one group photo or build an outfit from five product shots. You can also circle part of a picture and say what to change there.</p>
+    <p>You may see it called Qwen Image 2.5 (I said that in the original video too). The release is Qwen-Image-2.1, so search for that name. The image generation part has 7B parameters and makes 2K images natively. It takes up to 10 reference images, so you can turn six portraits into one group photo or build an outfit from five product shots. You can also circle part of a picture and say what to change there.</p>
     <div class="note">Read the licence before you use it for work. Qwen-Image-2.1 is under the Qwen Research License, which allows research and evaluation only. Commercial use needs a separate licence from Qwen, and the licence file says how to ask.</div>
 
     <p class="inst">Try it before you install</p>
@@ -378,7 +520,7 @@ pipe.enable_model_cpu_offload()</pre></div>
       <tr><td>Input, cache miss</td><td>$0.15</td><td>$0.30</td></tr>
       <tr><td>Output</td><td>$0.60</td><td>$1.20</td></tr>
     </table>
-    <div class="note">Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday to Friday. Every other hour is off-peak, including weekends and Chinese public holidays. Prices are from <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek's pricing page</a>, which says they can change. In the API the model is called <code>deepseek-flash</code>.</div>
+    <div class="note">Peak hours are 01:00 to 04:00 and 06:00 to 10:00 UTC, Monday to Friday. Every other hour is off-peak, including weekends and Chinese public holidays. Prices are from <a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">DeepSeek's pricing page</a>, which says they can change. In the API the model is called <code>deepseek-flash</code>. As of December 2026 that name points to the October update, DeepSeek-V4.1-Flash-1017, at the same price, with up to 384K output tokens.</div>
 
     <p class="inst">Use it inside Claude Code</p>
     <p>DeepSeek's docs include a setup that points Claude Code at DeepSeek's API, so you keep Claude Code's agent and DeepSeek does the thinking. Get an API key from the <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">DeepSeek Platform</a>, then run this in your terminal on a Mac or Linux:</p>
@@ -451,10 +593,10 @@ torchrun --nproc-per-node "${MP}" generate.py \
       <li><strong><span class="k">4</span>Turn on search for anything current.</strong>Its knowledge stops at May 2026. In the API, enable the Web Search or X Search tools when you need live information.</li>
     </ul>
     <div class="read">
-      <div class="src">docs.x.ai &middot; SpaceXAI</div>
+      <div class="src">docs.grok.com &middot; SpaceXAI</div>
       <h3>Grok 4.7 developer guide</h3>
       <p>Code samples, context size, pricing, caching and where the model is available.</p>
-      <a href="https://docs.x.ai/developers/grok-4-7" target="_blank" rel="noopener">Read the guide &rarr;</a>
+      <a href="https://docs.grok.com/developers/grok-4-7" target="_blank" rel="noopener">Read the guide &rarr;</a>
     </div>
   </div>
 </section>
@@ -499,7 +641,7 @@ torchrun --nproc-per-node "${MP}" generate.py \
     <table>
       <tr><th>Per 1M tokens</th><th>Input</th><th>Output</th><th>Cache reads</th></tr>
       <tr><td>Opus 5.5</td><td>$4</td><td>$20</td><td>$0.20</td></tr>
-      <tr><td>Sonnet 5.5</td><td>$2</td><td>$10</td><td>$0.20</td></tr>
+      <tr><td>Sonnet 5.5</td><td>$2</td><td>$10</td><td>$0.10</td></tr>
     </table>
     <p>Both are on every platform, including AWS, Google Cloud and Microsoft Azure. In the API they're <code>claude-opus-5-5</code> and <code>claude-sonnet-5-5</code>.</p>
 
@@ -536,10 +678,10 @@ torchrun --nproc-per-node "${MP}" generate.py \
 </section>
 
 <section class="step pad" id="since">
-  <div class="step-kicker"><span>08</span> Since I filmed this</div>
+  <div class="step-kicker"><span>08</span> What changed since</div>
   <div>
-    <h2>Two more landed after I filmed.</h2>
-    <p class="lede">The Reel already needs an update. OpenAI upgraded Sol, and Google announced Gemini 4 Argon.</p>
+    <h2>Two more landed at the end of September.</h2>
+    <p class="lede">The list was out of date within a week. OpenAI upgraded Sol, and Google announced Gemini 4 Argon, which has already been replaced.</p>
     <div class="read">
       <div class="src">OpenAI &middot; Sep 29</div>
       <h3>GPT-6.1 Sol</h3>
@@ -549,10 +691,11 @@ torchrun --nproc-per-node "${MP}" generate.py \
     <div class="read">
       <div class="src">Google &middot; Sep 30</div>
       <h3>Gemini 4 Argon</h3>
-      <p>Google's new frontier model, with a 1M-token output limit, up from 64K. You can't use it yet. It's rolling out first to trusted cyber defenders through Google's Fairwind Program. The wider release to developers, enterprises and consumers starts with paid API customers and Google AI Ultra subscribers. The intro price is $2 per million input tokens and $10 per million output. After the intro period it rises to $4 and $20, and Google hasn't said how long the intro lasts.</p>
+      <p>Google's frontier model at the time, with a 1M-token output limit, up from 64K. It rolled out first to trusted cyber defenders through Google's Fairwind Program, then to paid API customers, at an intro price of $2 per million input tokens and $10 per million output.</p>
+      <p><strong>December update:</strong> Google's pricing page now lists Gemini 4 Argon at $4 in and $20 out, and marks it deprecated. On 15 December 2026, requests to <code>gemini-4-argon</code> start going to Gemini 4 Carbon, Google's most capable reasoning model, at the same $4 and $20. If you're starting now, use <code>gemini-4-carbon</code>.</p>
       <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
-    <div class="note">I checked both against the companies' own launch posts on 2 October 2026.</div>
+    <div class="note">I checked both against the companies' own launch posts on 2 October 2026, and against OpenAI's and Google's current pages on 9 December 2026.</div>
   </div>
 </section>
 
@@ -569,18 +712,40 @@ torchrun --nproc-per-node "${MP}" generate.py \
       <li><strong>If you live in ChatGPT or Codex:</strong> start at 06, then go straight to GPT-6.1 Sol in 08.</li>
       <li><strong>If your work is complex and needs careful judgment:</strong> start at 07 with Opus 5.5.</li>
     </ul>
+    <p><strong>A simple test.</strong> Take one real task from last week, like a client proposal, a month of bookkeeping notes or a page of your website, and give the same prompt to two models. Compare the answers and what each one cost. That tells you more than any benchmark table.</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Choosing for a whole business?</p>
+      <p>Picking models for a team means weighing cost, quality and where your data goes, and the list changes every month. I help you rank where AI fits in your business, set up the quick wins, and bring in an AI engineer from my network for the bigger builds.</p>
+      <a class="gi-help-a" href="/?g=new#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
 <section class="closeblock sky pad">
   <div class="sky-hi"><h2>See what's possible. Then build it.</h2></div>
   <div class="sky-lo">
-    <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This kit was one of them.</p>
+    <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
     <a href="/">Back to the site</a>
   </div>
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is the difference between Claude Opus 5.5 and Sonnet 5.5?</h3><p>Anthropic builds Opus 5.5 for complex work that needs careful judgment and Sonnet 5.5 for well-scoped everyday tasks. Opus 5.5 costs $4 per million input tokens and $20 output; Sonnet 5.5 costs $2 and $10. Sonnet 5.5 is faster and strong at fixing bugs and making documents, slides and spreadsheets.</p></div><div class="gi-qa"><h3>Can I run an AI model on my own laptop?</h3><p>Yes. Ternary Bonsai 2 27B from PrismML fits a 27B model into 5.9 GB and runs on a Mac, on Windows or Linux with a GPU, or on a CPU alone. PrismML&#x27;s demo repo installs it with one setup script, then you chat in your browser and your prompts stay on your machine.</p></div><div class="gi-qa"><h3>Can I use Qwen-Image-2.1 for commercial work?</h3><p>Not under its default licence. Qwen-Image-2.1 is released under the Qwen Research License, which covers research and evaluation. Commercial use needs a separate licence from Qwen, and the licence file in the repo explains how to ask. Use it to test ideas, not for client work, unless you get that licence.</p></div><div class="gi-qa"><h3>What is the cheapest capable AI model for high-volume jobs?</h3><p>Among the September 2026 models, GPT-6 Luna costs $0.10 per million input tokens and $0.50 output, and DeepSeek V4.1 Flash costs $0.15 input and $0.60 output off-peak. Both suit jobs that run many times, like sorting or summarising. Test accuracy on your own examples before you rely on either.</p></div><div class="gi-qa"><h3>What happened to Gemini 4 Argon?</h3><p>Google announced Gemini 4 Argon on 30 September 2026 at an intro price of $2 and $10 per million tokens. Its pricing page now lists it at $4 and $20 and marks it deprecated. From 15 December 2026, requests to gemini-4-argon route to Gemini 4 Carbon at Carbon&#x27;s rates.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/glm/"><img src="/guides/covers/glm.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The GLM Setup</span><span class="gi-card-b">How to point Claude Code at Z.ai&#x27;s GLM-5.3-Flash: the Coding Plan or an API key, the two-line setup, December 2026…</span></span></a></li><li><a href="/usage/"><img src="/guides/covers/usage.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Make Your Claude Limit Last</span><span class="gi-card-b">What counts against your Claude usage limit and the habits that make it last longer, each in Anthropic&#x27;s own words with…</span></span></a></li><li><a href="/fable/"><img src="/guides/covers/fable.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Prompting Claude Fable 5.2</span><span class="gi-card-b">Anthropic&#x27;s guide to prompting Claude Fable 5.2 in plain English: nine rules, six prompts to paste, what Anthropic…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Not sure which models your business should use, or for what? I rank where AI fits in your work by effort and value, set you up with the quick wins, and bring in an AI engineer from my network for bigger builds.</p>
+  <a class="gi-btn" href="/?g=new#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

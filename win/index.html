@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your marketing system | Art of the Possible</title>
-<meta name="description" content="A setup prompt for a marketing system personalised to your business.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/win/">
+<title>Marketing Skills for Claude Code: One Setup Prompt</title>
+<meta name="description" content="One prompt that installs Corey Haines&#x27;s free Marketing Skills in Claude Code or Codex, interviews you and writes your strategy, brand bible and design system.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="Your marketing system | Art of the Possible">
-<meta property="og:description" content="The setup prompt and business-context workflow from the Reel.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -92,22 +87,151 @@ th{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06e
 td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right:24px}
 @media(max-width:800px){.promptbox pre{padding-top:26px}.copybtn{position:static;display:inline-block;margin:0 0 0 28px}td:first-child{white-space:normal}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/win/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Marketing Skills for Claude Code: One Setup Prompt">
+<meta property="og:description" content="One prompt that installs Corey Haines&#x27;s free Marketing Skills in Claude Code or Codex, interviews you and writes your strategy, brand bible and design system.">
+<meta property="og:url" content="https://theaotp.com/win/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Marketing Skills for Claude Code: One Setup Prompt">
+<meta name="twitter:description" content="One prompt that installs Corey Haines&#x27;s free Marketing Skills in Claude Code or Codex, interviews you and writes your strategy, brand bible and design system.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/win/#article",
+   "headline": "Your marketing system. Built around your business.",
+   "description": "One prompt that installs Corey Haines's free Marketing Skills in Claude Code or Codex, interviews you and writes your strategy, brand bible and design system.",
+   "url": "https://theaotp.com/win/",
+   "mainEntityOfPage": "https://theaotp.com/win/",
+   "inLanguage": "en",
+   "datePublished": "2026-09-18",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to set up marketing skills in claude code",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Your marketing system",
+     "item": "https://theaotp.com/win/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/win/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Corey Haines's Marketing Skills library?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A free, open-source collection of more than 50 marketing skills for AI agents such as Claude Code, Codex and Cursor. It covers copywriting, SEO, conversion, pricing, email, ads and launches. Its product-marketing skill writes a shared context file about your business that the other skills read first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I install Marketing Skills in Claude Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "From your project folder run npx skills add coreyhaines31/marketingskills -a claude-code. The -a claude-code flag matters, because without it the installer can put the skills in a folder Claude Code doesn't read. There is also a Claude Code plugin route and a Codex plugin."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does an AI marketing setup need business context?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Without it, every draft is generic. A shared context file with your buyer, offer, proof, voice and design rules means each skill starts from the same facts, so copy and campaigns sound like your business and the agent stops asking you to repeat yourself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will the marketing skills connect to my ad or email accounts?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not by installing them. The skills are written instructions. Connecting analytics, email or ad accounts takes separate integrations, and the setup prompt lists those for you to decide on. It also tells the agent not to publish, send or spend anything without your say-so."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=win#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">Your marketing system &middot; From the Reel</div>
+  <div class="eyebrow">Your marketing system &middot; Free guide</div>
   <h1 style="margin-top:26px">Your marketing system. <span class="muted">Built around your business.</span></h1>
-  <p class="dek">You commented "WIN". Here it is. One prompt to set up the library, interview you, and build the business context it needs. No course or upsell.</p>
+  <p class="dek">One prompt that installs Corey Haines's free Marketing Skills library in Claude Code or Codex, interviews you about your business and writes the three documents every marketing skill works from: product strategy, a brand and copy bible, and a design system. Then it does one real job. No course or upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Your marketing system</li></ol></nav>
+  <h2 id="gi-intro-h">How to set up an AI marketing system in Claude Code or Codex</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;WIN&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Corey Haines&#x27;s Marketing Skills library is and how its shared context file works</li><li>One setup prompt that installs the library and interviews you for about 10 minutes</li><li>The three documents it writes: product strategy, brand and copy bible, design system</li><li>A worked example for a physio clinic, and the first job to run</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Open your business project in Claude Code or Codex and paste the prompt</li><li>Answer the interview, check the three documents, then run one real job</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Every marketing skill works from the same facts about your business, so the copy, pages and campaigns it drafts sound like you and stop asking you to explain the business again.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=win#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the prompt</div>
     <div>
-      <h2>Drop your email and the prompt unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <h2>Drop your email and the marketing system prompt unlocks on this page.</h2>
+      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -121,10 +245,10 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
-<section class="step pad" id="first"><div class="step-kicker">01 &middot; The starting point</div><div><div class="rule"></div><h2>A useful library. <span class="muted">Your business context.</span></h2><p class="lede">The skills give your agent a process. Your context gives it something useful to work with.</p><p>Corey Haines built <a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">Marketing Skills</a>. The library covers jobs such as copywriting, SEO, conversion and growth. Its product-marketing skill supplies the shared context the other skills check before they work.</p><p>The prompt below sets that up, then interviews you for the three things I covered in the video: product strategy, your brand and copy bible, and a design system.</p><div class="note">I did not create Corey's library and earn nothing from linking to it. This setup prompt applies the workflow from my Reel.</div></div></section>
-<section class="step pad" id="prompt"><div class="step-kicker">02 &middot; The setup prompt</div><div><h2>Paste this. <span class="muted">Answer the questions.</span></h2><p class="lede">Open your business project in Claude Code or Codex, then paste the prompt.</p><p>Have your website, offer, a few pieces of approved copy and any brand files nearby. You can supply what you have during the interview. The agent should identify gaps instead of making things up.</p><div class="promptbox"><button class="copybtn" data-copy>Copy prompt</button><pre>Help me set up a marketing system for my business using Corey Haines&#x27;s Marketing Skills library:
+<section class="step pad" id="first"><div class="step-kicker">01 &middot; The starting point</div><div><div class="rule"></div><h2>A useful library. <span class="muted">Your business context.</span></h2><p class="lede">The skills give your agent a process. Your context gives it something useful to work with.</p><p>Corey Haines built <a href="https://github.com/coreyhaines31/marketingskills" target="_blank" rel="noopener">Marketing Skills</a>, a free, open-source library of more than 50 marketing skills for AI agents like Claude Code and Codex. It covers jobs such as copywriting, SEO, conversion, pricing, email, paid ads and launches. Its product-marketing skill writes one shared context file about your business, and the other skills check it before they work.</p><p>The prompt below sets that up, then interviews you for three things: product strategy, your brand and copy bible, and a design system.</p><div class="note">I did not create Corey's library and earn nothing from linking to it. The setup prompt is my workflow around it. The skill count and install lines were checked on GitHub on 9 December 2026.</div></div></section>
+<section class="step pad" id="prompt"><div class="step-kicker">02 &middot; The setup prompt</div><div><h2>Paste this. <span class="muted">Answer the questions.</span></h2><p class="lede">Open your business project in Claude Code or Codex, then paste the prompt.</p><p>The prompt installs the library itself. If you'd rather install it first, these are the README's own lines. In Claude Code, run this from your project folder (the <code>-a claude-code</code> part matters, or the skills can land in a folder Claude Code doesn't read):</p><div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>npx skills add coreyhaines31/marketingskills -a claude-code</pre></div><p>In Codex, add it as a plugin with <code>codex plugin marketplace add coreyhaines31/marketingskills</code> and install it from inside a Codex session.</p><p>Have your website, offer, a few pieces of approved copy and any brand files nearby. You can supply what you have during the interview. The agent should identify gaps instead of making things up.</p><div class="promptbox"><button class="copybtn" data-copy>Copy prompt</button><pre>Help me set up a marketing system for my business using Corey Haines&#x27;s Marketing Skills library:
 https://github.com/coreyhaines31/marketingskills
 
 Work in my current project. Start by checking the project&#x27;s instructions, existing skills and marketing documents. Preserve useful material and do not overwrite existing files without showing me the proposed changes.
@@ -178,8 +302,8 @@ Based on my goal, choose one small deliverable and explain the choice. For examp
 Use our actual context. Show the source facts behind the draft, flag unsupported claims, and check it against our voice and design rules. Keep it as a draft for my review. Do not publish, send messages, spend money or change live campaigns without my explicit instruction.
 
 Finish with the deliverable, the context-file locations, the next two useful actions, and a short explanation of how to save future corrections so the system improves. Begin now by inspecting the project and asking the first unanswered question.</pre></div></div></section>
-<section class="step pad" id="check"><div class="step-kicker">03 &middot; What you get</div><div><h2>Three documents. <span class="muted">One shared reference.</span></h2><p class="lede">Check these before asking the system to produce a week's worth of work.</p><ul class="lessons"><li><strong>Product strategy</strong>Who buys, why they buy, what you offer, what proves it, and what you are trying to achieve.</li><li><strong>Brand and copy bible</strong>Your voice, customer language, approved claims, useful examples and calls to action.</li><li><strong>Design system</strong>The visual rules and assets your business already uses, with proposals clearly marked when something is missing.</li></ul><p>The product-marketing context should point to these documents. Other skills can then work from the same decisions instead of asking you to explain the business again.</p></div></section>
-<section class="step pad" id="next"><div class="step-kicker">04 &middot; Use it today</div><div><div class="rule"></div><h2>Start with one job. <span class="muted">Save what you learn.</span></h2><p class="lede">A small piece of real work will show you what the context is missing.</p><ul><li><strong>Starting from scratch?</strong> Complete the interview and review the three documents first.</li><li><strong>Already have good brand documents?</strong> Give the agent those files and ask it to fill the gaps.</li><li><strong>Ready to use it?</strong> Draft one landing-page section or campaign asset, review it, then save useful corrections in the shared context.</li></ul><p>The prompt produces a working setup and a first draft. Publishing, account connections and paid campaigns need their own decisions.</p></div></section>
+<section class="step pad" id="check"><div class="step-kicker">03 &middot; What you get</div><div><h2>Three documents. <span class="muted">One shared reference.</span></h2><p class="lede">Check these before asking the system to produce a week's worth of work.</p><ul class="lessons"><li><strong>Product strategy</strong>Who buys, why they buy, what you offer, what proves it, and what you are trying to achieve.</li><li><strong>Brand and copy bible</strong>Your voice, customer language, approved claims, useful examples and calls to action.</li><li><strong>Design system</strong>The visual rules and assets your business already uses, with proposals clearly marked when something is missing.</li></ul><p>The product-marketing context should point to these documents. Other skills can then work from the same decisions instead of asking you to explain the business again. In the library's current version, that context file lives at <code>.agents/product-marketing.md</code>.</p><p class="inst">A worked example</p><p>Say you run a physio clinic and want more bookings for a new back pain program. A good product strategy names the buyer ("desk workers aged 30 to 50 with recurring lower back pain"), the trigger (a flare-up that stops them sleeping) and the proof you can actually use (your own results, with permission, not made-up testimonials). The brand bible records how your physios really talk to patients. The first job might be the program page: the copywriting skill drafts it from those documents, the conversion skill reviews it, and you get one test to run, such as two versions of the headline.</p></div></section>
+<section class="step pad" id="next"><div class="step-kicker">04 &middot; Use it today</div><div><div class="rule"></div><h2>Start with one job. <span class="muted">Save what you learn.</span></h2><p class="lede">A small piece of real work will show you what the context is missing.</p><ul><li><strong>Starting from scratch?</strong> Complete the interview and review the three documents first.</li><li><strong>Already have good brand documents?</strong> Give the agent those files and ask it to fill the gaps.</li><li><strong>Ready to use it?</strong> Draft one landing-page section or campaign asset, review it, then save useful corrections in the shared context.</li></ul><p>The prompt produces a working setup and a first draft. Publishing, account connections and paid campaigns need their own decisions.</p><aside class="gi-help"><p class="gi-help-k">Need it connected?</p><p>Installing the skills doesn't connect your analytics, email or ad accounts. If you want the system working from your real numbers and your team using it every week, I rank what's worth doing first, set up the quick wins and get the bigger builds done.</p><a class="gi-help-a" href="/?g=win#work-with-me">Work with me</a></aside></div></section>
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
   <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This prompt was one of them.</p>
@@ -187,6 +311,22 @@ Finish with the deliverable, the context-file locations, the next two useful act
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is Corey Haines&#x27;s Marketing Skills library?</h3><p>A free, open-source collection of more than 50 marketing skills for AI agents such as Claude Code, Codex and Cursor. It covers copywriting, SEO, conversion, pricing, email, ads and launches. Its product-marketing skill writes a shared context file about your business that the other skills read first.</p></div><div class="gi-qa"><h3>How do I install Marketing Skills in Claude Code?</h3><p>From your project folder run npx skills add coreyhaines31/marketingskills -a claude-code. The -a claude-code flag matters, because without it the installer can put the skills in a folder Claude Code doesn&#x27;t read. There is also a Claude Code plugin route and a Codex plugin.</p></div><div class="gi-qa"><h3>Why does an AI marketing setup need business context?</h3><p>Without it, every draft is generic. A shared context file with your buyer, offer, proof, voice and design rules means each skill starts from the same facts, so copy and campaigns sound like your business and the agent stops asking you to repeat yourself.</p></div><div class="gi-qa"><h3>Will the marketing skills connect to my ad or email accounts?</h3><p>Not by installing them. The skills are written instructions. Connecting analytics, email or ad accounts takes separate integrations, and the setup prompt lists those for you to decide on. It also tells the agent not to publish, send or spend anything without your say-so.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/solo/"><img src="/guides/covers/solo.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Solo Founder Stack</span><span class="gi-card-b">Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with…</span></span></a></li><li><a href="/grow/"><img src="/guides/covers/grow.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Grow on LinkedIn Kit</span><span class="gi-card-b">Install 12 free LinkedIn marketing skills in Claude Code or Codex that write posts, comments and replies in your voice…</span></span></a></li><li><a href="/rank/"><img src="/guides/covers/rank.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The 38 Minute Ranking Guide</span><span class="gi-card-b">How a new LinkedIn article ranked first on Google 38 minutes after posting: the six steps, the Claude prompt, the daily…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>Want your marketing system working from your real numbers, connected to your accounts and used by your team every week? I rank the opportunities and get it set up.</p>
+  <a class="gi-btn" href="/?g=win#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

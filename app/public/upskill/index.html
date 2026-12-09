@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Upskill List | Art of the Possible</title>
-<meta name="description" content="The ten niche AI references from the Reel, each explained in plain English with one link that actually teaches it.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/upskill/">
+<title>AI Concepts to Learn: LangGraph, NIMs, JEPA and More</title>
+<meta name="description" content="Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English with one link that teaches it.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="The Upskill List | Art of the Possible">
-<meta property="og:description" content="Ten AI references you have heard of and never gone deep on, with the link for each.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -77,21 +72,150 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 [hidden]{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step,.concept{grid-template-columns:1fr;gap:18px}.gate-grid>*,.step>*,.concept>*{min-width:0}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/upskill/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="AI Concepts to Learn: LangGraph, NIMs, JEPA and More">
+<meta property="og:description" content="Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English with one link that teaches it.">
+<meta property="og:url" content="https://theaotp.com/upskill/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Concepts to Learn: LangGraph, NIMs, JEPA and More">
+<meta name="twitter:description" content="Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English with one link that teaches it.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/upskill/#article",
+   "headline": "Ten things you've heard of and never gone deep on.",
+   "description": "Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English with one link that teaches it.",
+   "url": "https://theaotp.com/upskill/",
+   "mainEntityOfPage": "https://theaotp.com/upskill/",
+   "inLanguage": "en",
+   "datePublished": "2026-08-18",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "ai concepts to learn explained simply",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Upskill List",
+     "item": "https://theaotp.com/upskill/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/upskill/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is LangGraph used for?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "LangGraph is LangChain's low-level orchestration framework and runtime for long-running, stateful agents. You lay the work out as a graph of steps that share state, mixing fixed hand-written steps with model-driven ones, and it handles durable execution, streaming and human-in-the-loop. Teams use it when an agent needs reliable control flow rather than logic buried in a prompt."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is NVIDIA NIM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NVIDIA NIM is a set of containers that run AI models on your own GPUs, in the cloud, a data centre or an RTX workstation. Each exposes an industry-standard API and is tuned for its model and GPU. It suits organisations that cannot send data to a hosted model API and need to self-host."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is JEPA in AI?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "JEPA, the Joint Embedding Predictive Architecture, is Yann LeCun's approach to AI that predicts abstract representations of missing information rather than pixels or tokens. Meta's I-JEPA was the first model built on it. LeCun left Meta in November 2025 and co-founded AMI Labs to build world models on the idea."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When should a business fine-tune an AI model?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually later than people think. Fine tuning changes how a model behaves or what format it produces, not what it knows. If the model needs your facts, product details or documents, retrieval is normally the right fix, and it is cheaper to change. Try better prompts and retrieval first, and fine-tune when behaviour is still wrong."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=upskill#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">The Upskill List &middot; From the Reel</div>
+  <div class="eyebrow">The Upskill List &middot; Free guide</div>
   <h1 style="margin-top:26px">Ten things you've heard of <span class="muted">and never gone deep on.</span></h1>
-  <p class="dek">You commented "upskill". Here it is. All ten references from the Reel, each one explained in plain English, with a single link that actually teaches it rather than a search result. Nine are other people's work, linked to the original. The tenth is mine, and it is not ready yet. No course, no upsell.</p>
+  <p class="dek">Ten AI names you keep hearing and have never gone deep on, from LangGraph and NVIDIA NIMs to JEPA and Latent Space. Each one explained in plain English, with a single link that actually teaches it rather than a search result. Nine are other people's work, linked to the original. The tenth is mine, and it is not ready yet. No course, no upsell.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Upskill List</li></ol></nav>
+  <h2 id="gi-intro-h">Ten AI concepts and sources, explained in plain English</h2>
+  <p class="gi-from">Came from my Reel? This is the list you commented &quot;upskill&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Six things you build or tune: LangGraph, NVIDIA NIMs, fine tuning, harnesses, JEPA and model adaptation</li><li>Three sources worth following: Gavin Baker, Dwarkesh Patel and Latent Space</li><li>A plain-English explanation of each, and one link that teaches it</li><li>Which two to start with, depending on whether you build, buy or just want to keep up</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full list opens on this page</li><li>Read the short explanation of each, then pick two from the last section</li><li>Go deep on those two and look for them in something you already use</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Instead of nodding along to ten names, you understand the two that matter for your work, and you know exactly where to go deep on each.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=upskill#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the list</div>
     <div>
-      <h2>Drop your email and all ten unlock on this page.</h2>
+      <h2>Drop your email and all ten on the Upskill List unlock on this page.</h2>
       <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
@@ -106,7 +230,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>00</span> &middot; How to use this</div>
@@ -115,6 +239,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <h2>Pick two. <span class="muted">Ignore the other eight.</span></h2>
     <p class="lede">Recognising ten names does nothing for you. Understanding two of them properly is what changes the quality of the decisions you make next month.</p>
     <p>They fall into three groups. One, three, four, six, seven and nine are things you build or tune, so read those if you are hands-on. Two, five and eight are people and publications, so follow those if your job is staying ahead rather than shipping. Ten is mine and it is not out yet.</p>
+    <p>If you run a business and someone else does the building, read 06 and 09. They are the two that change what you ask for and what you pay for. The rest you can leave to your builder.</p>
     <ol class="index">
       <li><span class="n">01</span><a href="#c1">LangGraph</a></li>
       <li><span class="n">02</span><a href="#c2">Gavin Baker</a></li>
@@ -136,7 +261,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <div>
     <h2>LangGraph</h2>
     <p class="lede">The framework you reach for when your agent needs to be a system rather than a loop with a prompt in it.</p>
-    <p>LangChain describes it as a low-level orchestration framework and runtime for long-running, stateful agents. The important word is stateful. It lets you mix deterministic hand-written logic with model-driven decisions inside one graph, which means you can force the parts that must be reliable to be reliable, and leave judgement to the model only where judgement is actually needed. Persistence and human-in-the-loop are built in rather than bolted on.</p>
+    <p>LangChain describes it as a low-level orchestration framework and runtime for long-running, stateful agents. The important word is stateful. You define the work as a graph of steps that share state, and you can mix fixed, hand-written steps with model-driven ones inside one graph, which means you can force the parts that must be reliable to be reliable, and leave judgement to the model only where judgement is actually needed. Persistence and human-in-the-loop are built in rather than bolted on.</p>
     <p>Most agent projects that stall do so because the control flow lives in prompt text. This is the answer to that.</p>
     <div class="chips"><span class="chip">Stateful agents</span><span class="chip">Graph control flow</span><span class="chip">Human in the loop</span></div>
     <div class="read">
@@ -152,7 +277,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <div>
     <h2>Gavin Baker</h2>
     <p class="lede">The person to read when you want to know whether the AI money is actually going anywhere, rather than whether the demo was impressive.</p>
-    <p>Managing Partner and CIO of Atreides Management. He started covering NVIDIA as an investor around the turn of the millennium, which gives him a longer view of the compute cycle than almost anyone talking about it now. He is worth following specifically because he argues about supply chains, capex and margins rather than capability demos, and that is the layer where most predictions about AI actually get settled.</p>
+    <p>Managing Partner and CIO of Atreides Management, which he founded in 2019 after almost two decades at Fidelity. He started covering NVIDIA as an investor around the turn of the millennium, which gives him a longer view of the compute cycle than almost anyone talking about it now. He is worth following specifically because he argues about supply chains, capex and margins rather than capability demos, and that is the layer where most predictions about AI actually get settled.</p>
     <p>His running commentary is on X as <a href="https://x.com/GavinSBaker" target="_blank" rel="noopener">@GavinSBaker</a>. Start with the long-form conversation below.</p>
     <div class="chips"><span class="chip">Semiconductors</span><span class="chip">Compute economics</span><span class="chip">Atreides Management</span></div>
     <div class="read">
@@ -168,8 +293,13 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <div>
     <h2>NVIDIA NIMs</h2>
     <p class="lede">Prebuilt inference microservices, so running a model yourself stops being an infrastructure project.</p>
-    <p>NIM microservices wrap a model in a GPU-accelerated, industry-standard API and tune the serving stack for each model and GPU combination. You get a container and an endpoint instead of a week of CUDA versions, batching strategies and latency tuning.</p>
+    <p>NIM microservices are containers that run a model on your own GPUs, in the cloud, in your data centre or on an RTX workstation. Each one exposes an industry-standard API and is tuned for its model and GPU combination. You get a container and an endpoint instead of a week of CUDA versions, batching strategies and latency tuning.</p>
     <p>This matters if your organisation cannot send data to a hosted API. NIMs are the shortest route from "we have to self-host" to "it is serving traffic".</p>
+    <aside class="gi-help">
+      <p class="gi-help-k">Weighing self-hosting against a hosted API?</p>
+      <p>That call turns on your data, your clients' contracts and what you'll spend on GPUs. I can work through it with your use cases, then match the build with an engineer from my network if self-hosting wins.</p>
+      <a class="gi-help-a" href="/?g=upskill#work-with-me">Work with me</a>
+    </aside>
     <div class="chips"><span class="chip">Self-hosted inference</span><span class="chip">Standard APIs</span><span class="chip">Latency and throughput</span></div>
     <div class="read">
       <div class="src">NVIDIA Developer</div>
@@ -218,11 +348,12 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <p class="lede">The claim that most of your agent's performance is decided by everything wrapped around the model, not the model itself.</p>
     <p>The harness is the tools you expose, how you describe them, the retry and error handling, the context you assemble, the guardrails, the loop structure. Swap a frontier model into a bad harness and it stays bad. Improve the harness and a cheaper model often clears the bar.</p>
     <p>This is the single highest-leverage idea on this list for anyone already shipping agents, because it redirects effort from model shopping to the parts you actually control.</p>
+    <p>You'll see "70 percent" quoted for the harness's share. Treat that as shorthand rather than a measured split. The article below gives a real example: a coding agent went from about 30th place into the top five on a benchmark with only its harness changed.</p>
     <div class="chips"><span class="chip">Tool design</span><span class="chip">Context assembly</span><span class="chip">Error handling</span></div>
     <div class="read">
-      <div class="src">Medium</div>
-      <h3>The Agent Harness: Why 70% of Your AI Agent's Performance Lives Outside the Model</h3>
-      <a href="https://medium.com/@tentenco/the-agent-harness-why-70-of-your-ai-agents-performance-lives-outside-the-model-5093cfe03df1" target="_blank" rel="noopener">Read it &rarr;</a>
+      <div class="src">Zyte &middot; Ayan Pahwa</div>
+      <h3>Harness Engineering, part 1: what is an agent harness and why it matters</h3>
+      <a href="https://www.zyte.com/blog/harness-engineering-part-1-what-is-an-agent-harness-and-why-it-matters/" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
   </div>
 </section>
@@ -234,6 +365,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <p class="lede">Yann LeCun's bet that predicting abstract representations, not pixels or tokens, is the road to models that understand the world.</p>
     <p>I-JEPA is the first model built on that architecture. Instead of reconstructing missing pixels, it predicts the representation of a missing region from the representation of the rest of the image. It learns semantic features efficiently and without the heavy fine-tuning that comparable approaches need.</p>
     <p>Worth knowing because it is the most credible technical argument that scaling current language models is not the only path, and because the phrase gets used as shorthand in that debate.</p>
+    <p>The bet now has serious money behind it. LeCun left Meta in November 2025 and co-founded AMI Labs to build world models on this idea, and in March 2026 it announced a seed round of about $1.03 billion.</p>
     <div class="chips"><span class="chip">Self-supervised</span><span class="chip">World models</span><span class="chip">Yann LeCun</span></div>
     <div class="read">
       <div class="src">Meta AI</div>
@@ -248,8 +380,8 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <div>
     <h2>Latent Space</h2>
     <p class="lede">The newsletter and podcast written for the people building the systems, not the people reporting on them.</p>
-    <p>It describes itself as the AI Engineer newsletter and covers how leading labs build agents, models, infrastructure and AI for science. The distinction that matters: it is written at the level of someone who has to make the thing work, so the detail survives contact with your actual codebase.</p>
-    <p>Run by swyx and Alessio, with guests including Andrej Karpathy, Simon Willison and Greg Brockman.</p>
+    <p>It calls itself the AI Engineer publication: technical conversations, original reporting and practical guides for the engineers building with AI. The distinction that matters: it is written at the level of someone who has to make the thing work, so the detail survives contact with your actual codebase.</p>
+    <p>Run by swyx and Alessio, with guests including OpenAI's Greg Brockman.</p>
     <div class="chips"><span class="chip">AI engineering</span><span class="chip">Agents and infra</span><span class="chip">Newsletter and podcast</span></div>
     <div class="read">
       <div class="src">Latent.Space</div>
@@ -269,7 +401,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="chips"><span class="chip">Fine tuning vs RAG</span><span class="chip">Distillation</span><span class="chip">Cost and latency</span></div>
     <div class="read">
       <div class="src">Medium</div>
-      <h3>Fine-Tuning vs RAG vs Distillation: gym, library, or clone yourself</h3>
+      <h3>Fine-Tuning vs RAG vs Distillation: When LLMs Hit the Gym, the Library, or Just Clone Themselves</h3>
       <a href="https://medium.com/@vasraabijeeth/fine-tuning-vs-rag-vs-distillation-when-llms-hit-the-gym-the-library-or-just-clone-themselves-a19f3bb9f908" target="_blank" rel="noopener">Read it &rarr;</a>
     </div>
   </div>
@@ -302,6 +434,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       <li><strong>If you self-host or you are told you have to:</strong> 03 is the whole answer.</li>
       <li><strong>If your job is staying ahead rather than building:</strong> subscribe to 08, add 05 to your podcast list, follow 02. That is a complete AI information diet in three sources.</li>
       <li><strong>If you want the argument about where this is all going:</strong> 07, then come back and argue with me about it.</li>
+      <li><strong>If you run a business and pay others to build:</strong> 06 and 09. Then ask your builder what their harness does, and why they picked retrieval or fine tuning for your job.</li>
     </ul>
   </div>
 </section>
@@ -313,6 +446,22 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is LangGraph used for?</h3><p>LangGraph is LangChain&#x27;s low-level orchestration framework and runtime for long-running, stateful agents. You lay the work out as a graph of steps that share state, mixing fixed hand-written steps with model-driven ones, and it handles durable execution, streaming and human-in-the-loop. Teams use it when an agent needs reliable control flow rather than logic buried in a prompt.</p></div><div class="gi-qa"><h3>What is NVIDIA NIM?</h3><p>NVIDIA NIM is a set of containers that run AI models on your own GPUs, in the cloud, a data centre or an RTX workstation. Each exposes an industry-standard API and is tuned for its model and GPU. It suits organisations that cannot send data to a hosted model API and need to self-host.</p></div><div class="gi-qa"><h3>What is JEPA in AI?</h3><p>JEPA, the Joint Embedding Predictive Architecture, is Yann LeCun&#x27;s approach to AI that predicts abstract representations of missing information rather than pixels or tokens. Meta&#x27;s I-JEPA was the first model built on it. LeCun left Meta in November 2025 and co-founded AMI Labs to build world models on the idea.</p></div><div class="gi-qa"><h3>When should a business fine-tune an AI model?</h3><p>Usually later than people think. Fine tuning changes how a model behaves or what format it produces, not what it knows. If the model needs your facts, product details or documents, retrieval is normally the right fix, and it is cheaper to change. Try better prompts and retrieval first, and fine-tune when behaviour is still wrong.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/top1/"><img src="/guides/covers/top1.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Top 1% Reading List</span><span class="gi-card-b">Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go…</span></span></a></li><li><a href="/ai-native/"><img src="/guides/covers/ai-native.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Native Reading List</span><span class="gi-card-b">Ten things a company needs before it can call itself AI native, from skills and knowledge bases to evals and cost…</span></span></a></li><li><a href="/agents/"><img src="/guides/covers/agents.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Agents Kit</span><span class="gi-card-b">LangChain&#x27;s managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>If you&#x27;re working out which of these matter for your business, I can rank your AI opportunities by effort and value, set up the quick wins, and match the bigger builds with an engineer from my network.</p>
+  <a class="gi-btn" href="/?g=upskill#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>

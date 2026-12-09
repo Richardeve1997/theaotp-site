@@ -1,13 +1,8 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en" data-template="paper"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Engineering 101 | Art of the Possible</title>
-<meta name="description" content="Two days of AI training in Sydney, distilled. Building an agent is the cheap part. Evaluation, observability and governance are what actually cost you.">
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://theaotp.com/101/">
+<title>AI Engineering 101: What Comes After the Agent</title>
+<meta name="description" content="Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation, monitoring and guardrails set the cost.">
 <link rel="icon" href="/qualia-symbol.png">
-<meta property="og:title" content="AI Engineering 101 | Art of the Possible">
-<meta property="og:description" content="Building an agent is now the cheap part. Two days of training in Sydney, distilled into what actually transfers.">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -71,23 +66,151 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 [hidden]{display:none!important}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step{grid-template-columns:1fr;gap:18px}td:first-child{white-space:normal}}
 </style><script src="/f.js"></script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/101/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="AI Engineering 101: What Comes After the Agent">
+<meta property="og:description" content="Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation, monitoring and guardrails set the cost.">
+<meta property="og:url" content="https://theaotp.com/101/">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Engineering 101: What Comes After the Agent">
+<meta name="twitter:description" content="Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation, monitoring and guardrails set the cost.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/101/#article",
+   "headline": "Building the agent is the cheap part.",
+   "description": "Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation, monitoring and guardrails set the cost.",
+   "url": "https://theaotp.com/101/",
+   "mainEntityOfPage": "https://theaotp.com/101/",
+   "inLanguage": "en",
+   "datePublished": "2026-08-11",
+   "dateModified": "2026-12-09",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "about": "how to evaluate an ai agent in production",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "AI Engineering 101",
+     "item": "https://theaotp.com/101/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/101/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does it cost to run an AI agent in a business?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Building the agent is the cheap part. The ongoing cost is knowing whether it works and when it breaks: a test set of real questions with known good answers, monitoring of live conversations, people reviewing flagged ones, and guardrails like approval steps and data checks that have to be maintained as the product changes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do you evaluate an AI agent?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two ways that feed each other. Offline evaluation runs the agent against known questions and good answers before a change ships. Online evaluation checks live conversations for helpfulness, policy breaches, personal data exposure and tone. Problems found online become new offline test cases, so the test set keeps up with the product."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should I fine-tune a model or use prompting first?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Try in-context learning first: good instructions and examples in the prompt. If you do fine-tune, use a parameter-efficient method like LoRA that keeps the base model frozen, and compare the result against the same base model on the same held-out questions, or you can fool yourself that it helped."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is agent middleware?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Code that wraps the agent's loop to add controls without rewriting the agent: a human approval step before risky actions, summarising long conversations so they don't overflow, removing personal data, retrying failed calls and falling back to another model. It belongs in the agent from the start, not bolted on after something goes wrong."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=101#work-with-me">Work with me</a></div></nav>
 
 <header class="kit-head pad">
-  <div class="eyebrow">AI Engineering 101 &middot; Field notes</div>
+  <div class="eyebrow">AI Engineering 101 &middot; Free guide</div>
   <h1 style="margin-top:26px">Building the agent <span class="muted">is the cheap part.</span></h1>
-  <p class="dek">Two days of AI training in Sydney, one for business users and one for engineers, pointed at the same conclusion from opposite directions. You can ship an agent in an afternoon. What costs you is everything after: knowing whether it works, knowing when it breaks, and being able to prove either.</p>
+  <p class="dek">Field notes from two days of AI training in Sydney, one for business users and one for engineers, that reached the same conclusion from opposite directions. You can ship an agent in an afternoon. What costs you is everything after: knowing whether it works, knowing when it breaks, and being able to prove either. The notes end with five questions to ask anyone building an agent for you.</p>
   <p class="meta">Delivered by Cognitivo, UNSW and the Macquarie University Centre for Applied AI. Sponsored by Gigabyte, NVIDIA and LangChain. UNSW CBD Campus, Sydney, 29 and 30 July 2026. Speakers included Dr Haritha Thilakarathne (NVIDIA), Faisal Masood (LangChain), Jake Broekhuizen (LangChain), Aadhar Bhardwaj (Cognitivo) and Vito Chen (Gigabyte).<br><br>These are my own notes on what transfers, written up for anyone deciding what to take from an event like this. Vendor slide decks are not reproduced here. The two workshop repositories are public and linked below.</p>
 </header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">AI Engineering 101</li></ol></nav>
+  <h2 id="gi-intro-h">AI engineering 101: evaluating and running agents</h2>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>How business users with no coding background built a working agent app in a day</li><li>Why tool descriptions and confirm-before-spending steps matter most</li><li>Evaluation as a business decision, and the offline and online loop that keeps it honest</li><li>Two public code repositories worth reading, and what to copy from each</li><li>Five questions to ask anyone building or selling you an agent</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full notes open on this page</li><li>Read the five things to act on, then the questions for buyers if someone builds agents for you</li><li>If you build agents yourself, read the two repositories after the Day 2 notes</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You learn where the real cost of an AI agent sits, after it ships, and you get the questions that show whether an agent you&#x27;re paying for will hold up with real customers.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=101#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
 
 <section class="gate pad" id="gate">
   <div class="gate-grid">
     <div class="eyebrow">Unlock the notes</div>
     <div>
-      <h2>Drop your email and the full write-up unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <h2>Drop your email and the AI Engineering 101 notes unlock on this page.</h2>
+      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -100,7 +223,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   </div>
 </section>
 
-<div id="kit" hidden>
+<div id="kit" hidden data-nosnippet>
 
 <section class="step pad" id="through-line">
   <div class="step-kicker">The through-line</div>
@@ -137,9 +260,9 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       <li><strong>Secrets from the first commit.</strong> Repos were public, so the guides walked through environment variables and a gitignored .env, then had everyone run git status and confirm it did not appear. Small, taught deliberately.</li>
     </ul>
 
-    <h3>The optional stretch</h3>
+    <h3>The optional stretches</h3>
     <p>The vector RAG task is a genuinely good teaching artefact. It explains chunking, embedding, storage, retrieval and generation in plain terms, then points out that for 762 products a dedicated vector database is unnecessary: embeddings fit in memory and cosine similarity over a list is enough. It also insists you test retrieval on its own, printing which chunks came back and checking them by eye, before wiring up generation. That discipline transfers to any RAG work.</p>
-    <p>The second was OpenClaw, an open-source personal agent that runs on your own machine and acts through apps you already use. Participants packaged their four shop tools as an OpenClaw skill. The guide carries a pointed safety note: it is not sandboxed the way an in-app agent is, it takes real actions on a real machine and a real account, and it should be granted the one skill it needs rather than every permission it offers.</p>
+    <p>The second stretch was OpenClaw, an open-source personal agent that runs on your own machine and acts through apps you already use. Participants packaged their four shop tools as an OpenClaw skill. The guide carries a pointed safety note: it is not sandboxed the way an in-app agent is, it takes real actions on a real machine and a real account, and it should be granted the one skill it needs rather than every permission it offers.</p>
   </div>
 </section>
 
@@ -224,6 +347,20 @@ offline eval validates the fix
       <li><strong>Treat middleware as part of the agent.</strong> Authorisation, PII redaction, approval gates, retries, fallbacks. Not infrastructure you add once something goes wrong.</li>
     </ul>
     <p style="margin-top:34px">One meta-observation. Day 1 put non-engineers in front of a real API that spends real money, and the guides carried the safety thinking rather than the tooling: confirm before spending, handle failure gracefully, keep the key out of the repo, grant only the permission you need. That is a reasonable model for how to onboard non-engineers onto agent tooling anywhere.</p>
+    <h3>If you're buying or commissioning an agent</h3>
+    <p>You don't need to run any of this yourself to use it. Ask whoever is building or selling you an agent these five questions. Vague answers tell you where the cost will land later.</p>
+    <ul>
+      <li><strong>What does each tool description promise?</strong> Ask to read them. Each should say plainly what the system behind it can't do.</li>
+      <li><strong>Where does it stop and ask me?</strong> Anything that spends money, sends something outside the business or deletes data should wait for a yes.</li>
+      <li><strong>What's the test set?</strong> A list of real questions with known good answers, run before every change. No list means no way to tell if an update made it worse.</li>
+      <li><strong>How will we know when it breaks in production?</strong> Someone or something should be checking live conversations, and the bad ones should become new test cases.</li>
+      <li><strong>What keeps customer data where it belongs?</strong> Authorisation checks before a tool runs, PII redaction, and memory kept separate per customer.</li>
+    </ul>
+    <aside class="gi-help">
+      <p class="gi-help-k">Want a second opinion on an agent build?</p>
+      <p>If you're about to commission an agent, or one you already run keeps surprising you, I go through these questions with you, rank what to fix by effort and value, and match the build with an AI engineer from my network.</p>
+      <a class="gi-help-a" href="/?g=101#work-with-me">Work with me</a>
+    </aside>
   </div>
 </section>
 
@@ -234,6 +371,22 @@ offline eval validates the fix
 </section>
 
 </div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What does it cost to run an AI agent in a business?</h3><p>Building the agent is the cheap part. The ongoing cost is knowing whether it works and when it breaks: a test set of real questions with known good answers, monitoring of live conversations, people reviewing flagged ones, and guardrails like approval steps and data checks that have to be maintained as the product changes.</p></div><div class="gi-qa"><h3>How do you evaluate an AI agent?</h3><p>Two ways that feed each other. Offline evaluation runs the agent against known questions and good answers before a change ships. Online evaluation checks live conversations for helpfulness, policy breaches, personal data exposure and tone. Problems found online become new offline test cases, so the test set keeps up with the product.</p></div><div class="gi-qa"><h3>Should I fine-tune a model or use prompting first?</h3><p>Try in-context learning first: good instructions and examples in the prompt. If you do fine-tune, use a parameter-efficient method like LoRA that keeps the base model frozen, and compare the result against the same base model on the same held-out questions, or you can fool yourself that it helped.</p></div><div class="gi-qa"><h3>What is agent middleware?</h3><p>Code that wraps the agent&#x27;s loop to add controls without rewriting the agent: a human approval step before risky actions, summarising long conversations so they don&#x27;t overflow, removing personal data, retrying failed calls and falling back to another model. It belongs in the agent from the start, not bolted on after something goes wrong.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/applied/"><img src="/guides/covers/applied.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Applied AI in Four Steps</span><span class="gi-card-b">Build an AI agent for a local business with LangGraph, test it with evals, improve it with LangSmith Engine, then sell…</span></span></a></li><li><a href="/skills/"><img src="/guides/covers/skills.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Self-improving skills</span><span class="gi-card-b">One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections…</span></span></a></li><li><a href="/anthropic-gap/"><img src="/guides/covers/anthropic-gap.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Anthropic&#x27;s own playbook</span><span class="gi-card-b">How Anthropic&#x27;s own teams use Claude Code, in plain English: five habits, what Marketing and Legal built and a prompt…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>About to commission an agent, or running one that keeps surprising you? I go through the build with you, rank what to fix by effort and value and match the work with an AI engineer from my network.</p>
+  <a class="gi-btn" href="/?g=101#work-with-me">Work with me</a></div>
+</section>
+
 
 <footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
