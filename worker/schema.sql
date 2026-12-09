@@ -59,3 +59,18 @@ CREATE TABLE IF NOT EXISTS consent_records (
   given_at      TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS consent_records_email ON consent_records (email, given_at);
+
+-- "Work with me" notes from the homepage form, since 2026-12-09 (Rich: "just capture email in data base"). One row per
+-- note, never changed. Kept apart from subscribers: asking about work is not signing up for the newsletter.
+-- Read them: npx wrangler d1 execute aotp-funnel --remote --command "SELECT * FROM enquiries ORDER BY id DESC LIMIT 20"
+CREATE TABLE IF NOT EXISTS enquiries (
+  id            INTEGER PRIMARY KEY AUTOINCREMENT,
+  received_at   TEXT NOT NULL,   -- ISO 8601 UTC
+  email         TEXT NOT NULL,   -- trimmed, lower case
+  business      TEXT,            -- "Hi Rich, I ..." as typed, up to 120 characters
+  ideas         TEXT,            -- "I want your help using AI to ..." as typed, up to 600 characters
+  page          TEXT,            -- the page the form was on, e.g. /
+  campaign_code TEXT,            -- ?s= when /f.js is on the page
+  visitor_id    TEXT             -- f.js visitor id when /f.js is on the page
+);
+CREATE INDEX IF NOT EXISTS enquiries_received ON enquiries (received_at);

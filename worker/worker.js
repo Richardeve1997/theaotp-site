@@ -9,6 +9,10 @@
 //   POST /known      {t}            -> {member}: true when a subscribed person once signed up through a
 //                                      DM link carrying this token, so a kit opens for them in a fresh
 //                                      in-app browser without the email again. Never answers the email.
+//   POST /enquire    {email, business?, ideas?, ctx?} -> {ok}: a "Work with me" note from the homepage form, kept in D1
+//                                      `enquiries` for Rich to answer (since 2026-12-09, Rich: "just capture email in data
+//                                      base"). It never puts the person on the list: asking about work is not signing up.
+//                                      Anything but ok makes the page fall back to copying the note for Instagram.
 // Until 2026-10-10 signups went to Buttondown, whose API takes at most 100 new subscribers a day;
 // past that every reader was refused and the guide stayed locked. Rich, that day: "switch to
 // collecting the emails ourselves and using resend to eventually send emails".
@@ -43,6 +47,8 @@ const EVENT_TYPES = ['visit', 'unlock', 'click', 'scroll', 'time'];
 const BOT_RE = /bot|crawl|spider|preview|facebookexternalhit|slurp|whatsapp|headless|lighthouse/i;
 // Real bodies are well under 1 KB (an event with a full label and meta is about 1.5 KB).
 const MAX_BODY = 2048;
+// A Work with me note can run to 720 typed characters (120 + 600) plus the email, at up to 4 bytes a character.
+const MAX_ENQUIRY = 4096;
 
 // The words the visitor pressed, kept as the consent record. Taken from the live pages, never from
 // the request: every kit gate's button (all 40 pages, 2026-10-10) and the homepage form's.
@@ -113,6 +119,16 @@ async function saveSignup(env, email, ctx) {
   return !found ? 'new' : status === 'pending' ? 'reactivated' : 'returning';
 }
 
+// One row per Work with me note, never changed: what the visitor typed into the form, where and when.
+async function saveEnquiry(env, email, body, ctx) {
+  const typed = (value, max) => clip(typeof value === 'string' ? value.trim() : '', max) || null;
+  await env.DB.prepare(`INSERT INTO enquiries (received_at, email, business, ideas, page, campaign_code, visitor_id)
+                        VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`)
+    .bind(new Date().toISOString(), email, typed(body.business, 120), typed(body.ideas, 600),
+      ctx.page || null, ctx.src || null, ctx.vid || null)
+    .run();
+}
+
 // Tracking must never break the gate: swallow and log every failure.
 const safely = (promise) => promise.catch((err) => console.log('funnel write failed', String(err)));
 
@@ -144,9 +160,10 @@ export default {
       url.pathname === '/e'
         ? new Response(null, { status: 204, headers })
         : new Response(JSON.stringify({ error: 'too large' }), { status: 413, headers });
-    if (Number(request.headers.get('Content-Length') || 0) > MAX_BODY) return tooLarge();
+    const cap = url.pathname === '/enquire' ? MAX_ENQUIRY : MAX_BODY;
+    if (Number(request.headers.get('Content-Length') || 0) > cap) return tooLarge();
     const text = await request.text();
-    if (text.length > MAX_BODY) return tooLarge();
+    if (text.length > cap) return tooLarge();
 
     let body = {};
     try {
@@ -180,6 +197,25 @@ export default {
         console.log('known lookup failed', String(err));
         return new Response(JSON.stringify({ member: false }), { headers });
       }
+    }
+
+    if (url.pathname === '/enquire') {
+      // Same rules as a signup: our own pages only, a real email, and the per-IP limit. The origin is checked first.
+      if (!ALLOWED_ORIGINS.includes(origin))
+        return new Response(JSON.stringify({ error: 'forbidden' }), { status: 403, headers });
+      const from = (typeof body.email === 'string' ? body.email : '').trim().toLowerCase();
+      if (from.length > 254 || !EMAIL_RE.test(from))
+        return new Response(JSON.stringify({ error: 'invalid email' }), { status: 400, headers });
+      if (!(await allowed(env.SUBSCRIBE_PER_IP, ip)))
+        return new Response(JSON.stringify({ error: 'too many requests' }), { status: 429, headers });
+      try {
+        if (!env.DB) throw new Error('no DB binding');
+        await saveEnquiry(env, from, body, context(body.ctx));
+      } catch (err) {
+        console.log('enquiry write failed', String(err));
+        return new Response(JSON.stringify({ error: 'not saved' }), { status: 503, headers });
+      }
+      return new Response(JSON.stringify({ ok: true }), { headers });
     }
 
     const email = (typeof body.email === 'string' ? body.email : '').trim().toLowerCase();

@@ -304,3 +304,70 @@ test('/known opens the kit for a subscriber who came in on a DM link token, and 
   DB.raw.prepare("UPDATE subscribers SET status = 'unsubscribed' WHERE email = 'kenley@example.com'").run();
   assert.deepEqual(await (await post('/known', { t: 'kenley.jean' }, { env: { DB } })).json(), { member: false });
 });
+
+// Work with me notes (2026-12-09): kept in their own table, never on the list.
+const enquiries = (DB) => DB.rows('SELECT email, business, ideas, page, campaign_code, visitor_id FROM enquiries ORDER BY id');
+const NOTE_CTX = { page: '/', vid: 'vabc123', src: 'fx9k2a' };
+
+test('a Work with me note is saved as typed, and never puts the person on the list', async () => {
+  const DB = sqliteDb();
+  const res = await post('/enquire',
+    { email: ' Owner@Example.com ', business: ' run a café in Perth ', ideas: 'automate my admin work', ctx: NOTE_CTX }, { env: { DB } });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true });
+  assert.deepEqual(enquiries(DB), [{ email: 'owner@example.com', business: 'run a café in Perth', ideas: 'automate my admin work',
+    page: '/', campaign_code: 'fx9k2a', visitor_id: 'vabc123' }]);
+  assert.match(DB.rows('SELECT received_at FROM enquiries')[0].received_at, /^\d{4}-\d\d-\d\dT\d\d:\d\d/);
+  assert.deepEqual(DB.rows('SELECT email FROM subscribers'), []);
+  assert.deepEqual(DB.rows('SELECT email FROM consent_records'), []);
+  assert.deepEqual(DB.rows('SELECT id FROM events'), []);
+  assert.deepEqual(outside, []);
+});
+
+test('a note with only an email is kept, and a second note is a second row', async () => {
+  const DB = sqliteDb();
+  await post('/enquire', { email: 'a@example.com' }, { env: { DB } });
+  await post('/enquire', { email: 'a@example.com', business: 42, ideas: '   ', ctx: { page: 'javascript:x', vid: '<b>' } }, { env: { DB } });
+  const blank = { email: 'a@example.com', business: null, ideas: null, page: null, campaign_code: null, visitor_id: null };
+  assert.deepEqual(enquiries(DB), [blank, blank]);
+});
+
+test('notes only come from our own pages, with a real email, under the per-IP limit', async () => {
+  const DB = sqliteDb();
+  const foreign = await post('/enquire', {}, { env: { DB }, origin: 'https://evil.test' });
+  assert.equal(foreign.status, 403);
+  assert.deepEqual(await foreign.json(), { error: 'forbidden' });
+  assert.equal((await post('/enquire', { email: 'not-an-email' }, { env: { DB } })).status, 400);
+  assert.equal((await post('/enquire', { email: 'a'.repeat(250) + '@example.com' }, { env: { DB } })).status, 400);
+  const SUBSCRIBE_PER_IP = fakeLimiter(false);
+  const busy = await post('/enquire', { email: 'a@example.com' }, { env: { DB, SUBSCRIBE_PER_IP } });
+  assert.equal(busy.status, 429);
+  assert.deepEqual(SUBSCRIBE_PER_IP.keys, ['203.0.113.9']);
+  assert.deepEqual(enquiries(DB), []);
+});
+
+test('if a note cannot be saved the page is told, so it can fall back to Instagram', async () => {
+  const failing = await post('/enquire', { email: 'a@example.com', business: 'x' }, { env: { DB: sqliteDb({ fail: true }) } });
+  assert.equal(failing.status, 503);
+  assert.deepEqual(await failing.json(), { error: 'not saved' });
+  assert.equal((await post('/enquire', { email: 'a@example.com' }, { env: {} })).status, 503);
+  const env = { DB: sqliteDb(), SUBSCRIBE_PER_IP: fakeLimiter('throw') };
+  assert.equal((await post('/enquire', { email: 'a@example.com' }, { env })).status, 200);
+});
+
+test('a full note in Japanese (over 2 KB on the wire) is saved, long fields are clipped, past 4 KB is refused', async () => {
+  const DB = sqliteDb();
+  const send = (text) => worker.fetch(new Request('https://gate.test/enquire', {
+    method: 'POST', headers: { Origin: ORIGIN, 'Content-Length': String(Buffer.byteLength(text)) }, body: text,
+  }), { DB }, {});
+  const note = JSON.stringify({ email: 'a@example.com', business: '日'.repeat(120), ideas: '語'.repeat(600), ctx: NOTE_CTX });
+  assert.ok(Buffer.byteLength(note) > 2048);
+  assert.equal((await send(note)).status, 200);
+  assert.equal((await send(JSON.stringify({ email: 'b@example.com', business: 'b'.repeat(500), ideas: 'i'.repeat(1500) }))).status, 200);
+  assert.deepEqual(DB.rows('SELECT length(business) AS b, length(ideas) AS i FROM enquiries ORDER BY id'), [{ b: 120, i: 600 }, { b: 120, i: 600 }]);
+  const huge = await send(JSON.stringify({ email: 'c@example.com', ideas: 'x'.repeat(4200) }));
+  assert.equal(huge.status, 413);
+  assert.equal(DB.rows('SELECT COUNT(*) AS n FROM enquiries')[0].n, 2);
+  const signup = await post('/subscribe', { email: 'd@example.com', ctx: { ...CTX, page: 'x'.repeat(2100) } });
+  assert.equal(signup.status, 413);
+});
