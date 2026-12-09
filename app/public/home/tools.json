@@ -1,0 +1,105 @@
+{
+ "source": "theaotp.com/partners/ as live on 2026-12-05",
+ "tools": [
+  {
+   "slug": "quotient",
+   "name": "Quotient",
+   "tag": "Free to start",
+   "text": "A marketing platform for B2B teams that plugs into Claude or ChatGPT. It runs your email, social posts, blog and events from one place.",
+   "cta": "Try Quotient free",
+   "href": "https://www.getquotient.ai/?utm_source=instagram&utm_medium=influencer&utm_campaign=brand_launch_dec26&utm_content=artofthepossible",
+   "logo": "/links/quotient.png",
+   "logoClass": "logo"
+  },
+  {
+   "slug": "zernio",
+   "name": "Zernio",
+   "tag": "First 2 accounts free",
+   "text": "Posts to every platform and sends the DM when someone comments your keyword. I use it every day, and it sends every comment DM on my Reels.",
+   "cta": "Start free on Zernio",
+   "href": "https://zernio.link/richard-eve",
+   "logo": "/links/zernio.svg",
+   "logoClass": "logo logo-pad"
+  },
+  {
+   "slug": "higgsfield",
+   "name": "Higgsfield",
+   "tag": "Up to 50% off",
+   "text": "Images, video and voice from a prompt or a reference. Sign up through my link and Higgsfield offers a discount of up to 50% for three hours.",
+   "cta": "Try Higgsfield",
+   "href": "https://higgsfield.ai?fpr=richard-960ade",
+   "logo": "/links/higgsfield.png",
+   "logoClass": "logo"
+  },
+  {
+   "slug": "wisprflow",
+   "name": "Wispr Flow",
+   "tag": "Free plan",
+   "text": "Voice dictation that works in any app on Mac, Windows, iPhone and Android. You talk and it types clean text, and it takes meeting notes too.",
+   "cta": "Try Wispr Flow",
+   "href": "https://ref.wisprflow.ai/richard-eve-nql6",
+   "logo": "/links/wisprflow.png",
+   "logoClass": "logo"
+  },
+  {
+   "slug": "granola",
+   "name": "Granola",
+   "tag": "Free to start",
+   "text": "An AI notepad for back-to-back meetings. It writes up the notes and actions from your device audio, so no bot joins the call.",
+   "cta": "Try Granola",
+   "href": "https://go.granola.ai/richard-eve",
+   "logo": "/links/granola.png",
+   "logoClass": "logo"
+  },
+  {
+   "slug": "julius",
+   "name": "Julius",
+   "tag": "50% off first month",
+   "text": "An AI workspace for your data. Upload a spreadsheet and it runs the analysis, then builds the charts, reports and presentations.",
+   "cta": "Try Julius",
+   "href": "https://julius.dub.link/richard-eve",
+   "logo": "/links/julius.png",
+   "logoClass": "logo logo-line"
+  },
+  {
+   "slug": "lindy",
+   "name": "Lindy",
+   "tag": "$50 in free credits",
+   "text": "An AI employee that connects to your tools, learns your company and does real work for the whole team.",
+   "cta": "Try Lindy",
+   "href": "https://try.lindy.ai/richard-eve",
+   "logo": "/links/lindy.png",
+   "logoClass": "logo"
+  },
+  {
+   "slug": "viktor",
+   "name": "Viktor",
+   "tag": "Up to $100 in free credits",
+   "text": "An AI employee that lives in Slack and Microsoft Teams. It connects to your tools and does the work, like reports, dashboards and campaigns.",
+   "cta": "Try Viktor",
+   "href": "https://ref.viktor.com/richard-eve",
+   "logo": "/links/viktor.png",
+   "logoClass": "logo"
+  },
+  {
+   "slug": "apify",
+   "name": "Apify",
+   "tag": "$5 free every month",
+   "text": "Ready-made tools that pull live data from the web, for tracking competitors and finding leads. I use it to pull the Instagram data behind my content research.",
+   "cta": "Start free on Apify",
+   "href": "https://www.apify.com?fpr=8tekah",
+   "logo": "/links/apify.svg",
+   "logoClass": "logo logo-pad"
+  },
+  {
+   "slug": "cap",
+   "name": "Cap",
+   "tag": "20% off for 12 months",
+   "text": "An open source screen recorder for Mac, Windows and Linux. You get a share link the moment you stop recording.",
+   "cta": "Try Cap",
+   "href": "https://go.cap.so/richard-eve",
+   "logo": "/links/cap.png",
+   "logoClass": "logo logo-line"
+  }
+ ]
+}

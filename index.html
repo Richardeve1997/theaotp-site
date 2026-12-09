@@ -1,196 +1,365 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Five useful things Rich made with AI this week, with the prompts and workflows inside." />
-    <title>Art of the Possible | The weekly letter</title>
-    <link rel="icon" href="/qualia-symbol.png" />
-    <link rel="canonical" href="https://theaotp.com/" />
-    <meta property="og:title" content="Art of the Possible | The weekly letter" />
-    <meta property="og:description" content="Five useful things Rich made with AI this week, with the prompts and workflows inside." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://theaotp.com/" />
-    <meta property="og:image" content="https://theaotp.com/newsletter-hero.jpg" />
-    <script type="module" crossorigin src="/assets/index-M_v8RSBg.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DgKiL0uw.css">
-  </head>
-  <body>
-    <div id="root"></div>
-    <!-- Free guides section (2026-11-22, Rich: one link for the TikTok bio that shows every free guide). Static HTML
-         outside the React bundle, so the built homepage stays as it is: the script below moves it into <main> right
-         before #subscribe (after Who I am and the AGI section) once React has drawn the page, and refreshes the four newest covers and the count from
-         /guides/guides-all.json. Mirrored in app/index.html so the next Vite build keeps it. Without JS it shows
-         under the page with the four covers baked in here. -->
-    <style>
-      .aotp-guides{border-top:1px solid #121210;background:#fff;color:#121210;font-family:Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;scroll-margin-top:4rem}
-      .aotp-guides .ag-wrap{max-width:1360px;margin:0 auto;padding:clamp(64px,11vh,120px) 20px}
-      @media (min-width:640px){.aotp-guides .ag-wrap{padding-left:40px;padding-right:40px}}
-      @media (min-width:768px){.aotp-guides .ag-wrap{padding-left:56px;padding-right:56px}}
-      .aotp-guides .ag-head{display:grid;gap:40px;align-items:start}
-      @media (min-width:768px){.aotp-guides .ag-head{grid-template-columns:1.25fr .75fr;gap:clamp(42px,7vw,110px)}}
-      .aotp-guides .ag-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 32px;font:800 14px/1.4 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-      .aotp-guides .ag-eyebrow span{display:inline-block;width:36px;height:3px;background:#121210}
-      .aotp-guides h2{margin:0;max-width:18ch;font:800 clamp(36px,5.2vw,72px)/1 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;text-wrap:balance}
-      .aotp-guides .ag-side{border-top:1px solid #121210;padding-top:24px}
-      @media (min-width:768px){.aotp-guides .ag-side{margin-top:56px}}
-      .aotp-guides .ag-side p{margin:0 0 28px;max-width:44ch;font-size:15px;line-height:1.625;color:#52524d}
-      /* The sky action from the /guides/ page (Clear Sky DESIGN.md 10.1): the one blue button on the homepage. */
-      .aotp-guides .ag-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:56px;padding:0 30px;border-radius:999px;border:1px solid transparent;background:linear-gradient(100deg,#034A7A 0%,#026AA1 52%,#0277B3 calc(100% - 20px),#0A8FCF 100%) border-box;color:#fff;font:600 17px/1 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.005em;white-space:nowrap;text-decoration:none;box-shadow:0 10px 28px -12px rgba(2,79,128,.55);transition:background .2s ease,transform .2s ease}
-      .aotp-guides .ag-btn:hover{background:linear-gradient(100deg,#033E68 0%,#025F92 52%,#026AA1 calc(100% - 20px),#0282C0 100%) border-box;transform:translateY(-1px)}
-      .aotp-guides .ag-btn:focus-visible{outline:2px solid #026AA1;outline-offset:3px}
-      @media (max-width:640px){.aotp-guides .ag-btn{width:100%}}
-      @media (forced-colors:active){.aotp-guides .ag-btn{background:ButtonFace;color:ButtonText;border-color:ButtonText}}
-      .aotp-guides .ag-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-      .aotp-guides .ag-grid{list-style:none;margin:clamp(48px,8vh,84px) 0 0;padding:40px 0 0;border-top:1px solid #e4e4e0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}
-      @media (min-width:640px){.aotp-guides .ag-grid{gap:40px 24px}}
-      @media (min-width:1024px){.aotp-guides .ag-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(24px,3vw,40px)}}
-      .aotp-guides .ag-grid li{min-width:0}
-      .aotp-guides .ag-tile{display:block;color:#121210;text-decoration:none}
-      .aotp-guides .ag-tile img{display:block;width:100%;height:auto;aspect-ratio:4/5;background:#05416E;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-      .aotp-guides .ag-tile:hover img{transform:translateY(-4px)}
-      .aotp-guides .ag-t{display:block;margin-top:16px;font:700 clamp(17px,1.6vw,21px)/1.2 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;text-wrap:balance}
-      .aotp-guides .ag-tile:hover .ag-t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-      .aotp-guides .ag-a{display:block;margin-top:6px;font-size:13px;color:#9c9c96;overflow-wrap:anywhere}
-      .aotp-guides a:focus-visible{outline:2px solid #121210;outline-offset:3px}
-      @media (prefers-reduced-motion:reduce){.aotp-guides .ag-tile img,.aotp-guides .ag-btn{transition:none}.aotp-guides .ag-tile:hover img{transform:none}}
-    </style>
-    <section id="guides" class="aotp-guides roll" aria-labelledby="aotp-guides-h">
-      <div class="ag-wrap">
-        <div class="ag-head">
-          <div>
-            <p class="ag-eyebrow"><span aria-hidden="true"></span>Free guides</p>
-            <h2 id="aotp-guides-h">The setups, prompts and playbooks from my Reels.</h2>
+<!-- A static page, made by make_live.py from the homepage scenes. index.html and app/index.html are the same file, and so are home/ and app/public/home/. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Welcome to Art of the Possible. I'm Rich, the AI guy with real-world experience leading AI product at billion-dollar startups and enterprises.">
+<title>Art of the Possible | AI for your business</title>
+<link rel="icon" href="/qualia-symbol.png">
+<link rel="canonical" href="https://theaotp.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:url" content="https://theaotp.com/">
+<meta property="og:title" content="Art of the Possible | AI for your business">
+<meta property="og:description" content="Welcome to Art of the Possible. I'm Rich, the AI guy with real-world experience leading AI product at billion-dollar startups and enterprises.">
+<meta property="og:image" content="https://theaotp.com/home/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Art of the Possible: new things are possible every day.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#043761">
+<script>document.documentElement.classList.add('x-wait')</script>
+<link rel="preload" href="/home/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/home/home.css?v=d5cd22d774">
+</head>
+<body id="top" class="v4 v5">
+<main>
+
+  <div class="cx-open">
+    <div class="pin x-pin" data-nav="sky" data-bleed>
+      <div class="stage">
+
+        <section class="r-hero" id="hero">
+          <div class="r-sky" aria-hidden="true"></div>
+          <div class="r-copy">
+            <h1 class="r-h1" aria-label="New things are possible every day."><span class="r-line"><span>New <br class="r-b6">things <br class="r-b4">are</span></span> <span class="r-line"><span>poss<span class="r-i">i</span>ble</span></span> <span class="r-line"><span>every <br class="r-b6">day.</span></span></h1>
+            <div class="r-foot">
+              <p class="lede">Welcome to Art of the Possible. I'm Rich, the AI guy with real-world experience leading AI product at billion-dollar startups and enterprises.</p>
+              <div class="r-cta">
+                <a class="btn btn-sky on-dark" href="#work">Work with me</a>
+                <a class="btn btn-sky on-dark" href="#guides">Get free AI guides</a>
+              </div>
+            </div>
           </div>
-          <div class="ag-side">
-            <p>Each guide opens with your email, and that same email opens every other one. Here are the four newest.</p>
-            <a class="ag-btn" href="/guides/"><span id="aotp-guides-cta">View all 98 guides</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </section>
+
+        <section class="x-agi" id="why" aria-labelledby="cx-why-h">
+          <canvas class="y-field" aria-hidden="true"></canvas>
+          <div class="y-copy">
+            <h2 class="label sparkle y-label" id="cx-why-h">AGI is almost here</h2>
+            <p class="y-t y-t1">AI progress is accelerating. We are less than 5 years away from AGI.</p>
+            <p class="y-t y-t2">That can be scary.</p>
+            <p class="y-t y-t3">But it's also the best time in history to build.</p>
+            <p class="y-t y-t4">One person, a laptop, and curiosity have never been able to make a bigger impact.</p>
+            <p class="y-t5">I've been heads-down building for a decade. Now I want to share my knowledge with you and build with you.</p>
+          </div>
+          <figure class="y-still" aria-hidden="true">
+            <svg viewBox="0 0 730 260" width="730" height="260"><defs><pattern id="y-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.15" fill="#fff"/></pattern></defs><rect width="730" height="250" fill="url(#y-dots)"/><circle cx="725" cy="255" r="3" fill="#fff"/></svg>
+          </figure>
+          <p class="label y-key">Five years, one dot a day</p>
+        </section>
+
+        <section class="x-who" id="about" aria-labelledby="cx-who-h">
+          <div class="r-who">
+            <div class="r-who-copy">
+              <h2 class="r-h2" id="cx-who-h"><span><span>Who I am</span></span></h2>
+              <p class="r-text" data-r-lit>Ten years obsessed with startups and innovation. I've built AI products everywhere from a consumer startup that sold for $1.6b to one of Australia's largest enterprises, doing over $70b in revenue. Now I'm leading AI Product at Woolworths and doing advisory / consulting in AI.</p>
+            </div>
+            <div class="r-pic">
+              <div class="r-space">
+                <div class="r-world">
+                  <div class="r-ring" data-say="Art of the possible" aria-hidden="true"></div>
+                  <div class="r-man">
+                    <span class="r-disc"><img class="r-photo" src="/home/img/rich-natural.webp" srcset="/home/img/rich-natural-720.webp 720w, /home/img/rich-natural.webp 1080w" sizes="(max-width: 700px) 86vw, 540px" alt="Rich Eve speaking on stage, microphone in hand" width="1080" height="1200" decoding="async" draggable="false"></span>
+                    <img class="r-head" src="/home/img/rich-natural-head.webp" srcset="/home/img/rich-natural-head-720.webp 720w, /home/img/rich-natural-head.webp 1080w" sizes="(max-width: 700px) 86vw, 540px" alt="" width="1080" height="375" decoding="async" draggable="false">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="r-hit" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <i class="r-rim" aria-hidden="true"></i>
+        <a class="r-go" href="#why" aria-label="AGI is almost here"></a>
+      </div>
+    </div>
+  </div>
+
+  <section class="cx-journey j-cards" id="journey" aria-labelledby="v-journey-h">
+    <div class="pin j-pin">
+      <div class="stage">
+        <div class="j-wrap">
+          <div class="j-head">
+            <h2 class="j-h2" id="v-journey-h">My journey in tech &amp; AI</h2>
+            <p class="j-line">From a team of ten to a $1.6b exit, and plenty of learnings along the way.</p>
+            <div class="j-year numeral" aria-hidden="true"></div>
+          </div>
+          <ol class="j-list has-logos">
+            <li data-year="2020"><span class="j-logo"><span style="--c:#FFFFFF;--lw:116px"><img src="/home/logos/pwc-card.svg" alt="PwC" width="400" height="201" loading="lazy" decoding="async"></span></span><span class="label">2020 to 2022</span><h3>Senior Management Consultant</h3><p><b>Digital Operations and Automation</b>Leading digital transformation at ASX&nbsp;200 companies for over two years.</p></li>
+            <li data-year="2022"><span class="j-logo"><span style="--c:#4EAA53;--lw:152px"><img src="/home/logos/eucalyptus-card.svg" alt="Eucalyptus" width="400" height="91" loading="lazy" decoding="async"></span><span style="--c:#E2F3AA;--lw:104px"><img src="/home/logos/juniper-card.svg" alt="Juniper" width="400" height="119" loading="lazy" decoding="async"></span></span><span class="label">2022</span><h3>Joined Eucalyptus</h3><p>One of the team of 10 that launched Juniper, now doing over $400m a year. Euc later sold to a NY-listed healthcare giant in a $1.6b deal.</p></li>
+            <li data-year="2022"><span class="j-logo"><span style="--c:#FFFFFF;--lw:128px"><img src="/home/logos/buildclub-ink.svg" alt="Build Club" width="400" height="119" loading="lazy" decoding="async"></span></span><span class="label">2022</span><h3>Built my first AI product</h3><p>Won 1st place at Australia's largest generative-AI accelerator, back in the <span style='white-space:nowrap'>GPT-3</span> days.</p></li>
+            <li data-year="2023"><span class="j-logo"><span style="--c:#4EAA53;--lw:152px"><img src="/home/logos/eucalyptus-card.svg" alt="Eucalyptus" width="400" height="91" loading="lazy" decoding="async"></span></span><span class="label">2023 to 2025</span><h3>Led Euc's AI products</h3><p>Shipped multiple AI systems, including a healthcare assistant used by 100,000+ people globally.</p></li>
+            <li data-year="2025"><span class="j-logo"><span style="--c:#0B9286;--lw:58px"><img src="/home/img/qualia-symbol-white.svg" alt="Qualia" width="64" height="64" loading="lazy" decoding="async"></span></span><span class="label">2025</span><h3>Built an AI mental health startup</h3><p>Quit to go all-in on Qualia, an AI mental-health coach to sit alongside therapy. It didn't work out, but I learnt a lot.</p></li>
+            <li data-year="2026"><span class="j-logo"><span style="--c:#C52C5B;--lw:120px"><img src="/home/logos/hcf-card.svg" alt="HCF" width="400" height="117" loading="lazy" decoding="async"></span></span><span class="label">2026</span><h3>Led AI innovation at HCF</h3><p>AI projects at Australia's largest not-for-profit health insurer, a $4b+ enterprise.</p></li>
+            <li data-year="2026"><span class="j-logo"><span style="--c:#004E29;--lw:172px"><img src="/home/logos/woolworths-card.svg" alt="Woolworths" width="400" height="84" loading="lazy" decoding="async"></span></span><span class="label">2026</span><h3>Product lead, Woolworths' AI agent</h3><p>Now leading conversational AI on Olive, our AI shopping assistant.</p></li>
+          </ol>
+          <div class="j-rail" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cx-work w-mid" id="work" data-nav="sky" aria-labelledby="cx-work-h">
+    <i class="v-rise" aria-hidden="true"></i>
+    <div class="w-body">
+    <div class="w-copy">
+      <div class="w-top">
+        <h2 class="w-h" id="cx-work-h"><span class="w-ml"><span>Now I want to</span></span> <span class="w-ml"><span>work with you</span></span></h2>
+        <p class="w-sub">I can help you get ahead on AI</p>
+      </div>
+      <div class="w-dock"></div>
+    </div>
+
+    <div class="pin w-pin">
+      <div class="stage">
+        <div class="w-show">
+          <div class="w-head">
+            <ol class="w-steps">
+              <li data-name="You tell me"><h3>Tell me all the ways you want to use AI</h3><p>Big or small. List everything you can think of.</p></li>
+              <li data-name="I assess"><h3>I assess the opportunities</h3><p>Every idea gets ranked by effort and value.</p></li>
+              <li data-name="Quick wins"><h3>I set you up with the quick wins</h3><p>Skills, scheduled tasks and more.</p></li>
+              <li data-name="Bigger builds"><h3>Then I get your bigger builds done</h3><p>Custom built by developers in my network who've worked at top tech companies.</p>
+                <ol class="w-two"><li>Find the right developers</li><li>They build your custom <span class="w-nb">AI-powered</span> apps and workflows</li></ol></li>
+            </ol>
+          </div>
+          <div class="w-space" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-end">
+      <div class="w-sheet">
+        <div class="w-dock">
+          <div class="w-card">
+            <div class="w-turn">
+              <form class="w-form" data-w-form method="dialog" novalidate>
+                <div class="w-line"><label for="w-biz">Hi Rich, I</label>
+                  <input id="w-biz" name="business" type="text" placeholder="run a café in Perth" autocomplete="off" maxlength="120"></div>
+                <div class="w-line w-tall"><label for="w-ideas">I want your help using AI to</label>
+                  <textarea id="w-ideas" name="ideas" rows="2" placeholder="automate my admin work" autocomplete="off" maxlength="600"></textarea></div>
+                <div class="w-line"><label for="w-mail">Reach me at</label>
+                  <input id="w-mail" name="email" type="email" placeholder="you@business.com" autocomplete="email" inputmode="email" aria-describedby="w-status" required></div>
+                <div class="w-send">
+                  <button class="btn btn-sky" type="submit">Work with me</button>
+                  <p class="w-status" id="w-status" aria-live="polite"></p>
+                  <noscript><a href="https://ig.me/m/artofthepossible.ai">Message me on Instagram</a></noscript>
+                </div>
+              </form>
+              <div class="w-done" tabindex="-1" hidden>
+                <div class="w-got" aria-hidden="true">
+                  <span class="w-face"><img src="/home/img/rich-ig.webp" alt="" width="528" height="528" loading="lazy" decoding="async"></span>
+                  <span class="w-slot"></span>
+                </div>
+                <p class="w-done-h">Copied. Now send it to me.</p>
+                <div class="w-next">
+                  <p class="w-how">Open Instagram, paste it in, and I'll get back to you.</p>
+                  <p class="w-text" hidden></p>
+                  <p class="w-go"><a class="btn btn-sky" href="https://ig.me/m/artofthepossible.ai" target="_blank" rel="noopener noreferrer">Open Instagram</a><a href="https://www.linkedin.com/in/richard-eve-545179138/" target="_blank" rel="noopener noreferrer">Use LinkedIn instead</a></p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <ul class="ag-grid" id="aotp-guides-grid">
-          <li><a class="ag-tile" href="/focus/"><img src="/guides/covers/focus.svg" alt="" width="800" height="1000" loading="lazy" decoding="async"><span class="ag-t">Three Focus Skills</span><span class="ag-a">theaotp.com/focus</span></a></li>
-          <li><a class="ag-tile" href="/design/"><img src="/guides/covers/design.svg" alt="" width="800" height="1000" loading="lazy" decoding="async"><span class="ag-t">Design Skills and Prompts</span><span class="ag-a">theaotp.com/design</span></a></li>
-          <li><a class="ag-tile" href="/builder/"><img src="/guides/covers/builder.svg" alt="" width="800" height="1000" loading="lazy" decoding="async"><span class="ag-t">Product Builder: 10 Resources</span><span class="ag-a">theaotp.com/builder</span></a></li>
-          <li><a class="ag-tile" href="/audit/"><img src="/guides/covers/audit.svg" alt="" width="800" height="1000" loading="lazy" decoding="async"><span class="ag-t">Security Audit Setup</span><span class="ag-a">theaotp.com/audit</span></a></li>
-        </ul>
+        <div class="w-fold">
+          <div class="w-leaf"><h3 class="w-say">I've led frontier-level AI adoption and innovation at world-class companies. <span data-t="Now I want to build with you.">Now I want to build with you.</span></h3></div>
+          <div class="w-fold">
+            <div class="w-leaf"><ul class="w-cos">
+              <li><img src="/home/logos/woolworths-ink.svg" alt="Woolworths" width="503" height="100" style="--lw:162" loading="lazy" decoding="async"></li>
+              <li><img src="/home/logos/hcf-ink.svg" alt="HCF" width="273" height="80" style="--lw:105" loading="lazy" decoding="async"></li>
+              <li><img src="/home/logos/eucalyptus-ink.svg" alt="Eucalyptus" width="356" height="81" style="--lw:135" loading="lazy" decoding="async"></li>
+              <li><img src="/home/logos/juniper-ink.svg" alt="Juniper" width="141" height="42" style="--lw:95" loading="lazy" decoding="async"></li>
+              <li><img src="/home/logos/compound-ink.svg" alt="compound" width="209" height="52" style="--lw:102" loading="lazy" decoding="async"></li>
+              <li><img src="/home/logos/everlab-ink.svg" alt="everlab" width="217" height="44" style="--lw:117" loading="lazy" decoding="async"></li>
+            </ul></div>
+            <div class="w-fold">
+              <div class="w-leaf"><dl class="w-nums">
+                <div><dt>consumer startup</dt><dd><span class="numeral" data-count="1.6" data-pre="$" data-post="b" data-dec="1">$1.6b</span></dd></div>
+                <div><dt>enterprise revenue</dt><dd><span class="numeral" data-count="70" data-pre="$" data-post="b+">$70b+</span></dd></div>
+                <div><dt>users reached</dt><dd><span class="numeral" data-count="100" data-post="k+">100k+</span></dd></div>
+              </dl></div>
+            </div>
+          </div>
+        </div>
       </div>
-    </section>
-    <script>
-      (function () {
-        var sec = document.getElementById('guides');
-        if (!sec) return;
-        var shown = false;
-        function reveal() {
-          if (shown) return; shown = true;
-          if (!('IntersectionObserver' in window)) { sec.classList.add('in'); return; }
-          var io = new IntersectionObserver(function (es) {
-            es.forEach(function (e) { if (e.isIntersecting) { sec.classList.add('in'); io.disconnect(); } });
-          }, { threshold: 0.12 });
-          io.observe(sec);
-        }
-        /* React owns #root; wait for its #subscribe, then sit right before it (after Who I am and the AGI section). */
-        function place() {
-          var before = document.getElementById('subscribe');
-          if (!before || !before.parentNode) return false;
-          before.parentNode.insertBefore(sec, before);
-          reveal();
-          if (location.hash === '#guides') sec.scrollIntoView();
-          return true;
-        }
-        if (!place()) {
-          var root = document.getElementById('root');
-          var mo = new MutationObserver(function () { if (place()) mo.disconnect(); });
-          if (root) mo.observe(root, { childList: true, subtree: true });
-          setTimeout(function () { mo.disconnect(); reveal(); }, 8000);
-        }
-        /* The four newest guides and the count, from the list the /guides/ page reads. */
-        if (!window.fetch) return;
-        fetch('/guides/guides-all.json', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-          var list = (j && Array.isArray(j.guides) ? j.guides : []).filter(function (g) {
-            return g && !g.duplicate_of && typeof g.slug === 'string' && /^[a-z0-9-]+$/.test(g.slug) && typeof g.title === 'string';
-          });
-          if (list.length < 4) return;
-          document.getElementById('aotp-guides-cta').textContent = 'View all ' + list.length + ' guides';
-          var grid = document.getElementById('aotp-guides-grid');
-          grid.textContent = '';
-          list.slice(0, 4).forEach(function (g) {
-            var li = document.createElement('li'), a = document.createElement('a'), img = document.createElement('img');
-            var t = document.createElement('span'), ad = document.createElement('span');
-            a.className = 'ag-tile'; a.href = '/' + g.slug + '/';
-            img.src = '/guides/covers/' + g.slug + '.svg'; img.alt = ''; img.width = 800; img.height = 1000; img.loading = 'lazy'; img.decoding = 'async';
-            t.className = 'ag-t'; t.textContent = g.title;
-            ad.className = 'ag-a'; ad.textContent = 'theaotp.com/' + g.slug;
-            a.appendChild(img); a.appendChild(t); a.appendChild(ad); li.appendChild(a); grid.appendChild(li);
-          });
-        }).catch(function () {});
-      })();
-    </script>
-    <!-- Homepage extras (2026-11-22): a Guides link beside About in the nav and the mobile menu, and TikTok beside
-         Instagram and LinkedIn in the Follow buttons and the footer icons. Added outside the React bundle like the
-         guides section above; App.tsx carries the same links, so after a rebuild this finds them and does nothing. -->
-    <script>
-      (function () {
-        var TIKTOK = 'https://www.tiktok.com/@artofthepossible.ai';
-        var ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5 2.6 2.6 0 0 1-2.6-2.6 2.6 2.6 0 0 1 3.4-2.47V9.67a5.7 5.7 0 0 0-.8-.06A5.69 5.69 0 0 0 4.18 15.3 5.69 5.69 0 0 0 9.86 21a5.69 5.69 0 0 0 5.69-5.69V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.3 4.3 0 0 1-3.25-1.48Z"/></svg>';
-        function guidesLink(about) {
-          var a = about.cloneNode(false);
-          a.setAttribute('href', '/guides/');
-          a.textContent = 'Guides';
-          a.removeAttribute('onclick');
-          a.setAttribute('data-aotp-extra', 'guides');
-          return a;
-        }
-        function nav() {
-          var bar = document.querySelector('nav');
-          if (!bar) return false;
-          var about = bar.querySelector('a[href="#about"]');
-          if (!about) return false;
-          if (!bar.querySelector('a[href="/guides/"]')) about.parentNode.insertBefore(guidesLink(about), about.nextSibling);
-          var mine = bar.querySelector('a[data-aotp-extra="guides"]');
-          if (mine && mine.parentNode === about.parentNode) {
-            /* React swaps About's colours as the page scrolls; keep the Guides link in step. */
-            new MutationObserver(function () { mine.className = about.className; }).observe(about, { attributes: true, attributeFilter: ['class'] });
-          }
-          /* The mobile menu is drawn only while open, so add the link each time it appears. */
-          new MutationObserver(function () {
-            bar.querySelectorAll('a[href="#about"]').forEach(function (a) {
-              if (a === about || a.parentNode.querySelector('a[href="/guides/"]')) return;
-              var g = guidesLink(a);
-              g.addEventListener('click', function () { var b = bar.querySelector('button[aria-expanded="true"]'); if (b) b.click(); });
-              a.parentNode.insertBefore(g, a.nextSibling);
-            });
-          }).observe(bar, { childList: true, subtree: true });
-          return true;
-        }
-        function socials() {
-          var rows = [];
-          document.querySelectorAll('a[href*="linkedin.com/in/richard-eve"]').forEach(function (li) {
-            if (rows.indexOf(li.parentNode) < 0) rows.push(li.parentNode);
-          });
-          if (!rows.length) return false;
-          rows.forEach(function (row) {
-            if (row.querySelector('a[href*="tiktok.com"]')) return;
-            var li = row.querySelector('a[href*="linkedin.com/in/richard-eve"]');
-            var a = li.cloneNode(true);
-            a.setAttribute('href', TIKTOK);
-            a.setAttribute('aria-label', 'TikTok');
-            var svg = a.querySelector('svg');
-            var label = (a.textContent || '').trim();
-            a.innerHTML = ICON + (label ? '<span>TikTok</span>' : '');
-            if (svg && svg.getAttribute('class')) a.querySelector('svg').setAttribute('class', svg.getAttribute('class').replace(/lucide\S*/g, '').trim());
-            if (label && !li.querySelector('span')) { var s = a.querySelector('span'); s.replaceWith(document.createTextNode('TikTok')); }
-            row.insertBefore(a, li.nextSibling);
-          });
-          return true;
-        }
-        function run() { var n = nav(), s = socials(); return n && s; }
-        if (!run()) {
-          var root = document.getElementById('root');
-          var mo = new MutationObserver(function () { if (run()) mo.disconnect(); });
-          if (root) mo.observe(root, { childList: true, subtree: true });
-          setTimeout(function () { mo.disconnect(); }, 8000);
-        }
-      })();
-    </script>
-  </body>
+    </div>
+    </div>
+    <div class="w-fall" aria-hidden="true"></div>
+  </section>
+
+  <section class="cx-orbit sky-hold v-guides" id="guides" aria-labelledby="v-guides-h">
+    <i class="v-rise" aria-hidden="true"></i>
+    <div class="pin o-pin" data-nav="sky">
+      <div class="stage">
+        <div class="o-copy">
+          <h2 class="display o-h2" id="v-guides-h"><span class="ml"><span>Or start with</span></span> <span class="ml"><span>free guides.</span></span></h2>
+          <p class="lede">Each guide opens with your email, and that same email opens every other one.</p>
+        </div>
+        <div class="o-shelf-copy">
+          <h3 class="headline">Discover what's possible, <br>free AI guides.</h3>
+          <a class="btn btn-sky on-dark" href="/guides/"><span>View all <span data-o-n>117</span> guides</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <div class="o-space">
+          <div class="o-ring">
+            <a class="o-card" href="/skill-scan/"><img src="/guides/covers/skill-scan.svg" alt="" width="800" height="1000" decoding="async" loading="lazy"><span class="o-t">Skill Scan</span></a>
+            <a class="o-card" href="/future-thinking/"><img src="/guides/covers/future-thinking.svg" alt="" width="800" height="1000" decoding="async" loading="lazy"><span class="o-t">The Future Thinking Skill</span></a>
+            <a class="o-card" href="/menu/"><img src="/guides/covers/menu.svg" alt="" width="800" height="1000" decoding="async" loading="lazy"><span class="o-t">The WhatsApp QR Menu</span></a>
+            <a class="o-card" href="/plan/"><img src="/guides/covers/plan.svg" alt="" width="800" height="1000" decoding="async" loading="lazy"><span class="o-t">Floor Plan to 3D House</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="o-fall" data-nav="away" aria-hidden="true"></div>
+  </section>
+
+  <section class="cx-stack" id="tools" aria-labelledby="cx-stack-h">
+    <div class="s-track">
+      <div class="s-stage">
+        <div class="s-head">
+          <p class="label sparkle ink">Tools</p>
+          <h2 class="headline ink" id="cx-stack-h">Get the tools I use and partner with</h2>
+          <p class="s-lede">AI tools for running a business. Each one starts free or comes with a discount through my link.</p>
+          <a class="btn btn-line on-sand s-more" href="/partners/">See all the tools<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <ol class="s-list" aria-label="The tools">
+          <li class="s-tool">
+            <img class="logo" src="/links/quotient.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Quotient</h3>
+            <p class="s-tag label">Free to start</p>
+            <p class="s-text">A marketing platform for B2B teams that plugs into Claude or ChatGPT. It runs your email, social posts, blog and events from one place.</p>
+            <a class="btn btn-line on-sand s-go" href="https://www.getquotient.ai/?utm_source=instagram&amp;utm_medium=influencer&amp;utm_campaign=brand_launch_dec26&amp;utm_content=artofthepossible" target="_blank" rel="sponsored noopener">Try Quotient free<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo logo-pad" src="/links/zernio.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Zernio</h3>
+            <p class="s-tag label">First 2 accounts free</p>
+            <p class="s-text">Posts to every platform and sends the DM when someone comments your keyword. I use it every day, and it sends every comment DM on my Reels.</p>
+            <a class="btn btn-line on-sand s-go" href="https://zernio.link/richard-eve" target="_blank" rel="sponsored noopener">Start free on Zernio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo" src="/links/higgsfield.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Higgsfield</h3>
+            <p class="s-tag label">Up to 50% off</p>
+            <p class="s-text">Images, video and voice from a prompt or a reference. Sign up through my link and Higgsfield offers a discount of up to 50% for three hours.</p>
+            <a class="btn btn-line on-sand s-go" href="https://higgsfield.ai?fpr=richard-960ade" target="_blank" rel="sponsored noopener">Try Higgsfield<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo" src="/links/wisprflow.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Wispr Flow</h3>
+            <p class="s-tag label">Free plan</p>
+            <p class="s-text">Voice dictation that works in any app on Mac, Windows, iPhone and Android. You talk and it types clean text, and it takes meeting notes too.</p>
+            <a class="btn btn-line on-sand s-go" href="https://ref.wisprflow.ai/richard-eve-nql6" target="_blank" rel="sponsored noopener">Try Wispr Flow<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo" src="/links/granola.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Granola</h3>
+            <p class="s-tag label">Free to start</p>
+            <p class="s-text">An AI notepad for back-to-back meetings. It writes up the notes and actions from your device audio, so no bot joins the call.</p>
+            <a class="btn btn-line on-sand s-go" href="https://go.granola.ai/richard-eve" target="_blank" rel="sponsored noopener">Try Granola<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo logo-line" src="/links/julius.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Julius</h3>
+            <p class="s-tag label">50% off first month</p>
+            <p class="s-text">An AI workspace for your data. Upload a spreadsheet and it runs the analysis, then builds the charts, reports and presentations.</p>
+            <a class="btn btn-line on-sand s-go" href="https://julius.dub.link/richard-eve" target="_blank" rel="sponsored noopener">Try Julius<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo" src="/links/lindy.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Lindy</h3>
+            <p class="s-tag label">$50 in free credits</p>
+            <p class="s-text">An AI employee that connects to your tools, learns your company and does real work for the whole team.</p>
+            <a class="btn btn-line on-sand s-go" href="https://try.lindy.ai/richard-eve" target="_blank" rel="sponsored noopener">Try Lindy<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo" src="/links/viktor.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Viktor</h3>
+            <p class="s-tag label">Up to $100 in free credits</p>
+            <p class="s-text">An AI employee that lives in Slack and Microsoft Teams. It connects to your tools and does the work, like reports, dashboards and campaigns.</p>
+            <a class="btn btn-line on-sand s-go" href="https://ref.viktor.com/richard-eve" target="_blank" rel="sponsored noopener">Try Viktor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo logo-pad" src="/links/apify.svg" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Apify</h3>
+            <p class="s-tag label">$5 free every month</p>
+            <p class="s-text">Ready-made tools that pull live data from the web, for tracking competitors and finding leads. I use it to pull the Instagram data behind my content research.</p>
+            <a class="btn btn-line on-sand s-go" href="https://www.apify.com?fpr=8tekah" target="_blank" rel="sponsored noopener">Start free on Apify<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+          <li class="s-tool">
+            <img class="logo logo-line" src="/links/cap.png" alt="" width="56" height="56" loading="lazy" decoding="async">
+            <h3 class="s-name">Cap</h3>
+            <p class="s-tag label">20% off for 12 months</p>
+            <p class="s-text">An open source screen recorder for Mac, Windows and Linux. You get a share link the moment you stop recording.</p>
+            <a class="btn btn-line on-sand s-go" href="https://go.cap.so/richard-eve" target="_blank" rel="sponsored noopener">Try Cap<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </li>
+        </ol>
+        <p class="s-note">Some of these companies pay me, and some links earn me a commission when you sign up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cx-letter" id="signup" aria-labelledby="cx-letter-h">
+
+    <div class="pin l-pin">
+      <div class="stage">
+        <div class="l-wrap">
+          <div class="l-copy">
+            <p class="label sparkle ink">The weekly letter</p>
+            <h2 class="headline ink" id="cx-letter-h">Sign up for the best weekend read covering AI and startups.</h2>
+            <p class="l-sub">One email a week: what shipped, the lever that made it work, and the recipe to build it yourself.</p>
+          </div>
+          <div class="l-space">
+            <div class="l-obj">
+              <svg class="l-flap" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,56 50,1 100,56" vector-effect="non-scaling-stroke"/></svg>
+              <div class="l-pocket">
+                <div class="l-sheet">
+                  <h3 class="label">What to expect</h3>
+                  <dl class="has-emo">
+                    <div><dt><span class="l-emo" aria-hidden="true">🎓</span>AI tutorials</dt><dd>The tools I actually use day to day, not just whatever gets the most likes and views.</dd></div>
+                    <div><dt><span class="l-emo" aria-hidden="true">🗞️</span>AI news that matters</dt><dd>The non-obvious updates, trends, and predictions you actually need to be across.</dd></div>
+                    <div><dt><span class="l-emo" aria-hidden="true">🛠️</span>Side projects</dt><dd>A million things I want to build, and the full zero-to-one journey for each.</dd></div>
+                  </dl>
+                </div>
+              </div>
+              <form class="l-front" data-l-form method="dialog" novalidate>
+                <svg class="l-vee" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,10 100,0" vector-effect="non-scaling-stroke"/></svg>
+                <span class="l-stamp" aria-hidden="true"><img src="/home/img/qualia-symbol-white.svg" alt="" width="22" height="22"></span>
+                <p class="l-from"><span class="label">From</span> Rich Eve, Art of the Possible</p>
+                <div class="l-to">
+                  <label class="label" for="l-email">To<span class="sr-only">: your email address</span></label>
+                  <input id="l-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" inputmode="email" required>
+                </div>
+                <div class="l-send">
+                  <button class="btn btn-sky" type="submit">Subscribe</button>
+                  <span class="l-fine">Unsubscribe any time.</span>
+                </div>
+              </form>
+            </div>
+            <p class="l-status" aria-live="polite"></p>
+            <div class="l-sent" hidden>
+              <p class="l-sent-line" role="status"></p>
+              <a class="btn btn-line on-sand" href="/guides/">Open the free guides<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/home/home.js?v=9894e7ae25"></script>
+</body>
 </html>
