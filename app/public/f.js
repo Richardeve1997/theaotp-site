@@ -111,6 +111,9 @@
     } catch (e) {}
   }
 
+  // For a page's own events, such as the homepage's sections reached (added 2026-12-10). Same rules as above.
+  window.aotpEvent = function (type, label) { send(type, label); };
+
   send('visit', seenBefore ? 'returning' : 'new', { ref: (document.referrer || '').slice(0, 200), q: query });
 
   function ready() {
