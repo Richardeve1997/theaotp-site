@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "drops/astra63-edit",
+      "title": "Astra’s rough cut",
+      "blurb": "Three prompts to find a hook, check the sound and build a cut list from your own footage.",
+      "url": "/drops/astra63-edit/",
+      "cover": "/guides/covers/drops/astra63-edit.svg",
+      "topic": "Video",
+      "date": "2026-12-12"
+    },
+    {
       "slug": "drops/astra63-hours",
       "title": "A longer run in Codex",
       "blurb": "A Codex settings walkthrough, a game testing prompt and a checklist for reviewing the result.",
