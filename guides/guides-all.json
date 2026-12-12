@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "drops/astra63-hours",
+      "title": "A longer run in Codex",
+      "blurb": "A Codex settings walkthrough, a game testing prompt and a checklist for reviewing the result.",
+      "url": "/drops/astra63-hours/",
+      "cover": "/guides/covers/drops/astra63-hours.svg",
+      "topic": "Codex",
+      "date": "2026-12-12"
+    },
+    {
       "slug": "drops/astra63-hardware",
       "title": "The drawing handover",
       "blurb": "Three engineering demos, a drawing review prompt and a checklist for the handover.",

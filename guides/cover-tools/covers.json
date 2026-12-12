@@ -1,4 +1,8 @@
 {
+  "drops/astra63-hours": {
+    "diagram": "cycle3",
+    "kicker": "Free guide · MARATHON"
+  },
   "drops/astra63-hardware": {
     "diagram": "stack",
     "kicker": "Free guide · CAD"
