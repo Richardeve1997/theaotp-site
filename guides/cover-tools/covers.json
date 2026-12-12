@@ -1,4 +1,8 @@
 {
+  "drops/astra63-hardware": {
+    "diagram": "stack",
+    "kicker": "Free guide · CAD"
+  },
   "skill-scan": {
     "diagram": "dotgrid"
   },

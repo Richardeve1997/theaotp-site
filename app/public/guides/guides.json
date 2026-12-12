@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "drops/astra63-hardware",
+      "title": "The drawing handover",
+      "blurb": "Three engineering demos, a drawing review prompt and a checklist for the handover.",
+      "url": "/drops/astra63-hardware/",
+      "cover": "/guides/covers/drops/astra63-hardware.svg",
+      "topic": "Engineering",
+      "date": "2026-12-12"
+    },
+    {
       "slug": "skill-scan",
       "title": "Skill Scan",
       "blurb": "Three free Claude skills that find what's new on GitHub, keep what fits your work and customise each skill before it installs. With the install steps.",
