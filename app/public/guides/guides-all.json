@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "drops/astra63-design",
+      "title": "The one-product shop",
+      "blurb": "Two shops you can try, the brief for your own product page and a phone test before you launch.",
+      "url": "/drops/astra63-design/",
+      "cover": "/guides/covers/drops/astra63-design.svg",
+      "topic": "Web design",
+      "date": "2026-12-12"
+    },
+    {
       "slug": "drops/astra63-film",
       "title": "The 15-second launch film",
       "blurb": "A timed storyboard, the brief to paste into Codex and a quick way to tell if your edit works.",
