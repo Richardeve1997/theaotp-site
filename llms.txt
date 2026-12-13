@@ -97,6 +97,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Fix Kit](https://theaotp.com/fix/): Set up the free I Have ADHD skill so Claude leads with the next action and keeps your place. Prompts for Claude Code, the Claude app, Codex and Cursor.
 - [The Future of Jobs Kit](https://theaotp.com/future/): Anthropic's three AI economic scenarios for 2030 on one page: GDP, jobs, wages and who keeps the gains, with the exact figures and what to do about it.
 - [The Future Thinking Skill](https://theaotp.com/future-thinking/): A free Claude skill that catches busy work and the wrong way of doing a task, offers to take the steps and leaves you the judgement. Setup and prompts.
+- [The GitHub Link Swaps](https://theaotp.com/map/): Swap hub for diagram in a GitHub link to get a live map of the project, or hub for ingest to put every file on one page for ChatGPT or Claude.
 - [The GLM Setup](https://theaotp.com/glm/): How to point Claude Code at Z.ai's GLM-5.3-Flash: the Coding Plan or an API key, the two-line setup, December 2026 prices next to Claude, and the trade-offs.
 - [The Gym Admin Automation](https://theaotp.com/gym/): Automate gym membership admin in n8n: a sign-up form, WhatsApp renewal reminders, Stripe payments and a daily report, node by node, plus two free templates.
 - [The HyperFrames Studio Kit](https://theaotp.com/hyper/): How to use HyperFrames Studio to edit AI-made videos by hand, eight templates with their install commands, and the workflow and prompt I use for each video.

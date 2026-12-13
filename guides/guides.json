@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "map",
+      "title": "The GitHub Link Swaps",
+      "blurb": "Change one word in a GitHub link to see a live map of the project, or every file on one page for your AI.",
+      "url": "/map/",
+      "cover": "/guides/covers/map.svg",
+      "topic": "Coding",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "parallax",
       "title": "The Parallax Website Setup",
       "blurb": "Google's free parallax skill with Fable building in Claude Code and Astra reviewing in Codex: the prompts, the install and the cost.",

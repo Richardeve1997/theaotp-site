@@ -1,4 +1,8 @@
 {
+  "map": {
+    "diagram": "orbit",
+    "kicker": "Free guide · MAP"
+  },
   "parallax": {
     "diagram": "stack",
     "kicker": "Free guide · PARALLAX"
