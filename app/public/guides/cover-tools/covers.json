@@ -1,4 +1,8 @@
 {
+  "grok": {
+    "diagram": "duo",
+    "kicker": "Free guide · GROK"
+  },
   "drops/astra63-design": {
     "diagram": "panes",
     "kicker": "Free guide · STORE"

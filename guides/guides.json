@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "grok",
+      "title": "How the Grok Bot Team Uses Grok Bot",
+      "blurb": "The full interview with Lauren Tan and Matt Palmer, my summary of the hour and Lauren's one-sentence skill.",
+      "url": "/grok/",
+      "cover": "/guides/covers/grok.svg",
+      "topic": "AI assistants",
+      "date": "2026-12-13"
+    },
+    {
       "slug": "drops/astra63-design",
       "title": "The one-product shop",
       "blurb": "Two shops you can try, the brief for your own product page and a phone test before you launch.",
