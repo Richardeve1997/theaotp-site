@@ -1,4 +1,8 @@
 {
+  "parallax": {
+    "diagram": "stack",
+    "kicker": "Free guide · PARALLAX"
+  },
   "grok": {
     "diagram": "duo",
     "kicker": "Free guide · GROK"

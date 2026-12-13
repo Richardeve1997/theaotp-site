@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "parallax",
+      "title": "The Parallax Website Setup",
+      "blurb": "Google's free parallax skill with Fable building in Claude Code and Astra reviewing in Codex: the prompts, the install and the cost.",
+      "url": "/parallax/",
+      "cover": "/guides/covers/parallax.svg",
+      "topic": "Websites",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "grok",
       "title": "How the Grok Bot Team Uses Grok Bot",
       "blurb": "The full interview with Lauren Tan and Matt Palmer, my summary of the hour and Lauren's one-sentence skill.",
