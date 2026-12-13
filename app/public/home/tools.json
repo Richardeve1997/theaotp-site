@@ -100,6 +100,16 @@
    "href": "https://go.cap.so/richard-eve",
    "logo": "/links/cap.png",
    "logoClass": "logo logo-line"
+  },
+  {
+   "slug": "runpod",
+   "name": "Runpod",
+   "tag": "Bonus credit on your first $10",
+   "text": "Rent a GPU by the hour for AI work like video renders, transcription and open models. When my Mac can't keep up, I rent one here for a few dollars.",
+   "cta": "Try Runpod",
+   "href": "https://runpod.io?ref=cj875oyg",
+   "logo": "/links/runpod.svg",
+   "logoClass": "logo logo-pad"
   }
  ]
 }
