@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "folder",
+      "title": "The Claude Code Folder Setup",
+      "blurb": "A starter Claude Code folder for a small business: the rules, settings, four hooks, four agents and a quote skill, ready to copy.",
+      "url": "/folder/",
+      "cover": "/guides/covers/folder.svg",
+      "topic": "Claude Code",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "stars",
       "title": "Nine Fast-Growing Repos",
       "blurb": "Nine fast-growing GitHub repos from the Reel, each with its link, the catch and the install line from its own README.",

@@ -91,6 +91,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The AI Sales Team](https://theaotp.com/sales/): Three free n8n templates that score leads, call them with an AI voice and follow up on WhatsApp, how to run them off one form, the costs and a consent check.
 - [The Anthropic Fellowship](https://theaotp.com/fellow/): How to apply for the Anthropic Fellows Program Economics and Policy track: the link, weekly stipend, January 2027 start, who can apply and what to prepare.
 - [The Both Kit](https://theaotp.com/both/): Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files, one skills folder and a context wiki.
+- [The Claude Code Folder Setup](https://theaotp.com/folder/): A starter Claude Code folder for a small business: CLAUDE.md, settings, four hook scripts, four agents, a quote skill and memory, ready to copy.
 - [The Claude Code Rabbit Hole](https://theaotp.com/rabbit/): Twenty-five Claude Code slash commands in five levels, each with what it does and what it needs, checked against Anthropic's docs, plus three to learn first.
 - [The Clone Kit](https://theaotp.com/clone/): What the REA repo lets your AI agent do, how to try it on an app you own, and five projects that cloned software legally and added to it.
 - [The Cross Model Review Kit](https://theaotp.com/review/): Why AI models go easy on their own work, the one command that has Codex review Claude's changes, and a skill that hands work to the other model for review.
