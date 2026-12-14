@@ -81,6 +81,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Tech stack guide](https://theaotp.com/stack/): Eleven AI tools, in order, to test a product idea in two weeks: what each does and costs, from validating the idea to a landing page, MVP and payments.
 - [The 30 Claude Plugins](https://theaotp.com/30/): 30 free Claude plugins and skills in five rows by job: research, code, design, writing and video, and token savers. Links, licences and how to install one.
 - [The 38 Minute Ranking Guide](https://theaotp.com/rank/): How a new LinkedIn article ranked first on Google 38 minutes after posting: the six steps, the Claude prompt, the daily AI version and the risks to know.
+- [The 3D Room Design Walkthrough](https://theaotp.com/house/): Use 3D Room Design AI to turn your plot size and rooms into a floor plan, then a 3D home you can furnish. The steps, free credits, prices and limits.
 - [The Agent Reach Kit](https://theaotp.com/reach/): Install Agent Reach so Claude Code or Codex can read Reddit, YouTube, LinkedIn jobs, X and Instagram, then use five prompts for research, leads and insight.
 - [The Agents Kit](https://theaotp.com/agents/): LangChain's managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and an instruction for Claude or Codex.
 - [The AI Agent Launch Playbook](https://theaotp.com/cfo/): How cfo.ai launched its finance agent by answering questions in public, plus a step-by-step plan, a worksheet and a reply prompt to launch your own AI agent.

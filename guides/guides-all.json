@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "house",
+      "title": "The 3D Room Design Walkthrough",
+      "blurb": "Type your plot size and rooms into 3D Room Design AI, get a floor plan, then a 3D home you can furnish.",
+      "url": "/house/",
+      "cover": "/guides/covers/house.svg",
+      "topic": "Property",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "jobs",
       "title": "The WEF Jobs List",
       "blurb": "Every fastest growing and declining job in the WEF Future of Jobs Report 2027, and what it means for a business.",

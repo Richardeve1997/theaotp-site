@@ -1,4 +1,8 @@
 {
+  "house": {
+    "diagram": "tiles",
+    "kicker": "Free guide · HOUSE"
+  },
   "jobs": {
     "diagram": "bars",
     "kicker": "Free guide · JOBS"
