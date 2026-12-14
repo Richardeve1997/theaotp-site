@@ -45,6 +45,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Five AI courses and Architect study notes](https://theaotp.com/courses/): Five AI courses from first app to production agents, with links, lengths and costs, plus study notes for Anthropic's Claude Certified Architect exam.
 - [Five Jobs for Claude](https://theaotp.com/five-jobs/): Five copy-paste Claude prompts for small business admin: email replies, quotes from call notes, meeting actions, Google review replies and a Monday report.
 - [Five MCP Servers](https://theaotp.com/mcp/): Five MCP servers to add to Claude Code first: Playwright, Firecrawl, Perplexity, Chrome DevTools and Higgsfield, with install lines, costs and safety.
+- [Five Product Photo Prompts](https://theaotp.com/photo/): Five short Nano Banana prompts that turn one product photo into five ad images: cutaway, satellite, fog, exploded view and hologram, with real results.
 - [Floor Plan to 3D House](https://theaotp.com/plan/): The Claude prompt that turns a floor plan picture into a 3D house you can walk through in a browser, with our test house, the steps and what to check.
 - [Free AI Tools](https://theaotp.com/tools/): Six free AI tools that replace Wispr Flow, Granola, Grammarly, Notion, Gamma and ElevenLabs, plus one prompt that has Claude or ChatGPT install them all.
 - [GBrain Setup](https://theaotp.com/brain/): A prompt to set up GBrain, Garry Tan's free open-source memory system, in Claude Code or Codex. What each step does, keyword vs vector search and daily use.

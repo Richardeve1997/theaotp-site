@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "photo",
+      "title": "Five Product Photo Prompts",
+      "blurb": "Five short Nano Banana prompts, the before and after for each, and the check to run before you post.",
+      "url": "/photo/",
+      "cover": "/guides/covers/photo.svg",
+      "topic": "Marketing",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "map",
       "title": "The GitHub Link Swaps",
       "blurb": "Change one word in a GitHub link to see a live map of the project, or every file on one page for your AI.",
