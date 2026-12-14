@@ -98,6 +98,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Cross Model Review Kit](https://theaotp.com/review/): Why AI models go easy on their own work, the one command that has Codex review Claude's changes, and a skill that hands work to the other model for review.
 - [The ECC Setup](https://theaotp.com/ecc/): How to install ECC, Affaan Mustafa's free Claude Code setup with 72 agents and 328 skills: the one command, the installer, a lighter install and removal.
 - [The Fix Kit](https://theaotp.com/fix/): Set up the free I Have ADHD skill so Claude leads with the next action and keeps your place. Prompts for Claude Code, the Claude app, Codex and Cursor.
+- [The Four-Part Claude Brief](https://theaotp.com/brief/): The four practices from Anthropic's Best practices for Claude Code, each with Anthropic's own line and a prompt to copy, plus seven old habits to drop.
 - [The Future of Jobs Kit](https://theaotp.com/future/): Anthropic's three AI economic scenarios for 2030 on one page: GDP, jobs, wages and who keeps the gains, with the exact figures and what to do about it.
 - [The Future Thinking Skill](https://theaotp.com/future-thinking/): A free Claude skill that catches busy work and the wrong way of doing a task, offers to take the steps and leaves you the judgement. Setup and prompts.
 - [The GitHub Link Swaps](https://theaotp.com/map/): Swap hub for diagram in a GitHub link to get a live map of the project, or hub for ingest to put every file on one page for ChatGPT or Claude.

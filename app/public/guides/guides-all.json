@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "brief",
+      "title": "The Four-Part Claude Brief",
+      "blurb": "The four practices from Anthropic's Claude Code guide, each ready to copy, and the old prompt habits you can drop.",
+      "url": "/brief/",
+      "cover": "/guides/covers/brief.svg",
+      "topic": "Prompting",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "check",
       "title": "The AI Work Checklist",
       "blurb": "Eight checks for judging AI work by what it hands in, built on Anthropic's answer-key test, plus a review prompt to copy.",
