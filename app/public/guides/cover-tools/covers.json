@@ -1,4 +1,7 @@
 {
+  "stars": {
+    "diagram": "stepchart"
+  },
   "photo": {
     "diagram": "fan",
     "kicker": "Free guide · PHOTO"
@@ -457,9 +460,6 @@
   },
   "switch": {
     "diagram": "toggle"
-  },
-  "stars": {
-    "diagram": "stepchart"
   },
   "rabbit": {
     "diagram": "stack"

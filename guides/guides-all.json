@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "stars",
+      "title": "Nine Fast-Growing Repos",
+      "blurb": "Nine fast-growing GitHub repos from the Reel, each with its link, the catch and the install line from its own README.",
+      "url": "/stars/",
+      "cover": "/guides/covers/stars.svg",
+      "topic": "Repos",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "photo",
       "title": "Five Product Photo Prompts",
       "blurb": "Five short Nano Banana prompts, the before and after for each, and the check to run before you post.",
@@ -134,15 +143,6 @@
       "cover": "/guides/covers/legal.svg",
       "topic": "Skills",
       "date": "2026-12-06"
-    },
-    {
-      "slug": "stars",
-      "title": "Nine Fast-Growing Repos",
-      "blurb": "Nine fast-growing GitHub repos from the Reel, each with its link, the catch and the install line from its own README.",
-      "url": "/stars/",
-      "cover": "/guides/covers/stars.svg",
-      "topic": "Repos",
-      "date": "2026-11-30"
     },
     {
       "slug": "rabbit",
