@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "risk-report",
+      "title": "Anthropic's December Risk Report",
+      "blurb": "Anthropic's 49-page December 2026 risk report as a PDF, plus the five findings worth your time, each with its page number.",
+      "url": "/risk-report/",
+      "cover": "/guides/covers/risk-report.svg",
+      "topic": "Models",
+      "date": "2026-12-15"
+    },
+    {
       "slug": "house",
       "title": "The 3D Room Design Walkthrough",
       "blurb": "Type your plot size and rooms into 3D Room Design AI, get a floor plan, then a 3D home you can furnish.",

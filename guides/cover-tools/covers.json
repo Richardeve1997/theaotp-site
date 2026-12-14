@@ -1,4 +1,8 @@
 {
+  "risk-report": {
+    "diagram": "stepchart",
+    "kicker": "Free guide · RISK REPORT"
+  },
   "house": {
     "diagram": "tiles",
     "kicker": "Free guide · HOUSE"
