@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "check",
+      "title": "The AI Work Checklist",
+      "blurb": "Eight checks for judging AI work by what it hands in, built on Anthropic's answer-key test, plus a review prompt to copy.",
+      "url": "/check/",
+      "cover": "/guides/covers/check.svg",
+      "topic": "AI at work",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "font",
       "title": "The Sans AI Setup Guide",
       "blurb": "What Sans AI is, how to install it, how to use it on the PDFs you send, and what it can't stop.",
