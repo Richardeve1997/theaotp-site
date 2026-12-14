@@ -127,6 +127,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Two Dollar Website](https://theaotp.com/launch/): Build a site in Claude Design, publish it free on Netlify and point a $1.63 .top domain at it, with three free skills and Kit and Clarity added.
 - [The Upskill List](https://theaotp.com/upskill/): Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English with one link that teaches it.
 - [The Weekend Quote Plan](https://theaotp.com/quotes/): A one-weekend plan for trades and service businesses: write down how you price, test Claude on last month's jobs, then make a quote skill. Prompts included.
+- [The WEF Jobs List](https://theaotp.com/jobs/): Every fastest growing and declining job in the WEF Future of Jobs Report 2027, the biggest changes in headcount, and what it means for a business owner.
 - [The WhatsApp QR Menu](https://theaotp.com/menu/): Two Claude prompts that build a QR menu for your cafe, with orders sent to WhatsApp by table. A demo to try, free hosting steps and the catches to know.
 - [Three Design Skills](https://theaotp.com/taste/): Three free design skills for Claude Code (Emil Kowalski's skills, Taste and Impeccable) with the exact install lines and the commands to run before you ship.
 - [Three Focus Skills](https://theaotp.com/focus/): Three free skills for Claude Code, Codex or the Claude app that nudge you to practise unlearning, systems and relationships, with a weekly habit each.

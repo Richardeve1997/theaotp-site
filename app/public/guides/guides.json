@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "jobs",
+      "title": "The WEF Jobs List",
+      "blurb": "Every fastest growing and declining job in the WEF Future of Jobs Report 2027, and what it means for a business.",
+      "url": "/jobs/",
+      "cover": "/guides/covers/jobs.svg",
+      "topic": "Jobs",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "brief",
       "title": "The Four-Part Claude Brief",
       "blurb": "The four practices from Anthropic's Claude Code guide, each ready to copy, and the old prompt habits you can drop.",
