@@ -1,4 +1,8 @@
 {
+  "font": {
+    "diagram": "toggle",
+    "kicker": "Free guide · FONT"
+  },
   "site": {
     "diagram": "docs3",
     "kicker": "Free guide · SITE"

@@ -114,6 +114,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Notion AI Second Brain](https://theaotp.com/notion/): Notion's official setup prompt for a second brain that Claude, ChatGPT and your other agents share, how its co-founder runs his, and 10 tips for businesses.
 - [The Parallax Website Setup](https://theaotp.com/parallax/): Build a 3D scroll website with Google's free Nano Banana parallax skill. Fable builds it in Claude Code, Astra reviews it in Codex. Prompts and costs inside.
 - [The Project Memory Kit](https://theaotp.com/projects/): A prompt that turns a Claude Project into a self-updating wiki, so your context carries over between chats. Setup steps and three messages to keep it current.
+- [The Sans AI Setup Guide](https://theaotp.com/font/): Sans AI is RMIT's font that reads normally to people and as nonsense to AI scrapers. How to install it, use it on PDFs, and what it can't stop.
 - [The Simplify Kit](https://theaotp.com/simplify/): Ponytail, the free skill that makes Claude Code and Codex write less code: the seven-rung ladder, the author's benchmark numbers and the install for both.
 - [The Solo Founder Stack](https://theaotp.com/solo/): Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with installs and a first-week plan.
 - [The Strix Pentest Kit](https://theaotp.com/hack/): Set up Strix, the free open-source AI pentester: install it, pick a model that will run attacks, test behind your login and scan every pull request.

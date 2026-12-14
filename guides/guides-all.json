@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "font",
+      "title": "The Sans AI Setup Guide",
+      "blurb": "What Sans AI is, how to install it, how to use it on the PDFs you send, and what it can't stop.",
+      "url": "/font/",
+      "cover": "/guides/covers/font.svg",
+      "topic": "Security",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "site",
       "title": "The Three Website Skills",
       "blurb": "Three free skills to give Claude before it builds your website, with the install lines and a brief to start from.",
