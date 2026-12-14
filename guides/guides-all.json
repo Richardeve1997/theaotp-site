@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "site",
+      "title": "The Three Website Skills",
+      "blurb": "Three free skills to give Claude before it builds your website, with the install lines and a brief to start from.",
+      "url": "/site/",
+      "cover": "/guides/covers/site.svg",
+      "topic": "Websites",
+      "date": "2026-12-14"
+    },
+    {
       "slug": "folder",
       "title": "The Claude Code Folder Setup",
       "blurb": "A starter Claude Code folder for a small business: the rules, settings, four hooks, four agents and a quote skill, ready to copy.",

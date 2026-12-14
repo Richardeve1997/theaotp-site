@@ -1,4 +1,8 @@
 {
+  "site": {
+    "diagram": "docs3",
+    "kicker": "Free guide · SITE"
+  },
   "folder": {
     "diagram": "org",
     "kicker": "Free guide · FOLDER"
