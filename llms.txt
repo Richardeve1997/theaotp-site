@@ -61,6 +61,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Monday Admin Kit](https://theaotp.com/monday/): Three Claude scheduled tasks that run every Monday at 6 am: who's waiting on a reply, last week's sales in one line and every calendar clash. Prompts inside.
 - [Nine Fast-Growing Repos](https://theaotp.com/stars/): Nine of GitHub's fastest growing AI repos, each with what it does for a business, the catch, and the install line from its own README. Free to download.
 - [Nine Open Source Swaps](https://theaotp.com/swaps/): Nine free, open-source apps that replace Intercom, Calendly, Notion, Loom, Semrush and more, with each licence, the running costs and what to check first.
+- [Orca: Run a Team of AI Agents](https://theaotp.com/orca/): The link and a plain setup guide for Orca, the free app that runs several AI agents at once and lets you manage them from your phone.
 - [Paperclip setup guide](https://theaotp.com/team/): Install Paperclip, connect Claude Code, Codex or another model, then build an AI agent team with an org chart, skills and budgets. Free, step by step.
 - [Penpot setup guide](https://theaotp.com/penpot/): Set up Penpot, the free open-source alternative to Figma: cost next to Figma, setup in your browser or with Docker, importing Figma files, connecting Claude.
 - [PM 101 kit](https://theaotp.com/human/): Product management 101: the three-step research, build and measure loop, 25 free PM skills from Lenny's Podcast for Claude, and a knowledge base you can ask.

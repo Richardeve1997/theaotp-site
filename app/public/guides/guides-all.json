@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "orca",
+      "title": "Orca: Run a Team of AI Agents",
+      "blurb": "The download link and a plain setup guide for Orca, the free app that runs several AI agents at once and pairs with your phone.",
+      "url": "/orca/",
+      "cover": "/guides/covers/orca.svg",
+      "topic": "AI agents",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "sam",
       "title": "The Sam Altman Breakdown",
       "blurb": "The link to the full a16z interview with Sam Altman, plus my breakdown: think bigger than email, study tiny teams, and double down on your taste.",

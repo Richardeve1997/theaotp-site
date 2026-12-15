@@ -1,4 +1,8 @@
 {
+  "orca": {
+    "diagram": "fan",
+    "kicker": "Free guide · ORCA"
+  },
   "sam": {
     "diagram": "focus",
     "kicker": "Free guide · SAM"
