@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "sam",
+      "title": "The Sam Altman Breakdown",
+      "blurb": "The link to the full a16z interview with Sam Altman, plus my breakdown: think bigger than email, study tiny teams, and double down on your taste.",
+      "url": "/sam/",
+      "cover": "/guides/covers/sam.svg",
+      "topic": "AI strategy",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "seven-skills",
       "title": "The Seven-Skill Playbook",
       "blurb": "Seven free skills for Claude, from security checks to film styles: the link, the install lines, a first prompt and the catch for each.",
