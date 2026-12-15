@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "seven-skills",
+      "title": "The Seven-Skill Playbook",
+      "blurb": "Seven free skills for Claude, from security checks to film styles: the link, the install lines, a first prompt and the catch for each.",
+      "url": "/seven-skills/",
+      "cover": "/guides/covers/seven-skills.svg",
+      "topic": "Claude skills",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "matt-pocock",
       "title": "The Matt Pocock Guide",
       "blurb": "A plain summary of Matt Pocock's two-hour interview with NetworkChuck, plus all 27 of his skills with links and install lines.",

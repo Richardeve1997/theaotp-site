@@ -1,4 +1,11 @@
 {
+  "seven-skills": {
+    "diagram": "orbit",
+    "kicker": "Free guide · SEVEN SKILLS",
+    "params": {
+      "count": 7
+    }
+  },
   "matt-pocock": {
     "diagram": "ladder",
     "kicker": "Free guide · MATT POCOCK",
