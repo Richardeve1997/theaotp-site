@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "matt-pocock",
+      "title": "The Matt Pocock Guide",
+      "blurb": "A plain summary of Matt Pocock's two-hour interview with NetworkChuck, plus all 27 of his skills with links and install lines.",
+      "url": "/matt-pocock/",
+      "cover": "/guides/covers/matt-pocock.svg",
+      "topic": "Claude Code",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "risk-report",
       "title": "Anthropic's December Risk Report",
       "blurb": "Anthropic's 49-page December 2026 risk report as a PDF, plus the five findings worth your time, each with its page number.",
