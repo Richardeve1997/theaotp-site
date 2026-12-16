@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "phonebox",
+      "title": "The PhoneBox Setup Guide",
+      "blurb": "Turn an old Android phone into a desk panel: the GitHub link, install steps, Claude Code's Allow and Deny on the phone, and a front desk layout.",
+      "url": "/phonebox/",
+      "cover": "/guides/covers/phonebox.svg",
+      "topic": "Tools",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "chip",
       "title": "The Model-on-a-Chip Guide",
       "blurb": "Taalas builds one AI model into a chip, and AMD paid up to $2.9 billion for it: the live demo, the real numbers and where it fits.",

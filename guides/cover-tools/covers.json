@@ -1,4 +1,8 @@
 {
+  "phonebox": {
+    "diagram": "tiles",
+    "kicker": "Free guide · PHONEBOX"
+  },
   "chip": {
     "diagram": "harness",
     "kicker": "Free guide · CHIP"
