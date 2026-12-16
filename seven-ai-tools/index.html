@@ -1,0 +1,745 @@
+<!doctype html><html lang="en" data-template="clear"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Fast-Growing AI Tools and How to Set Them Up</title>
+<meta name="description" content="Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.">
+<link rel="icon" href="/qualia-symbol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --sand:#EFEBE7;--ink:#08070B;--graphite:#39383D;--ash:#909092;--ice:#BEC4D2;--ice-3:#E2E4EC;--glacier-2:#F3F4F6;--deep-ocean:#034C7C;--light-blue:#A5D4F2;--white:#FFFFFF;
+  /* Sky action: every button and button-like link, now an obvious two-tone (Rich, 2026-10-03: "Not enough gradient in
+     the buttons"). Same values as tokens.css: deep blue at the left into bright cerulean at the right end, 100deg.
+     Everything from 0 to 95% is #027DBA or darker, so white clears 4.5:1 there; only the last 5%, the cap, brightens to
+     #0A8FCF (3.5:1). Keep every label out of the cap: the template's paddings do (gate submit 22px, 12px on phones;
+     small pills 18px), and the worst glyph pixel measures 4.59:1 on the phone gate. Hover deepens every point of the
+     ramp. On sand and glacier the fill is its own edge; on the dark close it adds a 1px white ring. */
+  --g-sky-action:linear-gradient(100deg,#034A7A 0%,#026AA1 50%,#027DBA 95%,#0A8FCF 100%);
+  --g-sky-action-hover:linear-gradient(100deg,#043761 0%,#025F92 50%,#0274AD 95%,#0282C0 100%);
+  /* Sky numeral, FINAL (DESIGN.md 10.5): the deep end of the sky run top to bottom at 180deg, dark at the top like
+     the sky, as the text fill of the big display numerals ("and the big numbers too"). Same value and name as
+     tokens.css, so kit pages match the homepage. Display sizes only (32px and up): the lightest stop, #0282C0, is
+     3.5:1 on sand; #026AA1 is 4.9:1. */
+  --g-sky-numeral:linear-gradient(180deg,#043761 0%,#024F80 35%,#026AA1 70%,#0282C0 100%);
+  --display:'Inter Tight','Helvetica Neue',Arial,sans-serif;--ui:'Inter','Helvetica Neue',Arial,sans-serif;--mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --gutter:clamp(16px,4.5vw,64px);
+  --spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 16px/1.6 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--deep-ocean);text-underline-offset:3px;text-decoration-thickness:1px}
+button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}
+strong,b{font-weight:600;color:var(--ink)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.page{min-height:100vh;overflow-x:clip;display:flex;flex-direction:column}
+.page>footer{margin-top:auto}
+/* Full-bleed backgrounds, content held to 1440 with 64px gutters (16px on phones). */
+.pad{padding-left:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));padding-right:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)))}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;overflow-wrap:break-word}
+p,li{text-wrap:pretty}
+
+/* Sparkle label: four-point sparkle + Geist Mono caps. */
+.eyebrow,.inst{display:block;font:400 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow::before,.inst::before,.unlocks ul li::before{content:"";display:inline-block;width:.82em;height:.82em;margin-right:.75em;vertical-align:-.04em;background:currentColor;-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+
+/* ---- The head: white on the deep sky (Rich, 2026-10-03: "black never over the blue"; on /team/: "too much space under
+   the heading, and also make the sub text white and move to RHS"). Everything in it is white: the lockup, the nav, the
+   label line, the h1 and the dek. It all sits in the deep stretch, #043761 to #026AA1, where white measures 5.8:1 or
+   better. From 900px the heading is on the left and the dek on the right, bottoms aligned; below 900px they stack.
+   Under the content the sky runs through the rest of its measured stops, in order and evenly, to sand inside --fade,
+   an empty strip, so no type ever sits on the pale tail. Pad inside .kit-hero, never in the fade. ---- */
+.kit-head{--fade:clamp(96px,9vw,136px);padding-bottom:var(--fade);color:var(--white);background:linear-gradient(180deg,#043761 0%,#024F80 calc((100% - var(--fade))*.5),#026AA1 calc(100% - var(--fade)),#0282C0 calc(100% - var(--fade)*6/7),#1199D7 calc(100% - var(--fade)*5/7),#3EA9DA calc(100% - var(--fade)*4/7),#6DB9DC calc(100% - var(--fade)*3/7),#9DCBDD calc(100% - var(--fade)*2/7),#CBDBDF calc(100% - var(--fade)/7),#EFEBE7 100%)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.lockup{display:flex;align-items:center;color:var(--white);text-decoration:none}.lockup svg{display:block;height:22px;width:auto}
+.navlinks{display:flex;gap:28px;font:400 14px/1 var(--ui)}.navlinks a{color:var(--white);text-decoration:none}.navlinks a:hover{text-decoration:underline}
+.kit-head a:focus-visible{outline-color:var(--white)}
+.kit-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);column-gap:clamp(40px,5.5vw,96px);align-items:end;padding-top:clamp(32px,4vw,60px);padding-bottom:clamp(32px,3.4vw,48px)}
+.kit-head .eyebrow{margin-bottom:18px;color:var(--white)}
+.kit-head h1{font-size:clamp(42px,4.8vw,70px);line-height:.98;letter-spacing:-.045em;text-wrap:pretty}
+.dek{max-width:46ch;margin:0;font:400 clamp(16px,1.3vw,19px)/1.55 var(--ui);letter-spacing:-.005em;color:var(--white)}
+/* The line an unlocked page shows (the shared unlock, /guides/unlock.js): ink on sand, under the head. */
+.subbed{margin:0;padding-top:clamp(18px,2vw,28px);padding-bottom:16px;font:400 14px/1.5 var(--ui);color:var(--graphite)}
+.subbed::before{content:"";display:inline-block;width:.82em;height:.82em;margin-right:.6em;vertical-align:-.04em;background:currentColor;-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.subbed a{margin-left:.35em;color:var(--deep-ocean);white-space:nowrap}
+
+/* ---- The gate: a glacier card on sand, led by THIS guide (Rich, 2026-10-02: "make each page that asks for the
+   persons email address to unlock the guide more compelling ... emphasising current guide"). The featured shelf from
+   /guides/ (DESIGN.md 10.7) shows this guide's cover large under a "This guide" tag, the other guides beside it.
+   The copy names this guide first, then every other guide, then the weekly letter. Desktop: shelf left; copy, the
+   three unlocks and the form right. Under 920px: shelf, copy, form, then the unlocks. If /guides/shelf.js cannot load
+   (file://, another host: the script's onerror adds .no-shelf) or the shelf fails, the column goes and the card is
+   copy | form. ---- */
+.gate{padding-top:8px;padding-bottom:clamp(56px,7vw,96px)}
+.gate-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"shelf intro" "shelf list" "shelf act" "shelf .";column-gap:clamp(28px,4.5vw,72px);align-items:start;background:var(--glacier-2);border-radius:12px;padding:clamp(22px,3.4vw,48px)}
+.gate-grid>*,.step>*,.concept>*{min-width:0}
+.gate-shelf{grid-area:shelf;align-self:center}.gate-intro{grid-area:intro}.unlocks{grid-area:list}.gate-act{grid-area:act}
+.gate-grid.no-shelf,.gate-grid:has([data-aotp-shelf-state="failed"]){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"intro act" "list act"}
+.gate-grid.no-shelf>.gate-shelf,.gate-grid:has([data-aotp-shelf-state="failed"])>.gate-shelf{display:none}
+.gate .eyebrow{color:var(--graphite)}
+.gate h2{margin-top:18px;font-size:clamp(30px,3vw,42px);line-height:1.04;letter-spacing:-.03em;max-width:17ch}
+.gate-intro p{max-width:48ch;margin:16px 0 0;color:var(--graphite)}
+/* What the one email opens, in this order: this guide (named in display type, "Opens now", its sections), every
+   other guide, the weekly letter. The 01 02 03 are small mono counters, not sky numerals. */
+.unlocks{list-style:none;margin:26px 0 28px;padding:0;max-width:52ch}
+.unlocks>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;margin:0;border-top:1px solid var(--ice);padding:13px 0;font-size:14.5px;line-height:1.5;color:var(--graphite)}
+.unlocks>li:last-child{border-bottom:1px solid var(--ice)}
+.unlocks .n{padding-top:3px;font:400 11px/1.4 var(--mono);letter-spacing:.1em;color:var(--graphite)}
+.unlocks b{display:block;margin-bottom:2px;font:500 16px/1.35 var(--ui);color:var(--ink)}
+.unlocks .this .n{padding-top:7px}
+.unlocks .this b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px;font:400 clamp(22px,2vw,26px)/1.1 var(--display);letter-spacing:-.025em}
+.unlocks .now{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;background:var(--ice-3);font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.unlocks ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.unlocks ul li{padding-left:1.6em;text-indent:-1.6em;color:var(--ink)}
+.gate form{display:grid;gap:10px}
+.gate input{width:100%;min-width:0;height:52px;border:1px solid var(--ink);border-radius:999px;background:transparent;padding:0 22px;color:var(--ink);font-size:16px}
+.gate input::placeholder{color:var(--graphite);opacity:1}
+.gate input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gate button{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--g-sky-action);color:var(--white);cursor:pointer;padding:14px 22px;font:500 16px/1.25 var(--ui);letter-spacing:-.005em;text-align:center;text-wrap:balance}
+.gate button:hover{background:var(--g-sky-action-hover)}
+/* Buttons on sand and glacier: hover deepens the sky action, focus is a 2px ink ring (the white label would vanish as a ring on sand). */
+.gate button:focus-visible,.copybtn:focus-visible,.read a:focus-visible,.go:focus-visible,.dl-btn:focus-visible,.kc:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gate-status{margin:12px 0 0;font-size:14px;color:var(--ink)}.gate-status:empty{margin:0}
+.gate-small{margin:14px 0 0;font-size:13.5px;line-height:1.55;color:var(--graphite)}
+.unlocks ul li::before{width:10px;height:10px;margin-right:calc(1.6em - 10px);vertical-align:0}
+
+/* ---- Sections: a mono-and-numeral rail, one reading column, 1px ice hairlines. ---- */
+.step,.concept{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-top:52px;padding-bottom:72px;scroll-margin-top:24px}
+.step::before,.concept::before{content:"";position:absolute;top:0;left:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));right:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));height:1px;background:var(--ice)}
+.step-kicker,.concept-num{font:400 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.step-kicker span,.concept-num span{display:table;padding:.1em .1em .1em 0;margin:-.1em -.1em calc(14px - .1em) 0;font:400 64px/.8 var(--display);letter-spacing:-.06em;color:var(--deep-ocean)}
+.step h2,.concept h2{font-size:clamp(34px,3.6vw,50px);line-height:1.02;letter-spacing:-.03em;max-width:20ch}
+.step .lede,.concept .lede{max-width:54ch;margin:20px 0 24px;font:400 20px/1.5 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+.step p,.concept p{max-width:64ch;color:var(--graphite)}
+.step ul,.step ol,.concept ul{max-width:64ch;padding-left:20px;color:var(--graphite)}
+.step li,.concept li{margin-bottom:10px}
+.step li::marker,.concept li::marker{color:var(--ash)}
+.note{max-width:62ch;margin:30px 0;border-top:1px solid var(--ice);padding-top:14px;font-size:14.5px;line-height:1.6;color:var(--graphite)}
+table+.note{margin-top:18px;border-top:0;padding-top:0}
+.step .inst{margin:44px 0 0;color:var(--ink)}
+
+/* Reading-list payload */
+.index{list-style:none;padding:0!important;margin:26px 0 0;max-width:66ch}
+.index li{border-top:1px solid var(--ice);padding:16px 0;margin:0;display:flex;gap:18px;align-items:baseline;font-size:15px;color:var(--graphite)}
+.index .n{min-width:26px;font:400 11px var(--mono);letter-spacing:.1em;color:var(--graphite)}
+.index a{font:400 21px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}.index a:hover{text-decoration:underline}
+.index .st{margin-left:auto;font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;background:var(--ice-3);font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.read{max-width:760px;margin:26px 0 0;background:var(--glacier-2);border-radius:12px;padding:20px 22px 22px}
+.read .src{font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.read h3{max-width:40ch;margin:10px 0 16px;font-size:24px;line-height:1.12;letter-spacing:-.025em}
+.read a{display:inline-flex;align-items:center;height:28px;padding:0 18px;border-radius:999px;background:var(--g-sky-action);font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--white);text-decoration:none}
+.read a:hover{background:var(--g-sky-action-hover)}
+
+/* ---- The close IS the footer: one short block on the reversed sky, sand at the top and #043761 at the bottom (Rich,
+   2026-10-02: "make the footer smaller and reverse the gradient so dark blue at the bottom"), with everything in it
+   white on the dark stretch (Rich, 2026-10-03: "black never over the blue"). The run from sand to #026AA1 (the
+   measured stops, in order and evenly) happens inside --fade, an empty strip at the top. The headline, the "on the
+   list" line, the white-ringed pill, the lockup and the mono line all sit below it, on #026AA1 to #043761, where white
+   measures 5.8:1 or better. It sits outside #kit so gated visitors get it too; .close-kit only shows once #kit is
+   unlocked. Keep it short: no second headline, button or form. ---- */
+.closeblock{--fade:clamp(64px,6vw,88px);padding-top:calc(var(--fade) + clamp(22px,2.4vw,32px));padding-bottom:clamp(20px,1.8vw,26px);color:var(--white);background:linear-gradient(180deg,#EFEBE7 0%,#CBDBDF calc(var(--fade)/7),#9DCBDD calc(var(--fade)*2/7),#6DB9DC calc(var(--fade)*3/7),#3EA9DA calc(var(--fade)*4/7),#1199D7 calc(var(--fade)*5/7),#0282C0 calc(var(--fade)*6/7),#026AA1 var(--fade),#024F80 calc(var(--fade) + (100% - var(--fade))*.5),#043761 100%)}
+.close-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px}
+.closeblock h2{font-size:clamp(28px,3vw,44px);line-height:1.02;letter-spacing:-.035em;color:var(--white)}
+.close-kit{max-width:64ch;margin:10px 0 0;font:400 clamp(15px,1.2vw,17px)/1.5 var(--ui);color:var(--white)}
+#kit[hidden]~.closeblock .close-kit{display:none}
+/* The pill is the sky action ringed in 1px white: on the dark sky the fill alone has no edge (it is cut from the same
+   blues), the white ring measures 5.8:1 or better there. */
+.close-btn{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 20px;border:1px solid var(--white);border-radius:999px;background:var(--g-sky-action);color:var(--white);font:500 15px/1 var(--ui);text-decoration:none;white-space:nowrap}
+.close-btn:hover{background:var(--g-sky-action-hover);text-decoration:underline}
+.closeblock a:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.close-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:clamp(22px,2.4vw,32px)}
+.close-row svg{display:block;height:22px;width:auto;flex:none}
+.close-foot{margin:0;font:400 10.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+.close-foot .nw{white-space:nowrap}
+[hidden]{display:none!important}
+/* A subscriber's page opens before first paint: the head script below sets .aotp-subscribed on <html> from the same
+   storage the gate script reads, so the gate never flashes while /guides/unlock.js loads. */
+.aotp-subscribed #gate{display:none!important}
+.aotp-subscribed #kit[hidden],.aotp-subscribed #subbed[hidden]{display:block!important}
+
+/* --- prompt-kit / field-notes / how-to payloads: keep these, delete what you don't use --- */
+.promptbox{max-width:760px;margin-top:26px;background:var(--glacier-2);border-radius:12px;padding-top:12px}
+.copybtn{display:block;margin:0 12px 0 auto;min-height:32px;padding:0 18px;border:0;border-radius:999px;background:var(--g-sky-action);color:var(--white);cursor:pointer;font:400 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.copybtn:hover{background:var(--g-sky-action-hover)}
+.promptbox pre{margin:12px 0 0;border-top:1px solid var(--ice);padding:20px 26px 26px;overflow-x:auto;font:400 13px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.promptbox.code pre{white-space:pre;overflow-wrap:normal}
+.promptbox.tall pre{max-height:560px;overflow-y:auto}
+.cmd,.termshot{max-width:760px;margin:24px 0;border-radius:12px;padding:20px 24px;overflow-x:auto}
+.cmd{background:var(--glacier-2)}.cmd code{display:block;padding:0;background:none;font:400 13px/1.8 var(--mono);white-space:pre}
+.termshot{background:var(--ink);color:var(--sand);font:400 13px/1.9 var(--mono);white-space:pre}
+.termshot .g{color:var(--light-blue)}.termshot .y,.termshot .r{color:var(--white)}.termshot .d{color:var(--ash)}
+code{font-family:var(--mono);font-size:.86em;background:var(--ice-3);padding:1px 5px;border-radius:4px;white-space:nowrap;color:var(--ink)}
+.lessons{list-style:none;padding:0!important;margin:26px 0 0;max-width:66ch}
+.lessons li{position:relative;border-top:1px solid var(--ice);padding:22px 0 22px 72px;margin:0;color:var(--graphite)}
+.lessons strong{display:block;margin-bottom:8px;font:400 23px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.lessons .k{position:absolute;left:0;top:22px;padding:.1em .1em .1em 0;margin:-.1em -.1em -.1em 0;font:400 40px/.84 var(--display);letter-spacing:-.05em;color:var(--deep-ocean)}
+.sky-num{display:inline-block;padding:.1em .1em .1em 0;margin:-.1em -.1em -.1em 0;font-family:var(--display);font-weight:400;color:var(--deep-ocean)}
+/* Sky numerals (Rich, 2026-10-02: "and the big numbers too"): every big display numeral (the rail numerals above,
+   .lessons .k, any stat figure you add as .sky-num) takes --g-sky-numeral as its text fill, painted on its own glyph box
+   (display:table shrinks the rail numeral to its digits). The box is padded .1em right, top and bottom with matching
+   negative margins (DESIGN.md 10.5): background-clip:text paints only inside the box, and the tight tracking and line
+   height would otherwise clip the last digit, or the top and tail of a "$". Without background-clip:text, in print and
+   under forced colors it is solid deep ocean. Small numbers (.cmdlist .n, .index .n, mono labels) stay as they are. */
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  .step-kicker span,.concept-num span,.lessons .k,.sky-num{background:var(--g-sky-numeral);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
+table{border-collapse:collapse;width:100%;max-width:760px;margin:20px 0;font-size:14.5px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--ice);vertical-align:top;color:var(--graphite)}
+th{border-bottom-color:var(--ink);font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td code{white-space:normal;overflow-wrap:anywhere}
+.shot{max-width:760px;margin:26px 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--ice);border-radius:6px;background:var(--white)}
+.cap{max-width:64ch;margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--graphite)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;max-width:760px;margin:28px 0 0;background:var(--glacier-2);border-radius:12px;padding:22px 24px}
+.dl-meta{font-size:14px;line-height:1.5;color:var(--graphite)}.dl-meta strong{display:block;font:400 21px/1.2 var(--display);letter-spacing:-.02em}
+.dl-btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;background:var(--g-sky-action);color:var(--white);font:500 16px/1 var(--ui);text-decoration:none}.dl-btn:hover{background:var(--g-sky-action-hover)}
+.cmdlist{list-style:none;padding:0!important;margin:28px 0 0;max-width:760px}
+.cmdlist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;border-top:1px solid var(--ice);padding:20px 0;margin:0}
+.cmdlist li>*{min-width:0}.cmdlist .n{padding-top:9px;font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--graphite)}
+.cmdlist p{margin:10px 0 0}
+/* .kc is 16px round, not a 999px pill: one line is still a full pill (32px tall), but a command that wraps onto three
+   lines keeps its corners square enough that no white glyph falls off the fill onto sand. */
+.kc{display:inline-flex;align-items:center;gap:12px;max-width:100%;min-height:32px;padding:5px 12px 5px 13px;border:0;border-radius:16px;background:var(--g-sky-action);color:var(--white);cursor:pointer;text-align:left}
+.kc code{padding:0;background:none;font-size:14px;white-space:normal;overflow-wrap:anywhere;color:var(--white)}
+.kc .cp{flex:none;padding:3px 8px;border:1px solid var(--white);border-radius:999px;font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.kc:hover,.kc.done{background:var(--g-sky-action-hover)}
+.kc:hover .cp,.kc.done .cp{background:var(--white);color:var(--ink)}
+/* A long command makes a wide chip, and its "Copy" pill sits at the far right, inside the bright cap of the ramp. The
+   chip paints the same --g-sky-action 10% wider than itself, so the cap always falls outside it and the pill's label
+   stays on #027BB8 or darker. */
+.kc,.kc:hover,.kc.done{background-size:110% 100%;background-repeat:no-repeat}
+.where{display:inline-block;margin-left:12px;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.try{list-style:none;padding:0!important;margin:14px 0 0;max-width:66ch}
+.try li{border-top:1px solid var(--ice);padding:14px 0;margin:0;color:var(--graphite)}
+.try strong{margin-right:6px;font:400 14px var(--mono)}
+
+/* ---- Diagram grammar (.viz: hand-built inline SVG, viewBox 480 wide, white and deep-ocean boxes on a glacier
+   card), mono field labels (.lab) and the sky-action pill link (.go). Every diagram sits inside the part it explains. ---- */
+.viz{max-width:620px;margin:30px 0 10px;background:var(--glacier-2);border-radius:12px;padding:22px 22px 16px}
+.viz svg{display:block;width:100%;height:auto}
+.viz svg text{font-family:var(--ui)}
+.viz figcaption{margin:12px 0 0;font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.viz .t{font:400 21px var(--display);letter-spacing:-.02em;fill:var(--ink)}
+.viz .t.w,.viz .s.w{fill:var(--white)}
+.viz .s{font:400 15px var(--ui);fill:var(--graphite)}
+.viz .m{font:400 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--graphite)}
+.viz .m.b{fill:var(--deep-ocean)}
+.viz .bx{fill:var(--white);stroke:var(--ice);stroke-width:1.5}
+.viz .bx.ac{stroke:var(--deep-ocean);stroke-width:2}
+.viz .bx.dk{fill:var(--deep-ocean);stroke:var(--deep-ocean)}
+.viz .bx.ds{fill:none;stroke:var(--ash);stroke-dasharray:5 5}
+.viz .e{fill:none;stroke:var(--graphite);stroke-width:1.75}
+.viz .e.b{stroke:var(--deep-ocean);stroke-width:2.25}
+.viz .ln{fill:none;stroke:var(--ash);stroke-width:3;stroke-linecap:round}
+.viz .ln.b{stroke:var(--deep-ocean)}
+.lessons li>p{margin:0 0 12px}
+.lessons li>.viz{margin:8px 0 18px}
+.lab{display:block;margin-bottom:3px;font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.go{display:inline-flex;align-items:center;height:28px;margin-top:4px;padding:0 18px;border-radius:999px;background:var(--g-sky-action);font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--white);text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--g-sky-action-hover)}
+.read p{margin:0 0 12px}
+.read p:last-of-type{margin-bottom:18px}
+.read+.read{margin-top:14px}
+.lessons+.note{margin-top:0}
+.after-cards{margin-top:26px}
+
+@media(max-width:900px){
+  .kit-hero{grid-template-columns:minmax(0,1fr);row-gap:22px}
+}
+@media(max-width:920px){
+  .gate-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"shelf" "intro" "act" "list";row-gap:22px}
+  .gate-grid.no-shelf,.gate-grid:has([data-aotp-shelf-state="failed"]){grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"intro" "act" "list"}
+  .unlocks{margin:4px 0 0}
+}
+@media(max-width:800px){
+  nav{min-height:64px}.lockup svg,.close-row svg{height:17px}.navlinks{gap:16px;font-size:13px}
+  .kit-head{--fade:88px}.closeblock{--fade:56px}
+  .close-top{flex-direction:column;align-items:flex-start}
+  .gate{padding-top:0}
+  .gate-grid,.step,.concept{grid-template-columns:1fr;gap:22px}.gate-grid>*,.step>*,.concept>*{min-width:0}
+  .step,.concept{padding-top:34px;padding-bottom:48px}
+  .step-kicker span,.concept-num span{display:inline-block;margin:-.1em calc(12px - .1em) -.1em 0;font-size:44px;vertical-align:-.02em}
+  .step .lede,.concept .lede{font-size:18px}
+  .lessons li{padding-left:54px}.lessons .k{font-size:32px;top:24px}
+  .promptbox pre{padding:18px 18px 22px}.index li{flex-wrap:wrap}.index .st{margin-left:44px;width:100%}
+  code{white-space:normal;overflow-wrap:anywhere}th,td{padding-right:12px}td:first-child{width:32%}
+}
+@media(max-width:480px){.lockup svg,.close-row svg{height:15px}.navlinks{gap:14px;font-size:12.5px}.kit-head h1 br{display:none}.gate-grid{padding:24px 16px}.gate button{padding-left:12px;padding-right:12px;font-size:14.5px}}
+@media(max-width:380px){.gate button{font-size:14px}}
+@media(max-width:800px){.lessons li>.viz{margin-left:-54px;padding:18px 14px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Print drops backgrounds, so a gradient-filled numeral would print blank and every white label on a sky or a sky
+   action would print as faint grey. Paper gets ink: deep ocean numerals, hairline ink pills, ink type where the sky
+   was. Forced colors drops gradients too: the numerals and pills take the system colours (the border gives a
+   borderless pill its edge back). Keep this last in the sheet so it beats every rule above it. */
+@media print,(forced-colors:active){
+  .step-kicker span,.concept-num span,.lessons .k,.sky-num{background:none;color:var(--deep-ocean);-webkit-text-fill-color:currentColor}
+  .gate button,.copybtn,.read a,.go,.dl-btn,.kc,.kc.done,.kc .cp,.kc.done .cp,.close-btn{background:none;color:var(--ink);border:1px solid var(--ink)}
+  .kc code{color:var(--ink)}
+}
+@media print{
+  .kit-head,.kit-head .eyebrow,.kit-head h1,.dek,.lockup,.navlinks a,.closeblock,.closeblock h2,.close-kit,.close-foot{color:var(--ink)}
+  .lockup svg g,.close-row svg g{fill:var(--ink)}
+}
+/* ---- /fastest/, /mcp/, /taste/ parts (2026-11-14): a numbered item carries a mono meta line, its install lines as
+   copyable .kc chips stacked in .cmds (or a .promptbox.code for a two-line command), and a small source line. ---- */
+.cmds{display:grid;justify-items:start;gap:8px;margin:6px 0 16px}
+.kc .nw{white-space:nowrap}
+.lessons li>.lab{margin-top:14px}.lessons li>.lab.meta{margin:0 0 12px}
+.lessons li>.promptbox{margin:6px 0 16px}
+.lessons li>.srcl,.srcl{margin:0;font-size:13.5px;line-height:21px}
+.lessons li{scroll-margin-top:24px}
+.step>div>.cmds{margin-top:14px}
+/* ---- /repos/ parts (2026-11-29): 17-unit diagram labels (readable at 375), a short command that never breaks at its hyphen. ---- */
+.viz .s.l{font-size:17px}
+code.nw{white-space:nowrap}
+/* ---- /seven-skills/ parts (2026-12-16): a short tip list inside a numbered item (it must not take the item's own look). ---- */
+.lessons .tips{list-style:none;margin:6px 0 16px;padding:0}
+.lessons .tips li{position:relative;margin:0;border-top:0;padding:0 0 10px 22px}
+.lessons .tips li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;background:var(--deep-ocean);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.step ol li b{color:var(--ink)}
+</style><script src="/f.js"></script>
+<script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/seven-ai-tools/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Seven Fast-Growing AI Tools and How to Set Them Up">
+<meta property="og:description" content="Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.">
+<meta property="og:url" content="https://theaotp.com/seven-ai-tools/">
+<meta property="og:image" content="https://theaotp.com/guides/og/seven-ai-tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seven fast-growing AI tools and how to set each one up. The cover of Seven Fast-Growing AI Tools, a free guide from Art of the Possible.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://theaotp.com/guides/og/seven-ai-tools.jpg">
+<meta name="twitter:image:alt" content="Seven fast-growing AI tools and how to set each one up. The cover of Seven Fast-Growing AI Tools, a free guide from Art of the Possible.">
+<meta name="twitter:title" content="Seven Fast-Growing AI Tools and How to Set Them Up">
+<meta name="twitter:description" content="Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/seven-ai-tools/#article",
+   "headline": "Seven fast-growing AI tools, and how to set each one up.",
+   "description": "Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.",
+   "url": "https://theaotp.com/seven-ai-tools/",
+   "mainEntityOfPage": "https://theaotp.com/seven-ai-tools/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://theaotp.com/guides/og/seven-ai-tools.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "about": "setting up seven fast-growing free AI tools",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Seven Fast-Growing AI Tools",
+     "item": "https://theaotp.com/seven-ai-tools/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/seven-ai-tools/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Are these seven AI tools really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "All seven are free to download and use. Some have paid plans for extra features: Infisical limits its free plan and lists Agent Vault under paid plans. OpenWorker, LangBot and OpenUI need an AI model, which you may pay for unless you use a local one or the LangBot Cloud free tier."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I run an AI model on my own computer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, with Strata or Unsloth. Strata says every model pack starts on a 6 GB graphics card or a Mac with 16 GB of memory, and runs faster with more. Local models are usually less capable than the biggest cloud models."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does OpenWorker keep my data on my computer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The app, your conversations and your keys stay on your computer. If you connect a cloud model, your requests go to that provider. With a local model through Ollama, they do not leave the machine."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which of these needs a developer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "OpenUI and Infisical Agent Vault are built for developers. Strata, Unsloth, OpenWorker and LangBot Cloud are set up through an app or a website, and context-mode is two lines in a terminal."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head><body>
+<div class="page">
+<header class="kit-head pad">
+  <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=seven-ai-tools#work-with-me">Work with me</a></div></nav>
+  <!-- Everything in the head is white on the deep sky. The heading left, the dek right from 900px; they stack on phones. -->
+  <div class="kit-hero">
+    <div>
+      <div class="eyebrow">Seven Fast-Growing AI Tools &middot; Free guide</div>
+      <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
+      <h1>Seven fast-growing AI tools, and how to set each one up.</h1>
+    </div>
+    <p class="dek">The seven free AI tools from the Reel, in the same order. For each one you get the link, what it does for a business, the setup, a first thing to try, and the catch. No course, no upsell.</p>
+  </div>
+</header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Seven Fast-Growing AI Tools</li></ol></nav>
+  <h2 id="gi-intro-h">Seven fast-growing AI tools and how to set them up</h2>
+  <p class="gi-from">Came from my Reel? You commented &quot;tools&quot;. Here it is. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>All seven tools from the Reel, in order, with links</li><li>What each one does for a business, in plain words</li><li>Setup steps and install lines, checked against each project&#x27;s own README</li><li>A first prompt to try, and the catch for each tool</li><li>Which one to start with, by what you need</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Use the Start here list to pick the one that fits your week</li><li>Read the catch, do the setup, then try the first prompt</li></ol></div>
+    <div><h3 class="gi-label">Why it&#x27;s worth it</h3><p class="gi-value">Most lists of tools stop at the link. This one tells you how to set each tool up, what to try first, and what it costs or needs before you start.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=seven-ai-tools#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
+
+
+<section class="gate pad" id="gate">
+  <div class="gate-grid">
+    <!-- The featured shelf (DESIGN.md 10.7): this guide's cover large under a "This guide" tag, every other guide beside it,
+         served from /guides/ on theaotp.com. Its cover is /guides/covers/seven-ai-tools.svg (cover-tools/make_covers.py) and the
+         guide belongs in /guides/guides.json + guides-all.json; with no cover the shelf shows the other guides alone.
+         Where /guides/ does not resolve (file://, another host) onerror drops the column and the card is copy | form. -->
+    <div class="gate-shelf">
+      <link rel="stylesheet" href="/guides/shelf.css">
+      <div data-aotp-shelf="featured" data-featured="seven-ai-tools" data-title="Seven Fast-Growing AI Tools"></div>
+      <script src="/guides/shelf.js" defer onerror="this.closest('.gate-grid').classList.add('no-shelf')"></script>
+    </div>
+    <!-- Copy order: THIS guide by name, then every other guide, then the weekly letter (Rich, 2026-10-02). -->
+    <div class="gate-intro">
+      <div class="eyebrow">Free guide &middot; one email</div>
+      <h2>Unlock Seven Fast-Growing AI Tools.</h2>
+      <p>Leave your email and this guide opens right here. The same email opens every other guide on the shelf and signs you up for the weekly letter.</p>
+    </div>
+    <ol class="unlocks">
+      <!-- Item 01 names this guide and two to four of its sections in plain words, never the payload itself. -->
+      <li class="this"><span class="n">01</span><div><b>Seven Fast-Growing AI Tools <span class="now">Opens now</span></b><ul><li>All seven links, in the Reel&#x27;s order</li><li>Setup steps and a first prompt for each</li><li>The catch: costs, hardware and limits</li><li>Which one to start with</li></ul></div></li>
+      <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists from my Reels. The same email opens them all.</div></li>
+      <li><span class="n">03</span><div><b>The weekly letter</b>Five useful things I made with AI each week, with the prompts and workflows inside. Unsubscribe any time.</div></li>
+    </ol>
+    <div class="gate-act">
+      <form id="gate-form" novalidate>
+        <label for="gate-email" class="sr-only">Email address</label>
+        <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
+        <button type="submit">Unlock the guide and subscribe to AOTP</button>
+      </form>
+      <p class="gate-status" id="gate-status" aria-live="polite"></p>
+      <p class="gate-small">Already on the list? Enter the same email and it unlocks without subscribing you twice.</p>
+      <noscript><p class="gate-small">This page needs JavaScript to unlock. Or just subscribe on <a href="/">the homepage</a> and reply to any letter for the guide.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- The shared unlock's line (/guides/unlock.js): shown once the page is open, never with the gate. -->
+<p class="subbed pad" id="subbed" hidden>You're subscribed, so every guide is open.<a href="#gate" id="gate-reset">Use a different email</a></p>
+
+<!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
+<div id="kit" hidden data-nosnippet>
+
+
+<section class="step pad" id="tools">
+  <div class="step-kicker"><span>01</span>The seven</div>
+  <div>
+    <h2>Seven tools, in the Reel&#x27;s order.</h2>
+    <p class="lede">For each one: the link, what it does for a business, how to set it up, a first thing to try, and the catch.</p>
+    <p>Details come from each project&#x27;s own README and pages, read on 16 December 2026, with star counts, licences and prices from GitHub and each product&#x27;s own site. None of them was installed or run for this guide, so what each tool does here is what its makers say it does. All seven are free to download and use. Some have a paid plan for extra features, and some need your own AI account, so read the catch before you start. These tools are not mine.</p>
+    <ul class="lessons">
+<li id="strata"><strong><span class="k">1</span>Strata</strong><span class="lab meta">Niko1221/Strata &middot; 64,191 stars &middot; MIT</span><p>It runs big AI models on your own computer, so your questions and files stay on your machine. You install it like any app, pick a model from its list and chat. It also connects to coding tools such as Claude Code, so they can use a model running on your computer. Its README says: &quot;Free, open source, and yours to run. No account needed.&quot;</p><figure class="viz">
+<svg viewBox="0 0 480 176" role="img" aria-label="Your question goes to Strata on your own computer. Strata runs the model on your graphics card or Mac. The answer comes back without leaving the machine.">
+<rect class="bx " x="4" y="24" width="130" height="62" rx="8"/><text class="s l" x="69.0" y="60.0" text-anchor="middle">Your question</text><path class="e b" d="M134 55H170 M163 49L170 55L163 61"/><rect class="bx dk" x="172" y="24" width="136" height="62" rx="8"/><text class="s l w" x="240.0" y="49.0" text-anchor="middle">Strata</text><text class="s l w" x="240.0" y="71.0" text-anchor="middle">your computer</text><path class="e b" d="M308 55H344 M337 49L344 55L337 61"/><rect class="bx ac" x="346" y="24" width="130" height="62" rx="8"/><text class="s l" x="411.0" y="60.0" text-anchor="middle">The answer</text><text class="m b" x="240" y="16" text-anchor="middle">Nothing goes to a cloud service</text><rect class="bx ds" x="4" y="112" width="472" height="44" rx="8"/><text class="s l" x="240.0" y="139.0" text-anchor="middle">Needs a recent graphics card, or a Mac with 16 GB</text>
+</svg>
+<figcaption>Runs on your computer, so your data stays there</figcaption>
+</figure><span class="lab">Set up (desktop app)</span><ol><li>Open the <a href="https://github.com/Niko1221/Strata/releases/latest" target="_blank" rel="noopener">latest release page</a> and download the installer for Windows, Linux or Mac.</li><li>Install it and open it. On first start it downloads the engine for your graphics card.</li><li>Choose a model and start chatting. The <a href="https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md" target="_blank" rel="noopener">model guide</a> shows what fits your computer.</li></ol><span class="lab">Or in the terminal (Mac or Linux)</span><div class="cmds"><button class="kc" type="button" data-copy-text="curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh &amp;&amp; sh install.sh" aria-label="Copy curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh &amp;&amp; sh install.sh"><code>curl -fsSL --connect-timeout 15 --max-time 120 https://github.com/Niko1221/Strata/releases/latest/download/install.sh -o install.sh &amp;&amp; sh install.sh</code><span class="cp">Copy</span></button><button class="kc" type="button" data-copy-text="strata launch" aria-label="Copy strata launch"><code>strata launch</code><span class="cp">Copy</span></button></div><p>On Windows the README has a PowerShell line, and you open a new terminal afterwards before running <code>strata launch</code>. To use Strata from Claude Code or Codex, run <code>strata connect</code>. It shows the setup for your tool.</p><span class="lab">Try this first</span><p>Once a model is running, paste:</p><div class="promptbox"><button class="copybtn" type="button" data-copy>Copy</button><pre>Here is a customer email. Summarise it in three bullet points, then draft a short, polite reply that I can edit. [paste the email]</pre></div><span class="lab">The catch</span><p>You need the hardware. The README says every model pack starts on a 6 GB graphics card or a Mac with 16 GB of memory, and runs faster with more. The packs are big downloads: the Qwen4-35B-A3B packs run from 11.49 GB to 28.08 GB. A model on your own computer is usually less capable than the biggest cloud models. It is a sponsor-funded open-source project, so check the repo name letter for letter before you run an install line.</p></li>
+<li id="openui"><strong><span class="k">2</span>OpenUI</strong><span class="lab meta">thesysdev/openui &middot; 23,921 stars &middot; MIT</span><p>OpenUI lets an AI answer with a live screen instead of a block of text: a chart, a form, a table or a settings panel. Its README calls it &quot;the open standard for generative UI&quot;, and it ships with ready-made chart, form and table components. It is a toolkit for people building an app, not an app you open and use. If you have a developer, or you build with Claude Code, this is the one to hand them.</p><span class="lab">Try it without installing anything</span><p>Open the <a href="https://www.openui.com/playground" target="_blank" rel="noopener">OpenUI Playground</a> and ask for a screen. It shows you what the tool can do before anyone writes code.</p><span class="lab">Set up (needs Node.js, in a terminal)</span><div class="cmds"><button class="kc" type="button" data-copy-text="npx @openuidev/cli@latest create --name genui-chat-app" aria-label="Copy npx @openuidev/cli@latest create --name genui-chat-app"><code>npx @openuidev/cli@latest create --name genui-chat-app</code><span class="cp">Copy</span></button></div><p>That is the README&#x27;s own quick start. It makes a working chat app with streaming and OpenUI built in. Change <code>genui-chat-app</code> to your own folder name.</p><span class="lab">Try this first</span><p>In Claude Code, from an empty folder:</p><div class="promptbox"><button class="copybtn" type="button" data-copy>Copy</button><pre>Set up an OpenUI chat app using the quick start in the OpenUI README. Then change it so that when I ask about last month&#x27;s sales, it answers with a bar chart and a small table instead of text. Explain each step in plain language.</pre></div><span class="lab">The catch</span><p>It draws the screens an AI can show. It does not pick your branding or design for you. The README warns that OpenUI has no official cryptocurrency or token, so ignore any coin using the name.</p></li>
+<li id="langbot"><strong><span class="k">3</span>LangBot</strong><span class="lab meta">langbot-app/LangBot &middot; 25,028 stars &middot; Apache 2.0</span><p>It puts an AI assistant inside the chat apps your customers and team already use. The README lists Slack, Telegram, Discord, LINE, WeChat, WeCom, Lark and DingTalk as officially maintained. WhatsApp works through the WhatsApp Business Cloud API and is community maintained, so it has less testing behind it. You can load your product guides, FAQs and pricing into a knowledge base, so the bot answers from them.</p><figure class="viz">
+<svg viewBox="0 0 480 176" role="img" aria-label="People message you in Slack, Telegram or WhatsApp. LangBot sits between the chat app and the AI model. It can look things up in your own documents and sends back an answer.">
+<rect class="bx " x="4" y="8" width="142" height="44" rx="8"/><text class="s l" x="75.0" y="35.0" text-anchor="middle">Slack</text><rect class="bx " x="4" y="66" width="142" height="44" rx="8"/><text class="s l" x="75.0" y="93.0" text-anchor="middle">Telegram</text><rect class="bx ds" x="4" y="124" width="142" height="44" rx="8"/><text class="s l" x="75.0" y="151.0" text-anchor="middle">WhatsApp</text><path class="e b" d="M146 30H196 M189 24L196 30L189 36"/><path class="e b" d="M146 88H196 M189 82L196 88L189 94"/><path class="e b" d="M146 146H196 M189 140L196 146L189 152"/><rect class="bx dk" x="198" y="50" width="112" height="76" rx="8"/><text class="s l w" x="254.0" y="93.0" text-anchor="middle">LangBot</text><path class="e b" d="M310 88H350 M343 82L350 88L343 94"/><rect class="bx ac" x="352" y="8" width="124" height="50" rx="8"/><text class="s l" x="414.0" y="38.0" text-anchor="middle">AI model</text><rect class="bx " x="352" y="66" width="124" height="50" rx="8"/><text class="s l" x="414.0" y="96.0" text-anchor="middle">Your files</text><rect class="bx ds" x="352" y="124" width="124" height="44" rx="8"/><text class="s l" x="414.0" y="151.0" text-anchor="middle">Answer back</text>
+</svg>
+<figcaption>One bot, several chat apps, your own documents</figcaption>
+</figure><span class="lab">Easiest start: LangBot Cloud</span><p>Go to <a href="https://cloud.langbot.app" target="_blank" rel="noopener">cloud.langbot.app</a>. The README says the free tier includes LangBot Models, so you do not need your own AI key, and there is no server to rent. It does not say what the free tier&#x27;s limits are, so look at the plan on the site before you rely on it.</p><span class="lab">On your own computer</span><p>On Mac or Windows there is a <a href="https://langbot.app/en/desktop" target="_blank" rel="noopener">desktop app</a> (beta). It only runs while your computer is on. For a bot that answers around the clock, use the cloud or a server. One-line install on a server or your own machine:</p><span class="lab">Mac or Linux (terminal)</span><div class="cmds"><button class="kc" type="button" data-copy-text="curl -fsSL https://langbot.app/install.sh | bash" aria-label="Copy curl -fsSL https://langbot.app/install.sh | bash"><code>curl -fsSL https://langbot.app/install.sh | bash</code><span class="cp">Copy</span></button></div><span class="lab">Windows (PowerShell)</span><div class="cmds"><button class="kc" type="button" data-copy-text="irm https://langbot.app/install.ps1 | iex" aria-label="Copy irm https://langbot.app/install.ps1 | iex"><code>irm https://langbot.app/install.ps1 | iex</code><span class="cp">Copy</span></button></div><p>When it finishes, open <code>http://localhost:5300</code>. The README sums up the setup as three steps: pick a chat app, choose an AI, send a test message.</p><span class="lab">Try this first</span><p>Make a bot for one chat app only, then load your FAQ and price list into its knowledge base. Message the bot as a customer would and see whether the answers match your documents.</p><span class="lab">The catch</span><p>You still choose and pay for the AI model behind it, unless you use the free cloud tier. WeChat, QQ and Lark are big in China and less useful elsewhere. Each chat app has its own rules for bots, and the LangBot docs cover each one.</p></li>
+<li id="context-mode"><strong><span class="k">4</span>context-mode</strong><span class="lab meta">mksglu/context-mode &middot; 41,106 stars &middot; Elastic License 2.0</span><p>A coding agent reads files, runs commands and opens web pages, and every result lands in its working memory. When that fills up, the agent gets slower and forgets things. context-mode runs that work in a sandbox on your computer, keeps the full output in a local search index, and gives the agent only the part it asks for. It is a plugin for Claude Code, and the README lists ten other agents too. Use it if you run long sessions in Claude Code.</p><figure class="viz">
+<svg viewBox="0 0 480 140" role="img" aria-label="Without the plugin, every page and file an agent reads fills its working memory. With it, the big output stays in a local search index and the agent gets back only the part it asks for.">
+<text class="m" x="115" y="18" text-anchor="middle">Without</text><rect class="bx " x="4" y="28" width="222" height="40" rx="8"/><text class="s l" x="115.0" y="53.0" text-anchor="middle">Everything goes in</text><rect class="bx ds" x="4" y="82" width="222" height="40" rx="8"/><text class="s l" x="115.0" y="107.0" text-anchor="middle">Memory fills up fast</text><text class="m b" x="365" y="18" text-anchor="middle">With context-mode</text><rect class="bx ac" x="254" y="28" width="222" height="40" rx="8"/><text class="s l" x="365.0" y="53.0" text-anchor="middle">Big output stays local</text><rect class="bx dk" x="254" y="82" width="222" height="40" rx="8"/><text class="s l w" x="365.0" y="107.0" text-anchor="middle">Only what it asks for</text>
+</svg>
+<figcaption>Big output stays on your computer, not in Claude&#x27;s memory</figcaption>
+</figure><span class="lab">Install, in a terminal</span><div class="cmds"><button class="kc" type="button" data-copy-text="claude plugin marketplace add mksglu/context-mode" aria-label="Copy claude plugin marketplace add mksglu/context-mode"><code>claude plugin marketplace add mksglu/context-mode</code><span class="cp">Copy</span></button><button class="kc" type="button" data-copy-text="claude plugin install context-mode@context-mode" aria-label="Copy claude plugin install context-mode@context-mode"><code>claude plugin install context-mode@context-mode</code><span class="cp">Copy</span></button></div><p>It needs Node 24.15.0 or later. To check it is there, run <code>claude plugin list</code>. To see how much it saved, type <code>/ctx-stats</code> inside Claude Code.</p><span class="lab">Try this first</span><p>The README&#x27;s own test, then run the stats command:</p><div class="promptbox"><button class="copybtn" type="button" data-copy>Copy</button><pre>What are the top 10 stories on the Hacker News front page right now? Give title, points and domain for each.</pre></div><span class="lab">The catch</span><p>The saving figures on the project&#x27;s page, a median of 99.4% fewer bytes in context, come from the maker&#x27;s own benchmark. Your results will depend on what you ask. The plugin is free, but its licence (Elastic License 2.0) is source-available, not open source in the strict sense. You can use it at work, but you cannot offer it to others as a hosted service. The same team sells a separate hosted service called Context Mode Gateway, which has its own account and subscription.</p></li>
+<li id="unsloth"><strong><span class="k">5</span>Unsloth</strong><span class="lab meta">unslothai/unsloth &middot; 84,196 stars &middot; Apache 2.0, with AGPL-3.0 on the Studio UI</span><p>Unsloth is a desktop app that runs AI models on your own computer and, if you want, trains your own. Running a model locally means your files and questions stay with you. Training is for when you have your own examples and want a model that writes like your business. The README says training runs 2x faster with 70% less memory. It works with Claude Code and Codex too, so those tools can use a model on your computer.</p><span class="lab">Set up (desktop app)</span><ol><li>Download the app for your computer: <a href="https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-MacOS.dmg" target="_blank" rel="noopener">Mac</a>, <a href="https://github.com/unslothai/unsloth/releases/latest/download/Unsloth-Desktop-Windows.exe" target="_blank" rel="noopener">Windows</a> or Linux from the <a href="https://github.com/unslothai/unsloth/releases" target="_blank" rel="noopener">GitHub releases page</a>.</li><li>Open it, pick a model and chat.</li></ol><span class="lab">Or with a package manager</span><div class="cmds"><button class="kc" type="button" data-copy-text="brew install --cask unsloth" aria-label="Copy brew install --cask unsloth"><code>brew install --cask unsloth</code><span class="cp">Copy</span></button><button class="kc" type="button" data-copy-text="winget install --id UnslothAI.Unsloth -e" aria-label="Copy winget install --id UnslothAI.Unsloth -e"><code>winget install --id UnslothAI.Unsloth -e</code><span class="cp">Copy</span></button></div><p>The first line is for Mac, the second for Windows.</p><span class="lab">Use it with Claude Code</span><p>The README&#x27;s own example, which points Claude Code at a model on your computer (the model it names is a large one):</p><div class="cmds"><button class="kc" type="button" data-copy-text="unsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS" aria-label="Copy unsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS"><code>unsloth start claude --model unsloth/Qwen4-35B-A3B-GGUF:UD-IQ4_XS</code><span class="cp">Copy</span></button></div><span class="lab">Try this first</span><p>Start with a small model, which downloads faster and runs on more computers, and ask:</p><div class="promptbox"><button class="copybtn" type="button" data-copy>Copy</button><pre>Rewrite this product description in three different tones: friendly, professional and short. [paste your description]</pre></div><span class="lab">The catch</span><p>Bigger models need more memory, and the README does not give a single minimum, so check the model&#x27;s size before you download it. Training needs a good graphics card and your own data. The licence is split: the core package is Apache 2.0, and parts such as the Studio UI are AGPL-3.0. That matters if you plan to build a product on it. The Unsloth site blocked my automated check, but the GitHub README and the Unsloth docs both loaded.</p></li>
+<li id="infisical"><strong><span class="k">6</span>Infisical</strong><span class="lab meta">Infisical/infisical &middot; 34,160 stars &middot; MIT, except its enterprise folders</span><p>Infisical is a vault for the passwords and keys your software uses, so they are not pasted into chats, files and emails. For AI, it has a newer part called Agent Vault. Your agent sends its requests through a proxy, and the proxy adds the real password or key on the way out. The agent never holds it, so an agent that gets tricked has nothing to leak. Use it if you give AI agents access to GitHub, Slack, your hosting or any paid service.</p><figure class="viz">
+<svg viewBox="0 0 480 190" role="img" aria-label="Your AI agent sends a request to a proxy. The proxy adds the real password or key and passes the request on. The agent never sees the real key.">
+<text class="m b" x="240" y="18" text-anchor="middle">The agent never holds the key</text><rect class="bx " x="4" y="30" width="130" height="62" rx="8"/><text class="s l" x="69.0" y="66.0" text-anchor="middle">Your AI agent</text><path class="e b" d="M134 61H170 M163 55L170 61L163 67"/><rect class="bx dk" x="172" y="30" width="136" height="62" rx="8"/><text class="s l w" x="240.0" y="55.0" text-anchor="middle">Proxy adds</text><text class="s l w" x="240.0" y="77.0" text-anchor="middle">the real key</text><path class="e b" d="M308 61H344 M337 55L344 61L337 67"/><rect class="bx ac" x="346" y="30" width="130" height="62" rx="8"/><text class="s l" x="411.0" y="55.0" text-anchor="middle">GitHub, Slack,</text><text class="s l" x="411.0" y="77.0" text-anchor="middle">your tools</text><path class="e b" d="M240 92V130 M234 123L240 130L246 123"/><rect class="bx ds" x="172" y="132" width="136" height="44" rx="8"/><text class="s l" x="240.0" y="159.0" text-anchor="middle">Vault holds keys</text>
+</svg>
+<figcaption>The agent asks, the proxy adds the key</figcaption>
+</figure><span class="lab">Set up</span><ol><li>Sign up free at <a href="https://app.infisical.com/login" target="_blank" rel="noopener">Infisical Cloud</a>, or follow the <a href="https://infisical.com/docs/self-hosting/overview" target="_blank" rel="noopener">self-hosting guide</a> to run it yourself.</li><li>Make a project and add your first secrets in the dashboard.</li><li>For agents, open the <a href="https://infisical.com/docs/documentation/platform/agent-vault/overview" target="_blank" rel="noopener">Agent Vault guide</a>. It has pages for Claude Code, Codex and OpenCode.</li></ol><span class="lab">Try this first</span><p>Before you set anything up, find out where your keys are today. In Claude Code, in your project folder:</p><div class="promptbox"><button class="copybtn" type="button" data-copy>Copy</button><pre>List every file in this folder that contains an API key, password or token. Show the file name and line number only. Do not print the values.</pre></div><span class="lab">The catch</span><p>On the pricing page, the free plan covers 5 identities, 3 environments per project and 10 secret syncs, and leaves out secret versioning, rotation and single sign-on. Agent Vault is listed under the Pro and Enterprise plans, with the first 5,000 requests a month free on Pro and $1 per 10,000 after that, so check the page before you plan around it. Agent Vault runs in your own infrastructure and the guides assume Docker or a cloud sandbox, so it is a job for a developer, or for you and Claude Code together.</p></li>
+<li id="openworker"><strong><span class="k">7</span>OpenWorker</strong><span class="lab meta">andrewyng/openworker &middot; 23,643 stars &middot; MIT</span><p>OpenWorker is a desktop app that acts as an AI coworker. You ask for something real, such as a one-page brief from a folder of meeting notes, an organised folder or a reviewed pull request, and it does the work on your computer. The repo sits under Andrew Ng&#x27;s GitHub account. It asks for approval before it acts, and you can connect tools such as GitHub, Slack, email and calendars. The README says you can schedule recurring jobs like a morning brief.</p><span class="lab">Set up</span><ol><li>Download it: <a href="https://download.openworker.com/mac" target="_blank" rel="noopener">Mac (Apple Silicon)</a> or <a href="https://download.openworker.com/windows" target="_blank" rel="noopener">Windows 10 or 11</a>.</li><li>Open the app. Go to Settings, then Models &amp; Keys, and add a model key, or point it at a local model through Ollama.</li><li>Choose a working folder and ask for something.</li></ol><span class="lab">Try this first</span><p>Give it a folder of meeting notes. This is adapted from the README&#x27;s own first task:</p><div class="promptbox"><button class="copybtn" type="button" data-copy>Copy</button><pre>Read the meeting notes in this folder. Write a one-page brief with the decisions, open questions and next steps. Save it as brief.md. Leave the original notes unchanged, and ask me before you write the file.</pre></div><p>Then ask it to flag any next step that has no owner.</p><span class="lab">The catch</span><p>It is in open beta. The app and your files stay on your computer, but if you connect a cloud model such as Claude or ChatGPT, what you ask is sent to that provider, so &quot;nothing leaves your computer&quot; is only true with a local model. The README says the only cloud piece is a small service that handles sign-in for connected apps, and you can use the app without signing in. It starts out asking before it acts, so read each approval before you click it.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="step pad" id="before">
+  <div class="step-kicker"><span>02</span>Before you start</div>
+  <div>
+    <h2>Two minutes of checks.</h2>
+    <p class="lede">An install line downloads somebody else&#x27;s software onto your computer. Check what you are running first.</p>
+    <ul>
+      <li><b>Check the name.</b> Match the repo or site name letter for letter. Copycat repos exist, and OpenUI&#x27;s own README warns about fake coins using its name.</li>
+      <li><b>Add one at a time.</b> If something starts acting strangely, you will know which one to remove.</li>
+      <li><b>Lines that start with <code>npx</code>, <code>curl</code> or <code>brew</code> go in a terminal.</b> A line that starts with <code>/</code> goes inside Claude Code. If the terminal says <code>npx</code> is not found, install Node.js from nodejs.org first.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Tool</th><th>What else you need</th></tr></thead>
+      <tbody>
+        <tr><td>Strata</td><td>A recent graphics card, or a Mac with 16 GB of memory</td></tr>
+        <tr><td>OpenUI</td><td>Node.js, and a developer or Claude Code to build with it</td></tr>
+        <tr><td>LangBot</td><td>A chat app to connect, and an AI model (the cloud free tier includes one)</td></tr>
+        <tr><td>context-mode</td><td>Claude Code or another supported agent, and Node 24.15.0 or later</td></tr>
+        <tr><td>Unsloth</td><td>Memory to match the model you pick. A good graphics card for training</td></tr>
+        <tr><td>Infisical</td><td>A free account. A developer for Agent Vault</td></tr>
+        <tr><td>OpenWorker</td><td>A Mac with Apple Silicon or a Windows PC, and a model key or Ollama</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="step pad" id="start">
+  <div class="step-kicker"><span>03</span>Start here</div>
+  <div>
+    <h2>Pick the one that fits your week.</h2>
+    <p class="lede">Set up one, use it on a real job, then come back for the next.</p>
+    <ol>
+      <li><b>You want an AI assistant for everyday work:</b> <a href="#openworker">OpenWorker</a>. Start with the meeting-notes brief.</li>
+      <li><b>You are worried about privacy:</b> <a href="#strata">Strata</a> or <a href="#unsloth">Unsloth</a>, so your files stay on your computer.</li>
+      <li><b>Customers ask the same questions in chat apps:</b> <a href="#langbot">LangBot</a>, starting with one chat app.</li>
+      <li><b>You use Claude Code every day:</b> <a href="#context-mode">context-mode</a>.</li>
+      <li><b>Your AI agents touch real accounts:</b> <a href="#infisical">Infisical</a>, starting with the key-finding prompt.</li>
+      <li><b>You are building an app with AI:</b> <a href="#openui">OpenUI</a>.</li>
+    </ol>
+    <aside class="gi-help">
+      <p class="gi-help-k">Doing this for a team?</p>
+      <p>If you want these set up across a team, or you are not sure which are worth it, I start by ranking your AI ideas by effort and value. Then I set up the quick wins and bring in an engineer from my network for anything bigger.</p>
+      <a class="gi-help-a" href="/?g=seven-ai-tools#work-with-me">Work with me</a>
+    </aside>
+  </div>
+</section>
+
+</div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Are these seven AI tools really free?</h3><p>All seven are free to download and use. Some have paid plans for extra features: Infisical limits its free plan and lists Agent Vault under paid plans. OpenWorker, LangBot and OpenUI need an AI model, which you may pay for unless you use a local one or the LangBot Cloud free tier.</p></div><div class="gi-qa"><h3>Can I run an AI model on my own computer?</h3><p>Yes, with Strata or Unsloth. Strata says every model pack starts on a 6 GB graphics card or a Mac with 16 GB of memory, and runs faster with more. Local models are usually less capable than the biggest cloud models.</p></div><div class="gi-qa"><h3>Does OpenWorker keep my data on my computer?</h3><p>The app, your conversations and your keys stay on your computer. If you connect a cloud model, your requests go to that provider. With a local model through Ollama, they do not leave the machine.</p></div><div class="gi-qa"><h3>Which of these needs a developer?</h3><p>OpenUI and Infisical Agent Vault are built for developers. Strata, Unsloth, OpenWorker and LangBot Cloud are set up through an app or a website, and context-mode is two lines in a terminal.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/stars/"><img src="/guides/covers/stars.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Nine Fast-Growing Repos</span><span class="gi-card-b">Nine of GitHub&#x27;s fastest growing AI repos, each with what it does for a business, the catch, and the install line from…</span></span></a></li><li><a href="/skill-scan/"><img src="/guides/covers/skill-scan.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Skill Scan</span><span class="gi-card-b">Three free Claude skills that check GitHub for new skills, keep the ones that fit your work and customise them before…</span></span></a></li><li><a href="/folder/"><img src="/guides/covers/folder.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Claude Code Folder Setup</span><span class="gi-card-b">A starter Claude Code folder for a small business: CLAUDE.md, settings, four hook scripts, four agents, a quote skill…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting these to work in your business?</h2>
+  <p>Not sure which of these tools is worth it for your business, or want them set up across a team? I rank your AI ideas by effort and value, set up the quick wins, then bring in an engineer for the bigger builds.</p>
+  <a class="gi-btn" href="/?g=seven-ai-tools#work-with-me">Work with me</a></div>
+</section>
+
+<!-- The close and the footer are one block on the reversed sky, outside #kit so gated visitors get it too, everything
+     in it white on the dark stretch. .close-kit only shows once #kit is unlocked (CSS: #kit[hidden]~.closeblock .close-kit). -->
+<footer class="closeblock pad">
+  <div class="close-top">
+    <div>
+      <h2>See what's possible. Then build it.</h2>
+      <p class="close-kit">You're on the list now: five useful things I made with AI each week, and how I made them.</p>
+    </div>
+    <a class="close-btn" href="/">Back to the site</a>
+  </div>
+  <div class="close-row"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg><p class="close-foot">New things are possible every day. <span class="nw">&middot; 2026</span></p></div>
+</footer>
+</div>
+
+
+
+<!-- The shared unlock: one email opens every guide in this browser, so nobody types it twice (Rich, 2026-10-03:
+     "People should not have to re-enter their email"). Load it before the gate code. -->
+<script src="/guides/unlock.js"></script>
+<script>
+(function () {
+  var API = 'https://theaotp-gate.theaotp.workers.dev';
+  var KEY = 'aotp_seven-ai-tools_unlocked';
+  var kit = document.getElementById('kit');
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gate-form');
+  var status = document.getElementById('gate-status');
+  var subbed = document.getElementById('subbed');
+
+  // window.AOTPUnlock comes from /guides/unlock.js. Where that file cannot load (file://, another host) the same
+  // contract runs inline: "aotp_subscriber" ({"at": ISO time}, never the email) or a member the worker confirmed
+  // ("aotp_member" = "2", set by /f.js) opens every guide. An old aotp_<slug>_unlocked flag on its own does not
+  // (those people never confirmed, so they are asked once more). A settled submit writes "aotp_subscriber" plus this
+  // page's key; "Use a different email" clears them all.
+  var U = window.AOTPUnlock || (function () {
+    var SUB = 'aotp_subscriber', MEMBER = 'aotp_member', PAGE = /^aotp_.+_unlocked$/;
+    function stamp() { return JSON.stringify({ at: new Date().toISOString() }); }
+    function keys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) out.push(localStorage.key(i) || ''); } catch (e) {} return out; }
+    return {
+      isSubscribed: function () {
+        try {
+          if (localStorage.getItem(SUB)) return true;
+          var member = localStorage.getItem(MEMBER) === '2';
+          if (member) localStorage.setItem(SUB, stamp());
+          return member;
+        } catch (e) { return false; }
+      },
+      remember: function (key, answer) {
+        try { if (!(answer && answer.member === false)) localStorage.setItem(SUB, stamp()); localStorage.setItem(key, '1'); } catch (e) {}
+      },
+      forget: function () { keys().forEach(function (k) { if (k === SUB || k === MEMBER || PAGE.test(k)) { try { localStorage.removeItem(k); } catch (e) {} } }); }
+    };
+  })();
+
+  function unlock() {
+    kit.hidden = false;
+    gate.hidden = true;
+    subbed.hidden = false;
+  }
+
+  var open = U.isSubscribed();
+  document.documentElement.classList.toggle('aotp-subscribed', open);
+  if (open) unlock();
+
+  // "Use a different email": lock every guide in this browser again and show the form here, without a reload.
+  document.getElementById('gate-reset').addEventListener('click', function (event) {
+    event.preventDefault();
+    U.forget();
+    document.documentElement.classList.remove('aotp-subscribed');
+    kit.hidden = true;
+    subbed.hidden = true;
+    gate.hidden = false;
+    status.textContent = '';
+    gate.scrollIntoView({ block: 'start' });
+    document.getElementById('gate-email').focus({ preventScroll: true });
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var email = document.getElementById('gate-email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent = 'That email looks off. Try again.';
+      return;
+    }
+    status.textContent = 'One sec…';
+    fetch(API + '/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, ctx: window.aotpCtx ? window.aotpCtx() : null }),
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        if (!response.ok) {
+          var err = new Error('subscribe failed');
+          err.status = response.status;
+          err.detail = data && data.detail;
+          throw err;
+        }
+        return data;
+      });
+    }).then(function (data) {
+      if (window.aotpSubscribed) window.aotpSubscribed(data);
+      U.remember(KEY, data);
+      status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
+        : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
+        : 'Unlocked. You\'re on the list for the weekly letter.';
+      unlock();
+      window.scrollTo({ top: subbed.offsetTop - 24, behavior: 'smooth' });
+    }).catch(function (err) {
+      if (err && err.status === 400) {
+        status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
+      } else {
+        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the guide.';
+      }
+    });
+  });
+  // Copyable .kc chips.
+  document.querySelectorAll('[data-copy-text]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var label = button.querySelector('.cp');
+      navigator.clipboard.writeText(button.getAttribute('data-copy-text')).then(function () {
+        label.textContent = 'Copied';
+        button.classList.add('done');
+        setTimeout(function () { label.textContent = 'Copy'; button.classList.remove('done'); }, 1600);
+      });
+    });
+  });
+
+  // The .promptbox copy button.
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var pre = button.parentElement.querySelector('pre');
+      navigator.clipboard.writeText(pre.textContent).then(function () {
+        button.textContent = 'Copied';
+        setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+      });
+    });
+  });
+})();
+</script>
+</body></html>
