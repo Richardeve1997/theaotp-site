@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "revit",
+      "title": "The Revit MCP Setup Guide",
+      "blurb": "Set up Autodesk's Revit MCP server with Claude Desktop: what you need, which version to install first, five prompts to try and the limits.",
+      "url": "/revit/",
+      "cover": "/guides/covers/revit.svg",
+      "topic": "Architecture",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "apps",
       "title": "Connect Claude to Your Apps",
       "blurb": "Two setups: Claude's Gmail connector, free on every plan with sends kept on approval, then CLI-Anything for apps with no connector.",
@@ -70,15 +79,6 @@
       "url": "/wifi/",
       "cover": "/guides/covers/wifi.svg",
       "topic": "Small business",
-      "date": "2026-12-16"
-    },
-    {
-      "slug": "revit",
-      "title": "The Revit MCP Setup Guide",
-      "blurb": "Set up Autodesk's Revit MCP server with Claude Desktop: what you need, which version to install first, five prompts to try and the limits.",
-      "url": "/revit/",
-      "cover": "/guides/covers/revit.svg",
-      "topic": "Architecture",
       "date": "2026-12-16"
     },
     {
