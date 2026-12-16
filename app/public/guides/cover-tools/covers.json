@@ -1,4 +1,8 @@
 {
+  "ring": {
+    "diagram": "broadcast",
+    "kicker": "Free guide · RING"
+  },
   "channel": {
     "diagram": "steps",
     "kicker": "Free guide · CHANNEL"
@@ -30,10 +34,6 @@
   "reviewer": {
     "diagram": "checklist",
     "kicker": "Free guide · REVIEWER"
-  },
-  "ring": {
-    "diagram": "broadcast",
-    "kicker": "Free guide · RING"
   },
   "ui-libraries": {
     "diagram": "tiles",
