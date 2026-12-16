@@ -1,4 +1,8 @@
 {
+  "channel": {
+    "diagram": "steps",
+    "kicker": "Free guide · CHANNEL"
+  },
   "phonebox": {
     "diagram": "tiles",
     "kicker": "Free guide · PHONEBOX"
@@ -30,10 +34,6 @@
   "ring": {
     "diagram": "broadcast",
     "kicker": "Free guide · RING"
-  },
-  "channel": {
-    "diagram": "steps",
-    "kicker": "Free guide · CHANNEL"
   },
   "ui-libraries": {
     "diagram": "tiles",
