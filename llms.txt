@@ -139,6 +139,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Weekend Quote Plan](https://theaotp.com/quotes/): A one-weekend plan for trades and service businesses: write down how you price, test Claude on last month's jobs, then make a quote skill. Prompts included.
 - [The WEF Jobs List](https://theaotp.com/jobs/): Every fastest growing and declining job in the WEF Future of Jobs Report 2027, the biggest changes in headcount, and what it means for a business owner.
 - [The WhatsApp QR Menu](https://theaotp.com/menu/): Two Claude prompts that build a QR menu for your cafe, with orders sent to WhatsApp by table. A demo to try, free hosting steps and the catches to know.
+- [The Wi-Fi Channel Prompt](https://theaotp.com/wifi/): A Claude Code prompt that counts the Wi-Fi networks near you, picks the least crowded channel, and shows how to change your router's channel.
 - [Three Design Skills](https://theaotp.com/taste/): Three free design skills for Claude Code (Emil Kowalski's skills, Taste and Impeccable) with the exact install lines and the commands to run before you ship.
 - [Three Focus Skills](https://theaotp.com/focus/): Three free skills for Claude Code, Codex or the Claude app that nudge you to practise unlearning, systems and relationships, with a weekly habit each.
 - [Three free AI courses for your team](https://theaotp.com/free-courses/): Three free AI courses from Anthropic, OpenAI Academy and Elements of AI, who on your team should take each, and a one-a-month plan to train a small team.

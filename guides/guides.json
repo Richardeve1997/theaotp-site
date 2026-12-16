@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "wifi",
+      "title": "The Wi-Fi Channel Prompt",
+      "blurb": "A Claude Code prompt that counts the Wi-Fi networks around you, picks the least crowded channel and tells you whether to use 5 GHz.",
+      "url": "/wifi/",
+      "cover": "/guides/covers/wifi.svg",
+      "topic": "Small business",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "revit",
       "title": "The Revit MCP Setup Guide",
       "blurb": "Set up Autodesk's Revit MCP server with Claude Desktop: what you need, which version to install first, five prompts to try and the limits.",
