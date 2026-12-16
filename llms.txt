@@ -38,6 +38,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Claude Connectors Setup](https://theaotp.com/plug/): Switch on the Gmail, Google Calendar, Google Drive and Stripe connectors in Claude in about five minutes, then test all four with one setup prompt.
 - [Claude in Four Switches](https://theaotp.com/settings/): Set up Claude in ten minutes: what to type in your instructions, how to check memory is on, a skill built from three of your emails, and your files connected.
 - [Colour Reveal Skill](https://theaotp.com/reveal/): A free Claude Code skill that turns a finished website into a three-step colour reveal video, filmed or faceless, with setup, costs and the prompts.
+- [Connect Claude to Your Apps](https://theaotp.com/apps/): Two setups, step by step: Claude's Gmail connector, free on every plan, then CLI-Anything for apps with no connector, with its limits and a safety note.
 - [Content Intelligence Kit](https://theaotp.com/intelligence/): A free kit for Claude Code or Codex that researches what works for creators you watch, edits your takes into Reels and schedules them. Setup guide inside.
 - [Decision model kit](https://theaotp.com/decision/): What TypeSafe's Jev decision model does, six real builds from its first week, and a prompt that finds the decisions in your business a model could make.
 - [Design Skills and Prompts](https://theaotp.com/design/): Three free Claude Code design skills (Taste, Emil Kowalski's skills, Impeccable), the install line for each and three prompts to build and polish a page.

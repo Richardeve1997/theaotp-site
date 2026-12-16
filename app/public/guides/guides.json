@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "apps",
+      "title": "Connect Claude to Your Apps",
+      "blurb": "Two setups: Claude's Gmail connector, free on every plan with sends kept on approval, then CLI-Anything for apps with no connector.",
+      "url": "/apps/",
+      "cover": "/guides/covers/apps.svg",
+      "topic": "Claude",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "reviewer",
       "title": "The Reviewer Agent File",
       "blurb": "One short Claude Code file that checks the work with read-only tools: ready to copy, where it goes, and a quote vs price list example.",
