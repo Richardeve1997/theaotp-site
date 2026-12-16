@@ -138,6 +138,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Top 1% Reading List](https://theaotp.com/top1/): Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go deeper and a question to ask.
 - [The Two Dollar Website](https://theaotp.com/launch/): Build a site in Claude Design, publish it free on Netlify and point a $1.63 .top domain at it, with three free skills and Kit and Clarity added.
 - [The Upskill List](https://theaotp.com/upskill/): Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English with one link that teaches it.
+- [The vidIQ Channel Prompts](https://theaotp.com/channel/): Add vidIQ from Claude's connector directory and run four prompts: your best videos, search terms, competitors' breakouts and your next three uploads.
 - [The Weekend Quote Plan](https://theaotp.com/quotes/): A one-weekend plan for trades and service businesses: write down how you price, test Claude on last month's jobs, then make a quote skill. Prompts included.
 - [The WEF Jobs List](https://theaotp.com/jobs/): Every fastest growing and declining job in the WEF Future of Jobs Report 2027, the biggest changes in headcount, and what it means for a business owner.
 - [The WhatsApp QR Menu](https://theaotp.com/menu/): Two Claude prompts that build a QR menu for your cafe, with orders sent to WhatsApp by table. A demo to try, free hosting steps and the catches to know.

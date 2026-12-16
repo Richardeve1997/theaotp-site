@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "channel",
+      "title": "The vidIQ Channel Prompts",
+      "blurb": "Add vidIQ to Claude and run four prompts: your best videos, the search terms for what you sell, competitors' breakouts and your next three uploads.",
+      "url": "/channel/",
+      "cover": "/guides/covers/channel.svg",
+      "topic": "Marketing",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "phonebox",
       "title": "The PhoneBox Setup Guide",
       "blurb": "Turn an old Android phone into a desk panel: the GitHub link, install steps, Claude Code's Allow and Deny on the phone, and a front desk layout.",

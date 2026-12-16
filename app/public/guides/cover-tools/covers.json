@@ -1,4 +1,8 @@
 {
+  "channel": {
+    "diagram": "steps",
+    "kicker": "Free guide · CHANNEL"
+  },
   "phonebox": {
     "diagram": "tiles",
     "kicker": "Free guide · PHONEBOX"
