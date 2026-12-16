@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "revit",
+      "title": "The Revit MCP Setup Guide",
+      "blurb": "Set up Autodesk's Revit MCP server with Claude Desktop: what you need, which version to install first, five prompts to try and the limits.",
+      "url": "/revit/",
+      "cover": "/guides/covers/revit.svg",
+      "topic": "Architecture",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "ui-libraries",
       "title": "Ten UI Libraries to Kill AI Slop",
       "blurb": "Ten UI libraries with links, what each is best for, what is free, how to use them with Claude Code, and four inspiration videos.",

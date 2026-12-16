@@ -1,4 +1,8 @@
 {
+  "revit": {
+    "diagram": "stack",
+    "kicker": "Free guide · REVIT"
+  },
   "ui-libraries": {
     "diagram": "tiles",
     "kicker": "Free guide · UI LIBRARIES"
