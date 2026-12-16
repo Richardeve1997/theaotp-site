@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "astra-projects",
+      "title": "Five Astra Projects",
+      "blurb": "Five GPT-6.3 Astra projects with a prompt to paste for each: a portfolio site, a second brain audit, a security review, a content studio and a skills review.",
+      "url": "/astra-projects/",
+      "cover": "/guides/covers/astra-projects.svg",
+      "topic": "Codex",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "orca",
       "title": "Orca: Run a Team of AI Agents",
       "blurb": "The download link and a plain setup guide for Orca, the free app that runs several AI agents at once and pairs with your phone.",
