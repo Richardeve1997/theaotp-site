@@ -1,4 +1,8 @@
 {
+  "apps": {
+    "diagram": "converge",
+    "kicker": "Free guide · APPS"
+  },
   "reviewer": {
     "diagram": "checklist",
     "kicker": "Free guide · REVIEWER"
@@ -30,10 +34,6 @@
   "revit": {
     "diagram": "stack",
     "kicker": "Free guide · REVIT"
-  },
-  "apps": {
-    "diagram": "converge",
-    "kicker": "Free guide · APPS"
   },
   "ui-libraries": {
     "diagram": "tiles",
