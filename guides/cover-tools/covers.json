@@ -1,4 +1,8 @@
 {
+  "reviewer": {
+    "diagram": "checklist",
+    "kicker": "Free guide · REVIEWER"
+  },
   "ring": {
     "diagram": "broadcast",
     "kicker": "Free guide · RING"
@@ -30,10 +34,6 @@
   "apps": {
     "diagram": "converge",
     "kicker": "Free guide · APPS"
-  },
-  "reviewer": {
-    "diagram": "checklist",
-    "kicker": "Free guide · REVIEWER"
   },
   "ui-libraries": {
     "diagram": "tiles",
