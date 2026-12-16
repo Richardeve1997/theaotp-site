@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "ui-libraries",
+      "title": "Ten UI Libraries to Kill AI Slop",
+      "blurb": "Ten UI libraries with links, what each is best for, what is free, how to use them with Claude Code, and four inspiration videos.",
+      "url": "/ui-libraries/",
+      "cover": "/guides/covers/ui-libraries.svg",
+      "topic": "Websites",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "seven-ai-tools",
       "title": "Seven Fast-Growing AI Tools",
       "blurb": "Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.",

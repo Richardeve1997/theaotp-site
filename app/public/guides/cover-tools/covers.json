@@ -1,4 +1,8 @@
 {
+  "ui-libraries": {
+    "diagram": "tiles",
+    "kicker": "Free guide · UI LIBRARIES"
+  },
   "seven-ai-tools": {
     "diagram": "dotgrid",
     "kicker": "Free guide · AI TOOLS"
