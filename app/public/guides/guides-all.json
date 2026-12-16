@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "domain",
+      "title": "The 2027 AEO Guide",
+      "blurb": "How to choose an aged domain, set it up, and run Claude in a write, check, publish, measure, improve loop. A paid partnership with MostDomain.",
+      "url": "/domain/",
+      "cover": "/guides/covers/domain.svg",
+      "topic": "Search",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "animation",
       "title": "The Four Animation Prompts",
       "blurb": "Four prompts that get Claude to write animation code: kinetic text, a logo sting, an animated chart and a 3D world, plus the free tools and licences.",
