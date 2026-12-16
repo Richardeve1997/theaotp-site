@@ -1,4 +1,8 @@
 {
+  "wifi": {
+    "diagram": "bars",
+    "kicker": "Free guide · WIFI"
+  },
   "revit": {
     "diagram": "stack",
     "kicker": "Free guide · REVIT"
@@ -30,10 +34,6 @@
   "expert": {
     "diagram": "docs3",
     "kicker": "Free guide · EXPERT"
-  },
-  "wifi": {
-    "diagram": "bars",
-    "kicker": "Free guide · WIFI"
   },
   "ui-libraries": {
     "diagram": "tiles",
