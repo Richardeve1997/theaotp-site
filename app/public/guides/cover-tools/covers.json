@@ -1,4 +1,8 @@
 {
+  "animation": {
+    "diagram": "reels",
+    "kicker": "Free guide · ANIMATION"
+  },
   "apps": {
     "diagram": "converge",
     "kicker": "Free guide · APPS"

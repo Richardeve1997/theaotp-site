@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "animation",
+      "title": "The Four Animation Prompts",
+      "blurb": "Four prompts that get Claude to write animation code: kinetic text, a logo sting, an animated chart and a 3D world, plus the free tools and licences.",
+      "url": "/animation/",
+      "cover": "/guides/covers/animation.svg",
+      "topic": "Video",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "apps",
       "title": "Connect Claude to Your Apps",
       "blurb": "Two setups: Claude's Gmail connector, free on every plan with sends kept on approval, then CLI-Anything for apps with no connector.",
