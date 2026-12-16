@@ -1,4 +1,8 @@
 {
+  "chip": {
+    "diagram": "harness",
+    "kicker": "Free guide · CHIP"
+  },
   "expert": {
     "diagram": "docs3",
     "kicker": "Free guide · EXPERT"

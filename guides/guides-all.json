@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "chip",
+      "title": "The Model-on-a-Chip Guide",
+      "blurb": "Taalas builds one AI model into a chip, and AMD paid up to $2.9 billion for it: the live demo, the real numbers and where it fits.",
+      "url": "/chip/",
+      "cover": "/guides/covers/chip.svg",
+      "topic": "AI chips",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "expert",
       "title": "The YC Wish List",
       "blurb": "Y Combinator's 11 Requests for Startups for Winter 2027 in plain words, plus a one-job trial of its $15-an-hour expert idea.",
