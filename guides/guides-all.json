@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "ring",
+      "title": "The Claude Code Phone Call Setup",
+      "blurb": "Connect Bland to Claude Code so it rings you when it's stuck or done: the setup, the instruction, a supplier call, the price and Australian numbers.",
+      "url": "/ring/",
+      "cover": "/guides/covers/ring.svg",
+      "topic": "Claude Code",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "channel",
       "title": "The vidIQ Channel Prompts",
       "blurb": "Add vidIQ to Claude and run four prompts: your best videos, the search terms for what you sell, competitors' breakouts and your next three uploads.",
