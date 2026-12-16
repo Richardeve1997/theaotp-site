@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "seven-ai-tools",
+      "title": "Seven Fast-Growing AI Tools",
+      "blurb": "Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.",
+      "url": "/seven-ai-tools/",
+      "cover": "/guides/covers/seven-ai-tools.svg",
+      "topic": "AI tools",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "astra-projects",
       "title": "Five Astra Projects",
       "blurb": "Five GPT-6.3 Astra projects with a prompt to paste for each: a portfolio site, a second brain audit, a security review, a content studio and a skills review.",
