@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "expert",
+      "title": "The YC Wish List",
+      "blurb": "Y Combinator's 11 Requests for Startups for Winter 2027 in plain words, plus a one-job trial of its $15-an-hour expert idea.",
+      "url": "/expert/",
+      "cover": "/guides/covers/expert.svg",
+      "topic": "AI strategy",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "wifi",
       "title": "The Wi-Fi Channel Prompt",
       "blurb": "A Claude Code prompt that counts the Wi-Fi networks around you, picks the least crowded channel and tells you whether to use 5 GHz.",

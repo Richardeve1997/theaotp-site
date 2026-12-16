@@ -1,4 +1,8 @@
 {
+  "expert": {
+    "diagram": "docs3",
+    "kicker": "Free guide · EXPERT"
+  },
   "wifi": {
     "diagram": "bars",
     "kicker": "Free guide · WIFI"
