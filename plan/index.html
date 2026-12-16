@@ -1,7 +1,7 @@
 <!doctype html><html lang="en" data-template="clear"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Floor Plan to 3D Walkthrough with Claude | Art of the Possible</title>
-<meta name="description" content="The Claude prompt that turns a floor plan picture into a 3D house you can walk through in a browser, with our test house, the steps and what to check.">
+<title>Claude 3D Floor Plan: Turn a Picture into a Walkthrough</title>
+<meta name="description" content="Give Claude a floor plan picture and get a 3D house you can walk through in a browser. The exact prompt, our test house, the steps and what to check.">
 <link rel="icon" href="/qualia-symbol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
@@ -324,8 +324,8 @@ code.nw{white-space:nowrap}
 <link rel="canonical" href="https://theaotp.com/plan/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Art of the Possible">
-<meta property="og:title" content="Floor Plan to 3D Walkthrough with Claude">
-<meta property="og:description" content="The Claude prompt that turns a floor plan picture into a 3D house you can walk through in a browser, with our test house, the steps and what to check.">
+<meta property="og:title" content="Claude 3D Floor Plan: Turn a Picture into a Walkthrough">
+<meta property="og:description" content="Give Claude a floor plan picture and get a 3D house you can walk through in a browser. The exact prompt, our test house, the steps and what to check.">
 <meta property="og:url" content="https://theaotp.com/plan/">
 <meta property="og:image" content="https://theaotp.com/guides/og/plan.jpg">
 <meta property="og:image:width" content="1200">
@@ -334,8 +334,8 @@ code.nw{white-space:nowrap}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://theaotp.com/guides/og/plan.jpg">
 <meta name="twitter:image:alt" content="How to turn a floor plan into a 3D house with Claude. The cover of Floor Plan to 3D House, a free guide from Art of the Possible.">
-<meta name="twitter:title" content="Floor Plan to 3D Walkthrough with Claude">
-<meta name="twitter:description" content="The Claude prompt that turns a floor plan picture into a 3D house you can walk through in a browser, with our test house, the steps and what to check.">
+<meta name="twitter:title" content="Claude 3D Floor Plan: Turn a Picture into a Walkthrough">
+<meta name="twitter:description" content="Give Claude a floor plan picture and get a 3D house you can walk through in a browser. The exact prompt, our test house, the steps and what to check.">
 <link rel="stylesheet" href="/guides/extras.css">
 <script type="application/ld+json">
 {
@@ -345,12 +345,12 @@ code.nw{white-space:nowrap}
    "@type": "Article",
    "@id": "https://theaotp.com/plan/#article",
    "headline": "Turn a floor plan into a 3D house you can walk through.",
-   "description": "The Claude prompt that turns a floor plan picture into a 3D house you can walk through in a browser, with our test house, the steps and what to check.",
+   "description": "Give Claude a floor plan picture and get a 3D house you can walk through in a browser. The exact prompt, our test house, the steps and what to check.",
    "url": "https://theaotp.com/plan/",
    "mainEntityOfPage": "https://theaotp.com/plan/",
    "inLanguage": "en",
    "datePublished": "2026-12-06",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-17",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -374,7 +374,7 @@ code.nw{white-space:nowrap}
     "width": 1200,
     "height": 630
    },
-   "about": "turn a floor plan into a 3d walkthrough with ai",
+   "about": "claude 3d floor plan",
    "isAccessibleForFree": false,
    "hasPart": {
     "@type": "WebPageElement",
@@ -419,10 +419,10 @@ code.nw{white-space:nowrap}
     },
     {
      "@type": "Question",
-     "name": "Can I build from the 3D house Claude makes?",
+     "name": "How do I make a 3D walkthrough with Claude?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No. Treat it as a concept for showing a layout. Claude's reading of positions in a picture is approximate, and anything not on the plan, like ceiling heights, furniture and finishes, is Claude's guess. Label it \"Concept only. Not for construction.\" and use proper drawings for anything that gets built."
+      "text": "Attach a straight-on picture of the floor plan with the rooms named and measured. Ask Claude to build an interactive 3D model as one HTML file, then open that file in a browser and walk through it. Check each room against the plan, because Claude guesses anything the picture doesn't show."
      }
     },
     {
@@ -431,6 +431,14 @@ code.nw{white-space:nowrap}
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "A PNG or JPEG taken straight on, with every room named and measured on the plan. Anthropic recommends pictures of at least 1000 by 1000 pixels. A clean plan drawn on a computer works better than a phone photo of a hand sketch. Only use plans you have the right to share."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I build from the 3D house Claude makes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Treat it as a concept for showing a layout. Claude's reading of positions in a picture is approximate, and anything not on the plan, like ceiling heights, furniture and finishes, is Claude's guess. Label it \"Concept only. Not for construction.\" and use proper drawings for anything that gets built."
      }
     },
     {
@@ -462,7 +470,7 @@ code.nw{white-space:nowrap}
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Floor Plan to 3D House</li></ol></nav>
-  <h2 id="gi-intro-h">How to turn a floor plan into a 3D house with Claude</h2>
+  <h2 id="gi-intro-h">How to make a 3D floor plan with Claude</h2>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;PLAN&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The prompt that turns a picture of a floor plan into one HTML file you can walk through</li><li>The house Claude built from our test plan, to open and walk yourself</li><li>Six steps to run it on your own plan, in the Claude app or Claude Code</li><li>A room-by-room check of what Claude got right and what it guessed</li><li>Fixes for the common problems, and a prompt to correct sizes and doors</li></ul></div>
@@ -667,7 +675,7 @@ Then list what you changed.</pre></div>
 </div>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude turn a floor plan into a 3D model?</h3><p>Yes. Attach a picture of the floor plan and ask Claude to build an interactive 3D model as one HTML file. In our test on 6 December 2026, Claude Fable 5.2 in Claude Code took 35 minutes and built all nine rooms with every outside wall within 1 cm of the plan. It also guessed ceiling heights and added a garden, so check the result.</p></div><div class="gi-qa"><h3>Can I build from the 3D house Claude makes?</h3><p>No. Treat it as a concept for showing a layout. Claude&#x27;s reading of positions in a picture is approximate, and anything not on the plan, like ceiling heights, furniture and finishes, is Claude&#x27;s guess. Label it &quot;Concept only. Not for construction.&quot; and use proper drawings for anything that gets built.</p></div><div class="gi-qa"><h3>What kind of floor plan picture works best?</h3><p>A PNG or JPEG taken straight on, with every room named and measured on the plan. Anthropic recommends pictures of at least 1000 by 1000 pixels. A clean plan drawn on a computer works better than a phone photo of a hand sketch. Only use plans you have the right to share.</p></div><div class="gi-qa"><h3>How do I share the 3D house with a client?</h3><p>On paid Claude plans you can share the artifact with anyone who has the link. You can also export the artifact as an HTML file and send it, and it opens in any browser. Tell whoever sees it that it&#x27;s a layout to walk through, not a drawing to build from.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude turn a floor plan into a 3D model?</h3><p>Yes. Attach a picture of the floor plan and ask Claude to build an interactive 3D model as one HTML file. In our test on 6 December 2026, Claude Fable 5.2 in Claude Code took 35 minutes and built all nine rooms with every outside wall within 1 cm of the plan. It also guessed ceiling heights and added a garden, so check the result.</p></div><div class="gi-qa"><h3>How do I make a 3D walkthrough with Claude?</h3><p>Attach a straight-on picture of the floor plan with the rooms named and measured. Ask Claude to build an interactive 3D model as one HTML file, then open that file in a browser and walk through it. Check each room against the plan, because Claude guesses anything the picture doesn&#x27;t show.</p></div><div class="gi-qa"><h3>What kind of floor plan picture works best?</h3><p>A PNG or JPEG taken straight on, with every room named and measured on the plan. Anthropic recommends pictures of at least 1000 by 1000 pixels. A clean plan drawn on a computer works better than a phone photo of a hand sketch. Only use plans you have the right to share.</p></div><div class="gi-qa"><h3>Can I build from the 3D house Claude makes?</h3><p>No. Treat it as a concept for showing a layout. Claude&#x27;s reading of positions in a picture is approximate, and anything not on the plan, like ceiling heights, furniture and finishes, is Claude&#x27;s guess. Label it &quot;Concept only. Not for construction.&quot; and use proper drawings for anything that gets built.</p></div><div class="gi-qa"><h3>How do I share the 3D house with a client?</h3><p>On paid Claude plans you can share the artifact with anyone who has the link. You can also export the artifact as an HTML file and send it, and it opens in any browser. Tell whoever sees it that it&#x27;s a layout to walk through, not a drawing to build from.</p></div></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
