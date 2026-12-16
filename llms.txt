@@ -126,6 +126,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Parallax Website Setup](https://theaotp.com/parallax/): Build a 3D scroll website with Google's free Nano Banana parallax skill. Fable builds it in Claude Code, Astra reviews it in Codex. Prompts and costs inside.
 - [The PhoneBox Setup Guide](https://theaotp.com/phonebox/): Set up PhoneBox, the free GitHub app that turns an old Android phone into a desk panel, with Claude Code's Allow and Deny prompts on the phone.
 - [The Project Memory Kit](https://theaotp.com/projects/): A prompt that turns a Claude Project into a self-updating wiki, so your context carries over between chats. Setup steps and three messages to keep it current.
+- [The Reviewer Agent File](https://theaotp.com/reviewer/): A ready-to-copy Claude Code reviewer subagent with read-only tools, where the file goes, and how to have it check quotes against your price list.
 - [The Revit MCP Setup Guide](https://theaotp.com/revit/): How to set up Autodesk's Revit MCP server with Claude Desktop: what you need, which version to install first, prompts to try and the limits.
 - [The Sam Altman Breakdown](https://theaotp.com/sam/): The link to the full a16z interview with Sam Altman, plus my breakdown: think bigger than email, study tiny teams, and double down on your taste.
 - [The Sans AI Setup Guide](https://theaotp.com/font/): Sans AI is RMIT's font that reads normally to people and as nonsense to AI scrapers. How to install it, use it on PDFs, and what it can't stop.

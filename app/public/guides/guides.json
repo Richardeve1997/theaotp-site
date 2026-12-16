@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "reviewer",
+      "title": "The Reviewer Agent File",
+      "blurb": "One short Claude Code file that checks the work with read-only tools: ready to copy, where it goes, and a quote vs price list example.",
+      "url": "/reviewer/",
+      "cover": "/guides/covers/reviewer.svg",
+      "topic": "Agents",
+      "date": "2026-12-16"
+    },
+    {
       "slug": "ring",
       "title": "The Claude Code Phone Call Setup",
       "blurb": "Connect Bland to Claude Code so it rings you when it's stuck or done: the setup, the instruction, a supplier call, the price and Australian numbers.",
