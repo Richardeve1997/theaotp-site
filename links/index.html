@@ -24,6 +24,9 @@
   The three newest guides are written into the page, so it paints at once and works without JavaScript. The
   script at the foot then reads /guides/guides-all.json and swaps them only when a newer guide is on the list,
   so the page keeps itself current. Partner links carry rel="sponsored"; /f.js records the taps.
+  The search field in the header (Rich, 2026-12-17: "add search bar to this page") looks through every guide on
+  /guides/guides-all.json and every partner card on this page as you type, and shows the matches right under it
+  as glacier cards on the sky. ?q= opens the page with a search in it. Without JavaScript it sends you to /guides/.
   To add or reorder a partner: one <li> in #partners. Offer wording is read from each vendor's own page and
   dated in the line above the list. No em dashes, no bold display, no shadows.
 -->
@@ -100,6 +103,43 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .head .newest{display:flex;margin-top:34px}
 @media (min-width:640px){.head .acts{margin-top:28px}.head .newest{margin-top:44px}}
 
+/* ---- Search: a white hairline field on the held sky; matches are glacier cards right under it --- */
+.find{margin-top:24px;max-width:600px}
+@media (min-width:640px){.find{margin-top:28px}}
+.find-box{position:relative}
+.find-box > svg{position:absolute;left:19px;top:50%;width:19px;height:19px;transform:translateY(-50%);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.find input{display:block;width:100%;height:52px;margin:0;padding:0 50px 0 50px;border:1px solid var(--white);border-radius:999px;background:transparent;color:var(--white);font:400 16px/1 var(--f-text);letter-spacing:-.01em;-webkit-appearance:none;appearance:none;transition:background .2s ease}
+.find input::placeholder{color:var(--white);opacity:.8}
+.find input:focus{background:rgba(255,255,255,.1)}
+.find input::-webkit-search-cancel-button,.find input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.find .clear{position:absolute;right:7px;top:50%;display:grid;place-items:center;width:38px;height:38px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--white);transform:translateY(-50%);cursor:pointer}
+.find .clear:hover{background:rgba(255,255,255,.14)}
+.find .clear[hidden]{display:none}
+.find .clear svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.find .status{display:flex;margin-top:14px}
+.find .status:empty{display:none}
+.hits{max-width:680px;margin-top:14px}
+.hits[hidden]{display:none}
+.results{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hit{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;border:1px solid var(--ice-3);border-radius:12px;background:var(--glacier-2);color:var(--ink);transition:border-color .2s ease}
+.hit:hover{border-color:var(--ice)}
+.hit .th{width:48px;height:60px;border-radius:4px;object-fit:cover;background:#05416E}
+.hit .lg{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.hit .lg.pad{padding:9px;background:var(--white);border:1px solid var(--ice-3);object-fit:contain}
+.hit .lg.line{background:var(--white);border:1px solid var(--ice-3)}
+.hit .tx{display:grid;gap:4px;min-width:0}
+.hit .t{font:500 16px/1.25 var(--f-text);letter-spacing:-.012em;text-wrap:balance}
+.hit:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hit .d{font:400 14px/1.45 var(--f-text);color:var(--graphite);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.hit .m{font:400 10px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.hits .after{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:18px 0 0;font:400 16px/1.4 var(--f-text)}
+.hits .after a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hits .after a:hover{text-decoration-thickness:2px}
+.hits .more-btn{height:44px;padding:0 20px;border:1px solid var(--white);border-radius:999px;background:none;color:var(--white);font:500 15px/1 var(--f-text);cursor:pointer}
+.hits .more-btn:hover{background:rgba(255,255,255,.14)}
+/* While a search is on, the matches are the page: the newest shelf and the partner list step aside. */
+.searching .head .acts,.searching .head .newest,.searching #latest,.searching #partners{display:none}
+
 /* ---- The three newest guides: covers rise into the pale foot of the sky (covers are not text) -- */
 .latest{position:relative;z-index:1;margin-top:calc(var(--rise) * -1);padding:0 0 clamp(40px,6vw,64px)}
 .shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -164,7 +204,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .footer-meta{margin:0;font-size:12px;letter-spacing:.08em}
 
 @media (prefers-reduced-motion:reduce){
-  .tile .cv,.btn,.offer,.socials a{transition:none}
+  .tile .cv,.btn,.offer,.socials a,.hit,.find input{transition:none}
   .tile:hover .cv{transform:none}
 }
 /* Print and forced colours (DESIGN.md 10.1): no skies, ink type, every button an ink outline. */
@@ -174,6 +214,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 @media print{
   .head,.site-footer{background:none;color:#08070B}
   .nav,.head h1,.head .lede,.head .label,.me{color:#08070B}
+  .find{display:none}
   .me img,.socials a{border-color:#08070B}
   .head{padding:88px 0 28px}
   .latest{margin-top:0}
@@ -212,6 +253,19 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     </div>
     <h1>Guides, prompts and the tools I use.</h1>
     <p class="lede">I build AI products and show business owners what works. Everything from my videos is on this page.</p>
+    <form class="find" id="find" role="search" action="/guides/" method="get">
+      <label class="sr-only" for="q">Search the guides, prompts and tools</label>
+      <div class="find-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search guides, prompts and tools" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-controls="results">
+        <button class="clear" id="q-clear" type="button" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+      </div>
+      <p class="label status" id="q-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="hits" id="hits" hidden>
+      <ul class="results" id="results" aria-label="Search results"></ul>
+      <p class="after"><button class="more-btn" id="more-btn" type="button" hidden></button><a href="/guides/" id="all-link">Browse every guide</a></p>
+    </div>
     <div class="acts">
       <a class="btn btn-ring" href="/guides/">All guides and prompts<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
       <span class="label" id="count-label">104 free guides</span>
@@ -372,36 +426,181 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 
 <script src="/f.js"></script>
 <script>
-/* Keeps the three newest guides and the count current. The page already holds the three that were newest when
-   it was built (BAKED), so nothing changes unless the guide list has a newer one. Any failure leaves the page
-   exactly as it is. */
+/* One read of /guides/guides-all.json feeds two things. First it keeps the three newest guides and the count
+   current: the page already holds the three that were newest when it was built (BAKED), so nothing changes unless
+   the list has a newer one. Then it feeds the search, which looks through every guide plus the partner cards on
+   this page. Any failure leaves the page as it is, and the search falls back to what the page already holds. */
 (function () {
   'use strict';
   var BAKED = '2026-12-02';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var STEP = 20;
   var shelf = document.getElementById('shelf');
-  if (!shelf || !window.fetch) return;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function fmt(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1] : ''; }
   function safe(p) {
     try { var u = new URL(p, location.origin); if (u.origin === location.origin) return u.pathname + u.search + u.hash; } catch (e) {}
     return '';
   }
+  function norm(t) {
+    t = String(t || '').toLowerCase();
+    if (t.normalize) t = t.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return ' ' + t.replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  }
+
+  /* ---- What the search looks through -------------------------------------------------------- */
+  var guides = [];
+  // Until the list arrives (or if it never does), the three guides baked into the shelf.
+  [].forEach.call(document.querySelectorAll('#shelf .tile'), function (a, i) {
+    var img = a.querySelector('img'), h = a.querySelector('h3'), p = a.querySelector('p');
+    guides.push({ title: h ? h.textContent : '', blurb: p ? p.textContent : '', topic: '', date: '', i: i,
+      url: a.getAttribute('href'), cover: img ? img.getAttribute('src') : '' });
+  });
+  var partners = [].map.call(document.querySelectorAll('#partners .offer'), function (a) {
+    var logo = a.querySelector('.logo'), pick = function (sel) { var n = a.querySelector(sel); return n ? n.textContent : ''; };
+    return { name: pick('.name'), tag: pick('.tag'), text: pick('.text'), href: a.href, partner: a.getAttribute('data-partner') || '',
+      logo: logo ? logo.getAttribute('src') : '', pad: !!(logo && logo.classList.contains('logo-pad')), line: !!(logo && logo.classList.contains('logo-line')) };
+  });
+  function index() {
+    guides.forEach(function (g) { g.k = { t: norm(g.title), s: norm(g.url), o: norm(g.topic), b: norm(g.blurb) }; });
+    partners.forEach(function (p) { p.k = { t: norm(p.name), s: norm(p.partner), o: norm(p.tag), b: norm(p.text) }; });
+  }
+  index();
+
+  /* Every word typed has to be somewhere in the card. A word in the title or the address counts most, then the
+     topic or offer, then the blurb; a word that starts a word counts more than one found inside a word. */
+  function score(k, words) {
+    var total = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], best = 0, stem = w.length > 3 && /s$/.test(w) ? w.slice(0, -1) : w;
+      [[k.t, 6], [k.s, 5], [k.o, 3], [k.b, 1]].forEach(function (f) {
+        var at = f[0].indexOf(' ' + w), any = f[0].indexOf(stem);
+        var got = at >= 0 ? f[1] * 2 : (any >= 0 ? f[1] : 0);
+        if (got > best) best = got;
+      });
+      if (!best) return 0;
+      total += best;
+    }
+    return total;
+  }
+  function find(q) {
+    var words = norm(q).trim().split(' ').filter(Boolean);
+    if (!words.length) return null;
+    var out = [];
+    guides.forEach(function (g) { var n = score(g.k, words); if (n) out.push({ kind: 'guide', n: n, item: g }); });
+    partners.forEach(function (p, i) { var n = score(p.k, words); if (n) out.push({ kind: 'tool', n: n, item: p, i: i }); });
+    out.sort(function (a, b) {
+      if (b.n !== a.n) return b.n - a.n;
+      if (a.kind !== b.kind) return a.kind === 'guide' ? -1 : 1;
+      if (a.kind === 'tool') return a.i - b.i;
+      return a.item.date === b.item.date ? a.item.i - b.item.i : (a.item.date < b.item.date ? 1 : -1);
+    });
+    return out;
+  }
+
+  /* ---- The search field --------------------------------------------------------------------- */
+  var form = document.getElementById('find'), input = document.getElementById('q'), clear = document.getElementById('q-clear');
+  var status = document.getElementById('q-status'), hits = document.getElementById('hits'), list = document.getElementById('results');
+  var moreBtn = document.getElementById('more-btn'), allLink = document.getElementById('all-link');
+  var shown = STEP, last = null;
+
+  // One card per guide or tool, made the first time it matches and reused after, so covers don't reload per key.
+  function row(r) {
+    if (!r.item.row) r.item.row = card(r);
+    return r.item.row;
+  }
+  function card(r) {
+    var a = el('a', 'hit'), tx = el('span', 'tx'), img = el('img');
+    img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
+    if (r.kind === 'guide') {
+      var g = r.item;
+      a.href = g.url;
+      img.className = 'th'; img.src = g.cover; img.width = 48; img.height = 60;
+      tx.appendChild(el('span', 't', g.title));
+      if (g.blurb) tx.appendChild(el('span', 'd', g.blurb));
+      tx.appendChild(el('span', 'm', ['Guide', g.topic, fmt(g.date)].filter(Boolean).join(' · ')));
+    } else {
+      var p = r.item;
+      a.href = p.href; a.target = '_blank'; a.rel = 'sponsored noopener';
+      if (p.partner) a.setAttribute('data-partner', p.partner);
+      img.className = 'lg' + (p.pad ? ' pad' : '') + (p.line ? ' line' : ''); img.src = p.logo; img.width = 48; img.height = 48;
+      tx.appendChild(el('span', 't', p.name));
+      if (p.text) tx.appendChild(el('span', 'd', p.text));
+      tx.appendChild(el('span', 'm', ['Partner offer', p.tag].filter(Boolean).join(' · ')));
+      tx.appendChild(el('span', 'sr-only', ' (opens in a new tab)'));
+    }
+    a.appendChild(img); a.appendChild(tx);
+    var li = el('li'); li.appendChild(a); return li;
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function paint() {
+    var q = input.value, res = find(q);
+    clear.hidden = !q;
+    document.body.classList.toggle('searching', !!res);
+    list.textContent = '';
+    if (!res) { hits.hidden = true; status.textContent = ''; return; }
+    var g = 0, t = 0;
+    res.forEach(function (r) { if (r.kind === 'guide') g++; else t++; });
+    if (!res.length) status.textContent = 'Nothing matches “' + q.trim() + '”. Try another word, or browse every guide.';
+    else status.textContent = [g ? plural(g, 'guide', 'guides') : '', t ? plural(t, 'tool', 'tools') : ''].filter(Boolean).join(' and ') + ' found';
+    var frag = document.createDocumentFragment();
+    res.slice(0, shown).forEach(function (r) { frag.appendChild(row(r)); });
+    list.appendChild(frag);
+    var left = res.length - shown;
+    moreBtn.hidden = left <= 0;
+    if (left > 0) moreBtn.textContent = 'Show ' + Math.min(left, STEP) + ' more';
+    allLink.textContent = guides.length > 3 ? 'Browse all ' + guides.length + ' guides' : 'Browse every guide';
+    hits.hidden = false;
+    last = res;
+  }
+  function remember() {
+    try {
+      var u = new URL(location.href), q = input.value.trim();
+      if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  if (form && input) {
+    input.addEventListener('input', function () { shown = STEP; paint(); remember(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; shown = STEP; paint(); remember(); }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // On a phone the keyboard hides the matches: put it away and bring them up.
+      if (!input.value.trim()) return;
+      input.blur();
+      if (!hits.hidden) hits.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    clear.addEventListener('click', function () { input.value = ''; shown = STEP; paint(); remember(); input.focus(); });
+    moreBtn.addEventListener('click', function () {
+      var first = list.children.length;
+      shown += STEP; paint();
+      var next = list.children[first]; if (next) { var a = next.querySelector('a'); if (a) a.focus(); }
+    });
+    var start = new URLSearchParams(location.search).get('q');
+    if (start) { input.value = start.slice(0, 80); paint(); }
+  }
+
+  /* ---- The guide list: the newest shelf, the count, then the search ------------------------ */
+  if (!window.fetch) return;
   fetch('/guides/guides-all.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
     if (!json || !Array.isArray(json.guides)) return;
     var seen = {};
-    var guides = json.guides.filter(function (g) {
+    var all = json.guides.filter(function (g) {
       if (!g || typeof g.slug !== 'string' || typeof g.title !== 'string' || g.duplicate_of || seen[g.slug]) return false;
       seen[g.slug] = true; return true;
     }).map(function (g, i) {
-      return { title: g.title, blurb: g.blurb || '', date: g.date || '', i: i,
+      return { title: g.title, blurb: g.blurb || '', topic: typeof g.topic === 'string' ? g.topic : '', date: g.date || '', i: i,
         url: safe(g.url || '/' + g.slug + '/'), cover: safe(g.cover || '/guides/covers/' + g.slug + '.svg') };
     }).filter(function (g) { return g.url && g.cover; });
-    if (guides.length < 3) return;
-    guides.sort(function (a, b) { return a.date === b.date ? a.i - b.i : (a.date < b.date ? 1 : -1); });
-    if (guides[0].date > BAKED) {
+    if (all.length < 3) return;
+    all.sort(function (a, b) { return a.date === b.date ? a.i - b.i : (a.date < b.date ? 1 : -1); });
+    guides = all; index();
+    if (input && input.value.trim()) paint();
+    if (shelf && all[0].date > BAKED) {
       var frag = document.createDocumentFragment();
-      guides.slice(0, 3).forEach(function (g) {
+      all.slice(0, 3).forEach(function (g) {
         var li = el('li'), a = el('a', 'tile'); a.href = g.url;
         var cv = el('span', 'cv'), img = el('img'); img.src = g.cover; img.alt = ''; img.width = 800; img.height = 1000; img.decoding = 'async';
         cv.appendChild(img); a.appendChild(cv);
@@ -412,10 +611,10 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
       });
       shelf.textContent = ''; shelf.appendChild(frag);
     }
-    if (guides[0].date >= BAKED) {
+    if (all[0].date >= BAKED) {
       var c = document.getElementById('count-label'), m = document.getElementById('more-link');
-      if (c) c.textContent = guides.length + ' free guides';
-      if (m) m.textContent = 'See all ' + guides.length + ' guides';
+      if (c) c.textContent = all.length + ' free guides';
+      if (m) m.textContent = 'See all ' + all.length + ' guides';
     }
   }).catch(function () {});
 })();
