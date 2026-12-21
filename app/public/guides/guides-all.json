@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "price",
+      "title": "The Real Hourly Rate Prompt",
+      "blurb": "Copy the three messages I sent Claude to work out a dog groomer’s hourly pay. Use the fill-in prompt to check your own price per job.",
+      "url": "/price/",
+      "cover": "/guides/covers/price.svg",
+      "topic": "Business",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "calm",
       "title": "The Four Calm Prompts",
       "blurb": "Four one-line Claude prompts for a bad review, a price rise, a job ad and a discount you have to refuse, each with the real reply from Claude Opus 5.5.",
