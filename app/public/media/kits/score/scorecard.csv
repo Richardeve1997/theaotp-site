@@ -1,0 +1,17 @@
+AI tool scorecard,,,,
+The job,,,,
+Tool A,,Tool B,,
+
+Score,What to look at,Tool A,Tool B,Notes
+Same real job,Both tools got the same input and the same prompt. Tick each tool when it has.,,,
+Quality of the work,Could you use what it gave you? 1 = You couldn't use it. 5 = You'd send it as it is.,,,
+Time it saved,Time each tool against doing the job yourself. 1 = Slower than doing it yourself. 5 = A fraction of your usual time.,,,
+Fixes you had to make,Count every change before you'd send it. 1 = You rewrote most of it. 5 = No fixes.,,,
+Cost a month,"The plan you'd really need, for everyone who'd use it. 1 = Hard to justify. 5 = Easy to justify.",,,
+Help to set it up,"The guides, the support, or a person who gets you going. 1 = You were on your own. 5 = Someone got you running.",,,
+Total (out of 25),Add the five scores.,,,
+
+How to decide,"If the totals are close, keep the tool that needed fewer fixes. The exception is price: when the better tool costs more each month than the time it saves you is worth, keep the cheaper one.",,,
+,Run the test on three real jobs before you decide. Use one sheet per job.,,,
+,"For legal work, a person who knows the law still checks anything that goes out. This compares tools. It isn't legal advice.",,,
+,https://theaotp.com/score/,,,
