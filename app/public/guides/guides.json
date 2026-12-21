@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "sell",
+      "title": "Sellbird setup guide",
+      "blurb": "Get the Sellbird GitHub repo and set it up with Claude Code. Check which businesses it would look for and what the search would cost.",
+      "url": "/sell/",
+      "cover": "/guides/covers/sell.svg",
+      "topic": "Sales",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "styles",
       "title": "The Ten Website Styles",
       "blurb": "Copy the Claude prompt behind ten designs for the same bakery homepage. Choose a style, see the page it produced and try it with your own details.",

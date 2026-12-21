@@ -1,4 +1,8 @@
 {
+  "sell": {
+    "diagram": "focus",
+    "kicker": "Free guide · SELL"
+  },
   "styles": {
     "diagram": "tiles",
     "kicker": "Free guide · STYLES"

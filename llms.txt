@@ -75,6 +75,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Rent the Compute](https://theaotp.com/rent/): Have Claude Code rent a RunPod graphics card by the second for a heavy job, then delete it. Setup, the exact prompt, real costs and a shutdown check.
 - [Security Audit Setup](https://theaotp.com/audit/): Install Cloudflare's free security audit skill in Claude Code, run it with three prompts, read the report in plain English and fix what it confirms.
 - [Self-improving skills](https://theaotp.com/skills/): One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections written back in. Free setup guide.
+- [Sellbird setup guide](https://theaotp.com/sell/): Get the Sellbird GitHub repo and set it up with Claude Code. Check which businesses it would look for and what the search would cost.
 - [September models kit](https://theaotp.com/new/): The eight AI models from September 2026, including Claude Opus 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, with prices, vendor tips and local setup steps.
 - [Seven Claude Skills That Feel Illegal](https://theaotp.com/legal/): Seven Claude skills for competitor ads, growth teardowns, Reddit buyers, design systems and data brokers, plus NVIDIA's scanner to run before installing.
 - [Seven Fast-Growing AI Tools](https://theaotp.com/seven-ai-tools/): Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.
