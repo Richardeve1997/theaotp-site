@@ -1,4 +1,8 @@
 {
+  "styles": {
+    "diagram": "tiles",
+    "kicker": "Free guide · STYLES"
+  },
   "score": {
     "diagram": "checklist",
     "kicker": "Free guide · SCORE"

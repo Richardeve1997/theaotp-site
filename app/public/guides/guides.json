@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "styles",
+      "title": "The Ten Website Styles",
+      "blurb": "Copy the Claude prompt behind ten designs for the same bakery homepage. Choose a style, see the page it produced and try it with your own details.",
+      "url": "/styles/",
+      "cover": "/guides/covers/styles.svg",
+      "topic": "Design",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "score",
       "title": "The AI Tool Scorecard",
       "blurb": "Compare two AI tools on the same job with a one-page PDF or spreadsheet. Run a 30-minute test and see which tool leaves you with fewer fixes.",
