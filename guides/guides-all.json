@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "score",
+      "title": "The AI Tool Scorecard",
+      "blurb": "Compare two AI tools on the same job with a one-page PDF or spreadsheet. Run a 30-minute test and see which tool leaves you with fewer fixes.",
+      "url": "/score/",
+      "cover": "/guides/covers/score.svg",
+      "topic": "AI tools",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "price",
       "title": "The Real Hourly Rate Prompt",
       "blurb": "Copy the three messages I sent Claude to work out a dog groomer’s hourly pay. Use the fill-in prompt to check your own price per job.",

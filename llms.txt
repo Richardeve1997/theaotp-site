@@ -98,6 +98,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The AI Native Reading List](https://theaotp.com/ai-native/): Ten things a company needs before it can call itself AI native, from skills and knowledge bases to evals and cost tracking, each with one source to read.
 - [The AI Product Manager Kit](https://theaotp.com/ai-pm/): Three free videos on the core product manager skills, from Teresa Torres, Gibson Biddle and Wes Kao, with timestamps, framework summaries and AI prompts.
 - [The AI Sales Team](https://theaotp.com/sales/): Three free n8n templates that score leads, call them with an AI voice and follow up on WhatsApp, how to run them off one form, the costs and a consent check.
+- [The AI Tool Scorecard](https://theaotp.com/score/): Compare two AI tools on the same job with a one-page PDF or spreadsheet. Run a 30-minute test and see which tool leaves you with fewer fixes.
 - [The AI Work Checklist](https://theaotp.com/check/): Eight checks for judging AI work in your business by what it hands in, built on Anthropic's answer-key test, plus a review prompt you can copy.
 - [The Anthropic Fellowship](https://theaotp.com/fellow/): How to apply for the Anthropic Fellows Program in 2027: the tracks taking applications, the weekly stipend, who can apply and what to prepare.
 - [The Both Kit](https://theaotp.com/both/): Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files, one skills folder and a context wiki.
