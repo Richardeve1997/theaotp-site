@@ -26,6 +26,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [AI Engineering 101](https://theaotp.com/101/): Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation, monitoring and guardrails set the cost.
 - [Anthropic's December Risk Report](https://theaotp.com/risk-report/): Anthropic's December 2026 AI R&D risk report as a PDF, plus Model 7, the four benchmarks left, the 2.17x speedup and the delayed training run.
 - [Anthropic's own playbook](https://theaotp.com/anthropic-gap/): How Anthropic's own teams use Claude Code, in plain English: five habits, what Marketing and Legal built and a prompt to hand Claude a whole job.
+- [App security](https://theaotp.com/secure/): Get the full Claude Code security prompt for your web app, free with one email. Check if one user can read or change another user’s private notes.
 - [Apple design skill kit](https://theaotp.com/steve/): Emil Kowalski's free apple-design skill for Claude Code: how to install and use it, a side-by-side test with cost, and two animated component libraries.
 - [Applied AI in Four Steps](https://theaotp.com/applied/): Build an AI agent for a local business with LangGraph, test it with evals, improve it with LangSmith Engine, then sell it. Free tools, prompts and scripts.
 - [Archify guide](https://theaotp.com/archify/): Archify turns your codebase into an interactive architecture diagram. Install it in Claude Code, read your map and point Claude at the right part.

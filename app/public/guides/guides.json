@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "secure",
+      "title": "App security",
+      "blurb": "Get the full Claude Code security prompt for your web app, free with one email. Check if one user can read or change another user’s private notes.",
+      "url": "/secure/",
+      "cover": "/guides/covers/secure.svg",
+      "topic": "Security",
+      "date": "2026-12-22"
+    },
+    {
       "slug": "readme",
       "title": "GitHub for beginners",
       "blurb": "Learn how to read a GitHub repo using Anthropic’s Claude skills. Find the instructions, download the files and check a skill before you install it.",

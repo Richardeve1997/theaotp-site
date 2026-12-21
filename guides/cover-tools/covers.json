@@ -1,4 +1,8 @@
 {
+  "secure": {
+    "diagram": "panes",
+    "kicker": "Free guide · SECURE"
+  },
   "readme": {
     "diagram": "pages",
     "kicker": "Free guide · README"
