@@ -1,4 +1,8 @@
 {
+  "calm": {
+    "diagram": "broadcast",
+    "kicker": "Free guide · CALM"
+  },
   "admin": {
     "diagram": "docs3",
     "kicker": "Free guide · ADMIN"

@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "calm",
+      "title": "The Four Calm Prompts",
+      "blurb": "Four one-line Claude prompts for a bad review, a price rise, a job ad and a discount you have to refuse, each with the real reply from Claude Opus 5.5.",
+      "url": "/calm/",
+      "cover": "/guides/covers/calm.svg",
+      "topic": "Claude",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "admin",
       "title": "The Three Admin Commands",
       "blurb": "Download three Claude Code commands for quotes, overdue invoices and checklists. See the files, how to install them and what Claude wrote for each job.",
