@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "admin",
+      "title": "The Three Admin Commands",
+      "blurb": "Download three Claude Code commands for quotes, overdue invoices and checklists. See the files, how to install them and what Claude wrote for each job.",
+      "url": "/admin/",
+      "cover": "/guides/covers/admin.svg",
+      "topic": "Claude",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "domain",
       "title": "The 2027 AEO Guide",
       "blurb": "How to choose an aged domain, set it up, and run Claude in a write, check, publish, measure, improve loop. A paid partnership with MostDomain.",

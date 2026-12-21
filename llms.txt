@@ -139,6 +139,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Solo Founder Stack](https://theaotp.com/solo/): Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with installs and a first-week plan.
 - [The Strix Pentest Kit](https://theaotp.com/hack/): Set up Strix, the free open-source AI pentester: install it, pick a model that will run attacks, test behind your login and scan every pull request.
 - [The Switch Kit](https://theaotp.com/switch/): Set up Claude Code and OpenAI's Codex in one VS Code folder, with shared instructions, one skills folder and a handover skill where Codex builds.
+- [The Three Admin Commands](https://theaotp.com/admin/): Download three Claude Code commands for quotes, overdue invoices and checklists. See the files, how to install them and what Claude wrote for each job.
 - [The Three Website Skills](https://theaotp.com/site/): Three free skills to give Claude before it builds your business website: Anthropic's frontend design skill, GSAP's skills and React Bits, with install lines.
 - [The Token Kit](https://theaotp.com/tokens/): Two copy-paste prompts that show how much of your Claude or Codex plan is left, live in the status line, with reset times and colour warnings. Free kit.
 - [The Top 1% Reading List](https://theaotp.com/top1/): Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go deeper and a question to ask.

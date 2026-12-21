@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://theaotp.com/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://theaotp.com/guides/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://theaotp.com/guides/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://theaotp.com/partners/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://theaotp.com/letters/</loc><lastmod>2026-08-18</lastmod></url>
   <url><loc>https://theaotp.com/talk/</loc><lastmod>2026-12-09</lastmod></url>
@@ -155,4 +155,5 @@
   <url><loc>https://theaotp.com/animation/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://theaotp.com/five-projects/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://theaotp.com/domain/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://theaotp.com/admin/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

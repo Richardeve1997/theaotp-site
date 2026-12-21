@@ -1,4 +1,8 @@
 {
+  "admin": {
+    "diagram": "docs3",
+    "kicker": "Free guide · ADMIN"
+  },
   "domain": {
     "diagram": "cycle3",
     "kicker": "Free guide · DOMAIN"
