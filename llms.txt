@@ -78,6 +78,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Sellbird setup guide](https://theaotp.com/sell/): Get the Sellbird GitHub repo and set it up with Claude Code. Check which businesses it would look for and what the search would cost.
 - [September models kit](https://theaotp.com/new/): The eight AI models from September 2026, including Claude Opus 5.5, GPT-6 Sol and DeepSeek V4.1 Flash, with prices, vendor tips and local setup steps.
 - [Seven Claude Skills That Feel Illegal](https://theaotp.com/legal/): Seven Claude skills for competitor ads, growth teardowns, Reddit buyers, design systems and data brokers, plus NVIDIA's scanner to run before installing.
+- [Seven design skills for Claude](https://theaotp.com/polish/): Copy the install commands for seven Claude Code design skills. See what changed when Claude built the same café website with and without Impeccable.
 - [Seven Fast-Growing AI Tools](https://theaotp.com/seven-ai-tools/): Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.
 - [Seven Fastest Growing Skills](https://theaotp.com/fastest/): Seven fast-growing free Claude skills on GitHub, from Cloudflare's security audit to Matt Pocock's pack, each with what it does and its install line.
 - [Seven Free AI Courses](https://theaotp.com/badges/): Seven free AI courses from Google and Anthropic, easiest to hardest, with links, lengths, badges, what coding each needs and a one-a-day plan for a week.

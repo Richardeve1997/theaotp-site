@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "polish",
+      "title": "Seven design skills for Claude",
+      "blurb": "Copy the install commands for seven Claude Code design skills. See what changed when Claude built the same café website with and without Impeccable.",
+      "url": "/polish/",
+      "cover": "/guides/covers/polish.svg",
+      "topic": "Design",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "sell",
       "title": "Sellbird setup guide",
       "blurb": "Get the Sellbird GitHub repo and set it up with Claude Code. Check which businesses it would look for and what the search would cost.",
