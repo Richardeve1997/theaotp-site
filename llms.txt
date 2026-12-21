@@ -83,6 +83,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Seven Fastest Growing Skills](https://theaotp.com/fastest/): Seven fast-growing free Claude skills on GitHub, from Cloudflare's security audit to Matt Pocock's pack, each with what it does and its install line.
 - [Seven Free AI Courses](https://theaotp.com/badges/): Seven free AI courses from Google and Anthropic, easiest to hardest, with links, lengths, badges, what coding each needs and a one-a-day plan for a week.
 - [Seven Repos for Claude](https://theaotp.com/seven/): Seven free GitHub repos that add skills to Claude: Humanizer, Google Workspace CLI, HyperFrames, Open SEO and more, with install lines from each README.
+- [Six AI tools on GitHub](https://theaotp.com/github/): Get all six GitHub links from the December 2026 countdown. Compare new stars for the week ending 21 December and pick a first task for each AI tool.
 - [Six Fast-Growing Repos](https://theaotp.com/repos/): Six fast-growing GitHub repos for AI work, including last30days, Nod and Open Code Review, each with its install line and the first thing to try.
 - [Skill Scan](https://theaotp.com/skill-scan/): Three free Claude skills that check GitHub for new skills, keep the ones that fit your work and customise them before they install. Setup steps inside.
 - [Skills Repo Kit](https://theaotp.com/files/): How to switch on Anthropic's free document skills so Claude hands you real Word docs, decks and spreadsheets, with a test prompt for each file type.

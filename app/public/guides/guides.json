@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "github",
+      "title": "Six AI tools on GitHub",
+      "blurb": "Get all six GitHub links from the December 2026 countdown. Compare new stars for the week ending 21 December and pick a first task for each AI tool.",
+      "url": "/github/",
+      "cover": "/guides/covers/github.svg",
+      "topic": "AI tools",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "polish",
       "title": "Seven design skills for Claude",
       "blurb": "Copy the install commands for seven Claude Code design skills. See what changed when Claude built the same café website with and without Impeccable.",
