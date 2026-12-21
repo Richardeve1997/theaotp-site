@@ -1,4 +1,8 @@
 {
+  "chart": {
+    "diagram": "stepchart",
+    "kicker": "Free guide · CHART"
+  },
   "sdk": {
     "diagram": "bars",
     "kicker": "Free guide · SDK"
