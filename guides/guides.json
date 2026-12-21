@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "readme",
+      "title": "GitHub for beginners",
+      "blurb": "Learn how to read a GitHub repo using Anthropic’s Claude skills. Find the instructions, download the files and check a skill before you install it.",
+      "url": "/readme/",
+      "cover": "/guides/covers/readme.svg",
+      "topic": "GitHub",
+      "date": "2026-12-22"
+    },
+    {
       "slug": "apply",
       "title": "New grad job search",
       "blurb": "Find new grad jobs on company sites with Playwright. Get the Claude Code setup, the prompt we tested in Codex and a fictional CV to try it with.",

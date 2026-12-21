@@ -54,6 +54,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Floor Plan to 3D House](https://theaotp.com/plan/): Give Claude a floor plan picture and get a 3D house you can walk through in a browser. The exact prompt, our test house, the steps and what to check.
 - [Free AI Tools](https://theaotp.com/tools/): Six free AI tools that replace Wispr Flow, Granola, Grammarly, Notion, Gamma and ElevenLabs, plus one prompt that has Claude or ChatGPT install them all.
 - [GBrain Setup](https://theaotp.com/brain/): A prompt to set up GBrain, Garry Tan's free open-source memory system, in Claude Code or Codex. What each step does, keyword vs vector search and daily use.
+- [GitHub for beginners](https://theaotp.com/readme/): Learn how to read a GitHub repo using Anthropic’s Claude skills. Find the instructions, download the files and check a skill before you install it.
 - [Grow on LinkedIn Kit](https://theaotp.com/grow/): Install 12 free LinkedIn marketing skills in Claude Code or Codex that write posts, comments and replies in your voice and wait for your approval.
 - [Handy setup kit](https://theaotp.com/handy/): Handy is free, open-source dictation that runs offline on Mac, Windows and Linux. A prompt that has Claude install it, plus the cost next to Wispr Flow.
 - [How the Grok Bot Team Uses Grok Bot](https://theaotp.com/grok/): Lauren Tan and Matt Palmer on how they use Grok Bot: the full interview, a written summary of the hour, and Lauren's one-sentence skill.
