@@ -13,6 +13,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 ## Guides
 
 - [10 videos for AI product managers](https://theaotp.com/stier/): The ten videos to watch to win at AI product management, on prototyping, agents, evals and PM careers, each with timestamps and what to take from it.
+- [14 AI agent frameworks](https://theaotp.com/sdk/): Compare 14 AI agent frameworks by downloads from 21 November to 20 December 2026. See the Python ranking and open all 21 packages on npm and PyPI.
 - [20 Claude Cowork Tips](https://theaotp.com/cowork/): Twenty Claude Cowork tips from Anthropic's Felix Rieseberg, each cued to the moment in the video, plus an interview summary and three prompts to paste.
 - [20 Video Effects Built by Claude](https://theaotp.com/effects/): Twenty talking-head video effects built in Claude Code without an editing app, each with a looping preview, the prompt to build it and the setup prompt.
 - [5 Foundational Claude Skills](https://theaotp.com/five/): The five free Claude skills I'd install first, for engineering, design, writing, video and marketing, each with its install command and a first prompt.
