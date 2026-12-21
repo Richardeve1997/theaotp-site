@@ -63,6 +63,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [LinkedIn Ghostwriter Kit](https://theaotp.com/linkedin/): Set up Hat Tip LinkedIn OS, a free LinkedIn strategy and writing system in Claude, and add Zernio to schedule posts and answer comments. One prompt inside.
 - [Make Your Claude Limit Last](https://theaotp.com/usage/): Claude rereads the whole chat with every message, so long chats use up your limit fast. Four habits that make it last, and what to do when you run out.
 - [Monday Admin Kit](https://theaotp.com/monday/): Three Claude scheduled tasks that run every Monday at 6 am: who's waiting on a reply, last week's sales in one line and every calendar clash. Prompts inside.
+- [New grad job search](https://theaotp.com/apply/): Find new grad jobs on company sites with Playwright. Get the Claude Code setup, the prompt we tested in Codex and a fictional CV to try it with.
 - [Nine Fast-Growing Repos](https://theaotp.com/stars/): Nine of GitHub's fastest growing AI repos, each with what it does for a business, the catch, and the install line from its own README. Free to download.
 - [Nine Open Source Swaps](https://theaotp.com/swaps/): Nine free, open-source apps that replace Intercom, Calendly, Notion, Loom, Semrush and more, with each licence, the running costs and what to check first.
 - [Orca vs VS Code](https://theaotp.com/chart/): Compare Orca and VS Code on two GitHub star charts. Set up three coding agents in Orca, give them the same bug and check each fix yourself.

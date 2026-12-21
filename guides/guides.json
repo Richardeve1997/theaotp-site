@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "apply",
+      "title": "New grad job search",
+      "blurb": "Find new grad jobs on company sites with Playwright. Get the Claude Code setup, the prompt we tested in Codex and a fictional CV to try it with.",
+      "url": "/apply/",
+      "cover": "/guides/covers/apply.svg",
+      "topic": "Careers",
+      "date": "2026-12-21"
+    },
+    {
       "slug": "chart",
       "title": "Orca vs VS Code",
       "blurb": "Compare Orca and VS Code on two GitHub star charts. Set up three coding agents in Orca, give them the same bug and check each fix yourself.",

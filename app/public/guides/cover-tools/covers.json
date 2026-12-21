@@ -1,4 +1,8 @@
 {
+  "apply": {
+    "diagram": "checklist",
+    "kicker": "Free guide · APPLY"
+  },
   "chart": {
     "diagram": "stepchart",
     "kicker": "Free guide · CHART"
