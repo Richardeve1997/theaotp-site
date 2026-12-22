@@ -68,6 +68,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [New grad job search](https://theaotp.com/apply/): Find new grad jobs on company sites with Playwright. Get the Claude Code setup, the prompt we tested in Codex and a fictional CV to try it with.
 - [Nine Fast-Growing Repos](https://theaotp.com/stars/): Nine of GitHub's fastest growing AI repos, each with what it does for a business, the catch, and the install line from its own README. Free to download.
 - [Nine Open Source Swaps](https://theaotp.com/swaps/): Nine free, open-source apps that replace Intercom, Calendly, Notion, Loom, Semrush and more, with each licence, the running costs and what to check first.
+- [Opus 5.6 prompts](https://theaotp.com/opus/): Five copy and paste prompts for Claude Opus 5.6: a 3D game of your town, a product advert in code, five websites, a 3D print and a computer job.
 - [Orca vs VS Code](https://theaotp.com/chart/): Compare Orca and VS Code on two GitHub star charts. Set up three coding agents in Orca, give them the same bug and check each fix yourself.
 - [Orca: Run a Team of AI Agents](https://theaotp.com/orca/): The link and a plain setup guide for Orca, the free app that runs several AI agents at once and lets you manage them from your phone.
 - [Paperclip setup guide](https://theaotp.com/team/): Install Paperclip, connect Claude Code, Codex or another model, then build an AI agent team with an org chart, skills and budgets. Free, step by step.

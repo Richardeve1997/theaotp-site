@@ -1,4 +1,13 @@
 {
+  "opus": {
+    "diagram": "tiles",
+    "params": {
+      "pick": [
+        0
+      ]
+    },
+    "kicker": "Free guide · OPUS"
+  },
   "secure": {
     "diagram": "panes",
     "kicker": "Free guide · SECURE"

@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "opus",
+      "title": "Opus 5.6 prompts",
+      "blurb": "Five prompts for Claude Opus 5.6: a 3D game of your town, an advert with no camera, five websites for one business, a 3D print and a computer job.",
+      "url": "/opus/",
+      "cover": "/guides/covers/opus.svg",
+      "topic": "Claude",
+      "date": "2026-12-22"
+    },
+    {
       "slug": "secure",
       "title": "App security",
       "blurb": "Get the full Claude Code security prompt for your web app, free with one email. Check if one user can read or change another user’s private notes.",
