@@ -83,10 +83,31 @@ key() {
   put "$1"
 }
 
+# The last key to go in puts the kit on sale, so he says so before that one.
+agree() {
+  while :; do
+    printf '\nType SELL to go on, or press Return to stop here. '
+    listen SELL
+    [ -z "$typed$stray" ] && stop "The kit isn't on sale. The same command carries on from here."
+    [ "$typed$stray" = SELL ] && break
+    say "That wasn't SELL, in capitals."
+  done
+  say 'Now paste it after "Enter a secret value".'
+}
+
 # What any browser could ask the worker. $1 is the site it says it's on.
-ask()   { curl -s -m 30 -X POST -H "Origin: $1" -H 'Content-Type: text/plain' -d '{}' "$GATE/kit/$2"; }
+ask()   { curl -s -m 30 -X POST -H "Origin: $1" -H 'Content-Type: text/plain' -d '{}' "$GATE/${3:-kit}/$2"; }
 sells() { case $(ask "$1" checkout) in *'"url"'*) return 0 ;; esac; return 1; }
 up()    { case $(ask "$SITE" unlock) in *'"state"'*) return 0 ;; esac; return 1; }
+# Has the content system's launch put Stripe's live key in already? Both are sold by this worker on the one key, and its checkout says what
+# it's missing (shut() in system.js). From the real site it only gets past those two words when the live key is in.
+shared() {
+  case $(ask "$SITE" checkout system) in
+    *'"why":"no key"'* | *'"why":"test key"'*) return 1 ;;
+    *'"url"'* | *'"why":"'*) return 0 ;;
+  esac
+  return 1
+}
 
 # Asks for a checkout from $1, where it should open, and says what to do if it doesn't. A key can only be judged this way, because
 # nothing here looks at one. Stripe makes a payment page that nobody visits, and it expires by itself.
@@ -154,6 +175,11 @@ KEYS=$(cat "$OUT")   # names only: Cloudflare never gives a key back
 if [ $MODE = test ] && { sells $SITE || { noted STRIPE_SECRET_KEY live && has STRIPE_SECRET_KEY; }; }; then
   stop "The kit is on sale, and testing would swap the real key for the pretend one and close the shop. To do it anyway, follow STRIPE.md by hand."
 fi
+if [ $MODE = test ] && shared; then
+  stop "Stripe's live key is already in, from the content system. Testing would swap it for the pretend one and close that shop. Go straight to real money instead, then buy the kit once with your own card and refund yourself:
+
+  bash $PWD/launch.sh live"
+fi
 
 # ---- what needs no decision -------------------------------------------------------------------------------------------------
 if quietly npx wrangler r2 bucket info $BUCKET; then say "The private bucket is already there."
@@ -186,6 +212,8 @@ else
   say "The worker is live. Until the keys are in, the button says the checkout isn't open yet."
 fi
 
+theirs=; shared && theirs=yes   # the live key is in already, so nobody has to be asked for it
+
 # ---- the emails that carry the codes ----------------------------------------------------------------------------------------
 if has RESEND_API_KEY; then say "The Resend key is already in."
 else
@@ -207,8 +235,9 @@ END
 fi
 
 webhook_steps() {
+  say "This is how Stripe tells the kit about payments and refunds."
+  [ -z "$theirs" ] || say "The content system has one of its own in the same list. Leave that one as it is."
   cat << END
-This is how Stripe tells the kit about payments and refunds.
 
   1. Open https://dashboard.stripe.com/webhooks $1
      Press "Create an event destination".
@@ -283,9 +312,11 @@ fi
 # ---- real money -------------------------------------------------------------------------------------------------------------
 if sells $SITE; then say "The live key is already in, and the kit is on sale."
 else
-  grep -q '^STRIPE_SECRET_KEY ' "$NOTES" || say "There's no sign of a test purchase on this Mac. If you haven't done one, stop here and run \"bash launch.sh test\" first."
+  [ -n "$theirs" ] || grep -q '^STRIPE_SECRET_KEY ' "$NOTES" || say "There's no sign of a test purchase on this Mac. If you haven't done one, stop here and run \"bash launch.sh test\" first."
 
-  if noted settings live; then say "You've been through the Stripe settings."
+  if noted STRIPE_SECRET_KEY live && [ -n "$theirs" ]; then say "Stripe's live key is already in."
+  elif [ -n "$theirs" ]; then say "Stripe's live key is already in, from the content system."
+  elif noted settings live; then say "You've been through the Stripe settings."
   else
     title "Your Stripe account"
     cat << END
@@ -305,11 +336,18 @@ END
   else
     title "Stripe's live webhook"
     webhook_steps "outside the sandbox."
-    key STRIPE_WEBHOOK_SECRET
+    if [ -z "$theirs" ]; then key STRIPE_WEBHOOK_SECRET
+    else
+      say
+      say "This is the last one. The kit is on sale from the moment it goes in."
+      agree
+      put STRIPE_WEBHOOK_SECRET
+    fi
   fi
 
-  title "Stripe's live key"
-  cat << END
+  if [ -z "$theirs" ]; then
+    title "Stripe's live key"
+    cat << END
   1. Open https://dashboard.stripe.com/apikeys outside the sandbox.
      Press "Create secret key" and choose "Building your own integration".
   2. Choose custom permissions and set these three. Leave the rest on None.
@@ -321,15 +359,9 @@ END
 
 The kit is on sale from the moment this key goes in.
 END
-  while :; do
-    printf '\nType SELL to go on, or press Return to stop here. '
-    listen SELL
-    [ -z "$typed$stray" ] && stop "Nothing is on sale. The same command carries on from here."
-    [ "$typed$stray" = SELL ] && break
-    say "That wasn't SELL, in capitals."
-  done
-  say 'Now paste the key after "Enter a secret value".'
-  put STRIPE_SECRET_KEY
+    agree
+    put STRIPE_SECRET_KEY
+  fi
   say
   check_sale $SITE $LOCAL live
 fi

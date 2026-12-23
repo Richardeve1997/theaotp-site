@@ -30,6 +30,8 @@ You paste each key into Cloudflare's own prompt, which hides it. Never paste one
 
 Until the second one finishes, the button on theaotp.com says "The checkout isn't open yet." and nobody can be charged. Do it the same day as the first, because while the sandbox keys are in, someone who knows what they're doing could fake a localhost page and get the zips with the test card. Test purchases stop working when the live key goes in.
 
+If the content system went on sale first, skip the first command. Both are sold on the same Stripe key, so a pretend purchase would close that shop, and the script stops if you try. The second one then only asks for the kit's own webhook secret.
+
 The script stops with a sentence if something isn't ready: a zip is missing, the zips are another version, the kit branch is behind `origin/main`, or the kit's page isn't on theaotp.com yet.
 
 ## An address buyers can write to

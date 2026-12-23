@@ -10,6 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 GATE = 'https://theaotp-gate.theaotp.workers.dev/kit/'
+OTHER = 'https://theaotp-gate.theaotp.workers.dev/system/checkout'  # the content system's, on the same worker and the same Stripe key
 SITE, LOCAL = 'https://theaotp.com', 'http://localhost:'
 sha = lambda text: hashlib.sha256(text.encode()).hexdigest()
 
@@ -98,6 +99,11 @@ def curl(cloud, args):
         ready = cloud['deployed'] and cloud['tables'] and cloud['bucket'] and 'STRIPE_WEBHOOK_SECRET' in kept and mail_works(cloud, kept)
         if not key or sold.get(key) != origin or not ready: return print('{"error":"not open yet"}', end='')
         return print('{"error":"try again"}' if key == 'refused' else '{"url":"https://checkout.stripe.com/c/pay/cs_%s_x"}' % key, end='')
+    if url == OTHER:
+        if not cloud['system']: return print('{"error":"invalid email"}', end='')  # what the gate says about an address it doesn't know
+        key = (cloud['secrets'] or {}).get('STRIPE_SECRET_KEY', ['', ''])[1]
+        why = 'no key' if not key else 'test key' if key == 'test' else cloud['system'] if cloud['system'] != 'open' else ''
+        return print('{"error":"not open yet","why":"%s"}' % why if why else '{"url":"https://checkout.stripe.com/c/pay/cs_live_y"}', end='')
     page = {SITE + '/kit/': 'index.html', SITE + '/kit/unlocked/unlocked.js': 'unlocked/unlocked.js'}.get(url)
     if page: return print((cloud.folder / 'published' / page).read_text(), end='') if (cloud.folder / 'published').exists() else fail('404')
     fail(f'The stand-in for curl does not know: {url}')
@@ -289,7 +295,7 @@ def test_live_needs_the_word_before_the_last_key(world):
     run.type('\r'); run.give('STRIPE_WEBHOOK_SECRET', LIVEHOOK)
     steps = run.until('press Return to stop here.')
     for permission in ('Checkout Sessions   Write', 'PaymentIntents      Read', 'Charges             Read'): assert permission in steps, permission
-    run.type('\r'); run.end(1, 'Nothing is on sale')
+    run.type('\r'); run.end(1, "The kit isn't on sale")
     assert world.kept('STRIPE_SECRET_KEY') == sha(SANDBOX), 'the last key is untouched'
     run = world.run('live')
     run.until("been through the Stripe settings"); run.until('live webhook secret is already in')
@@ -303,6 +309,32 @@ def test_live_needs_the_word_before_the_last_key(world):
     world.run('live').end(0, 'already in, and the kit is on sale')
     world.run('test').end(1, 'close the shop')
     assert world.calls() == [], 'and neither of those changed anything'
+
+
+def test_the_content_system_went_on_sale_first(world):
+    theirs = {'NOTIFY_TO': ['', ''], 'RESEND_API_KEY': [sha(RESEND), 'other'], 'STRIPE_SECRET_KEY': [sha(LIVE), 'live'], 'SYSTEM_STRIPE_WEBHOOK_LIVE': ['x', 'other']}
+    for system in ('open', 'no email'):                                                        # selling, or shut for the day by its emails
+        world.know(system=system, bucket=True, tables=True, deployed=True, secrets=theirs)
+        world.run('test').end(1, 'close that shop')
+        assert world.calls() == [] and world.kept('STRIPE_SECRET_KEY') == sha(LIVE), 'a test run never takes the live key out'
+    world.know(system='open'); world.publish()
+    run = world.run('live')
+    steps = run.until('press Return to stop here.')
+    for line in ('live key is already in, from the content system', 'Leave that one as it is', GATE + 'stripe', 'This is the last one'): assert line in steps, line
+    for line in ('no sign of a test purchase', 'settings/business', 'Copied it?', 'Create secret key'): assert line not in steps, line
+    run.type('\r'); run.end(1, "The kit isn't on sale")
+    run = world.run('live')
+    run.until('press Return to stop here.'); run.type('SELL\r'); run.until('Enter a secret value: '); run.type(world.key(LIVEHOOK) + '\r')
+    run.until('Checking that the checkout opens. It does.'); run.end(0, 'The kit is on sale')
+    assert puts(world.calls()) == ['STRIPE_WEBHOOK_SECRET'], 'the one key it needs'
+    assert (world.kept('STRIPE_SECRET_KEY'), world.kept('STRIPE_WEBHOOK_SECRET')) == (sha(LIVE), sha(LIVEHOOK))
+
+
+def test_the_content_system_is_only_being_tested(world):
+    world.know(system='open', secrets={'NOTIFY_TO': ['', ''], 'STRIPE_SECRET_KEY': [sha(SANDBOX), 'test']})
+    run = world.run('test'); run.give('RESEND_API_KEY', RESEND); run.give('STRIPE_SECRET_KEY', SANDBOX)
+    assert 'Leave that one as it is' not in run.until('starts whsec_'); run.give('STRIPE_WEBHOOK_SECRET', HOOK)
+    run.until("when you've finished."); run.type('\r'); run.end()
 
 
 def test_live_brings_new_zips_and_code_with_it_and_needs_the_page(world):
