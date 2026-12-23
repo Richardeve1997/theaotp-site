@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Links | Art of the Possible</title>
-<meta name="description" content="Every free guide and prompt from Art of the Possible, the three newest guides, and the tools Richard Eve uses and partners with.">
+<meta name="description" content="Search every free guide from Art of the Possible, open the five most popular, and find Richard Eve's AI advisory, content systems and partner tools.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://theaotp.com/links/">
 <link rel="icon" href="/qualia-symbol.png">
 <meta property="og:title" content="Art of the Possible: guides, prompts and tools">
-<meta property="og:description" content="Every free guide and prompt from my videos, the three newest guides, and the tools I use and partner with.">
+<meta property="og:description" content="Search every free guide from my videos, or open the five most popular.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://theaotp.com/links/">
 <meta name="theme-color" content="#043761">
@@ -21,9 +21,17 @@
   Partnership offers/links ... It should be a beautiful page").
   Built by content-intelligence: the same sky header, covers, sky action and reversed footer as /guides/
   (assets/brand/clear-sky/DESIGN.md 10.1, 10.2, 10.6, 10.9). White on every blue, ink only on sand and glacier.
-  The three newest guides are written into the page, so it paints at once and works without JavaScript. The
-  script at the foot then reads /guides/guides-all.json and swaps them only when a newer guide is on the list,
-  so the page keeps itself current. Partner links carry rel="sponsored"; /f.js records the taps.
+  Rich, 2026-12-24: "it should open with some pinned links kind like linktree fromat, and have a very prominent search
+  bar at the top, the pinned links shoud be the 5 links getting the most attention under heading "free guides"", then
+  his homepage, AI advisory (Work with me) and the two content creation systems, with "email me (brand deals only
+  please)" at the top and the email drafted for the brand.
+  The five pins sit between the PINS marks and are ranked by people visiting each guide over the last 7 days.
+  content-intelligence/bin/links_page.py works them out and rewrites them, and writes /links/words.json: the word each
+  video asks for and the guide it means, so typing that word puts the right guide first.
+  The search looks through every guide on /guides/guides-all.json and every partner card as you type. ?q= opens the
+  page with a search in it. Without JavaScript it sends you to /guides/.
+  A row with data-when-live stays hidden until that page answers, so nobody is sent to a page that isn't up yet.
+  Partner links carry rel="sponsored"; /f.js records the taps.
   To add or reorder a partner: one <li> in #partners. Offer wording is read from each vendor's own page and
   dated in the line above the list. No em dashes, no bold display, no shadows.
 -->
@@ -37,14 +45,13 @@
   --sky-action-hover:linear-gradient(100deg,#033E68 0%,#025F92 52%,#026AA1 calc(100% - 20px),#0282C0 100%);
   --sky-reversed-short:linear-gradient(180deg,#EFEBE7 0%,#CBDBDF 12%,#9DCBDD 23%,#6DB9DC 34%,#3EA9DA 45%,#1199D7 56%,#0282C0 67%,#026AA1 78%,#024F80 89%,#043761 100%);
   --gutter:16px;
-  /* The header sky, as on /guides/: the deep three stops stretch over the content, the other six fall in the
-     empty tail below it, where the three covers rise. */
-  --tail:176px;
-  --rise:108px;
+  /* The header sky: the deep three stops stretch over the content, the other six fall in the tail below it, and the
+     first pinned links sit over that fall. */
+  --tail:216px;
+  --rise:198px;
 }
-@media (min-width:430px){:root{--tail:200px;--rise:126px}}
-@media (min-width:640px){:root{--gutter:32px;--tail:260px;--rise:150px}}
-@media (min-width:1024px){:root{--tail:300px;--rise:176px}}
+@media (min-width:640px){:root{--gutter:32px;--tail:260px;--rise:238px}
+}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--f-text);font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -86,38 +93,87 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .head{position:relative;isolation:isolate;padding:92px 0 var(--tail);color:var(--white);
   background:linear-gradient(180deg,#043761 0,#024F80 calc((100% - var(--tail)) * .5),#026AA1 calc(100% - var(--tail)),#0282C0 calc(100% - var(--tail) * .857),#1199D7 calc(100% - var(--tail) * .714),#3EA9DA calc(100% - var(--tail) * .571),#6DB9DC calc(100% - var(--tail) * .429),#9DCBDD calc(100% - var(--tail) * .286),#CBDBDF calc(100% - var(--tail) * .143),#EFEBE7 100%)}
 @media (min-width:640px){.head{padding-top:112px}}
-.me{display:flex;align-items:center;gap:12px}
-.me img{width:48px;height:48px;border-radius:50%;border:1px solid var(--white);object-fit:cover}
-.me .who{display:grid;gap:5px}
-.me .name{font:500 16px/1.1 var(--f-text);letter-spacing:-.01em}
-.me .handle{font:400 10.5px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
-.head h1{margin:22px 0 0;font:400 clamp(40px,10.4vw,76px)/.98 var(--f-display);letter-spacing:-.045em;text-wrap:balance;max-width:11em}
-.head .lede{margin:16px 0 0;max-width:40ch;font:400 17px/1.5 var(--f-text);letter-spacing:-.012em;text-wrap:pretty}
-@media (min-width:640px){.head .lede{font-size:19px;margin-top:20px}}
-.head .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:24px}
-.head .acts .btn{flex:none}
-@media (max-width:479.98px){.head .acts .btn{width:100%}}
-.head .newest{display:flex;margin-top:34px}
-@media (min-width:640px){.head .acts{margin-top:28px}.head .newest{margin-top:44px}}
+.col{max-width:calc(620px + 2 * var(--gutter))}
+.head .col{text-align:center}
+.me{display:grid;justify-items:center;gap:12px}
+.me img{width:76px;height:76px;border-radius:50%;border:1px solid var(--white);object-fit:cover}
+.me .who{display:grid;gap:6px}
+.me .name{font:500 19px/1.1 var(--f-text);letter-spacing:-.015em}
+.me .handle{font:400 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+/* Email, for brands: a white hairline pill, quieter than the search below it. */
+.mail{display:inline-grid;grid-template-columns:20px auto;gap:2px 12px;align-items:center;margin-top:18px;padding:11px 22px 11px 18px;border:1px solid var(--white);border-radius:999px;text-align:left;transition:background .2s ease}
+.mail:hover{background:rgba(255,255,255,.12)}
+.mail svg{grid-row:1 / 3;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mail .a{font:500 15px/1.25 var(--f-text);letter-spacing:-.01em}
+.mail .b{font:400 14px/1.25 var(--f-text);overflow-wrap:anywhere}
+.head h1{margin:34px 0 0;font:400 clamp(36px,10vw,60px)/1 var(--f-display);letter-spacing:-.04em;text-wrap:balance}
+.head .lede{margin:12px auto 0;max-width:36ch;font:400 17px/1.45 var(--f-text);letter-spacing:-.012em;text-wrap:balance}
+.head h2{margin:44px 0 0;font:400 32px/1.05 var(--f-display);letter-spacing:-.03em}
+@media (min-width:640px){.head h1{margin-top:44px}.head .lede{font-size:18px}.head h2{margin-top:56px;font-size:38px}}
 
-/* ---- The three newest guides: covers rise into the pale foot of the sky (covers are not text) -- */
-.latest{position:relative;z-index:1;margin-top:calc(var(--rise) * -1);padding:0 0 clamp(40px,6vw,64px)}
-.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (min-width:640px){.shelf{gap:24px}}
-.shelf > li{min-width:0}
-.tile{display:block;color:var(--ink)}
-.tile .cv{display:block;border-radius:6px;overflow:hidden;background:#05416E;transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.tile .cv img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.tile:hover .cv{transform:translateY(-4px)}
-.tile h3{margin:12px 0 0;font:500 14px/1.3 var(--f-text);letter-spacing:-.01em;text-wrap:balance}
-.tile:hover h3{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.tile p{display:none;margin:6px 0 0;font:400 14px/1.45 var(--f-text);color:var(--graphite);text-wrap:pretty}
-.tile .meta{display:block;margin-top:8px;font:400 10px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
-@media (min-width:640px){.tile h3{margin-top:14px;font-size:17px}.tile p{display:block}.tile .meta{margin-top:12px;font-size:10.5px}}
-.tile:focus-visible{outline:none}
-.tile:focus-visible .cv{outline:2px solid var(--ink);outline-offset:3px}
-.latest .more{margin:26px 0 0;font:400 16px/1.4 var(--f-text)}
-@media (min-width:640px){.latest .more{margin-top:34px;font-size:17px}}
+/* ---- Search: the biggest control on the page, a solid white field with ink type; matches sit right under it --- */
+.find{margin-top:20px}
+.find-box{position:relative}
+.find-box > svg{position:absolute;left:24px;top:50%;width:23px;height:23px;color:var(--ink);transform:translateY(-50%);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.find input{display:block;width:100%;height:72px;margin:0;padding:0 78px 0 60px;border:0;border-radius:999px;background:var(--white);color:var(--ink);font:400 19px/1 var(--f-text);letter-spacing:-.015em;-webkit-appearance:none;appearance:none}
+.find input::placeholder{color:var(--graphite);opacity:1}
+.find input:focus-visible{outline:2px solid var(--white);outline-offset:4px}
+.find.typed input{padding-right:122px}
+.find .send{position:absolute;right:9px;top:50%;display:grid;place-items:center;width:54px;height:54px;margin:0;padding:0;border:1px solid transparent;border-radius:50%;background:var(--sky-action) border-box;color:var(--white);transform:translateY(-50%);cursor:pointer}
+.find .send:hover{background:var(--sky-action-hover) border-box}
+.find .send svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:640px){.find{margin-top:24px}.find input{height:80px;font-size:21px;padding-left:68px}.find-box > svg{left:28px;width:25px;height:25px}.find .send{right:10px;width:60px;height:60px}}
+.find input::-webkit-search-cancel-button,.find input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.find .clear{position:absolute;right:70px;top:50%;display:grid;place-items:center;width:38px;height:38px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);transform:translateY(-50%);cursor:pointer}
+.find .clear:hover{background:var(--glacier-2)}
+.find .clear[hidden]{display:none}
+.find .clear svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.find .status{display:flex;justify-content:center;margin:16px 0 0}
+.find .status:empty{display:none}
+.hits{margin-top:14px;text-align:left;scroll-margin-top:12px}
+.hits[hidden]{display:none}
+.results{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hit{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px 12px 12px;border:1px solid var(--ice-3);border-radius:12px;background:var(--glacier-2);color:var(--ink);transition:border-color .2s ease}
+.hit:hover{border-color:var(--ice)}
+.hit .th{width:48px;height:60px;border-radius:4px;object-fit:cover;background:#05416E}
+.hit .no{width:48px;height:60px;border-radius:4px;display:grid;place-items:center;background:var(--sky-action);color:var(--white)}
+.hit .no svg{width:16px;height:16px;fill:currentColor}
+.hit .lg{width:48px;height:48px;border-radius:10px;object-fit:cover}
+.hit .lg.pad{padding:9px;background:var(--white);border:1px solid var(--ice-3);object-fit:contain}
+.hit .lg.line{background:var(--white);border:1px solid var(--ice-3)}
+.hit .tx{display:grid;gap:4px;min-width:0}
+.hit .t{font:500 16px/1.25 var(--f-text);letter-spacing:-.012em;text-wrap:balance}
+.hit:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hit .d{font:400 14px/1.45 var(--f-text);color:var(--graphite);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.hit .m{font:400 10px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.hits .after{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;margin:18px 0 0;font:400 16px/1.4 var(--f-text)}
+.hits .after a{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hits .after a:hover{text-decoration-thickness:2px}
+.hits .more-btn{height:44px;padding:0 20px;border:1px solid var(--white);border-radius:999px;background:none;color:var(--white);font:500 15px/1 var(--f-text);cursor:pointer}
+.hits .more-btn:hover{background:rgba(255,255,255,.14)}
+/* While a search is on, the matches are the page: everything below the field steps aside. */
+.searching .head h2,.searching main{display:none}
+
+/* ---- The links: one centred column of glacier cards. The first few sit over the foot of the sky ------------- */
+.pins{position:relative;z-index:1;margin-top:calc(var(--rise) * -1)}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rows > li{min-width:0}
+.rows > li[hidden]{display:none}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:16px;align-items:center;min-height:88px;padding:11px 20px 11px 12px;border:1px solid var(--ice-3);border-radius:12px;background:var(--glacier-2);color:var(--ink);transition:border-color .2s ease,transform .25s cubic-bezier(.16,1,.3,1)}
+.row:hover{border-color:var(--ice);transform:translateY(-2px)}
+.row .cv{width:52px;height:65px;border-radius:5px;object-fit:cover;background:#05416E}
+.row .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sky-action);color:var(--white)}
+.row .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.row .tx{display:grid;gap:4px;min-width:0}
+.row .t{font:500 17px/1.25 var(--f-text);letter-spacing:-.015em;text-wrap:pretty}
+.row .d{font:400 14.5px/1.4 var(--f-text);color:var(--graphite);text-wrap:pretty}
+.row .to{width:20px;height:20px;fill:none;stroke:var(--deep-ocean);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:640px){.row{min-height:96px;padding:14px 24px 14px 16px;gap:20px}.row .t{font-size:19px}.row .d{font-size:16px}}
+.more{margin:22px 0 0;text-align:center;font:400 17px/1.4 var(--f-text)}
+.group{margin-top:52px}
+.group h2{margin:0 0 18px;text-align:center;font:400 32px/1.05 var(--f-display);letter-spacing:-.03em;text-wrap:balance}
+@media (min-width:640px){.group{margin-top:68px}.group h2{font-size:38px;margin-bottom:22px}}
+.links-end{height:clamp(56px,8vw,88px)}
 
 /* ---- Partner offers, on sand: glacier cards, ink type, one sky action each --------------------- */
 .partners{border-top:1px solid var(--ice);padding:clamp(40px,6vw,64px) 0 clamp(56px,8vw,96px)}
@@ -164,22 +220,23 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .footer-meta{margin:0;font-size:12px;letter-spacing:.08em}
 
 @media (prefers-reduced-motion:reduce){
-  .tile .cv,.btn,.offer,.socials a{transition:none}
-  .tile:hover .cv{transform:none}
+  .row,.mail,.btn,.offer,.socials a,.hit{transition:none}
+  .row:hover{transform:none}
 }
 /* Print and forced colours (DESIGN.md 10.1): no skies, ink type, every button an ink outline. */
 @media print, (forced-colors:active){
-  .btn,.btn-ring,a.btn:hover,a:hover > .btn{background:none;color:#08070B;border:1px solid #08070B}
+  .btn,.btn-ring,a.btn:hover,a:hover > .btn,.row .ic,.find .send,.find .send:hover{background:none;color:#08070B;border:1px solid #08070B}
 }
 @media print{
   .head,.site-footer{background:none;color:#08070B}
-  .nav,.head h1,.head .lede,.head .label,.me{color:#08070B}
-  .me img,.socials a{border-color:#08070B}
+  .nav,.head h1,.head h2,.head .lede,.head .label,.me,.mail{color:#08070B}
+  .find{display:none}
+  .me img,.mail,.socials a{border-color:#08070B}
   .head{padding:88px 0 28px}
-  .latest{margin-top:0}
+  .pins{margin-top:0}
   .skip{display:none}
   .footer-inner{min-height:0;padding-top:24px}
-  .offer,.shelf > li{break-inside:avoid}
+  .offer,.rows > li{break-inside:avoid}
 }
 @media (forced-colors:active){.btn,.btn-ring{border:1px solid ButtonText}}
 </style>
@@ -192,7 +249,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
   </g></symbol>
   <symbol id="spk" viewBox="0 0 24 24"><path d="M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z"/></symbol>
 </svg>
-<a class="skip" href="#latest">Skip to the guides</a>
+<a class="skip" href="#pins">Skip to the links</a>
 
 <header class="head on-sky" id="top">
   <nav class="nav" aria-label="Main">
@@ -205,48 +262,109 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
       </div>
     </div>
   </nav>
-  <div class="wrap">
+  <div class="wrap col">
     <div class="me">
-      <img src="/links/rich.jpg" alt="Richard Eve" width="48" height="48">
+      <img src="/links/rich.jpg" alt="Richard Eve" width="76" height="76">
       <span class="who"><span class="name">Richard Eve</span><span class="handle">@artofthepossible.ai</span></span>
     </div>
-    <h1>Guides, prompts and the tools I use.</h1>
-    <p class="lede">I build AI products and show business owners what works. Everything from my videos is on this page.</p>
-    <div class="acts">
-      <a class="btn btn-ring" href="/guides/">All guides and prompts<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-      <span class="label" id="count-label">104 free guides</span>
+    <a class="mail" id="email" href="mailto:richardeve97@gmail.com?subject=Brand%20deal%3A%20%5Byour%20brand%5D%20x%20Art%20of%20the%20Possible&amp;body=Hi%20Richard%2C%0D%0A%0D%0AI%27m%20%5Byour%20name%5D%20from%20%5Byour%20brand%5D%2C%20and%20we%27d%20like%20to%20work%20with%20you.%0D%0A%0D%0AProduct%20and%20link%3A%0D%0AWhat%20we%27d%20like%20%28Reel%2C%20series%2C%20UGC%20or%20something%20else%29%3A%0D%0ABudget%20%28US%24%29%3A%0D%0ADates%3A%0D%0AWill%20you%20run%20it%20as%20paid%20ads%20%28yes%20or%20no%29%3A%0D%0ABrief%20or%20notes%3A%0D%0A%0D%0ABest%2C%0D%0A%5Byour%20name%5D">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+      <span class="a">Email me (brand deals only please)</span>
+      <span class="b">richardeve97@gmail.com</span>
+    </a>
+    <h1>Find any free guide</h1>
+    <p class="lede">Type the word from the video, or what you need.</p>
+    <form class="find" id="find" role="search" action="/guides/" method="get">
+      <label class="sr-only" for="q">Search the guides, prompts and tools</label>
+      <div class="find-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/></svg>
+        <input id="q" name="q" type="search" placeholder="Search every guide" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-controls="results">
+        <button class="clear" id="q-clear" type="button" aria-label="Clear the search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+        <button class="send" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+      </div>
+      <p class="label status" id="q-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="hits" id="hits" hidden>
+      <ul class="results" id="results" aria-label="Search results"></ul>
+      <p class="after"><button class="more-btn" id="more-btn" type="button" hidden></button><a href="/guides/" id="all-link">Browse every guide</a></p>
     </div>
-    <span class="label newest"><svg class="sparkle" aria-hidden="true"><use href="#spk"/></svg>The three newest</span>
+    <h2 id="pins-h">Free guides</h2>
   </div>
 </header>
 
 <main>
-<section class="latest" id="latest" aria-labelledby="latest-h">
-  <div class="wrap">
-    <h2 class="sr-only" id="latest-h">The three newest guides</h2>
-    <ul class="shelf" id="shelf">
-      <li><a class="tile" href="/last30days/">
-        <span class="cv"><img src="/guides/covers/last30days.svg" alt="" width="800" height="1000" decoding="async"></span>
-        <h3>The Intelligence Pipeline</h3>
-        <p>The last30days skill from the Reel and the setup for a weekly intelligence pipeline: the install, the first run, your topics, the schedule and the prompt that writes one summary.</p>
-        <span class="meta"><span class="when">2 Dec 2026</span></span>
+<section class="pins" id="pins" aria-labelledby="pins-h">
+  <div class="wrap col">
+    <ul class="rows" id="pin-list">
+<!-- PINS -->
+      <li><a class="row" href="/ui-libraries/">
+        <img class="cv" src="/guides/covers/ui-libraries.svg" alt="" width="52" height="65" decoding="async">
+        <span class="tx"><span class="t">Ten UI Libraries to Kill AI Slop</span><span class="d">What each one is best for, and what's free</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a></li>
-      <li><a class="tile" href="/applied/">
-        <span class="cv"><img src="/guides/covers/applied.svg" alt="" width="800" height="1000" decoding="async"></span>
-        <h3>Applied AI in Four Steps</h3>
-        <p>The four steps from the Reel: build an agent for a local business, test it with evals, keep it improving, then sell it. With links, free tools, prompts and outreach scripts.</p>
-        <span class="meta"><span class="when">2 Dec 2026</span></span>
+      <li><a class="row" href="/eng/">
+        <img class="cv" src="/guides/covers/eng.svg" alt="" width="52" height="65" decoding="async">
+        <span class="tx"><span class="t">The Matt and Lauren Kit</span><span class="d">Matt Pocock's skills and Lauren Tan's pstack</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a></li>
-      <li><a class="tile" href="/repos/">
-        <span class="cv"><img src="/guides/covers/repos.svg" alt="" width="800" height="1000" decoding="async"></span>
-        <h3>Six Fast-Growing Repos</h3>
-        <p>The six GitHub repos from the Reel, with the link to each one, the install line copied from its own README, and the first thing to try.</p>
-        <span class="meta"><span class="when">30 Nov 2026</span></span>
+      <li><a class="row" href="/five/">
+        <img class="cv" src="/guides/covers/five.svg" alt="" width="52" height="65" decoding="async">
+        <span class="tx"><span class="t">5 Foundational Claude Skills</span><span class="d">The five I'd install first</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a></li>
+      <li><a class="row" href="/seven-ai-tools/">
+        <img class="cv" src="/guides/covers/seven-ai-tools.svg" alt="" width="52" height="65" decoding="async">
+        <span class="tx"><span class="t">Seven Fast-Growing AI Tools</span><span class="d">Free on GitHub, with plain setup steps</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a></li>
+      <li><a class="row" href="/courses/">
+        <img class="cv" src="/guides/covers/courses.svg" alt="" width="52" height="65" decoding="async">
+        <span class="tx"><span class="t">Five AI courses and Architect study notes</span><span class="d">From vibe coder to AI builder, with study notes</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a></li>
+<!-- /PINS -->
     </ul>
-    <p class="more"><a class="link" href="/guides/" id="more-link">See all 104 guides</a></p>
+    <p class="more"><a class="link" href="/guides/" id="more-link">See every free guide</a></p>
   </div>
 </section>
+
+<section class="group" id="me" aria-labelledby="me-h">
+  <div class="wrap col">
+    <h2 id="me-h">More from me</h2>
+    <ul class="rows">
+      <li><a class="row" href="/">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 11 8.5-7 8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5.5h4V20"/></svg></span>
+        <span class="tx"><span class="t">Homepage</span><span class="d">Who I am and what I do</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a></li>
+      <li><a class="row" href="/#work-with-me">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M9 10h7"/><path d="M9 13.5h4.5"/></svg></span>
+        <span class="tx"><span class="t">AI advisory</span><span class="d">Work with me and get ahead on AI</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- The kit row waits for its checkout. bin/links_page.py --write in content-intelligence shows it once that can sell. -->
+<section class="group" id="systems" aria-labelledby="systems-h" hidden>
+  <div class="wrap col">
+    <h2 id="systems-h">My content creation systems</h2>
+    <ul class="rows">
+      <li data-when-open="/kit/" hidden><a class="row" href="/kit/">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10.2 9.2 4.8 2.8-4.8 2.8z"/></svg></span>
+        <span class="tx"><span class="t">Motion and editing kit</span><span class="d">199 motion graphics and the editing skill I use on my Reels</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a></li>
+      <li data-when-live="/system/" hidden><a class="row" href="/system/">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.2"/><path d="M3.5 4.2v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4l2.2-2.2"/><path d="M20.5 19.8v-5h-5"/></svg></span>
+        <span class="tx"><span class="t">Full content system</span><span class="d">Researches, edits and posts your Reels</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a></li>
+    </ul>
+  </div>
+</section>
+<div class="links-end"></div>
 
 <section class="partners" id="partners" aria-labelledby="partners-h">
   <div class="wrap">
@@ -372,51 +490,200 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 
 <script src="/f.js"></script>
 <script>
-/* Keeps the three newest guides and the count current. The page already holds the three that were newest when
-   it was built (BAKED), so nothing changes unless the guide list has a newer one. Any failure leaves the page
-   exactly as it is. */
+/* /guides/guides-all.json and /links/words.json feed the search, which looks through every guide plus the partner
+   cards on this page. Any failure leaves the page as it is, and the search falls back to the five pinned guides. */
 (function () {
   'use strict';
-  var BAKED = '2026-12-02';
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var shelf = document.getElementById('shelf');
-  if (!shelf || !window.fetch) return;
+  var STEP = 20;
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function fmt(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? (+m[3]) + ' ' + MONTHS[+m[2] - 1] + ' ' + m[1] : ''; }
   function safe(p) {
     try { var u = new URL(p, location.origin); if (u.origin === location.origin) return u.pathname + u.search + u.hash; } catch (e) {}
     return '';
   }
+  function norm(t) {
+    t = String(t || '').toLowerCase();
+    if (t.normalize) t = t.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return ' ' + t.replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  }
+
+  /* ---- What the search looks through -------------------------------------------------------- */
+  var guides = [], words = {}, extra = [];
+  // Until the list arrives (or if it never does), the five pinned guides.
+  [].forEach.call(document.querySelectorAll('#pin-list .row'), function (a, i) {
+    var img = a.querySelector('img'), h = a.querySelector('.t'), p = a.querySelector('.d');
+    guides.push({ title: h ? h.textContent : '', blurb: p ? p.textContent : '', topic: '', date: '', i: i,
+      url: a.getAttribute('href'), cover: img ? img.getAttribute('src') : '' });
+  });
+  var partners = [].map.call(document.querySelectorAll('#partners .offer'), function (a) {
+    var logo = a.querySelector('.logo'), pick = function (sel) { var n = a.querySelector(sel); return n ? n.textContent : ''; };
+    return { name: pick('.name'), tag: pick('.tag'), text: pick('.text'), href: a.href, partner: a.getAttribute('data-partner') || '',
+      logo: logo ? logo.getAttribute('src') : '', pad: !!(logo && logo.classList.contains('logo-pad')), line: !!(logo && logo.classList.contains('logo-line')) };
+  });
+  function index() {
+    guides.concat(extra).forEach(function (g) { g.k = { t: norm(g.title), s: norm(g.url), o: norm(g.topic), b: norm(g.blurb) }; });
+    partners.forEach(function (p) { p.k = { t: norm(p.name), s: norm(p.partner), o: norm(p.tag), b: norm(p.text) }; });
+  }
+  index();
+
+  /* Every word typed has to be somewhere in the card. A word in the title or the address counts most, then the
+     topic or offer, then the blurb; a word that starts a word counts more than one found inside a word. */
+  /* Every typed word has to be there. `some` settles for part of a phrase, and is used only when nothing has it all. */
+  function score(k, typed, some) {
+    var total = 0;
+    for (var i = 0; i < typed.length; i++) {
+      var w = typed[i], best = 0, stem = w.length > 3 && /s$/.test(w) ? w.slice(0, -1) : w;
+      var root = w.length > 5 && /ing$/.test(w) ? ' ' + w.slice(0, -3) : stem;  // "editing" also finds "edit"
+      [[k.t, 6], [k.s, 5], [k.o, 3], [k.b, 1]].forEach(function (f) {
+        var at = f[0].indexOf(' ' + w), any = Math.max(f[0].indexOf(stem), f[0].indexOf(root));
+        var got = at >= 0 ? f[1] * 2 : (any >= 0 ? f[1] : 0);
+        if (got > best) best = got;
+      });
+      if (!best && !some) return 0;
+      total += best;
+    }
+    return total;
+  }
+  function find(q) {
+    var typed = norm(q).trim().split(' ').filter(Boolean);
+    if (!typed.length) return null;
+    var out = [], word = typed.join(' '), asked = Object.prototype.hasOwnProperty.call(words, word) ? words[word] : '';
+    function look(words, some) {
+      guides.concat(extra).forEach(function (g) { var n = g.url === asked ? 1000 : g.only ? 0 : score(g.k, words, some); if (n) out.push({ kind: 'guide', n: n, item: g }); });
+      partners.forEach(function (p, i) { var n = score(p.k, words, some); if (n) out.push({ kind: 'tool', n: n, item: p, i: i }); });
+    }
+    look(typed, false);
+    if (!out.length && typed.length > 1) {
+      var telling = typed.filter(function (w) { return w.length > 2 && !/^(the|and|for|with|how|can|you|your|what|need|want|get|from|that|this|guide)$/.test(w); });
+      if (telling.length) look(telling, true);
+    }
+    out.sort(function (a, b) {
+      if (b.n !== a.n) return b.n - a.n;
+      if (a.kind !== b.kind) return a.kind === 'guide' ? -1 : 1;
+      if (a.kind === 'tool') return a.i - b.i;
+      return a.item.date === b.item.date ? a.item.i - b.item.i : (a.item.date < b.item.date ? 1 : -1);
+    });
+    return out;
+  }
+
+  /* ---- The search field --------------------------------------------------------------------- */
+  var form = document.getElementById('find'), input = document.getElementById('q'), clear = document.getElementById('q-clear');
+  var status = document.getElementById('q-status'), hits = document.getElementById('hits'), list = document.getElementById('results');
+  var moreBtn = document.getElementById('more-btn'), allLink = document.getElementById('all-link');
+  var shown = STEP, last = null;
+
+  // One card per guide or tool, made the first time it matches and reused after, so covers don't reload per key.
+  function row(r) {
+    if (!r.item.row) r.item.row = card(r);
+    return r.item.row;
+  }
+  function card(r) {
+    var a = el('a', 'hit'), tx = el('span', 'tx'), img = el('img');
+    img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
+    if (r.kind === 'guide') {
+      var g = r.item;
+      a.href = g.url;
+      if (g.cover) { img.className = 'th'; img.src = g.cover; img.width = 48; img.height = 60; }
+      else { img = el('span', 'no'); img.innerHTML = '<svg aria-hidden="true"><use href="#spk"/></svg>'; }
+      tx.appendChild(el('span', 't', g.title));
+      if (g.blurb) tx.appendChild(el('span', 'd', g.blurb));
+      tx.appendChild(el('span', 'm', ['Guide', g.topic, fmt(g.date)].filter(Boolean).join(' · ')));
+    } else {
+      var p = r.item;
+      a.href = p.href; a.target = '_blank'; a.rel = 'sponsored noopener';
+      if (p.partner) a.setAttribute('data-partner', p.partner);
+      img.className = 'lg' + (p.pad ? ' pad' : '') + (p.line ? ' line' : ''); img.src = p.logo; img.width = 48; img.height = 48;
+      tx.appendChild(el('span', 't', p.name));
+      if (p.text) tx.appendChild(el('span', 'd', p.text));
+      tx.appendChild(el('span', 'm', ['Partner offer', p.tag].filter(Boolean).join(' · ')));
+      tx.appendChild(el('span', 'sr-only', ' (opens in a new tab)'));
+    }
+    a.appendChild(img); a.appendChild(tx);
+    var li = el('li'); li.appendChild(a); return li;
+  }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function paint() {
+    var q = input.value, res = find(q);
+    clear.hidden = !q;
+    form.classList.toggle('typed', !!q);
+    document.body.classList.toggle('searching', !!res);
+    list.textContent = '';
+    if (!res) { hits.hidden = true; status.textContent = ''; return; }
+    var g = 0, t = 0;
+    res.forEach(function (r) { if (r.kind === 'guide') g++; else t++; });
+    if (!res.length) status.textContent = 'Nothing matches “' + q.trim() + '”. Try another word, or browse every guide.';
+    else status.textContent = [g ? plural(g, 'guide', 'guides') : '', t ? plural(t, 'tool', 'tools') : ''].filter(Boolean).join(' and ') + ' found';
+    var frag = document.createDocumentFragment();
+    res.slice(0, shown).forEach(function (r) { frag.appendChild(row(r)); });
+    list.appendChild(frag);
+    var left = res.length - shown;
+    moreBtn.hidden = left <= 0;
+    if (left > 0) moreBtn.textContent = 'Show ' + Math.min(left, STEP) + ' more';
+    allLink.textContent = guides.length > 5 ? 'Browse all ' + guides.length + ' guides' : 'Browse every guide';
+    hits.hidden = false;
+    last = res;
+  }
+  function remember() {
+    try {
+      var u = new URL(location.href), q = input.value.trim();
+      if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  if (form && input) {
+    input.addEventListener('input', function () { shown = STEP; paint(); remember(); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; shown = STEP; paint(); remember(); }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      // On a phone the keyboard hides the matches: put it away and bring them up.
+      if (!input.value.trim()) return;
+      input.blur();
+      if (!hits.hidden) hits.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    clear.addEventListener('click', function () { input.value = ''; shown = STEP; paint(); remember(); input.focus(); });
+    moreBtn.addEventListener('click', function () {
+      var first = list.children.length;
+      shown += STEP; paint();
+      var next = list.children[first]; if (next) { var a = next.querySelector('a'); if (a) a.focus(); }
+    });
+    var start = new URLSearchParams(location.search).get('q');
+    if (start) { input.value = start.slice(0, 80); paint(); }
+  }
+
+  /* ---- The guide list, the word each video asks for, and rows that wait for their page ------- */
+  if (!window.fetch) return;
+  [].forEach.call(document.querySelectorAll('[data-when-live]'), function (li) {
+    fetch(li.getAttribute('data-when-live'), { method: 'HEAD', credentials: 'omit' }).then(function (r) { if (r.ok) { li.hidden = false; li.closest('section').hidden = false; } }).catch(function () {});
+  });
+  fetch('/links/words.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
+    if (!json || !json.words) return;
+    words = json.words;
+    extra = (Array.isArray(json.extra) ? json.extra : []).map(function (g) {
+      return { title: String(g.title || ''), blurb: String(g.blurb || ''), topic: '', date: '', i: 0, url: safe(g.url), cover: '', only: true };
+    }).filter(function (g) { return g.url && g.title; });
+    index();
+    if (input && input.value.trim()) paint();
+  }).catch(function () {});
   fetch('/guides/guides-all.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
     if (!json || !Array.isArray(json.guides)) return;
     var seen = {};
-    var guides = json.guides.filter(function (g) {
+    var all = json.guides.filter(function (g) {
       if (!g || typeof g.slug !== 'string' || typeof g.title !== 'string' || g.duplicate_of || seen[g.slug]) return false;
       seen[g.slug] = true; return true;
     }).map(function (g, i) {
-      return { title: g.title, blurb: g.blurb || '', date: g.date || '', i: i,
+      return { title: g.title, blurb: g.blurb || '', topic: typeof g.topic === 'string' ? g.topic : '', date: g.date || '', i: i,
         url: safe(g.url || '/' + g.slug + '/'), cover: safe(g.cover || '/guides/covers/' + g.slug + '.svg') };
     }).filter(function (g) { return g.url && g.cover; });
-    if (guides.length < 3) return;
-    guides.sort(function (a, b) { return a.date === b.date ? a.i - b.i : (a.date < b.date ? 1 : -1); });
-    if (guides[0].date > BAKED) {
-      var frag = document.createDocumentFragment();
-      guides.slice(0, 3).forEach(function (g) {
-        var li = el('li'), a = el('a', 'tile'); a.href = g.url;
-        var cv = el('span', 'cv'), img = el('img'); img.src = g.cover; img.alt = ''; img.width = 800; img.height = 1000; img.decoding = 'async';
-        cv.appendChild(img); a.appendChild(cv);
-        a.appendChild(el('h3', '', g.title));
-        if (g.blurb) a.appendChild(el('p', '', g.blurb));
-        var meta = el('span', 'meta'); meta.appendChild(el('span', 'when', fmt(g.date))); a.appendChild(meta);
-        li.appendChild(a); frag.appendChild(li);
-      });
-      shelf.textContent = ''; shelf.appendChild(frag);
-    }
-    if (guides[0].date >= BAKED) {
-      var c = document.getElementById('count-label'), m = document.getElementById('more-link');
-      if (c) c.textContent = guides.length + ' free guides';
-      if (m) m.textContent = 'See all ' + guides.length + ' guides';
-    }
+    if (all.length < 3) return;
+    all.sort(function (a, b) { return a.date === b.date ? a.i - b.i : (a.date < b.date ? 1 : -1); });
+    guides = all; index();
+    if (input && input.value.trim()) paint();
+    var m = document.getElementById('more-link');
+    if (m) m.textContent = 'See all ' + all.length + ' free guides';
+    if (input) input.placeholder = 'Search ' + all.length + ' guides';
   }).catch(function () {});
 })();
 </script>
