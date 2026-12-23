@@ -89,7 +89,7 @@ What the script does, one command at a time, in case you ever need a single step
 7. Set up the emails that carry the codes. Nothing on the site can email a buyer yet, so this uses Resend, which is free up to 100 emails a day.
 
    - Make an account, or use the one you have for Flywheel.
-   - On the [Domains page](https://resend.com/domains), add `mail.theaotp.com`, press "Sign in to Cloudflare" and let it add the records. Wait until it says Verified.
+   - On the [Domains page](https://resend.com/domains), look for `mail.theaotp.com`. It may already be there and say Verified, from Flywheel. If it isn't, add it, press "Sign in to Cloudflare" and let it add the records. Wait until it says Verified.
    - On the [API keys page](https://resend.com/api-keys), press "Create API Key" and make one with "Sending access" for that domain. Copy it, run this and paste it in.
 
    ```bash

@@ -221,12 +221,12 @@ else
   cat << END
 Resend sends them, and it's free up to 100 a day.
 
-  1. Open https://resend.com/domains
-     Make an account if you need one, or use the one you have for Flywheel.
-  2. Add this domain:
+  1. Open https://resend.com/domains and sign in to the account you have for
+     Flywheel. If you haven't got one, make one.
+  2. Look for this domain. If it's there and says Verified, go to step 4:
        mail.theaotp.com
-  3. Press "Sign in to Cloudflare" and let it add the records.
-     Wait until the domain says Verified. It can take a few minutes.
+  3. If it isn't there, add it, press "Sign in to Cloudflare" and let it add
+     the records. Wait until it says Verified. It can take a few minutes.
   4. Open https://resend.com/api-keys and press "Create API Key".
      Permission: Sending access.  Domain: mail.theaotp.com
   5. Copy the key. Resend shows it once.
