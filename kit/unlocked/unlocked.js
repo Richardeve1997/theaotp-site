@@ -2,7 +2,8 @@
    browser's own secret (buy.js), once the worker has let the browser in:
      - it's the browser that paid, and Stripe has just sent it back here with ?s=<checkout session>. That works once
      - or someone typed the email they paid with, and then the 6-digit code that was sent to it
-   Download links are made when Copy or Download is pressed, and last an hour. Nothing on this page is logged, or sent anywhere but the kit's worker. */
+   A download link is made when the page opens, so the message shows a real one, and again each time
+   Copy or Download is pressed. Each lasts an hour. Nothing on this page is logged, or sent anywhere but the kit's worker. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const { API, secret, been } = window.AOTPKit;
@@ -15,13 +16,13 @@
   const play = (root) => { if (!still) $$('video', root).forEach((v) => seen.observe(v)); };
 
   /* ---------- what each state says ---------- */
-  const PAGE = 'https://theaotp.com/kit/unlocked/', INSTAGRAM = '@artofthepossible.ai';
+  const PAGE = 'https://theaotp.com/kit/unlocked/', HELP = 'richardeve97@gmail.com';
   const BUY = '<a class="btn" href="/kit/#price">Back to the kit</a>', AGAIN = '<button class="btn" type="button" data-again>Try again</button>';
   const OPEN = ['Open', 'your kit.'];
   const SAY = {
     open: touch
       ? [["It's yours."], 'The kit runs on a computer. On yours, go to theaotp.com/kit/unlocked and type the email you paid with, and I\'ll send you a code to open it there.', '<button class="btn" type="button" data-send>Send it to my computer</button>']
-      : [["It's yours."], 'The library, my editing skill and the brand reader are all on this page.', '<button class="btn" type="button" data-down>Set it up</button>'],
+      : [["It's yours."], 'Copy one message, send it to your agent, and it sets the whole kit up.', '<button class="btn" type="button" data-down>Set it up</button>'],
     email: [OPEN, "Type the email you paid with and I'll send a 6-digit code to it."],
     elsewhere: [OPEN, "It only opens by itself in the browser you paid in. Here, type the email you paid with and I'll send a 6-digit code to it."],
     closed: [OPEN, "It has closed in this browser, because it's open in three others or it's been a month. Type the email you paid with and I'll send a 6-digit code to it."],
@@ -130,50 +131,26 @@
     'aotp-motion-kit.zip': ['Everything in one zip: the library, the editing skill and the brand reader.', () => film('unbox')],
     'motion-library.zip': ['All the moving parts, with a page that plays every one.', () => `<div class="four">${['dial', 'vault', 'blocks', 'domino'].map((n) => film(n)).join('')}</div>`],
     'signature-edit-skill.zip': ['How I edit, written down for your agent. A clip of you talking goes in and a finished Reel comes out. The library comes with it.', () => `<div class="reels">${['reel-skills-b', 'reel-tools', 'reel-orca'].map((n) => film(n)).join('')}</div>`],
-    'brand-from-website-skill.zip': ["Give it a website, a photo or a document and every part takes on its colours, type and corners. The library comes with it.", () => ['brand-duolingo', 'brand-stripe', 'brand-zapier'].map((n, i) => film(n, i ? '' : 'on')).join('')],
+    'brand-from-website-skill.zip': ["Give it your website, some pictures or a description of your brand, and every part takes on your colours, type and corners. The library comes with it.", () => ['brand-duolingo', 'brand-stripe', 'brand-zapier'].map((n, i) => film(n, i ? '' : 'on')).join('')],
   };
-  const text = $('#text'), TOKEN = '{{DOWNLOAD_URL}}', CHIP = 'your own download link';
-  let words = '';
+  const text = $('#text'), TOKEN = '{{DOWNLOAD_URL}}', SOON = '(your download link goes in here when you press Copy)';
+  let words = '', shown = { url: '', at: 0 };                                          // the message, and the link the page is showing in it
 
-  // The website they type in here, kept in this browser. It ends up in text an agent will act on, so only plain address characters get
-  // through. What was kept is checked again on the way in, because anything could have been left in the browser.
-  const SITE = 'aotp_kit_site', box = $('#mysite'), mynote = $('#mysitenote');
-  const tidy = (t) => {
-    const s = String(t || '').trim().replace(/^https?:\/*/i, '').replace(/[?#].*$/, ''), c = s.indexOf('/'), path = (c < 0 ? '' : s.slice(c)).replace(/\/+$/, '');
-    let host = (c < 0 ? s : s.slice(0, c)).toLowerCase().replace(/^www\./, '').replace(/\.+$/, '');
-    if (!host || /[\s@]/.test(host)) return '';
-    if (!/^[a-z0-9.-]+$/.test(host)) try { host = new URL('https://' + host).hostname; } catch (e) { return ''; }
-    if (host.length > 253 || !/^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+([a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(host)) return '';
-    return host + (/^(\/[A-Za-z0-9._~@-]{1,64}){1,4}$/.test(path) ? path : '');
-  };
-  let site = ''; try { site = tidy(localStorage.getItem(SITE)); } catch (e) {}
-  const filled = () => words.replace(/\{\{#SITE\}\}([\s\S]*?)\{\{\/SITE\}\}/g, site ? '$1' : '').replace(/\{\{\^SITE\}\}([\s\S]*?)\{\{\/SITE\}\}/g, site ? '' : '$1').split('{{SITE}}').join(site);
-  box.value = site;
-  box.addEventListener('input', () => {
-    const was = site; site = tidy(box.value); mynote.textContent = '';
-    if (site === was) return;
-    try { if (site) localStorage.setItem(SITE, site); else localStorage.removeItem(SITE); } catch (e) {}
-    if (words) fillPaste(true);
-  });
-  box.addEventListener('change', () => {
-    if (site) box.value = site;
-    else if (box.value.trim()) mynote.textContent = "That doesn't look like a website, so I've left it out. It should be something like yourwebsite.com.";
-  });
-
-  function fillPaste(again) {
+  // The message, with a real link in it from the start: it has to look finished, because someone who sees a gap thinks it's theirs to fill.
+  function fillPaste() {
     text.textContent = '';
-    for (const part of filled().split(/\n{2,}/)) {
+    for (const part of words.split(/\n{2,}/)) {
       const p = document.createElement('p');
       part.split(TOKEN).forEach((bit, i) => {
-        if (i) { const chip = document.createElement('span'); chip.className = 'key'; chip.textContent = CHIP; p.append(chip); }
-        const at = site ? bit.indexOf(site) : -1;
-        if (at < 0) { p.append(bit); return; }
-        const mark = document.createElement('b'); mark.className = 'mine'; mark.textContent = site; p.append(bit.slice(0, at), mark, bit.slice(at + site.length));
+        if (i) { const key = document.createElement('span'); key.className = 'key'; key.textContent = shown.url || SOON; p.append(key); }
+        p.append(bit);
       });
       text.append(p);
     }
-    if (!still && !again) rise($$('p', text), 60);
+    if (!still) rise($$('p', text), 60);
+    link({ name: 'aotp-motion-kit.zip' }).then(putIn, () => {});                          // no link just now: Copy asks for one again, and says why
   }
+  function putIn(made) { shown = { url: made.url, at: Date.now() }; $$('.key', text).forEach((key) => { key.textContent = made.url; }); }
   // A new link for one file. When there isn't one, the error says why: {state} this browser has been closed, {limit} the downloads are used up.
   async function link(file) {
     const res = await post('/kit/link', { file: file.name }), data = await res.json().catch(() => ({}));
@@ -183,7 +160,7 @@
   function why(err) {
     if (err.state) { close(err.state); return ''; }
     if (err.limit === 'day') return "That's 10 downloads today, which is the most in a day. It opens again tomorrow.";
-    if (err.limit) return `That's all 20 downloads of version ${kit.version}. Message me on Instagram, ${INSTAGRAM}, with your order number, ${kit.ref}.`;
+    if (err.limit) return `That's all 20 downloads of version ${kit.version}. Email me at ${HELP} with your order number, ${kit.ref}.`;
     if (err.status === 429) return "That's a lot of presses in a row. Wait a minute, then try again.";
     return navigator.onLine === false ? "You're offline. Try again when you're back." : "The server didn't answer. Try again in a minute.";
   }
@@ -207,23 +184,24 @@
     try {
       const made = await making;
       if (!ok) ok = await copy(await whole);
-      if (!ok) { const chip = $('.key', text); if (chip) chip.textContent = made.url; getSelection().selectAllChildren(text); }  // the real link, to copy by hand
+      putIn(made);                                                                      // what's on the page is what was copied
+      if (!ok) getSelection().selectAllChildren(text);                                  // to copy by hand
       until.textContent = ok ? `The link in it works until ${made.until}. After that, press Copy again.` : `Your browser wouldn't copy it, so I've selected the text. Copy it by hand: its link works until ${made.until}.`;
     } catch (err) { ok = false; until.textContent = why(err); }
     copyBtn.classList.toggle('did', ok); word.textContent = ok ? 'Copied' : 'Copy'; copyBtn.removeAttribute('aria-busy'); taking = false;
     if (ok && dots && !still) { const b = $('#dots').getBoundingClientRect(), c = copyBtn.getBoundingClientRect(); dots.drop(c.left - b.left + c.width / 2, c.bottom - b.top + 30, now(), 1.8); }
     if (ok) reset = setTimeout(() => { copyBtn.classList.remove('did'); word.textContent = 'Copy'; }, 3200);
   }
-  copyBtn.onclick = () => take(filled());
-  // Someone who selects the text and copies it by hand gets a real link too, not the words on the pill.
+  copyBtn.onclick = () => take(words);
+  // Someone who selects the message and copies it by hand gets a link that works too, on a page that has been open for an hour or never got one.
   text.addEventListener('copy', (e) => {
-    const picked = String(getSelection());
-    if (!picked.includes(CHIP)) return;
-    e.preventDefault(); take(picked.split(CHIP).join(TOKEN));
+    const picked = String(getSelection()), old = shown.url || SOON;
+    if (!picked.includes(old) || (shown.url && Date.now() - shown.at < 45 * 60e3)) return;
+    e.preventDefault(); take(picked.split(old).join(TOKEN));
   });
 
   function fillFiles() {
-    $('#version').textContent = `Version ${kit.version}. When I update the kit, the new files turn up here.`;
+    $('#version').textContent = `Version ${kit.version}. Unzip it, open the folder in your agent and ask it to set the kit up.`;
     const grid = $('#grid'); grid.textContent = '';
     kit.files.forEach((file, i) => {
       const [what, picture] = FILES[file.name] || ['', () => film('unbox')], el = document.createElement('article');
@@ -331,7 +309,7 @@
       const res = await post('/kit/code', { email: address });
       if (res.ok) { asked(address); return ''; }
       if (res.status === 429) return "That's a few tries close together. Look in your spam folder, then try again in a minute. If that doesn't work, leave it an hour.";
-      if (res.status === 503) return `I can't send codes at the moment. Try again later, or message me on Instagram, ${INSTAGRAM}.`;
+      if (res.status === 503) return `I can't send codes at the moment. Try again later, or email me at ${HELP}.`;
     } catch (e) {}
     return navigator.onLine === false ? "You're offline. Try again when you're back." : SLOW;
   }
