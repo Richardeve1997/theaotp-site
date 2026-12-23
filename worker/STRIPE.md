@@ -178,10 +178,18 @@ If the day's emails run out, or the key or domain stops working, the checkout sh
 
 ## Later
 
-**Stop selling.** People who already bought keep their page and downloads. Refunds you make while the key is out won't close a page until it's back in and you resend that event from Stripe.
+**Stop selling the kit.** People who already bought keep their page and downloads.
 
 ```bash
-npx wrangler secret delete STRIPE_SECRET_KEY
+npx wrangler secret delete STRIPE_WEBHOOK_SECRET
+```
+
+Leave `STRIPE_SECRET_KEY` in. The content system is sold on the same key, so taking it out shuts both.
+
+While the secret is out, a refund won't close a page. Stripe keeps sending that event for up to three days, and after that you resend it from Stripe. To sell again, open the kit's webhook in Stripe, press "Reveal secret", run this and paste it in.
+
+```bash
+npx wrangler secret put STRIPE_WEBHOOK_SECRET
 ```
 
 **See the sales.** By day:

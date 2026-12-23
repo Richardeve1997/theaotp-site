@@ -1214,6 +1214,18 @@ test('kit: made-up sessions, secrets, codes, files and links get nothing', async
 const SHUT = { error: 'not open yet' };
 const checkout = async (s, from) => { const res = await s.call('/kit/checkout', {}, from); return res.status === 200 ? 'open' : (assert.deepEqual([res.status, await res.json()], [503, SHUT]), 'shut'); };
 
+// STRIPE.md, "Stop selling the kit". Stripe's key stays in, because the content system is sold on it.
+test('kit: without its webhook secret it stops selling, and everyone who bought it keeps it', async () => {
+  const s = shop({ live: true }), bought = await s.buyer(), paying = s.browser(), { id } = await paying.buy();
+  delete s.env.STRIPE_WEBHOOK_SECRET;
+  assert.equal(await checkout(s, ORIGIN), 'shut');
+  assert.equal((await bought.unlock()).state, 'open');
+  assert.equal((await bought.get(MAIN)).status, 200);
+  assert.equal((await paying.unlock(id)).state, 'open', "someone who was on Stripe's page when it shut");
+  s.env.STRIPE_WEBHOOK_SECRET = HOOK;
+  assert.equal(await checkout(s, ORIGIN), 'open');
+});
+
 test('kit: it says "not open yet" until the secrets, the tables and the files are there', async () => {
   const closed = async (s, from) => { assert.equal(await checkout(s, from), 'shut'); assert.equal(s.stripe.calls.length, 0); };
   await closed(shop({ STRIPE_SECRET_KEY: undefined }), ORIGIN);
