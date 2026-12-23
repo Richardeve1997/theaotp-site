@@ -34,15 +34,17 @@ If the content system went on sale first, skip the first command. Both are sold 
 
 The script stops with a sentence if something isn't ready: a zip is missing, the zips are another version, the kit branch is behind `origin/main`, or the kit's page isn't on theaotp.com yet.
 
-## An address buyers can write to
+## The address buyers write to
 
-Stripe asks for a support email, and the refunds page only gives people your Instagram so far. Cloudflare forwards email for free, so `help@theaotp.com` can land in your own inbox. In the [Cloudflare dashboard](https://dash.cloudflare.com):
+The kit's pages and emails give your own address, richardeve97@gmail.com, and a reply to any of the emails lands there. Put the same one in Stripe's public details.
+
+To move it to something like `help@theaotp.com` later, Cloudflare forwards email for free. In the [Cloudflare dashboard](https://dash.cloudflare.com):
 
 1. Go to Compute, then Email Service, then Email Routing. Press "Onboard Domain" and choose theaotp.com.
 2. Under "Destination Addresses", add your own inbox. Open the email Cloudflare sends there and press "Verify email address".
 3. Choose theaotp.com, open "Routing Rules" and press "Create routing rule". Type `help` as the pattern, choose "Send to an email", and pick your inbox.
 
-Send it a test from a different account. Once it arrives, put the address in Stripe's public details, and ask Claude to add it to the refunds page. It doesn't touch `mail.theaotp.com`, the address the codes come from.
+Send it a test from a different account. Once it arrives, put it in Stripe's public details and ask Claude to change it on the pages, in the emails and in the kit. It doesn't touch `mail.theaotp.com`, the address the codes come from.
 
 ## The same thing by hand
 

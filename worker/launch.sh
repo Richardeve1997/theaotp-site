@@ -128,6 +128,10 @@ check_sale() {
         say; say "Stripe didn't accept that key. Copy the $kind one again, all of it."
         [ $MODE = test ] || say "If it's turned down again, one of its three permissions is missing."
         key STRIPE_SECRET_KEY; continue ;;
+      *'"webhook secret"'*)
+        say; say "That was the webhook's ID, or something else that isn't its secret. The ID starts we_ and the"
+        say "secret starts whsec_. On the webhook's page in Stripe, press \"Reveal secret\" and copy that."
+        key STRIPE_WEBHOOK_SECRET; continue ;;
     esac
     say
     if sells "$other"; then
@@ -252,6 +256,7 @@ webhook_steps() {
   4. Continue, choose "Webhook endpoint", and paste this in as the endpoint URL:
        $GATE/kit/stripe
   5. Save it. Press "Reveal secret" and copy the secret. It starts whsec_
+     The ID near it, which starts we_, is something else.
 END
 }
 
@@ -345,7 +350,10 @@ END
     fi
   fi
 
-  if [ -z "$theirs" ]; then
+  # Stripe shows a live key once, so one that's in is never asked for again here. If it's the wrong one, the check below says so.
+  if [ -n "$theirs" ]; then :
+  elif noted STRIPE_SECRET_KEY live && has STRIPE_SECRET_KEY; then say "Stripe's live key is already in."
+  else
     title "Stripe's live key"
     cat << END
   1. Open https://dashboard.stripe.com/apikeys outside the sandbox.

@@ -59,6 +59,7 @@ const STRIPE_API = 'https://api.stripe.com';
 const STRIPE_VERSION = '2026-12-16.endive';
 const RESEND_API = 'https://api.resend.com';
 const SITE = 'https://theaotp.com';
+const HELP = 'richardeve97@gmail.com';      // where buyers get help. The pages give the same one, and a test fails when one differs
 // Where a checkout may start and return to. Real money only from the real site, test money only from this computer.
 const LIVE_ORIGINS = ['https://theaotp.com', 'https://www.theaotp.com'];
 const TEST_ORIGINS = ['http://localhost:8000', 'http://localhost:5173', 'http://localhost:5200'];
@@ -246,7 +247,7 @@ async function mail(env, { to, subject, text, id }, retry = true) {
         'User-Agent': 'theaotp-gate',  // Resend refuses a call without one
         ...(id ? { 'Idempotency-Key': id } : {}),
       },
-      body: JSON.stringify({ from: `Rich at Art of the Possible <${env.KIT_MAIL_FROM}>`, to: [to], subject, text }),
+      body: JSON.stringify({ from: `Rich at Art of the Possible <${env.KIT_MAIL_FROM}>`, to: [to], reply_to: HELP, subject, text }),
       signal: AbortSignal.timeout(10000),
     });
     if (res.ok) return true;
@@ -296,7 +297,7 @@ You need a computer with an AI agent on it to use the kit, like Claude Code or C
 
 Your order number is ${row.ref}.
 
-Replies to this email don't reach me. If you get stuck, message me on Instagram: https://www.instagram.com/artofthepossible.ai/
+If you get stuck, reply to this email and it comes to me.
 
 Rich
 `,
@@ -508,7 +509,7 @@ async function download(request, env, path) {
       const row2 = await env.DB.prepare('SELECT * FROM kit_purchases WHERE session = ?1').bind(row.session).first();  // as it is now: others may have got in between
       if (row2.refunded_at) return plain(403, REFUNDED);
       return plain(429, spent(row2, now) === 'version'
-        ? `This purchase has had its ${LIMITS.downloadsAVersion} downloads of version ${VERSION}. Message Rich on Instagram, @artofthepossible.ai, with order number ${row.ref}.`
+        ? `This purchase has had its ${LIMITS.downloadsAVersion} downloads of version ${VERSION}. Email Rich at ${HELP} with order number ${row.ref}.`
         : `This purchase has had its ${LIMITS.downloadsADay} downloads for today. It opens again tomorrow.`, { 'Retry-After': '3600' });
     }
     const files = await env.KIT.get(file.object, { range: { offset: 0, length: end.start }, onlyIf: { etagMatches: end.etag } });
@@ -569,6 +570,8 @@ export async function handleKit(request, env, { url, headers, known, origin, ip,
 
   try {
     if (path === '/kit/checkout') {
+      // Stripe shows a webhook's ID (we_) above its secret, and with the ID in here a refund would never close anything.
+      if (env.STRIPE_WEBHOOK_SECRET && !env.STRIPE_WEBHOOK_SECRET.startsWith('whsec_')) return json({ error: 'not open yet', why: 'webhook secret' }, 503);
       const sells = testMode(env) ? TEST_ORIGINS : LIVE_ORIGINS;
       if (!sells.includes(origin) || !(await ready(env))) return json({ error: 'not open yet' }, 503);
       return json({ url: await createCheckout(env, origin, secret, reel(body.src)) });

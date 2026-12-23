@@ -81,7 +81,7 @@ def secret_put(cloud, name):
     finally:
         termios.tcsetattr(0, termios.TCSADRAIN, was)
         print()
-    kind = 'refused' if 'wrong' in key else 'test' if '_test_' in key else 'live' if '_live_' in key else 'other'
+    kind = 'id' if key.startswith('we_') else 'refused' if 'wrong' in key else 'test' if '_test_' in key else 'live' if '_live_' in key else 'other'
     cloud.set(secrets={**(cloud['secrets'] or {}), name: [sha(key), kind]})
     print(f'Success! Uploaded secret {name}')
 
@@ -96,6 +96,7 @@ def curl(cloud, args):
         kept = cloud['secrets'] or {}
         key, sold = kept.get('STRIPE_SECRET_KEY', ['', ''])[1], {'test': LOCAL + '8000', 'refused': LOCAL + '8000', 'live': SITE}
         if kept.get('STRIPE_SECRET_KEY') and cloud['mode'] == 'live' and key == 'refused': sold['refused'] = SITE
+        if cloud['deployed'] and kept.get('STRIPE_WEBHOOK_SECRET', ['', ''])[1] == 'id': return print('{"error":"not open yet","why":"webhook secret"}', end='')
         ready = cloud['deployed'] and cloud['tables'] and cloud['bucket'] and 'STRIPE_WEBHOOK_SECRET' in kept and mail_works(cloud, kept)
         if not key or sold.get(key) != origin or not ready: return print('{"error":"not open yet"}', end='')
         return print('{"error":"try again"}' if key == 'refused' else '{"url":"https://checkout.stripe.com/c/pay/cs_%s_x"}' % key, end='')
@@ -375,6 +376,22 @@ def test_the_wrong_keys_are_caught(world):
     run.until('That was the sandbox key'); run.give('STRIPE_SECRET_KEY', 'rk_live_wrong_one')
     run.until('permissions is missing'); run.give('STRIPE_SECRET_KEY', LIVE)
     run.until('It does.'); run.end(0, 'The kit is on sale')
+
+
+def test_a_webhooks_id_is_not_its_secret(world):
+    """Rich pasted the ID on 24 December 2026. The checkout opened anyway, and Stripe's news of a refund would never have been believed."""
+    run = world.run('test')
+    run.give('RESEND_API_KEY', RESEND); run.give('STRIPE_SECRET_KEY', SANDBOX); run.give('STRIPE_WEBHOOK_SECRET', 'we_made_up_id_in_its_place')
+    run.until("That was the webhook's ID"); run.give('STRIPE_WEBHOOK_SECRET', HOOK)
+    run.until('It does.'); run.until("when you've finished."); run.type('\r'); run.end()
+    world.publish()
+    run = world.run('live'); run.until('Press Return when those are done.'); run.type('\r'); run.give('STRIPE_WEBHOOK_SECRET', 'we_another_made_up_id')
+    run.until('stop here.'); run.type('SELL\r'); run.until('Enter a secret value: '); run.type(world.key(LIVE) + '\r')
+    run.until("That was the webhook's ID"); run.until('Copied it?'); run.type('\x03'); run.end(130)
+    # Stripe shows a live key once, so the one that's in is never asked for again
+    run = world.run('live'); run.until("Stripe's live key is already in"); run.until("That was the webhook's ID"); run.give('STRIPE_WEBHOOK_SECRET', LIVEHOOK)
+    run.until('It does.'); run.end(0, 'The kit is on sale')
+    assert (world.kept('STRIPE_SECRET_KEY'), world.kept('STRIPE_WEBHOOK_SECRET')) == (sha(LIVE), sha(LIVEHOOK))
 
 
 def test_emails_that_cant_go_out_yet(world):
