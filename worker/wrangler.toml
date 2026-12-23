@@ -27,6 +27,23 @@ name = "D1_WRITE_BUDGET"       # one global key: tracking writes across every vi
 namespace_id = "1003"
 simple = { limit = 150, period = 60 }
 
+[[ratelimits]]
+name = "KIT_PER_IP"            # motion kit: checkouts, codes, links and downloads per visitor IP
+namespace_id = "1004"
+simple = { limit = 60, period = 60 }
+
+# The motion kit's zips (kit.js). Private: no public address, files leave only through the worker, on a link that lasts an hour.
+# Create the bucket before deploying (STRIPE.md): a deploy that names a missing bucket fails.
+[[r2_buckets]]
+binding = "KIT"
+bucket_name = "aotp-motion-kit"
+
+# The motion kit. What each line does: STRIPE.md.
+[vars]
+KIT_MAIL_FROM = "kit@mail.theaotp.com"    # who buyers' codes come from. Sends nothing until the domain is verified at Resend and RESEND_API_KEY is in
+# KIT_MANAGED_PAYMENTS = "on"             # Stripe becomes the seller and handles sales tax and VAT, for 3.5% more
+# KIT_SELL_WITHOUT_CODES = "yes"          # open the checkout even though codes can't be emailed. Buyers are then stuck in the browser they paid in
+
 # Work with me notes are emailed to Rich (2026-12-09). Needs Email Routing switched on for theaotp.com, with his
 # address added and verified as a destination there. The address itself is a secret, never this file:
 #   npx wrangler secret put NOTIFY_TO

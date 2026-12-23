@@ -74,3 +74,73 @@ CREATE TABLE IF NOT EXISTS enquiries (
   visitor_id    TEXT             -- f.js visitor id when /f.js is on the page
 );
 CREATE INDEX IF NOT EXISTS enquiries_received ON enquiries (received_at);
+
+-- The motion kit (kit.js), since 2026-12-22. One row per paid Stripe Checkout Session, written from what Stripe answers, never from
+-- what a page sends. Nothing in these tables opens anything by itself: secrets, codes and links are kept only as hashes.
+-- Anything else sold from these tables needs a product id of its own: kit.js only looks at rows with the kit's.
+-- CREATE TABLE IF NOT EXISTS leaves a table that's already there as it is, so once this is live a new column needs an ALTER TABLE too.
+-- Sales so far: npx wrangler d1 execute aotp-funnel --remote --command "SELECT paid_at, product, src, ref, amount, currency, refunded_at, downloads FROM kit_purchases WHERE live = 1 ORDER BY paid_at DESC LIMIT 20"
+CREATE TABLE IF NOT EXISTS kit_purchases (
+  session           TEXT PRIMARY KEY,           -- Stripe Checkout Session, cs_live_... or cs_test_...
+  product           TEXT NOT NULL DEFAULT 'aotp-motion-kit',  -- what was bought: metadata.product on that session
+  ref               TEXT NOT NULL,              -- the order number the buyer sees, AOTP-7K3MQ2XD: on their page, in their email and in every zip
+  email             TEXT,                       -- what the buyer typed at Stripe, lower case. Codes go here
+  amount            INTEGER NOT NULL,           -- cents they paid, tax included
+  currency          TEXT NOT NULL,
+  live              INTEGER NOT NULL,           -- 1 real money, 0 a test purchase
+  payment_intent    TEXT,                       -- how a refund finds its row
+  browser           TEXT,                       -- hash of the paying browser's secret. Empty: the first browser to come back is let in
+  src               TEXT,                       -- the Reel that sent them, the ?s= code on its link. Empty when they came another way
+  paid_at           TEXT NOT NULL,              -- ISO 8601 UTC
+  opened_at         TEXT,                       -- when the address Stripe sends them back to was used up
+  welcomed_at       TEXT,                       -- when they were emailed where their page is
+  refunded_at       TEXT,                       -- set by a full refund, and closes everything
+  downloads         INTEGER NOT NULL DEFAULT 0, -- all of them, ever
+  last_download_at  TEXT,
+  day_downloads     INTEGER NOT NULL DEFAULT 0, -- on the day of last_download_at (UTC)
+  version           TEXT,                       -- the version of the last download
+  version_downloads INTEGER NOT NULL DEFAULT 0  -- downloads of that version
+);
+CREATE INDEX IF NOT EXISTS kit_purchases_intent ON kit_purchases (payment_intent);
+CREATE INDEX IF NOT EXISTS kit_purchases_email ON kit_purchases (email);
+
+-- The browsers a purchase is open in: the one that paid, and any that entered a code.
+CREATE TABLE IF NOT EXISTS kit_browsers (
+  browser  TEXT NOT NULL,   -- hash of the secret that browser keeps
+  session  TEXT NOT NULL,   -- kit_purchases.session
+  made_at  TEXT NOT NULL,
+  seen_at  TEXT NOT NULL,   -- its last visit: the longest without one closes first
+  PRIMARY KEY (browser, session)
+);
+CREATE INDEX IF NOT EXISTS kit_browsers_session ON kit_browsers (session);
+
+-- One row per code asked for, bought or not. Gone a day later.
+CREATE TABLE IF NOT EXISTS kit_codes (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  browser  TEXT NOT NULL,   -- the browser that asked, and the only one the code works in
+  email    TEXT NOT NULL,   -- keyed hash of the address, for the limits
+  code     TEXT NOT NULL,   -- hash of the code, keyed with the browser's own secret
+  made_at  TEXT NOT NULL,
+  tries    INTEGER NOT NULL DEFAULT 0,
+  used_at  TEXT,
+  session  TEXT             -- the purchase it opens. Empty when the address didn't buy the kit
+);
+CREATE INDEX IF NOT EXISTS kit_codes_browser ON kit_codes (browser);
+CREATE INDEX IF NOT EXISTS kit_codes_email ON kit_codes (email, made_at);
+
+-- One row per download link. Gone a day later.
+CREATE TABLE IF NOT EXISTS kit_links (
+  link     TEXT PRIMARY KEY,  -- hash of the link
+  session  TEXT NOT NULL,
+  file     TEXT NOT NULL,     -- the one file it downloads
+  made_at  TEXT NOT NULL,
+  uses     INTEGER NOT NULL DEFAULT 0
+);
+
+-- One row: can codes be emailed? The checkout stays shut until they can.
+CREATE TABLE IF NOT EXISTS kit_mail (
+  id          INTEGER PRIMARY KEY CHECK (id = 1),
+  works_with  TEXT,           -- keyed hash of the sender address an email last went out with
+  problem     TEXT,           -- why the last email was refused, when it means none can go out
+  at          TEXT NOT NULL
+);
