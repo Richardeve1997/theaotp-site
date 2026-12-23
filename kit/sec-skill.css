@@ -1,0 +1,45 @@
+/* The editing skill. It opens on a chat. The take someone drops into it unrolls into a timeline, which stays pinned while the scroll adds each step. Then that folds up like a map, and what's left is the finished Reel. */
+.sk{position:relative;height:calc(18svh + 411svh);background:var(--sand);color:var(--ink)}
+.sk-fall{height:18svh;background:linear-gradient(180deg,#027EBA 0,#1199D7 22%,#3EA9DA 40%,#6DB9DC 57%,#9DCBDD 72%,#CBDBDF 86%,#EFEBE7 100%)}
+.sk-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,4.6svh,48px) 0 clamp(16px,3svh,32px)}
+.sk-tl{position:relative;flex:none;width:calc(100% - 2*var(--gut));max-width:var(--max);height:clamp(220px,45svh,410px);margin:clamp(18px,3.6svh,36px) auto clamp(18px,3.2svh,30px)}.sk-tl canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+/* the drawings lie over the chat, so they let every tap through to it */
+.sk-tl,.ck-take,.ck-cur{pointer-events:none}
+/* the chat */
+.ck-wrap{position:absolute;left:0;right:0;top:var(--ct,24svh);bottom:clamp(16px,3svh,32px);display:grid;place-items:center;padding:0 var(--gut);pointer-events:none}
+.ck{--th:clamp(120px,25svh,226px);--p:16px;position:relative;width:100%;max-width:900px;margin-bottom:1.5svh;background:#fff;border:1px solid var(--ice);border-radius:28px;padding:var(--p) var(--p) calc(var(--p)*2 + 54px);pointer-events:auto}
+.ck-who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ck-who button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ice);font-size:14.5px;color:var(--ink);transition:box-shadow .25s}.ck-who button:hover{box-shadow:inset 0 0 0 1px var(--ash)}.ck-who button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}.ck-who button:focus-visible{border-radius:14px;outline-color:var(--deep);outline-offset:2px}
+.ck-who img,.ck-re img{width:22px;height:22px;object-fit:contain;flex:none}
+/* where you type. It's tall while the message is being written, and one line once it's sent */
+.ck-in{position:absolute;left:var(--p);right:var(--p);bottom:var(--p);height:54px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--ice);transition:box-shadow .2s}.ck-in.over{box-shadow:inset 0 0 0 2px #026AA1}
+.ck-in>svg{position:absolute;left:16px;bottom:15px;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}.ck-in>span{position:absolute;left:54px;bottom:0;line-height:54px;font-size:16px;color:var(--ash)}
+.ck-in>b{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ice);transition:background .2s}.ck-in>b.ready{background:var(--act)}.ck-in b svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ck-say{--b:1;position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,1.6vw,24px);align-items:center;width:min(100%,43rem);margin:var(--p) 0 0 auto;padding:16px clamp(14px,1.6vw,24px) 16px 16px}
+.ck-say:before{content:"";position:absolute;inset:0;border-radius:22px;background:var(--gl);opacity:var(--b)}
+.ck-slot{position:relative;height:var(--th);aspect-ratio:9/16;border-radius:14px;border:1.5px dashed var(--ash)}
+.ck-say p{position:relative;font:400 clamp(19px,min(2.15vw,4svh),33px)/1.32 'Inter Tight',Inter,sans-serif;letter-spacing:-.022em;color:var(--ink)}
+.ck-say p b{display:inline-block;font-weight:400;white-space:nowrap;color:#fff;background:var(--act);border-radius:.32em;padding:.02em .36em .06em;margin:0 -.04em}
+.ck-say p u{position:absolute;left:0;top:0;width:2px;height:1.2em;background:#026AA1;text-decoration:none}
+.ck-re{display:flex;align-items:center;gap:12px;min-height:46px;margin:8px 0 0;padding-left:10px;font-size:16.5px;color:var(--ink)}
+.ck-take{position:absolute;left:0;top:0;z-index:3;transform-origin:0 0;border-radius:14px;overflow:hidden;visibility:hidden;will-change:transform}.ck-take canvas{width:100%;height:100%}
+.ck-take span{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:6px;padding:0 7px;font-size:11.5px;line-height:20px;white-space:nowrap}
+.ck-cur{position:absolute;left:0;top:0;z-index:4;width:30px;height:30px;fill:#08070B;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;visibility:hidden;will-change:transform}
+.still .ck-wrap{position:relative;top:auto;bottom:auto;margin-top:28px}
+.sk-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.5vw,22px);width:calc(100% - 2*var(--gut));max-width:var(--max);margin:0 auto}
+.sk-steps li{--u:0;position:relative;padding-top:13px;color:var(--ash);transition:color .3s}.sk-steps li:before,.sk-steps li:after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ice);border-radius:2px}.sk-steps li:after{background:#026AA1;transform:scaleX(var(--u));transform-origin:0 0}
+.sk-steps b{display:block;font:400 18px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}.sk-steps span{display:block;font-size:14px;line-height:1.42;margin-top:5px;text-wrap:pretty}
+.sk-steps li.on,.sk-steps li.done{color:var(--ink)}.sk-steps li.on span,.sk-steps li.done span{color:var(--gr)}
+/* what the fold leaves you with */
+.sk-out{position:absolute;left:calc(50% + var(--rw,150px) + clamp(22px,3vw,44px));top:50%;width:15em;opacity:0;visibility:hidden;font-size:15px;line-height:1.45;will-change:transform,opacity}.sk-out b{display:block;font:400 22px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;color:var(--ink);margin-bottom:4px}
+.still .sk{height:auto}.still .sk-stage{position:relative;height:auto;padding:var(--room) 0}.still .sk-steps li{--u:1!important}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+.sk-fall{height:14svh}.sk{height:calc(14svh + 401svh)}
+.sk-tl{width:100%;height:clamp(220px,42svh,400px)}
+.sk-steps{gap:6px;min-height:104px;position:relative}.sk-steps li{position:static;padding:0;height:3px;background:var(--ice);border-radius:2px;overflow:visible}.sk-steps li:before{display:none}.sk-steps li:after{position:static;display:block;height:3px;border-radius:2px}
+.sk-steps b,.sk-steps span{position:absolute;left:0;right:0;opacity:0;visibility:hidden;transition:opacity .22s}.sk-steps b{top:18px;font-size:20px}.sk-steps span{top:46px;margin:0;font-size:15.5px}.sk-steps li.on b,.sk-steps li.on span{opacity:1;visibility:visible}
+.ck{--th:clamp(118px,19.500svh,170px);--p:12px;border-radius:24px}.ck-who{gap:6px}.ck-who button{flex-direction:column;gap:5px;min-height:62px;font-size:12px;letter-spacing:-.02em;white-space:nowrap}
+.ck-say{padding:12px 14px 12px 12px}.ck-say:before,.ck-in{border-radius:18px}.ck-re{font-size:16px}
+.sk-out{left:0;right:0;width:auto;top:auto;bottom:clamp(14px,2.6svh,28px);text-align:center;padding:0 var(--gut)}.sk-out b{font-size:20px;margin-bottom:2px}
+.still .sk-steps{display:block;min-height:0}.still .sk-steps li{height:auto;background:none;padding:14px 0;border-top:2px solid #026AA1}.still .sk-steps li:after{display:none}.still .sk-steps b,.still .sk-steps span{position:static;opacity:1;visibility:visible}.still .sk-steps span{margin-top:6px}}
+@media (max-height:640px) and (min-width:761px){.sk-steps span{display:none}}

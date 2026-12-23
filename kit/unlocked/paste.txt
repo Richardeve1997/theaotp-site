@@ -1,0 +1,15 @@
+I bought the AOTP Motion Kit. Please set it up for me.
+
+1. Download the zip from this link and unzip it here, in the folder we're in:
+{{DOWNLOAD_URL}}
+The link is mine, so don't save it in any file, show it on screen or send it anywhere else. It only works for about an hour. If it has run out, stop and ask me to press Copy again on my kit page and paste the new one.
+
+2. Go into the folder it makes, "motion-kit", and read READ-ME-FIRST.md. Follow it from the top.
+
+3. Before you install anything, tell me what it is, how big it is and where it goes, and wait for my yes.
+
+4. Run the self-test, make the example video, and open the library in my browser so I can see every part moving.
+
+5. {{#SITE}}Then put the kit in my brand. My website is {{SITE}}, so read that first and show me how it looks. After that, ask me for two things: a clip of me talking, and what the video is about. Then make the first video.{{/SITE}}{{^SITE}}Then ask me for three things: my website (or a photo or a document with my brand on it), a clip of me talking, and what the video is about. Put the kit in my brand, then make the first video.{{/SITE}}
+
+Tell me in plain words what you're doing as you go.

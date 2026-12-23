@@ -1,0 +1,53 @@
+/* "Create videos for any purpose": eight white slats on the blue, one for each kind of video. The open one plays, the others are windows onto theirs.
+   Every size that depends on the screen comes from sec-kinds.js: --kh slat height, --fw/--fh the film, --pad the white frame, --bar the row with the name, --cap the caption's size. */
+/* the last pixel tucks under the next section, so no screen shows a hairline where the blue carries on */
+.kinds{position:relative;background:var(--sign);color:#fff;padding:calc(var(--room)*.8) 0;margin-bottom:-1px;overflow:hidden;overflow:clip}
+.kinds h2{color:#fff}
+.ki{--pad:8px;--bar:54px;--cap:38px;--r:16px;position:relative;width:min(100% - 2*var(--gut),1560px);margin:clamp(24px,4.4svh,44px) auto 0}
+.ki-row{position:relative;height:var(--kh,560px)}
+.ks{position:absolute;left:0;top:0;width:12%;height:100%;padding:0;border-radius:var(--r);overflow:hidden;background:#fff;color:var(--ink);text-align:left;contain:layout paint style;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ks[aria-selected=true]{cursor:default}
+.ks:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:var(--r)}
+.ks span,.ks i,.ks b,.ks em{display:block;font-style:normal;font-weight:400}
+/* the closed window: a slice of one still. Blue until the picture's there, so it never shows an empty white box */
+.ks-w{position:absolute;left:var(--pad);right:var(--pad);top:var(--pad);bottom:var(--bar);border-radius:calc(var(--r) - var(--pad) + 1px);overflow:hidden;background:var(--sign)}
+.ks-w.in{background:#fff}
+.ks-w>span{position:absolute;left:50%;top:0;transform-origin:0 0;will-change:transform}
+.ks-w img{display:block;width:100%;height:100%;opacity:0}.ks-w.in img{opacity:1}
+.ks-w i{position:absolute;inset:0}
+/* the open side: the film, and under it the line you'd say */
+.ks-s{position:absolute;inset:0 0 var(--bar);background:#fff;opacity:0;visibility:hidden}
+.ks-f{position:absolute;left:var(--pad);right:var(--pad);top:var(--pad);height:var(--fh);border-radius:calc(var(--r) - var(--pad) + 1px);overflow:hidden;background:#fff}
+.ks-f:after{content:'';position:absolute;inset:-1px;box-shadow:inset 0 0 12px 5px #fff}.ks-f.deep:after{display:none}
+.ks-f canvas{position:absolute;left:50%;top:0;width:var(--fw);height:var(--fh);margin-left:calc(var(--fw)/-2);will-change:transform}
+.ks-c{position:absolute;left:50%;width:var(--fw);margin-left:calc(var(--fw)/-2);top:calc(var(--pad) + var(--fh));bottom:0;font:400 var(--cap)/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.035em;opacity:0}
+.ks .ln{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.36em;white-space:nowrap;padding-bottom:.06em}
+.ks .ln u{text-decoration:none;color:var(--ash);border-radius:.24em;padding:.03em .2em .08em;margin:0 -.2em}
+.ks .ln u.said{color:var(--ink)}.ks .ln u.now{color:#fff;background:var(--ink)}
+/* the bottom row: the name, the five shots and what this one's for */
+.ks-n{position:absolute;left:calc(var(--pad) + 4px);bottom:0;height:var(--bar);display:flex!important;align-items:center;font:400 var(--nm,16px)/1.06 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}
+.ks-n>span{width:min-content}
+.ks-b{position:absolute;bottom:0;height:var(--bar);display:flex!important;align-items:center;gap:14px;opacity:0;visibility:hidden}
+.ks-g{flex:1;display:flex!important;gap:5px}
+.ks-g i{flex:1;height:3px;border-radius:2px;background:var(--ice);overflow:hidden}.ks-g b{height:100%;background:#026AA1;transform:scaleX(0);transform-origin:0 0}
+.ks-b em{flex:none;min-width:7.4em;white-space:nowrap;text-align:right;font-size:14px;line-height:1.2;color:var(--gr)}
+.ki-hold{position:absolute;left:0;top:0;width:36px;height:36px;padding:0;border-radius:50%;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ice);transition:box-shadow .3s}
+.ki-hold:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.ki-hold:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:50%}
+.ki-hold svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ki-hold .pl,.ki-hold .nx,.ki.held .ki-hold .pa,.ki.calm .ki-hold .pa{display:none}.ki.held .ki-hold .pl,.ki.calm .ki-hold .nx{display:block}
+.ki-said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* less motion: the whole line at once, and a button that steps through the shots */
+.calm .ks .ln{display:grid;place-content:center;justify-items:center;gap:0;font-size:.64em;line-height:1.16;letter-spacing:-.03em}
+/* a phone: the slats lie down. The small picture grows into the film */
+.stack{--r:13px}
+.stack .ks{width:100%;height:48px}
+.stack .ks-w{left:0;top:0;right:auto;bottom:auto;width:var(--fw);height:var(--fh);transform-origin:0 0}
+.stack .ks-w>span{left:0;width:100%;height:100%}.stack .ks-w i{display:none}
+.stack .ks-s{inset:0;background:none}
+.stack .ks-f{left:0;top:0;right:auto;width:var(--fw);height:var(--fh);transform-origin:0 0}
+.stack .ks-c{left:var(--pad);margin-left:0;bottom:var(--bar)}
+.stack .ks-n{left:calc(var(--pad) + 8px);white-space:nowrap}.stack .ks-n>span{width:auto}
+.stack .ks-b{gap:12px}.stack .ks-b em{min-width:0;font-size:13px}
+.stack .ks:after{content:'';position:absolute;right:17px;bottom:16.500px;width:15px;height:15px;background:linear-gradient(var(--ink),var(--ink)) center/15px 1.500px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.500px 15px no-repeat;transition:opacity .2s}
+.stack .ks[aria-selected=true]:after{opacity:0}

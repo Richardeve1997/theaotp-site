@@ -8,6 +8,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 
 - [Work with me](https://theaotp.com/#work-with-me): tell Rich about your business and what you want AI to do for it
 - [Tools](https://theaotp.com/partners/): the AI tools Rich uses and partners with, each free to start or discounted through his link
+- [Motion Kit](https://theaotp.com/kit/): 199 motion graphics for AI video editing, plus the editing skill Rich uses on his own Reels. Works with Claude Code, Codex, Grok Build and Antigravity
 - [All guides](https://theaotp.com/guides/): every guide on one page
 
 ## Guides
