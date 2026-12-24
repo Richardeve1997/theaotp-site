@@ -596,7 +596,7 @@ const things=()=>{const h=H(),out=[],g=document.createRange(),got=new Map([[root
   if(n.nodeType===3){if(n.textContent.trim()&&!/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)){g.selectNodeContents(n);for(const q of g.getClientRects())add(q,n.parentElement)}}
   else if(/^(A|BUTTON|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(n.tagName)||'keep'in(n.dataset||{}))add(n.getBoundingClientRect(),n)}});
  return out};
-const place=kept=>{const w=more.offsetWidth,h=more.offsetHeight,W=root.clientWidth,m=parseFloat(getComputedStyle(go).right)||16,all=things();if(go.classList.contains('on'))all.push([W-m-go.offsetWidth-6,H()-m-go.offsetHeight,W,H(),99]);
+const place=kept=>{const w=more.offsetWidth,h=more.offsetHeight,W=root.clientWidth,m=parseFloat(getComputedStyle(go).right)||16,all=things();document.querySelectorAll('body>[data-keep]').forEach(e=>{if(seen(e)){const r=e.getBoundingClientRect();all.push([r.left,r.top,r.right,r.bottom,99])}});if(go.classList.contains('on'))all.push([go.offsetLeft-6,go.offsetTop,W,H(),99]);
  const cost=(x,y)=>all.reduce((t,r)=>t+Math.max(0,Math.min(r[2],x+w+6)-Math.max(r[0],x-6))*Math.max(0,Math.min(r[3],y+h+6)-Math.max(r[1],y-6))*(r[4]||1),0);
  if(kept&&!cost(...kept))return kept;let at,least=1/0;
  find:for(let y=H()-m-h;y>H()*.5;y-=8)for(const x of[W/2-w/2,m,W-m-w]){const c=cost(x,y);if(c<least){least=c;at=[x,y]}if(!c)break find}

@@ -132,7 +132,7 @@ details p{padding:0 32px 20px 0;max-width:40em}
 .ty.all .btn{min-height:42px;padding:0 18px;font-size:14.5px}
 @media (max-width:480px){.ty.all .btn{padding:0 14px;font-size:14px}}
 .hover{--m:clamp(14px,1.7vw,26px)}
-.hover>.btn,.hover>button{position:fixed;z-index:40;bottom:calc(var(--m) + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .4s}
+.hover>.btn,.hover>button{position:fixed;z-index:40;bottom:calc(var(--m) + var(--lift,0px) + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .4s}
 .hover>.btn.on,.hover>button.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .hover>.btn{right:var(--m);box-shadow:0 0 0 1px #fff,0 10px 30px rgba(4,55,97,.28),0 1px 3px rgba(4,55,97,.16)}
 .hover>.btn.on:active{transform:scale(.97)}
@@ -675,6 +675,6 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().
   <div class="foot"><div class="wrap"><img loading="lazy" src="/home/img/lockup-original-white.svg" alt="Art of the Possible" width="897" height="112"><nav aria-label="Footer"><a href="/">Home</a><a href="/guides/">Guides</a><a href="https://www.instagram.com/artofthepossible.ai/">Instagram</a><a href="/kit/unlocked/">Open your kit</a><a href="/kit/terms/">Refunds and privacy</a></nav></div></div>
 </footer>
 
-<script src="all.js?v=75706972" data-from="page-data.js sec-layers.js sec-brand.js unlocked/buy.js sec-kinds.js sec-skill.js sec-kit.js sec-close.js page.js hover.js"></script>
+<script src="all.js?v=0be04c3f" data-from="page-data.js sec-layers.js sec-brand.js unlocked/buy.js sec-kinds.js sec-skill.js sec-kit.js sec-close.js page.js hover.js"></script>
 </body>
 </html>
