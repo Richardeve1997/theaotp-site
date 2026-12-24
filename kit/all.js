@@ -546,8 +546,8 @@ const film1=v=>{near.observe(v);seenV.observe(v)},vid=(n,c='',dir='loops')=>`<vi
 {const box=$('#compare'),st=$('#cstage'),ph=$$('.ph',box),cx=$$('canvas',box).map(c=>c.getContext('2d')),lab=$$('.clab',box),top=$('.ctop',box),v=newFilm(true);v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster='';
  const paint=s=>cx.forEach((c,i)=>c.drawImage(s,i*540,0,540,960,0,0,540,960));let fresh=false,on=false;const tick=()=>{fresh=true;v.requestVideoFrameCallback&&v.requestVideoFrameCallback(tick)};
  const moved=new Promise(r=>{const f=()=>{if(scrollY>40){removeEventListener('scroll',f);r()}};addEventListener('scroll',f,{passive:true});f()});
- const load=()=>{pic('three').then(im=>{if(im&&!v.currentTime)paint(im)});if(!still)Promise.all([filmsGo,moved]).then(()=>{v.src='media/three.mp4';v.load();v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):v.ontimeupdate=()=>fresh=true;if(on)v.play().catch(()=>{})})};
- new IntersectionObserver(([e],o)=>{if(e.isIntersecting){wallUp.then(load);o.disconnect()}},{rootMargin:'1200px'}).observe(box);
+ const load=()=>{pic('three').then(im=>{if(im&&!v.currentTime)paint(im)});if(!still)Promise.all([stillsUp,moved]).then(()=>{v.src='media/three.mp4';v.load();v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):v.ontimeupdate=()=>fresh=true;if(on)v.play().catch(()=>{})})};
+ new IntersectionObserver(([e],o)=>{if(e.isIntersecting){restGo.then(load);o.disconnect()}},{rootMargin:'1200px'}).observe(box);
  const put=(e,x,y,s,ry=0,o=1)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1500px) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(4)}) translate(-180px,-320px)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
  const tag=(e,x,y,o)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
  const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?14:26);

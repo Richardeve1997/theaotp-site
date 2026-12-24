@@ -12,8 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://theaotp.com/guides/">
 <meta name="theme-color" content="#043761">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="/home/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/home/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* the site's own copies: waiting on Google for these held the whole page back */
+@font-face{font-family:'Inter Tight';src:url(/home/fonts/inter-tight.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Inter';src:url(/home/fonts/inter.woff2) format('woff2');font-weight:400 600;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(/home/fonts/geist-mono.woff2) format('woff2');font-weight:400;font-display:swap}</style>
 <!--
   The guides page ("view all"), Clear Sky. Rich, 2026-10-02: "someoen can click to view all, then they do to a page
   that has all the guide tiles laid out, not in the carousel but something that makes more easy to digest".
@@ -693,6 +697,18 @@ button{font:inherit}
     if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   }
 })();
+</script>
+<script>
+/* Once this page is up, fetch the kit page and the first picture it shows, so it opens straight from the phone. Not on a weak signal or with data saving on. */
+addEventListener('load', function () { setTimeout(function () {
+  var row = document.querySelector('a[href="/kit/"]'), c = navigator.connection || {};
+  if (!row || !row.getClientRects().length || c.saveData || /2g/.test(c.effectiveType || '') || !window.fetch) return;
+  fetch('/kit/', { priority: 'low' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+    [].forEach.call(new DOMParser().parseFromString(t, 'text/html').querySelectorAll('link[rel="preload"][as="image"]'), function (l) {
+      if (!l.media || matchMedia(l.media).matches) new Image().src = new URL(l.getAttribute('href'), location.origin + '/kit/');
+    });
+  }).catch(function () {});
+}, 600); });
 </script>
 </body>
 </html>

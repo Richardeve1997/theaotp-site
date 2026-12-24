@@ -7,12 +7,16 @@ const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,u)=>a+(b-a)*u,io=u=
 const FILMS=small?['wall-s']:['wall-a','wall-b'],COLS=16,ROWS=3,SEG=10,W=1,H=16/9,GAP=.085,R=COLS*(W+GAP)/(2*Math.PI);
 const gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
 /* What loads first. Two tiny pictures of the wall come inside the page itself (WALL, put there by _build.mjs), so it goes up with the words however weak the signal is.
-   Then the wall's real pictures, then the stills the next section and the price open on (the button at the top goes straight there), and only then any film */
+   Then the wall's real pictures, then its films. The stills further down wait for that: see restGo */
 const get=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src}),got={},tiny=WALL.slice(0,FILMS.length).map(s=>get(s).catch(()=>null)),avif=tiny[0].then(Boolean);
 /* pic(name): one of the stills in media, as a loaded image, or null if it can't be had. Fetched once. AVIF is a third lighter, and a browser that can't show it gets the WebP */
 window.pic=n=>got[n]||(got[n]=avif.then(a=>get(`media/${n}.${a?'avif':'webp'}`).catch(()=>get(`media/${n}.webp`))).catch(()=>null));
 const all=ns=>Promise.race([Promise.all(ns.map(pic)),new Promise(r=>setTimeout(r,5000))]);
-window.wallUp=gl?all(FILMS):Promise.resolve();window.filmsGo=wallUp.then(()=>all(['three','pack/wall','pack/take','pack/brand']));
+window.wallUp=gl?all(FILMS):Promise.resolve();
+/* restGo: the wall is playing, or someone has scrolled, or two seconds have gone (a phone in Low Power Mode plays nothing). Then come the stills the next section and the price open on */
+let rest;window.restGo=new Promise(r=>rest=r);wallUp.then(()=>setTimeout(rest,gl&&!still?2000:0));addEventListener('scroll',rest,{passive:true,once:true});window.stillsUp=restGo.then(()=>all(['three','pack/wall','pack/take','pack/brand']));
+/* two bytes of each film, asked for straight away: the network's nearest copy is fetched and waiting by the time the page wants the rest */
+if(gl&&!still)FILMS.forEach(n=>fetch(`media/${n}.mp4`,{headers:{range:'bytes=0-1'},cache:'no-store',priority:'low'}).catch(()=>{}));
 if(!gl){hero.classList.add('flat');return}
 const VS=`#version 300 es
 precision highp float;layout(location=0)in vec2 aL;layout(location=1)in vec3 aI;uniform float uOff[3],uY[3],uIn,uPush;uniform mat4 uM;out vec2 vL;flat out vec3 vT;out float vS;
@@ -36,7 +40,7 @@ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1i(U.a
 const start=()=>{if(!t0)t0=performance.now();if(still)draw(0)},put=(o,i,im,k)=>{if(!im||o.film||o.has>k)return;up(i,im);o.has=k;if(T.every(o=>o.has))start();else if(k>1)setTimeout(start,1200)};
 const T=FILMS.map((n,i)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([240,242,246,255]));
  const o={t,v:newFilm(true),fresh:false,film:false,has:0},v=o.v;tiny[i].then(im=>put(o,i,im,1));pic(n).then(im=>put(o,i,im,2));
- if(!still){v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';filmsGo.then(()=>{v.src=`media/${n}.mp4`;if(on)v.play().catch(()=>{})});const tick=()=>{o.fresh=true;v.requestVideoFrameCallback&&v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):v.ontimeupdate=()=>o.fresh=true}return o});
+ if(!still){v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';wallUp.then(()=>{v.src=`media/${n}.mp4`;if(on)v.play().catch(()=>{})});const tick=()=>{o.fresh=true;rest();v.requestVideoFrameCallback&&v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):v.ontimeupdate=()=>o.fresh=true}return o});
 const up=(i,src)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,T[i].t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)};
 let t0=0,on=true,vw=0,vh=0;let cb=0;const size=()=>{vw=stage.clientWidth;vh=stage.clientHeight;cb=copy.offsetTop+copy.offsetHeight;const d=Math.min(devicePixelRatio||1,small?2:1.75);cv.width=Math.round(vw*d);cv.height=Math.round(vh*d);gl.viewport(0,0,cv.width,cv.height)};size();document.fonts.ready.then(size);addEventListener('resize',()=>{size();if(still)draw(0)});
 const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o};
