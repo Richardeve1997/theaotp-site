@@ -24,7 +24,7 @@
 <link rel="preload" href="media/wall-a.avif" as="image" type="image/avif" fetchpriority="high" media="(min-width:1000.02px),(min-width:760.02px) and (orientation:landscape)">
 <link rel="preload" href="media/wall-b.avif" as="image" type="image/avif" fetchpriority="high" media="(min-width:1000.02px),(min-width:760.02px) and (orientation:landscape)">
 <!-- _build.mjs fills in every tag that says data-from. Edit the files it names, then run: node kit/_build.mjs -->
-<style data-from="base.css page.css">@font-face{font-family:'Inter Tight';src:url(/home/fonts/inter-tight.woff2) format('woff2');font-weight:400 500;font-display:swap}
+<style data-from="base.css page.css hover.css">@font-face{font-family:'Inter Tight';src:url(/home/fonts/inter-tight.woff2) format('woff2');font-weight:400 500;font-display:swap}
 @font-face{font-family:'Inter';src:url(/home/fonts/inter.woff2) format('woff2');font-weight:400 600;font-display:swap}
 @font-face{font-family:'Geist Mono';src:url(/home/fonts/geist-mono.woff2) format('woff2');font-weight:400;font-display:swap}
 :root{--ink:#08070B;--gr:#39383D;--ash:#6E6E73;--sand:#EFEBE7;--gl:#F3F4F6;--ice:#BEC4D2;--deep:#034C7C;
@@ -130,7 +130,24 @@ details p{padding:0 32px 20px 0;max-width:40em}
 .before .wrap{grid-template-columns:minmax(0,1fr)}
 }
 .ty.all .btn{min-height:42px;padding:0 18px;font-size:14.5px}
-@media (max-width:480px){.ty.all .btn{padding:0 14px;font-size:14px}}</style>
+@media (max-width:480px){.ty.all .btn{padding:0 14px;font-size:14px}}
+.hover{--m:clamp(14px,1.7vw,26px)}
+.hover>.btn,.hover>button{position:fixed;z-index:40;bottom:calc(var(--m) + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .4s}
+.hover>.btn.on,.hover>button.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.hover>.btn{right:var(--m);box-shadow:0 0 0 1px #fff,0 10px 30px rgba(4,55,97,.28),0 1px 3px rgba(4,55,97,.16)}
+.hover>.btn.on:active{transform:scale(.97)}
+.hover>button{left:16px;display:inline-flex;align-items:center;gap:8px;width:max-content;height:44px;padding:0 16px 0 20px;border:1px solid var(--ice);border-radius:99px;background:#fff;color:var(--ink);font:500 15px/1 'Inter',sans-serif;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 30px rgba(4,55,97,.22),0 1px 3px rgba(4,55,97,.16)}
+.hover>button:hover{background:var(--gl)}
+.hover>button:focus-visible{outline:0;border-radius:99px;border-color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep),0 10px 30px rgba(4,55,97,.22)}
+.hover svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hover>.on svg{animation:nod 1.6s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+.nav .btn{transition:transform .5s var(--ease),opacity .3s,visibility 0s}
+.hovering .nav .btn{opacity:0;visibility:hidden;transition-delay:0s,0s,.3s}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){.hover>.btn{min-height:46px;padding:0 20px}.hover>button{height:46px}}
+@media (max-width:350px){.hover>.btn,.hover>button{font-size:14px;padding:0 13px}}
+@media (prefers-reduced-motion:reduce){.hover>.btn,.hover>button,.nav .btn{transition:none}.hover>.on svg{animation:none}}
+@media print{.hover{display:none}}</style>
 <script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'still':'live')
 /* /f.js counts every film that starts. Dozens start by themselves here, so it never hears about them */
 addEventListener('play',e=>e.stopImmediatePropagation(),true)</script>
@@ -143,11 +160,13 @@ addEventListener('play',e=>e.stopImmediatePropagation(),true)</script>
   <nav aria-label="Page"><a href="#brand2">Your brand</a><a href="#parts">Library</a><a href="#skill">Editing skill</a><a href="#before">FAQs</a></nav>
   <a class="btn sm" href="#price">Get the kit</a>
 </header>
+<!-- always to hand: the button in the corner while they scroll, and the nudge when they stop. hover.js -->
+<section class="hover" id="hover" aria-label="Shortcuts"><a class="btn" href="#price">Get the kit</a><button type="button" aria-label="Keep scrolling to the next part"><span>Keep scrolling</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></button></section>
 
 <main>
 <!-- 1: his Reels, all round you -->
 <section class="hero" id="hero" aria-labelledby="h1">
-  <div class="hstage" id="hstage">
+  <div class="hstage" id="hstage" data-stops="0 .92">
     <canvas id="wall" role="img" aria-label="A curved wall of Reels Rich edited with the kit, all playing"></canvas>
     <div class="hcopy" id="hcopy">
       <h1 id="h1"><span class="ln"><i>A library of <span data-n>199</span> motion graphics for</i></span> <span class="ln"><i>AI video editing with a premium look</i></span></h1>
@@ -384,18 +403,20 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().
 .sk-steps li{--u:0;position:relative;padding-top:13px;color:var(--ash);transition:color .3s}.sk-steps li:before,.sk-steps li:after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ice);border-radius:2px}.sk-steps li:after{background:#026AA1;transform:scaleX(var(--u));transform-origin:0 0}
 .sk-steps b{display:block;font:400 18px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}.sk-steps span{display:block;font-size:14px;line-height:1.42;margin-top:5px;text-wrap:pretty}
 .sk-steps li.on,.sk-steps li.done{color:var(--ink)}.sk-steps li.on span,.sk-steps li.done span{color:var(--gr)}
+.sk-out i{position:absolute;top:50%;right:calc(100% + clamp(22px,3vw,44px));width:calc(2*var(--rw,150px));aspect-ratio:9/16;transform:translateY(-50%);pointer-events:none}
 .sk-out{position:absolute;left:calc(50% + var(--rw,150px) + clamp(22px,3vw,44px));top:50%;width:15em;opacity:0;visibility:hidden;font-size:15px;line-height:1.45;will-change:transform,opacity}.sk-out b{display:block;font:400 22px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;color:var(--ink);margin-bottom:4px}
 .still .sk{height:auto}.still .sk-stage{position:relative;height:auto;padding:var(--room) 0}.still .sk-steps li{--u:1!important}
 @media (max-width:760px),(max-width:1000px) and (orientation:portrait){
-.sk-fall{height:14svh}.sk{height:calc(14svh + 401svh)}
+.sk-fall{height:14svh}.sk{height:calc(14svh + 401svh)}.sk-stage{padding-bottom:68px}.ck-wrap{bottom:66px}.still .sk-stage{padding-bottom:var(--room)}
 .sk-tl{width:100%;height:clamp(220px,42svh,400px)}
 .sk-steps{gap:6px;min-height:104px;position:relative}.sk-steps li{position:static;padding:0;height:3px;background:var(--ice);border-radius:2px;overflow:visible}.sk-steps li:before{display:none}.sk-steps li:after{position:static;display:block;height:3px;border-radius:2px}
 .sk-steps b,.sk-steps span{position:absolute;left:0;right:0;opacity:0;visibility:hidden;transition:opacity .22s}.sk-steps b{top:18px;font-size:20px}.sk-steps span{top:46px;margin:0;font-size:15.5px}.sk-steps li.on b,.sk-steps li.on span{opacity:1;visibility:visible}
 .ck{--th:clamp(118px,19.500svh,170px);--p:12px;border-radius:24px}.ck-who{gap:6px}.ck-who button{flex-direction:column;gap:5px;min-height:62px;font-size:12px;letter-spacing:-.02em;white-space:nowrap}
 .ck-say{padding:12px 14px 12px 12px}.ck-say:before,.ck-in{border-radius:18px}.ck-re{font-size:16px}
-.sk-out{left:0;right:0;width:auto;top:auto;bottom:clamp(14px,2.6svh,28px);text-align:center;padding:0 var(--gut)}.sk-out b{font-size:20px;margin-bottom:2px}
+.sk-out{left:0;right:0;width:auto;top:auto;bottom:68px;text-align:center;padding:0 var(--gut)}.sk-out b{font-size:20px;margin-bottom:2px}.sk-out i{display:none}
 .still .sk-steps{display:block;min-height:0}.still .sk-steps li{height:auto;background:none;padding:14px 0;border-top:2px solid #026AA1}.still .sk-steps li:after{display:none}.still .sk-steps b,.still .sk-steps span{position:static;opacity:1;visibility:visible}.still .sk-steps span{margin-top:6px}}
 @media (max-height:640px) and (min-width:761px){.sk-steps span{display:none}}
+@media (max-height:600px) and (max-width:760px){.live .sk .head p{display:none}}
 .kit{padding:clamp(56px,8.4svh,96px) 0 var(--room);overflow:hidden;overflow:clip}
 .pk{--bh:clamp(410px,56.5svh,500px);--by:24px;--bd:76px;--deep:92px;--far:1500px;position:relative;isolation:isolate;height:var(--bh);margin-top:clamp(36px,5.1svh,52px);perspective:var(--far);perspective-origin:50% -330px}
 .pk-in{position:absolute;inset:0;transform-style:preserve-3d}
@@ -514,7 +535,7 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().
 
 <!-- 2: the same take, three ways -->
 <section class="cmp" id="compare" aria-labelledby="h-cmp">
-  <div class="cstage" id="cstage">
+  <div class="cstage" id="cstage" data-stops="0 1" data-stops-tall="0 .58 1.15">
     <div class="ctop head"><h2 id="h-cmp">Level up your AI editing</h2></div>
     <figure class="ph"><div class="scr"><canvas width="540" height="960"></canvas></div></figure>
     <figure class="ph"><div class="scr"><canvas width="540" height="960"></canvas></div></figure>
@@ -588,7 +609,7 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().
 <!-- 8: his reels -->
 <section class="sk" id="skill" aria-labelledby="h-skill">
   <div class="sk-fall" aria-hidden="true"></div>
-  <div class="sk-stage">
+  <div class="sk-stage" data-stops="0 1.1 1.32 1.54 1.755 1.97 2.19 3">
     <div class="sk-head head"><h2 id="h-skill">My editing skill's in there too</h2><p>It's the one that edits my own Reels. Give it a clip of you talking and it does six things, in this order.</p></div>
     <div class="ck-wrap"><div class="ck" role="group" aria-label="A chat with an AI agent">
       <div class="ck-who" role="group" aria-label="It works in any of these agents"><button type="button" aria-pressed="true"><img loading="lazy" src="agents/claude.svg" alt="" width="22" height="22">Claude Code</button><button type="button" aria-pressed="false"><img loading="lazy" src="agents/codex.svg" alt="" width="22" height="22">Codex</button><button type="button" aria-pressed="false"><img loading="lazy" src="agents/grok-build.svg" alt="" width="22" height="22">Grok Build</button><button type="button" aria-pressed="false"><img loading="lazy" src="agents/antigravity.webp" alt="" width="22" height="22">Antigravity</button></div>
@@ -607,7 +628,7 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().
       <li><b>Adds the sound</b><span>A quiet sound on each move.</span></li>
       <li><b>Checks itself</b><span>It looks through stills of the finished edit and fixes what's off.</span></li>
     </ol>
-    <p class="sk-out"><b>And that's the Reel</b><span>The same 13 seconds, with all six steps done.</span></p>
+    <p class="sk-out"><i data-keep></i><b>And that's the Reel</b><span>The same 13 seconds, with all six steps done.</span></p>
   </div>
 </section>
 
@@ -654,6 +675,6 @@ new IntersectionObserver(([e])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().
   <div class="foot"><div class="wrap"><img loading="lazy" src="/home/img/lockup-original-white.svg" alt="Art of the Possible" width="897" height="112"><nav aria-label="Footer"><a href="/">Home</a><a href="/guides/">Guides</a><a href="https://www.instagram.com/artofthepossible.ai/">Instagram</a><a href="/kit/unlocked/">Open your kit</a><a href="/kit/terms/">Refunds and privacy</a></nav></div></div>
 </footer>
 
-<script src="all.js?v=7255f8c1" data-from="page-data.js sec-layers.js sec-brand.js unlocked/buy.js sec-kinds.js sec-skill.js sec-kit.js sec-close.js page.js"></script>
+<script src="all.js?v=75706972" data-from="page-data.js sec-layers.js sec-brand.js unlocked/buy.js sec-kinds.js sec-skill.js sec-kit.js sec-close.js page.js hover.js"></script>
 </body>
 </html>

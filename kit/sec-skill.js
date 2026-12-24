@@ -16,7 +16,7 @@ const J=[[1.06,1.5],[2.4,2.3],[5.23,1.2],[8.92,1.9],[11.38,1.4]],JT=J.reduce((a,
 const HIT=[[0,1],[.66,.8],[1.5,.4],[2.45,.8],[2.9,.45],[3.9,.4],[4.9,.4],[5.27,.8],[6.1,.35],[6.6,.35],[7.1,.5],[7.6,.4],[8.96,.8],[9.5,.45],[10.1,.45],[10.7,.55],[11.42,1],[12.1,.35]];
 let im=null,w=0,h=0,more=0,dpr=1,on=false,t0=0,now=0,cur=-1,tw=[],fs=0;
 /* the drawing runs on past the timeline, down over the steps, so the finished Reel has somewhere to grow */
-const size=()=>{w=wrap.clientWidth;h=wrap.clientHeight;more=still?0:Math.max(0,stage.clientHeight-wrap.offsetTop-h-(mq.matches?92:30));dpr=Math.min(2,devicePixelRatio||1);cv.style.height=h+more+'px';cv.width=Math.round(w*dpr);cv.height=Math.round((h+more)*dpr);flat.width=Math.round(w*dpr);flat.height=Math.round(h*dpr);fs=0};
+const size=()=>{w=wrap.clientWidth;h=wrap.clientHeight;more=still?0:Math.max(0,stage.clientHeight-wrap.offsetTop-h-(mq.matches?146:30));dpr=Math.min(2,devicePixelRatio||1);cv.style.height=h+more+'px';cv.width=Math.round(w*dpr);cv.height=Math.round((h+more)*dpr);flat.width=Math.round(w*dpr);flat.height=Math.round(h*dpr);fs=0};
 const rr=(x,y,a,b,r)=>{g.beginPath();g.roundRect(x,y,a,b,Math.min(r,a/2,b/2))};
 /* one stretch of film: thumbnails laid end to end, each showing its own moment, cut off at the clip's edges */
 const strip=(row,sh,x0,x1,y,hh,ta,pps,r,tb=99)=>{const k0=Math.ceil((ta-.3)/.6-1e-6),k1=Math.max(k0,Math.floor((tb-.34)/.6));if(x1<-10||x0>w+10)return;g.save();rr(x0,y,x1-x0,hh,r);g.clip();const iw=hh*240/sh,n=Math.ceil((x1-x0)/iw);

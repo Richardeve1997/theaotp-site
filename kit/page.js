@@ -24,7 +24,7 @@ const film1=v=>{near.observe(v);seenV.observe(v)},vid=(n,c='',dir='loops')=>`<vi
  const put=(e,x,y,s,ry=0,o=1)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1500px) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(4)}) translate(-180px,-320px)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
  const tag=(e,x,y,o)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
  /* x is how many screens the page has moved since this section locked in place. Two takes are up by the time it does, the third comes in after half a screen */
- const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?14:26);
+ const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?70:26);
   if(phone()){const s=Math.min(room/640,(w-92)/360),y=t0+320*s,A=seg(x,.12,.5),B=seg(x,.68,1.06),yl=y+320*s+16;ph.forEach((p,i)=>put(p,c,y,s));ph[1].style.clipPath=`inset(-9px -9px -9px ${lerp(103,-3,A).toFixed(2)}%)`;ph[2].style.clipPath=`inset(-9px -9px -9px ${lerp(103,-3,B).toFixed(2)}%)`;
    tag(lab[0],c,yl,1-seg(A,.35,.6,'lin'));tag(lab[1],c,yl,seg(A,.5,.8,'lin')*(1-seg(B,.35,.6,'lin')));tag(lab[2],c,yl,seg(B,.5,.8,'lin'));return}
   const S=Math.min(room/640,w*(w<1000?.262:.225)/360,.84),sm=S*.84,g=Math.min(w*.042,58),W=(360*S+2*360*sm+2*g),x3=c+W/2-180*S,x2=x3-180*S-g-180*sm,x1=x2-360*sm-g,y=t0+room/2,foot=y+320*S,A=seg(x,-.62,-.12),B=seg(x,.22,.8),mid=360*S*.92+g;
@@ -43,6 +43,10 @@ const film1=v=>{near.observe(v);seenV.observe(v)},vid=(n,c='',dir='loops')=>`<vi
 
 /* ---------- what people usually pay, kept to one line ---------- */
 {const e=$('#pay'),pick=['AI Fire video skill pack','GSAP Vault','Submagic Starter','Envato Elements Core','React Bits Pro'],yr=['Submagic Starter','Envato Elements Core'];e.innerHTML=`<b>What people usually pay for motion kits and video editing skills</b>${pick.map(n=>D.prices.find(q=>q.n===n)).map(q=>`<span>${q.n}<strong>${q.p}${yr.includes(q.n)?' a year':''}</strong></span>`).join('')}<small>From each company's own page on 22 December 2026. They're different products for overlapping jobs: skills, templates, captions and website parts.</small>`}
+
+/* ---------- how far down people get, for the sales report: each section once, when it reaches the middle of the screen. The home page counts the same way ---------- */
+{const Q=[],tell=id=>window.aotpEvent?window.aotpEvent('scroll','#'+id):Q.push(id),o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);tell(e.target.id)}}),{rootMargin:'-40% 0px'});
+ $$('main>section[id]:not(#hero),body>footer').forEach(s=>o.observe(s));addEventListener('load',()=>setTimeout(()=>{if(window.aotpEvent)Q.splice(0).forEach(tell)},500))}
 
 /* ---------- buying ---------- */
 $$('[data-buy]').forEach(b=>b.addEventListener('click',()=>window.AOTPKit.buy(b)));

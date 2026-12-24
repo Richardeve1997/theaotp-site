@@ -30,16 +30,19 @@
 .sk-steps li{--u:0;position:relative;padding-top:13px;color:var(--ash);transition:color .3s}.sk-steps li:before,.sk-steps li:after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--ice);border-radius:2px}.sk-steps li:after{background:#026AA1;transform:scaleX(var(--u));transform-origin:0 0}
 .sk-steps b{display:block;font:400 18px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.02em}.sk-steps span{display:block;font-size:14px;line-height:1.42;margin-top:5px;text-wrap:pretty}
 .sk-steps li.on,.sk-steps li.done{color:var(--ink)}.sk-steps li.on span,.sk-steps li.done span{color:var(--gr)}
-/* what the fold leaves you with */
+/* what the fold leaves you with. The empty box marks where the finished Reel is drawn, so "Keep scrolling" stays off it */
+.sk-out i{position:absolute;top:50%;right:calc(100% + clamp(22px,3vw,44px));width:calc(2*var(--rw,150px));aspect-ratio:9/16;transform:translateY(-50%);pointer-events:none}
 .sk-out{position:absolute;left:calc(50% + var(--rw,150px) + clamp(22px,3vw,44px));top:50%;width:15em;opacity:0;visibility:hidden;font-size:15px;line-height:1.45;will-change:transform,opacity}.sk-out b{display:block;font:400 22px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;color:var(--ink);margin-bottom:4px}
 .still .sk{height:auto}.still .sk-stage{position:relative;height:auto;padding:var(--room) 0}.still .sk-steps li{--u:1!important}
 @media (max-width:760px),(max-width:1000px) and (orientation:portrait){
-.sk-fall{height:14svh}.sk{height:calc(14svh + 401svh)}
+/* the bottom 68px belong to the button in the corner and "Keep scrolling" */
+.sk-fall{height:14svh}.sk{height:calc(14svh + 401svh)}.sk-stage{padding-bottom:68px}.ck-wrap{bottom:66px}.still .sk-stage{padding-bottom:var(--room)}
 .sk-tl{width:100%;height:clamp(220px,42svh,400px)}
 .sk-steps{gap:6px;min-height:104px;position:relative}.sk-steps li{position:static;padding:0;height:3px;background:var(--ice);border-radius:2px;overflow:visible}.sk-steps li:before{display:none}.sk-steps li:after{position:static;display:block;height:3px;border-radius:2px}
 .sk-steps b,.sk-steps span{position:absolute;left:0;right:0;opacity:0;visibility:hidden;transition:opacity .22s}.sk-steps b{top:18px;font-size:20px}.sk-steps span{top:46px;margin:0;font-size:15.5px}.sk-steps li.on b,.sk-steps li.on span{opacity:1;visibility:visible}
 .ck{--th:clamp(118px,19.500svh,170px);--p:12px;border-radius:24px}.ck-who{gap:6px}.ck-who button{flex-direction:column;gap:5px;min-height:62px;font-size:12px;letter-spacing:-.02em;white-space:nowrap}
 .ck-say{padding:12px 14px 12px 12px}.ck-say:before,.ck-in{border-radius:18px}.ck-re{font-size:16px}
-.sk-out{left:0;right:0;width:auto;top:auto;bottom:clamp(14px,2.6svh,28px);text-align:center;padding:0 var(--gut)}.sk-out b{font-size:20px;margin-bottom:2px}
+.sk-out{left:0;right:0;width:auto;top:auto;bottom:68px;text-align:center;padding:0 var(--gut)}.sk-out b{font-size:20px;margin-bottom:2px}.sk-out i{display:none}
 .still .sk-steps{display:block;min-height:0}.still .sk-steps li{height:auto;background:none;padding:14px 0;border-top:2px solid #026AA1}.still .sk-steps li:after{display:none}.still .sk-steps b,.still .sk-steps span{position:static;opacity:1;visibility:visible}.still .sk-steps span{margin-top:6px}}
 @media (max-height:640px) and (min-width:761px){.sk-steps span{display:none}}
+@media (max-height:600px) and (max-width:760px){.live .sk .head p{display:none}}

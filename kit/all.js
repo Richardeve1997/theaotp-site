@@ -1,4 +1,4 @@
-/* Made by _build.mjs from page-data.js, sec-layers.js, sec-brand.js, unlocked/buy.js, sec-kinds.js, sec-skill.js, sec-kit.js, sec-close.js, page.js. Change those, not this. */
+/* Made by _build.mjs from page-data.js, sec-layers.js, sec-brand.js, unlocked/buy.js, sec-kinds.js, sec-skill.js, sec-kit.js, sec-close.js, page.js, hover.js. Change those, not this. */
 try{
 window.KIT={"n":199,"types":[{"f":"show","t":"Stop the scroll","c":29,"show":["globe","domino","orb"]},{"f":"type","t":"Put words on screen","c":22,"show":["flap","fly-through","strike"]},{"f":"numbers","t":"Make a number land","c":26,"show":["price-tag","odometer","dot-map"]},{"f":"diagrams","t":"Explain how it works","c":23,"show":["seed","iceberg","river"]},{"f":"screens","t":"Show a screen","c":20,"show":["laptop","scroll-stop","handset"]},{"f":"lists","t":"Run through a list","c":15,"show":["board","tiles","wheel"]},{"f":"video","t":"Play a clip","c":14,"show":["film-ring","curved-wall","spiral"]},{"f":"proof","t":"Prove it","c":11,"show":["reviews","comments","wall"]},{"f":"changes","t":"Change the scene","c":22,"show":["tiles-turn","vault","page-lift"]},{"f":"space","t":"Move through space","c":9,"show":["tunnel","city","well"]},{"f":"closes","t":"Ask for something","c":8,"show":["booking","comment","profile"]}],"kinds":[{"t":"Explainer","s":[["maze","Most people are doing this the long way round.","The problem"],["fan-out","You give it one job, and it splits it up.","The idea"],["bridge","Here's how you get from here to there.","The steps"],["orb","Give it a second, and there's your answer.","The moment"],["seed","It starts tiny, and it keeps growing.","The point"]]},{"t":"List","s":[["flap-list","Forget last month's list. These are the ones now.","The hook"],["tiles","Email, calendar, docs. You've heard of those.","The set"],["wheel","Number one is the one I use every day.","The countdown"],["race","This one came from nowhere.","The surprise"],["comment","Comment the word and I'll send you the lot.","The ask"]]},{"t":"Product demo","s":[["unbox","Here's what's in it.","The reveal"],["laptop","Open it up, and there it is.","The look"],["click-through","One press, and it takes you there.","The how"],["handset","And it's on your phone too.","The extra"],["button","Go and try it.","The ask"]]},{"t":"Case study","s":[["pile-up","They were drowning in messages.","Before"],["switch","So we switched it on.","The change"],["line-chart","And this is what happened next.","The result"],["reviews","Here's what they said.","The proof"],["booking","Want the same? Book a call.","The ask"]]},{"t":"Tutorial","s":[["typed","Type this in, word for word.","Step one"],["file-drop","Then drop your files in.","Step two"],["screen","Look for this button here.","Step three"],["checklist","It works through the list for you.","Step four"],["seal","And you're done.","Finished"]]},{"t":"Story","s":[["ring-photo","I want to tell you about a mistake.","The person"],["plates","I was spinning far too many plates.","The trouble"],["domino","Then one small thing set off everything else.","The turn"],["year","So I showed up every day for a year.","The work"],["sky-mesh","And then it clicked.","The end"]]},{"t":"Opinion","s":[["shatter","Forget what you've been told about this.","The hook"],["iceberg","That's only the bit you can see.","The argument"],["scale-true","These two numbers aren't even close.","The evidence"],["balance","Weigh it up for yourself.","The other side"],["beam","This is the one that matters.","The line"]]},{"t":"Offer","s":[["bottleneck","Everything's waiting on one person.","The pain"],["lever","This one small thing does the heavy lifting.","The fix"],["price-tag","And I've cut the price.","The price"],["countdown","It's only on until Friday.","The deadline"],["keys","So press this.","The ask"]]}],"prices":[{"n":"The AOTP Motion Kit","d":"once","p":"$49","v":49,"us":1},{"n":"AI Fire video skill pack","d":"11 Claude skills, once","p":"$99","v":99},{"n":"GSAP Vault","d":"website effects and templates, once","p":"£99","v":132},{"n":"Submagic Starter","d":"caption app, a year billed yearly","p":"$144","v":144},{"n":"Envato Elements Core","d":"stock templates, a year","p":"$198","v":198},{"n":"Magic UI Pro","d":"website components, once","p":"$199","v":199},{"n":"Aceternity UI All-Access","d":"website components, once","p":"$199","v":199},{"n":"React Bits Pro","d":"website components, once","p":"$249","v":249}]};
 }catch(e){setTimeout(()=>{throw e})}
@@ -329,7 +329,7 @@ const L=13.4,G=[[0,.64],[.66,2.41],[2.43,5.2],[5.22,8.91],[8.93,11.36],[11.38,13
 const J=[[1.06,1.5],[2.4,2.3],[5.23,1.2],[8.92,1.9],[11.38,1.4]],JT=J.reduce((a,j)=>a+j[1],0);
 const HIT=[[0,1],[.66,.8],[1.5,.4],[2.45,.8],[2.9,.45],[3.9,.4],[4.9,.4],[5.27,.8],[6.1,.35],[6.6,.35],[7.1,.5],[7.6,.4],[8.96,.8],[9.5,.45],[10.1,.45],[10.7,.55],[11.42,1],[12.1,.35]];
 let im=null,w=0,h=0,more=0,dpr=1,on=false,t0=0,now=0,cur=-1,tw=[],fs=0;
-const size=()=>{w=wrap.clientWidth;h=wrap.clientHeight;more=still?0:Math.max(0,stage.clientHeight-wrap.offsetTop-h-(mq.matches?92:30));dpr=Math.min(2,devicePixelRatio||1);cv.style.height=h+more+'px';cv.width=Math.round(w*dpr);cv.height=Math.round((h+more)*dpr);flat.width=Math.round(w*dpr);flat.height=Math.round(h*dpr);fs=0};
+const size=()=>{w=wrap.clientWidth;h=wrap.clientHeight;more=still?0:Math.max(0,stage.clientHeight-wrap.offsetTop-h-(mq.matches?146:30));dpr=Math.min(2,devicePixelRatio||1);cv.style.height=h+more+'px';cv.width=Math.round(w*dpr);cv.height=Math.round((h+more)*dpr);flat.width=Math.round(w*dpr);flat.height=Math.round(h*dpr);fs=0};
 const rr=(x,y,a,b,r)=>{g.beginPath();g.roundRect(x,y,a,b,Math.min(r,a/2,b/2))};
 const strip=(row,sh,x0,x1,y,hh,ta,pps,r,tb=99)=>{const k0=Math.ceil((ta-.3)/.6-1e-6),k1=Math.max(k0,Math.floor((tb-.34)/.6));if(x1<-10||x0>w+10)return;g.save();rr(x0,y,x1-x0,hh,r);g.clip();const iw=hh*240/sh,n=Math.ceil((x1-x0)/iw);
  for(let i=Math.max(0,Math.floor(-x0/iw));i<n;i++){const x=x0+i*iw;if(x>w)break;const k=clamp(Math.round((ta+(i+.5)*iw/pps-.3)/.6),Math.max(0,k0),Math.min(22,k1));g.drawImage(im,(k%6)*240,row+Math.floor(k/6)*sh,240,sh,x,y,iw+.6,hh)}g.restore()};
@@ -550,7 +550,7 @@ const film1=v=>{near.observe(v);seenV.observe(v)},vid=(n,c='',dir='loops')=>`<vi
  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){restGo.then(load);o.disconnect()}},{rootMargin:'1200px'}).observe(box);
  const put=(e,x,y,s,ry=0,o=1)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1500px) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(4)}) translate(-180px,-320px)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
  const tag=(e,x,y,o)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
- const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?14:26);
+ const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?70:26);
   if(phone()){const s=Math.min(room/640,(w-92)/360),y=t0+320*s,A=seg(x,.12,.5),B=seg(x,.68,1.06),yl=y+320*s+16;ph.forEach((p,i)=>put(p,c,y,s));ph[1].style.clipPath=`inset(-9px -9px -9px ${lerp(103,-3,A).toFixed(2)}%)`;ph[2].style.clipPath=`inset(-9px -9px -9px ${lerp(103,-3,B).toFixed(2)}%)`;
    tag(lab[0],c,yl,1-seg(A,.35,.6,'lin'));tag(lab[1],c,yl,seg(A,.5,.8,'lin')*(1-seg(B,.35,.6,'lin')));tag(lab[2],c,yl,seg(B,.5,.8,'lin'));return}
   const S=Math.min(room/640,w*(w<1000?.262:.225)/360,.84),sm=S*.84,g=Math.min(w*.042,58),W=(360*S+2*360*sm+2*g),x3=c+W/2-180*S,x2=x3-180*S-g-180*sm,x1=x2-360*sm-g,y=t0+room/2,foot=y+320*S,A=seg(x,-.62,-.12),B=seg(x,.22,.8),mid=360*S*.92+g;
@@ -568,6 +568,51 @@ const film1=v=>{near.observe(v);seenV.observe(v)},vid=(n,c='',dir='loops')=>`<vi
 
 {const e=$('#pay'),pick=['AI Fire video skill pack','GSAP Vault','Submagic Starter','Envato Elements Core','React Bits Pro'],yr=['Submagic Starter','Envato Elements Core'];e.innerHTML=`<b>What people usually pay for motion kits and video editing skills</b>${pick.map(n=>D.prices.find(q=>q.n===n)).map(q=>`<span>${q.n}<strong>${q.p}${yr.includes(q.n)?' a year':''}</strong></span>`).join('')}<small>From each company's own page on 22 December 2026. They're different products for overlapping jobs: skills, templates, captions and website parts.</small>`}
 
+{const Q=[],tell=id=>window.aotpEvent?window.aotpEvent('scroll','#'+id):Q.push(id),o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);tell(e.target.id)}}),{rootMargin:'-40% 0px'});
+ $$('main>section[id]:not(#hero),body>footer').forEach(s=>o.observe(s));addEventListener('load',()=>setTimeout(()=>{if(window.aotpEvent)Q.splice(0).forEach(tell)},500))}
+
 $$('[data-buy]').forEach(b=>b.addEventListener('click',()=>window.AOTPKit.buy(b)));
+})();
+}catch(e){setTimeout(()=>{throw e})}
+try{
+(()=>{
+const box=document.getElementById('hover');if(!box)return;
+const WAIT=1500,go=box.querySelector('a'),more=box.querySelector('button'),root=document.documentElement,H=()=>innerHeight;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,tall=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)');
+const buy=[...document.querySelectorAll('[data-buy]')],own=[...document.querySelectorAll(`a[href="${go.getAttribute('href')}"]`)].filter(e=>!e.closest('#hover,header')).concat(buy),foot=document.querySelector('body>footer');
+const seen=e=>{const r=e.getBoundingClientRect();if(!r.width||r.bottom<8||r.top>H()-8||getComputedStyle(e).visibility!=='visible')return false;let o=1;for(let n=e;n&&n!==root;n=n.parentElement)o*=+getComputedStyle(n).opacity;return o>.4};
+const corner=()=>{const on=!own.some(seen);go.classList.toggle('on',on);root.classList.toggle('hovering',on)};
+
+const stops=()=>{const y=scrollY,h=H(),S=[];document.querySelectorAll('main>section,body>footer').forEach(s=>{const top=s.getBoundingClientRect().top+y,end=top+s.offsetHeight,hold=!still&&s.querySelector('[data-stops]');
+  if(hold){let a=hold.parentElement.getBoundingClientRect().top+y;for(let e=hold.previousElementSibling;e;e=e.previousElementSibling)a+=e.offsetHeight;(tall.matches&&hold.dataset.stopsTall||hold.dataset.stops).split(' ').forEach(z=>S.push(a+z*h));return}
+  let c=top;S.push(c);while(c+h<end-h*.2)S.push(c=Math.min(c+h*.85,end-h))});
+ return S.sort((a,b)=>a-b)};
+const next=()=>{const y=scrollY,max=root.scrollHeight-H(),t=stops().find(v=>v>y+H()*.06);return t===undefined||Math.min(t,max)<y+12?null:Math.min(t,max)};
+
+const things=()=>{const h=H(),out=[],g=document.createRange(),got=new Map([[root,{o:1,b:[-1e6,-1e6,1e6,1e6]}]]);
+ const box=e=>{let v=got.get(e);if(v)return v;const p=box(e.parentElement),c=getComputedStyle(e);v={o:p.o*c.opacity,b:p.b,on:c.visibility==='visible'};if(c.overflowX!=='visible'){const r=e.getBoundingClientRect();v.b=[Math.max(p.b[0],r.left),Math.max(p.b[1],r.top),Math.min(p.b[2],r.right),Math.min(p.b[3],r.bottom)]}got.set(e,v);return v};
+ const add=(r,e)=>{if(r.bottom<h*.45||r.top>h||r.width<2)return;const v=box(e),q=[Math.max(r.left,v.b[0]),Math.max(r.top,v.b[1]),Math.min(r.right,v.b[2]),Math.min(r.bottom,v.b[3])];if(v.on&&v.o>.3&&q[2]-q[0]>1&&q[3]-q[1]>1)out.push(q)};
+ document.querySelectorAll('main>section,body>footer').forEach(s=>{const r=s.getBoundingClientRect();if(r.top>h||r.bottom<h*.45)return;const w=document.createTreeWalker(s,5);let n;while(n=w.nextNode()){
+  if(n.nodeType===3){if(n.textContent.trim()&&!/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName)){g.selectNodeContents(n);for(const q of g.getClientRects())add(q,n.parentElement)}}
+  else if(/^(A|BUTTON|INPUT|TEXTAREA|SELECT|SUMMARY)$/.test(n.tagName)||'keep'in(n.dataset||{}))add(n.getBoundingClientRect(),n)}});
+ return out};
+const place=kept=>{const w=more.offsetWidth,h=more.offsetHeight,W=root.clientWidth,m=parseFloat(getComputedStyle(go).right)||16,all=things();if(go.classList.contains('on'))all.push([W-m-go.offsetWidth-6,H()-m-go.offsetHeight,W,H(),99]);
+ const cost=(x,y)=>all.reduce((t,r)=>t+Math.max(0,Math.min(r[2],x+w+6)-Math.max(r[0],x-6))*Math.max(0,Math.min(r[3],y+h+6)-Math.max(r[1],y-6))*(r[4]||1),0);
+ if(kept&&!cost(...kept))return kept;let at,least=1/0;
+ find:for(let y=H()-m-h;y>H()*.5;y-=8)for(const x of[W/2-w/2,m,W-m-w]){const c=cost(x,y);if(c<least){least=c;at=[x,y]}if(!c)break find}
+ more.style.left=at[0]+'px';more.style.bottom=H()-at[1]-h+'px';return at};
+
+let last=performance.now(),run=0,moving=false,q=0,n=0,spot;
+const hide=()=>{more.classList.remove('on')},busy=()=>buy.some(seen)||!!foot&&foot.getBoundingClientRect().top<H()||!!document.querySelector('dialog[open]')||!!document.activeElement&&!!document.activeElement.closest('form,input,textarea')||!!String(getSelection());
+setInterval(()=>{if(document.hidden)return;if(!(n++%3))corner();if(more.classList.contains('on')){if(busy())hide();else if(!(n%4))spot=place(spot);return}
+ if(moving||performance.now()-last<WAIT||busy()||next()===null)return;spot=place();more.classList.add('on')},100);
+addEventListener('scroll',()=>{last=performance.now();if(!moving)hide();if(!q)q=requestAnimationFrame(()=>{q=0;corner()})},{passive:true});
+for(const t of['pointerdown','keydown'])addEventListener(t,e=>{if(!more.contains(e.target))last=performance.now()},{passive:true});
+
+const EV=['wheel','touchstart','keydown','mousedown'],off=()=>{run++;moving=false;EV.forEach(t=>removeEventListener(t,off));last=performance.now()};
+more.addEventListener('click',()=>{const to=next();hide();if(to===null)return;if(still){scrollTo({top:to,behavior:'instant'});return}
+ off();moving=true;const id=run,a=scrollY,t0=performance.now(),T=1000*Math.min(3.6,Math.max(1.1,.9+1.25*Math.abs(to-a)/H()));EV.forEach(t=>addEventListener(t,off,{passive:true}));
+ requestAnimationFrame(function f(t){if(id!==run)return;const u=Math.min(1,Math.max(0,(t-t0)/T));scrollTo({top:a+(to-a)*(u<.5?2*u*u:1-2*(1-u)*(1-u)),behavior:'instant'});u<1?requestAnimationFrame(f):off()})});
+corner();
 })();
 }catch(e){setTimeout(()=>{throw e})}

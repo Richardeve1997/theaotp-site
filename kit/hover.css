@@ -1,0 +1,21 @@
+/* What hovers over the page: the button that stays in the corner while you scroll, and "Keep scrolling" when you stop. hover.js says when each one shows.
+   /kit/ and /system/ both use these two files, so the pages can't drift apart. */
+.hover{--m:clamp(14px,1.7vw,26px)}
+.hover>.btn,.hover>button{position:fixed;z-index:40;bottom:calc(var(--m) + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .4s}
+.hover>.btn.on,.hover>button.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.hover>.btn{right:var(--m);box-shadow:0 0 0 1px #fff,0 10px 30px rgba(4,55,97,.28),0 1px 3px rgba(4,55,97,.16)}
+.hover>.btn.on:active{transform:scale(.97)}
+/* white with ink type, so it reads on the sky and on the sand alike */
+.hover>button{left:16px;display:inline-flex;align-items:center;gap:8px;width:max-content;height:44px;padding:0 16px 0 20px;border:1px solid var(--ice);border-radius:99px;background:#fff;color:var(--ink);font:500 15px/1 'Inter',sans-serif;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 30px rgba(4,55,97,.22),0 1px 3px rgba(4,55,97,.16)}
+.hover>button:hover{background:var(--gl)}
+.hover>button:focus-visible{outline:0;border-radius:99px;border-color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--deep),0 10px 30px rgba(4,55,97,.22)}
+.hover svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hover>.on svg{animation:nod 1.6s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:translateY(-2px)}50%{transform:translateY(2px)}}
+/* one way to buy on the screen at a time: the menu's button steps aside for the one in the corner */
+.nav .btn{transition:transform .5s var(--ease),opacity .3s,visibility 0s}
+.hovering .nav .btn{opacity:0;visibility:hidden;transition-delay:0s,0s,.3s}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){.hover>.btn{min-height:46px;padding:0 20px}.hover>button{height:46px}}
+@media (max-width:350px){.hover>.btn,.hover>button{font-size:14px;padding:0 13px}}
+@media (prefers-reduced-motion:reduce){.hover>.btn,.hover>button,.nav .btn{transition:none}.hover>.on svg{animation:none}}
+@media print{.hover{display:none}}
