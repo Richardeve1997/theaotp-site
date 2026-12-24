@@ -69,6 +69,32 @@
     }
   }
 
+  // Which app sent them. Most taps from a bio arrive without saying, but Instagram's and TikTok's own browsers name
+  // themselves, and some links or the page before give it away. Kept for this tab, so it survives the step from the
+  // links page to the kit. On a page that sells something it stands in for a missing Reel code, so the sale is credited.
+  var from = '';
+  if (!quiet) {
+    var agent = navigator.userAgent || '', host = '';
+    try { host = new URL(document.referrer).hostname; } catch (e) {}
+    var apps = [
+      ['ig', /Instagram/, /(^|\.)instagram\.(com|android)$/],
+      ['tt', /musical_ly|BytedanceWebview|TikTok/i, /(^|\.)(tiktok\.com|musically|trill)$/],
+      ['li', /LinkedInApp/, /(^|\.)(linkedin\.com|linkedin\.android|lnkd\.in)$/],
+      ['fb', /FBAN|FBAV/, /(^|\.)facebook\.(com|katana)$/],
+      ['x', /Twitter/, /(^|\.)(t\.co|x\.com|twitter\.com|twitter\.android)$/],
+      ['yt', /^$/, /(^|\.)(youtube\.com|youtu\.be|android\.youtube)$/]
+    ];
+    [1, 2].forEach(function (clue) {
+      apps.forEach(function (a) { if (!from && a[clue].test(clue === 1 ? agent : host)) from = a[0]; });
+    });
+    if (!from && /[?&]utm_source=ig(&|$)/.test(query)) from = 'ig';
+    try {
+      if (from) sessionStorage.setItem('aotp_from', from);
+      else from = sessionStorage.getItem('aotp_from') || '';
+    } catch (e) {}
+    if (!src && from && (slug === 'kit' || slug === 'system')) src = from;
+  }
+
   // A fresh in-app browser (Instagram, LinkedIn) has forgotten this person. If the DM link's token
   // belongs to someone already on the list, remember them and reload once so the kit opens without
   // the email form.
@@ -114,7 +140,7 @@
   // For a page's own events, such as the homepage's sections reached (added 2026-12-10). Same rules as above.
   window.aotpEvent = function (type, label) { send(type, label); };
 
-  send('visit', seenBefore ? 'returning' : 'new', { ref: (document.referrer || '').slice(0, 200), q: query });
+  send('visit', seenBefore ? 'returning' : 'new', { ref: (document.referrer || '').slice(0, 200), q: query, app: from });
 
   function ready() {
     var kit = document.getElementById('kit');
