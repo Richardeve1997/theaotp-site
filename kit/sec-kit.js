@@ -23,7 +23,7 @@ const roll=mk('<div class="pk-roll" aria-hidden="true"><i></i></div>',box);
    loads the first picture and stops there. Safari also adds a green line along the bottom of a film whose height isn't a multiple of 16, so the edges aren't used ---------- */
 const sheet=(n,w,h,trim)=>{const v=newFilm(true),c=document.createElement('canvas'),s={v,c,ok:false,film:false,fresh:false};c.width=w;c.height=h;const g=c.getContext('2d');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';
  const tick=()=>{s.fresh=true;v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):v.ontimeupdate=()=>s.fresh=true;
- s.load=()=>{const im=new Image();im.onload=()=>{if(!s.film){g.drawImage(im,0,0,w,h);s.ok=true;kick()}};im.src=DIR+n+'.webp';if(!still){v.src=DIR+n+'.mp4';v.load()}};
+ s.load=()=>{pic('pack/'+n).then(im=>{if(im&&!s.film){g.drawImage(im,0,0,w,h);s.ok=true;kick()}});if(!still){v.src=DIR+n+'.mp4';v.load()}};
  s.take=()=>{if(s.fresh&&!v.paused&&v.currentTime>.02&&v.readyState>=2){g.drawImage(v,0,0,w,h);if(trim){g.fillStyle=trim;g.fillRect(0,h-4,w,4)}s.ok=s.film=true;s.fresh=false}};return s};
 const wall=sheet('wall',976,1092,'#DCEBF3'),take=sheet('take',648,576),brand=sheet('brand',2400,498),films=[wall,take,brand];
 
@@ -79,7 +79,7 @@ const run=()=>{if(!raf&&on&&!document.hidden)raf=requestAnimationFrame(draw)},ki
 const cam=()=>{const c=still?-330:Math.round(-box.getBoundingClientRect().top-130);if(!flat){box.style.perspectiveOrigin=`50% ${c}px`;return}if(!geo)return;
  const m=geo.W/2,y=(Math.min(0,c)*(1-geo.k)).toFixed(1),at=x=>(m+(x-m)*geo.k).toFixed(1);lids[0].setAttribute('d',`M0 0L${at(0)} ${y}H${at(geo.W)}L${geo.W} 0Z`);lids[1].setAttribute('d',geo.x.map(x=>`M${x} 0L${at(x)} ${y}`).join(''))};
 const settle=()=>{flat=true;cam();box.classList.add('flat')};if(still)settle();else addEventListener('scroll',()=>{if(on)cam()},{passive:true});cam();
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){films.forEach(s=>s.load());win.querySelectorAll('[data-p]').forEach(s=>s.style.setProperty('--p',`url(${DIR}${s.dataset.p}.webp)`));o.disconnect()}},{rootMargin:'1100px'}).observe(sec);
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){films.forEach(s=>s.load());win.querySelectorAll('[data-p]').forEach(s=>pic('pack/'+s.dataset.p).then(im=>im&&s.style.setProperty('--p',`url(${im.src})`)));o.disconnect()}},{rootMargin:'1100px'}).observe(sec);
 new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on)cam();if(still)return;films.forEach(s=>on?s.v.play().catch(()=>{}):s.v.pause());run()},{rootMargin:'80px'}).observe(sec);
 /* the boxes lock together as the top of them comes up, and the band goes round once it's on screen */
 let locked=0;new IntersectionObserver(([e],o)=>{if(e.isIntersecting){box.classList.add('in');locked=performance.now();o.disconnect()}},{rootMargin:'0px 0px -18% 0px'}).observe(box);

@@ -138,7 +138,7 @@ const loop=t=>{if(!on||document.hidden)return;const d=Math.min(.05,(t-t0)/1000||
  if(c>=END&&os<.02&&!picked&&(turn+=d)>1.7){turn=0;pick((at_+1)%4)}
  const u=clamp((os-.2)/.8);chat(c,os);draw(ps,fz,u);step(ps);show(fz,u);requestAnimationFrame(loop)};
 const go=()=>{t0=performance.now();[ps,fz,os]=prog();if(os>0)c=END;v.play().catch(()=>{});requestAnimationFrame(loop)};
-new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();const i=new Image();i.onload=()=>{im=i;if(still){now=6.4;draw(6)}};i.src='media/skill.webp';const q=new Image();q.onload=()=>{pic=q;if(still)chat(END,0)};q.src='media/three.webp';if(!still){seat();v.preload='auto';v.src='media/three.mp4';if(on)v.play().catch(()=>{})}},{rootMargin:'1200px'}).observe(box);
+new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();window.pic('skill').then(i=>{if(i){im=i;if(still){now=6.4;draw(6)}}});window.pic('three').then(q=>{if(q){pic=q;if(still)chat(END,0)}});if(!still){seat();v.preload='auto';v.src='media/three.mp4';if(on)v.play().catch(()=>{})}},{rootMargin:'1200px'}).observe(box);
 const fit=()=>{size();seat();lay();if(still){draw(6);chat(END,0)}};fit();addEventListener('resize',fit);document.fonts.ready.then(fit);
 if(still)li.forEach(e=>e.classList.add('done'));else{new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was)go();if(!on)v.pause()},{rootMargin:'60px'}).observe(stage);document.addEventListener('visibilitychange',()=>{if(on)go()})}
 })();
