@@ -23,8 +23,9 @@
   (assets/brand/clear-sky/DESIGN.md 10.1, 10.2, 10.6, 10.9). White on every blue, ink only on sand and glacier.
   Rich, 2026-12-24: "it should open with some pinned links kind like linktree fromat, and have a very prominent search
   bar at the top, the pinned links shoud be the 5 links getting the most attention under heading "free guides"", then
-  his homepage, AI advisory (Work with me) and the two content creation systems, with "email me (brand deals only
-  please)" at the top and the email drafted for the brand.
+  his homepage and AI advisory (Work with me), with "email me (brand deals only please)" at the top and the email
+  drafted for the brand. That evening: "put content creation system at the top above free guides", so his two systems
+  come straight after the search.
   The five pins sit between the PINS marks and are ranked by people visiting each guide over the last 7 days.
   content-intelligence/bin/links_page.py works them out and rewrites them, and writes /links/words.json: the word each
   video asks for and the guide it means, so typing that word puts the right guide first.
@@ -109,7 +110,11 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .head h1{margin:34px 0 0;font:400 clamp(36px,10vw,60px)/1 var(--f-display);letter-spacing:-.04em;text-wrap:balance}
 .head .lede{margin:12px auto 0;max-width:36ch;font:400 17px/1.45 var(--f-text);letter-spacing:-.012em;text-wrap:balance}
 .head h2{margin:44px 0 0;font:400 32px/1.05 var(--f-display);letter-spacing:-.03em}
-@media (min-width:640px){.head h1{margin-top:44px}.head .lede{font-size:18px}.head h2{margin-top:56px;font-size:38px}}
+/* His systems sit on the sky, above the free guides (Rich, 2026-12-24: "put content creation system at the top above
+   free guides"). Each row is a glacier card, so its ink stays off the blue. */
+.head .group{margin-top:44px}
+.head .group .rows{text-align:left}
+@media (min-width:640px){.head .group{margin-top:56px}.head h1{margin-top:44px}.head .lede{font-size:18px}.head h2{margin-top:56px;font-size:38px}}
 
 /* ---- Search: the biggest control on the page, a solid white field with ink type; matches sit right under it --- */
 .find{margin-top:20px}
@@ -152,7 +157,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .hits .more-btn{height:44px;padding:0 20px;border:1px solid var(--white);border-radius:999px;background:none;color:var(--white);font:500 15px/1 var(--f-text);cursor:pointer}
 .hits .more-btn:hover{background:rgba(255,255,255,.14)}
 /* While a search is on, the matches are the page: everything below the field steps aside. */
-.searching .head h2,.searching main{display:none}
+.searching .head h2,.searching .head .group,.searching main{display:none}
 
 /* ---- The links: one centred column of glacier cards. The first few sit over the foot of the sky ------------- */
 .pins{position:relative;z-index:1;margin-top:calc(var(--rise) * -1)}
@@ -288,6 +293,22 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
       <ul class="results" id="results" aria-label="Search results"></ul>
       <p class="after"><button class="more-btn" id="more-btn" type="button" hidden></button><a href="/guides/" id="all-link">Browse every guide</a></p>
     </div>
+    <!-- The kit row waits for its checkout. bin/links_page.py --write in content-intelligence shows it once that can sell. -->
+    <section class="group" id="systems" aria-labelledby="systems-h">
+        <h2 id="systems-h">My content creation systems</h2>
+        <ul class="rows">
+          <li data-when-open="/kit/"><a class="row" href="/kit/">
+            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10.2 9.2 4.8 2.8-4.8 2.8z"/></svg></span>
+            <span class="tx"><span class="t">Motion and editing kit</span><span class="d">199 motion graphics and the editing skill I use on my Reels</span></span>
+            <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a></li>
+          <li data-when-live="/system/" hidden><a class="row" href="/system/">
+            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.2"/><path d="M3.5 4.2v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4l2.2-2.2"/><path d="M20.5 19.8v-5h-5"/></svg></span>
+            <span class="tx"><span class="t">Full content system</span><span class="d">Researches, edits and posts your Reels</span></span>
+            <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a></li>
+        </ul>
+    </section>
     <h2 id="pins-h">Free guides</h2>
   </div>
 </header>
@@ -340,25 +361,6 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
       <li><a class="row" href="/#work-with-me">
         <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.6a8 8 0 1 1 15.1-3.9Z"/><path d="M9 10h7"/><path d="M9 13.5h4.5"/></svg></span>
         <span class="tx"><span class="t">AI advisory</span><span class="d">Work with me and get ahead on AI</span></span>
-        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- The kit row waits for its checkout. bin/links_page.py --write in content-intelligence shows it once that can sell. -->
-<section class="group" id="systems" aria-labelledby="systems-h">
-  <div class="wrap col">
-    <h2 id="systems-h">My content creation systems</h2>
-    <ul class="rows">
-      <li data-when-open="/kit/"><a class="row" href="/kit/">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10.2 9.2 4.8 2.8-4.8 2.8z"/></svg></span>
-        <span class="tx"><span class="t">Motion and editing kit</span><span class="d">199 motion graphics and the editing skill I use on my Reels</span></span>
-        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </a></li>
-      <li data-when-live="/system/" hidden><a class="row" href="/system/">
-        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.2"/><path d="M3.5 4.2v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4l2.2-2.2"/><path d="M20.5 19.8v-5h-5"/></svg></span>
-        <span class="tx"><span class="t">Full content system</span><span class="d">Researches, edits and posts your Reels</span></span>
         <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a></li>
     </ul>
