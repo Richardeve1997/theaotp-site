@@ -54,14 +54,17 @@ note()  { grep -v "^$1 " "$NOTES" > "$NOTES.new"; say "$1 $2" >> "$NOTES.new"; m
 has()   { case $KEYS in *"\"$1\""*) return 0 ;; esac; return 1; }   # is there a key by this name on the worker?
 
 # What's typed at this script's own prompts, up to Return, one letter at a time. A letter is kept and shown only while it goes on
-# spelling $1, so a key pasted in the wrong place is neither. Leaves the word in $typed, and $stray says whether anything else came.
+# spelling one of the words this is given, so a key pasted in the wrong place is neither. Leaves the word in $typed, and $stray says
+# whether anything else came.
 listen() {
-  local letter
+  local letter word fits
   typed= stray=
   stty -echo -icanon -isig min 1 time 0
   while IFS= read -rsn1 letter && [ -n "$letter" ]; do
     case $letter in $'\003' | $'\004') quit ;; esac
-    if [ -z "$stray" ] && [ "$typed$letter" = "${1:0:$((${#typed} + 1))}" ]; then typed=$typed$letter; printf %s "$letter"
+    fits=
+    for word in "$@"; do [ "$typed$letter" = "${word:0:$((${#typed} + 1))}" ] && fits=yes; done
+    if [ -z "$stray" ] && [ -n "$fits" ]; then typed=$typed$letter; printf %s "$letter"
     else stray=yes; fi
   done
   stty "$TTY"
@@ -83,16 +86,18 @@ key() {
   put "$1"
 }
 
-# The last key to go in puts the kit on sale, so he says so before that one.
+# The last key to go in puts the kit on sale, so he says so before he goes to get it: with nothing copied yet, nothing can be pasted here.
+# Return goes on at every other line, so it can't mean "stop" at this one. It just asks again.
 agree() {
+  say "This is the last one. The kit is on sale from the moment it goes in."
   while :; do
-    printf '\nType SELL to go on, or press Return to stop here. '
-    listen SELL
-    [ -z "$typed$stray" ] && stop "The kit isn't on sale. The same command carries on from here."
-    [ "$typed$stray" = SELL ] && break
-    say "That wasn't SELL, in capitals."
+    printf '\nType SELL to put it on sale, or STOP to leave it for now. '
+    listen SELL STOP
+    if [ -n "$stray" ]; then say "That was ignored. It takes the word SELL, in capitals. The key comes after that."
+    elif [ "$typed" = SELL ]; then say; return
+    elif [ "$typed" = STOP ]; then stop "The kit isn't on sale. The same command carries on from here."
+    fi
   done
-  say 'Now paste it after "Enter a secret value".'
 }
 
 # What any browser could ask the worker. $1 is the site it says it's on.
@@ -340,14 +345,9 @@ END
   if noted STRIPE_WEBHOOK_SECRET live && has STRIPE_WEBHOOK_SECRET; then say "The live webhook secret is already in."
   else
     title "Stripe's live webhook"
+    [ -z "$theirs" ] || agree
     webhook_steps "outside the sandbox."
-    if [ -z "$theirs" ]; then key STRIPE_WEBHOOK_SECRET
-    else
-      say
-      say "This is the last one. The kit is on sale from the moment it goes in."
-      agree
-      put STRIPE_WEBHOOK_SECRET
-    fi
+    key STRIPE_WEBHOOK_SECRET
   fi
 
   # Stripe shows a live key once, so one that's in is never asked for again here. If it's the wrong one, the check below says so.
@@ -355,6 +355,7 @@ END
   elif noted STRIPE_SECRET_KEY live && has STRIPE_SECRET_KEY; then say "Stripe's live key is already in."
   else
     title "Stripe's live key"
+    agree
     cat << END
   1. Open https://dashboard.stripe.com/apikeys outside the sandbox.
      Press "Create secret key" and choose "Building your own integration".
@@ -364,11 +365,8 @@ END
        Charges             Read      (charge_read)
   3. Name it motion kit, create it and copy it. It starts rk_live_
      Stripe shows it once.
-
-The kit is on sale from the moment this key goes in.
 END
-    agree
-    put STRIPE_SECRET_KEY
+    key STRIPE_SECRET_KEY
   fi
   say
   check_sale $SITE $LOCAL live

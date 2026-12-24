@@ -294,16 +294,19 @@ def test_live_needs_the_word_before_the_last_key(world):
     settings = run.until('Press Return when those are done.')
     assert 'no sign of a test purchase' not in settings and 'settings/business' in settings and 'settings/emails' in settings
     run.type('\r'); run.give('STRIPE_WEBHOOK_SECRET', LIVEHOOK)
-    steps = run.until('press Return to stop here.')
-    for permission in ('Checkout Sessions   Write', 'PaymentIntents      Read', 'Charges             Read'): assert permission in steps, permission
-    run.type('\r'); run.end(1, "The kit isn't on sale")
+    asked = run.until('or STOP to leave it for now.')
+    assert 'Create secret key' not in asked, 'the word comes before the key exists, so there is nothing to paste into the wrong line'
+    run.type('STOP\r'); run.end(1, "The kit isn't on sale")
     assert world.kept('STRIPE_SECRET_KEY') == sha(SANDBOX), 'the last key is untouched'
     run = world.run('live')
     run.until("been through the Stripe settings"); run.until('live webhook secret is already in')
-    run.until('press Return to stop here.'); run.type('sell\r'); run.until("wasn't SELL")
-    run.until('press Return to stop here.'); run.type(world.key(LIVE) + '\r'); run.until("wasn't SELL")  # the key, in the wrong place
-    run.until('press Return to stop here.'); run.type('SELL\r')
-    assert 'SELL' in run.until('Enter a secret value: '); run.type(LIVE + '\r')
+    run.until('or STOP to leave it for now.'); run.type('\r')                                 # Return goes on at every other line, so it can't stop here
+    run.until('or STOP to leave it for now.'); run.type('sell\r'); run.until('in capitals')
+    run.until('or STOP to leave it for now.'); run.type(world.key(LIVE) + '\r'); run.until('was ignored')  # the key, too early
+    run.until('or STOP to leave it for now.'); run.type('SELL\r')
+    steps = run.until('starts rk_live_')
+    for permission in ('Checkout Sessions   Write', 'PaymentIntents      Read', 'Charges             Read'): assert permission in steps, permission
+    run.give('STRIPE_SECRET_KEY', LIVE)
     run.until('Checking that the checkout opens. It does.'); run.end(0, 'pay with your own card')
     assert puts(world.calls()) == ['STRIPE_WEBHOOK_SECRET', 'STRIPE_SECRET_KEY']
     assert (world.kept('STRIPE_SECRET_KEY'), world.kept('STRIPE_WEBHOOK_SECRET')) == (sha(LIVE), sha(LIVEHOOK))
@@ -320,12 +323,15 @@ def test_the_content_system_went_on_sale_first(world):
         assert world.calls() == [] and world.kept('STRIPE_SECRET_KEY') == sha(LIVE), 'a test run never takes the live key out'
     world.know(system='open'); world.publish()
     run = world.run('live')
-    steps = run.until('press Return to stop here.')
-    for line in ('live key is already in, from the content system', 'Leave that one as it is', GATE + 'stripe', 'This is the last one'): assert line in steps, line
-    for line in ('no sign of a test purchase', 'settings/business', 'Copied it?', 'Create secret key'): assert line not in steps, line
-    run.type('\r'); run.end(1, "The kit isn't on sale")
+    asked = run.until('or STOP to leave it for now.')
+    for line in ('live key is already in, from the content system', 'This is the last one'): assert line in asked, line
+    for line in ('no sign of a test purchase', 'settings/business', 'Copied it?', 'Create secret key'): assert line not in asked, line
+    run.type('STOP\r'); run.end(1, "The kit isn't on sale")
     run = world.run('live')
-    run.until('press Return to stop here.'); run.type('SELL\r'); run.until('Enter a secret value: '); run.type(world.key(LIVEHOOK) + '\r')
+    run.until('or STOP to leave it for now.'); run.type('SELL\r')
+    steps = run.until('starts whsec_')
+    for line in ('Leave that one as it is', GATE + 'stripe'): assert line in steps, line
+    run.give('STRIPE_WEBHOOK_SECRET', LIVEHOOK)
     run.until('Checking that the checkout opens. It does.'); run.end(0, 'The kit is on sale')
     assert puts(world.calls()) == ['STRIPE_WEBHOOK_SECRET'], 'the one key it needs'
     assert (world.kept('STRIPE_SECRET_KEY'), world.kept('STRIPE_WEBHOOK_SECRET')) == (sha(LIVE), sha(LIVEHOOK))
@@ -372,7 +378,7 @@ def test_the_wrong_keys_are_caught(world):
     run.until('It does.'); run.until("when you've finished."); run.type('\r'); run.end()
     world.publish()
     run = world.run('live'); run.until('Press Return when those are done.'); run.type('\r'); run.give('STRIPE_WEBHOOK_SECRET', LIVEHOOK)
-    run.until('stop here.'); run.type('SELL\r'); run.until('Enter a secret value: '); run.type(world.key('sk_test_another_sandbox') + '\r')
+    run.until('leave it for now.'); run.type('SELL\r'); run.give('STRIPE_SECRET_KEY', 'sk_test_another_sandbox')
     run.until('That was the sandbox key'); run.give('STRIPE_SECRET_KEY', 'rk_live_wrong_one')
     run.until('permissions is missing'); run.give('STRIPE_SECRET_KEY', LIVE)
     run.until('It does.'); run.end(0, 'The kit is on sale')
@@ -386,7 +392,7 @@ def test_a_webhooks_id_is_not_its_secret(world):
     run.until('It does.'); run.until("when you've finished."); run.type('\r'); run.end()
     world.publish()
     run = world.run('live'); run.until('Press Return when those are done.'); run.type('\r'); run.give('STRIPE_WEBHOOK_SECRET', 'we_another_made_up_id')
-    run.until('stop here.'); run.type('SELL\r'); run.until('Enter a secret value: '); run.type(world.key(LIVE) + '\r')
+    run.until('leave it for now.'); run.type('SELL\r'); run.give('STRIPE_SECRET_KEY', LIVE)
     run.until("That was the webhook's ID"); run.until('Copied it?'); run.type('\x03'); run.end(130)
     # Stripe shows a live key once, so the one that's in is never asked for again
     run = world.run('live'); run.until("Stripe's live key is already in"); run.until("That was the webhook's ID"); run.give('STRIPE_WEBHOOK_SECRET', LIVEHOOK)
