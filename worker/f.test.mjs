@@ -17,11 +17,12 @@ function person(userAgent, extra = {}) {
   const localStorage = store(), sessionStorage = store();
   return { localStorage, sessionStorage, open(url, referrer = '') {
     const at = new URL(url, 'https://theaotp.com'), sent = [], window = { addEventListener() {} };
+    let bar = at.pathname + at.search;
     const location = { pathname: at.pathname, search: at.search, hash: at.hash, reload() {} };
     runInNewContext(script, { window, location, localStorage, sessionStorage, URL, URLSearchParams, Blob: class { constructor([body]) { this.body = body; } },
-      navigator: { userAgent, sendBeacon: (_, blob) => { sent.push(JSON.parse(blob.body)); return true; }, ...extra }, history: { replaceState() {} },
+      navigator: { userAgent, sendBeacon: (_, blob) => { sent.push(JSON.parse(blob.body)); return true; }, ...extra }, history: { replaceState(_, __, to) { bar = to; } },
       document: { referrer, readyState: 'loading', visibilityState: 'visible', addEventListener() {}, getElementById: () => null } });
-    return { visit: sent.find((e) => e.type === 'visit'), code: window.aotpCtx().src };
+    return { visit: sent.find((e) => e.type === 'visit'), code: window.aotpCtx().src, bar };
   } };
 }
 
@@ -58,6 +59,20 @@ test("a Reel's own code always wins, and stays with that browser", () => {
   const who = person(INSTAGRAM);
   assert.equal(who.open('/kit/?s=kit-3f9a').code, 'kit-3f9a');
   assert.equal(who.open('/kit/').code, 'kit-3f9a');
+});
+
+test("a Reel's address in an Instagram reply opens the kit itself, and names the Reel", () => {
+  const who = person(SAFARI), { visit, code, bar } = who.open('/kit/?edit');
+  assert.equal(code, 'ig-kit-edit');
+  assert.equal(visit.src, 'ig-kit-edit');
+  assert.equal(bar, '/kit/');                                                    // a link they copy from here isn't credited to that Reel
+  assert.equal(who.open('/kit/').code, 'ig-kit-edit');
+  const typed = person(SAFARI).open('/kit/?Edit=&fbclid=a1');                    // a phone's capital letter, and what an app adds to a link
+  assert.equal(typed.code, 'ig-kit-edit');
+  assert.equal(typed.bar, '/kit/?fbclid=a1');
+  assert.equal(person(SAFARI).open('/system/?me').code, 'ig-system-me');
+  assert.equal(person(SAFARI).open('/kit/?edit&s=yt-kit-edit').code, 'yt-kit-edit');
+  for (const other of ['/apply/?edit', '/kit/?utm_source=newsletter', '/kit/?fbclid=a1', '/kit/?a', '/kit/?q=edit']) assert.equal(person(SAFARI).open(other).code, '', other);
 });
 
 test('a free guide keeps its codes to itself', () => {

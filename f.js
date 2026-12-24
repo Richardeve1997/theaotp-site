@@ -43,6 +43,10 @@
   var src = ok.test(params.get('s') || '') ? params.get('s') : '';
   // t = the commenter's Instagram username, filled in by Zernio, so dots are allowed.
   var token = /^[A-Za-z0-9._-]{1,64}$/.test(params.get('t') || '') ? params.get('t').toLowerCase() : '';
+  // The address in an Instagram comment reply is theaotp.com/kit?edit: the page itself, with one word that names the Reel.
+  // A page that forwards would do the same job, but Instagram is wary of links that lead to those.
+  var word = (slug === 'kit' || slug === 'system') && !src && /^\?([a-z0-9]{2,14})=?(?:&|$)/i.exec(query);
+  if (word) { src = 'ig-' + slug + '-' + word[1].toLowerCase(); params.delete(word[1]); }
   if (src || token) {
     set('aotp_src_' + slug, JSON.stringify({ s: src, t: token }));
     // Drop the codes from the address bar so a shared URL is not credited to this campaign.
