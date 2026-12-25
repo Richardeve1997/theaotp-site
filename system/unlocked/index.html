@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your content system | Art of the Possible</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- Every buyer has this same address, and it opens nothing by itself: see unlocked.js. What's here is private, so: no referrer, no /f.js, no analytics, and the browser may only talk to us and the worker. -->
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'self' https://theaotp-gate.theaotp.workers.dev http://localhost:*; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/qualia-symbol.png">
+<meta name="theme-color" content="#05416E">
+<link rel="preload" href="/home/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="unlocked.css">
+<script src="../films.js" defer></script>
+<script src="../buy.js" defer></script>
+<script src="unlocked.js" defer></script>
+</head>
+<body data-state="checking">
+<main>
+<div class="sky">
+  <header class="nav"><a href="/" aria-label="Art of the Possible, home"><img src="/home/img/lockup-original-white.svg" alt="" width="150" height="34"></a></header>
+  <canvas class="floor" id="floor" aria-hidden="true"></canvas>
+
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="ring" id="ring" aria-hidden="true"></div>
+    <div class="say" role="status">
+      <h1 id="h1" tabindex="-1"><span class="ln"><i>One second.</i></span></h1>
+      <p class="lede" id="lede">I'm opening your content system.</p>
+    </div>
+    <div class="acts" id="acts"></div>
+    <form class="ask" id="ask" hidden novalidate>
+      <label for="email">The email you paid with</label>
+      <div class="line"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required maxlength="254"><button class="btn" type="submit">Send me a code</button></div>
+      <p class="note" id="asknote" role="status"></p>
+      <p class="or"><span>Haven't bought it yet? <a href="/system/">See the system</a></span><span>Bought the motion kit? <a href="/kit/unlocked/">Open your kit</a></span></p>
+    </form>
+    <form class="ask" id="enter" hidden novalidate>
+      <label for="code">Your 6-digit code</label>
+      <div class="line"><input class="digits" id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" required><button class="btn" type="submit">Open my system</button></div>
+      <p class="note" id="enternote" role="status"></p>
+      <p class="or"><button type="button" id="resend">Send a new code</button><button type="button" id="other">Use a different email</button></p>
+    </form>
+    <noscript><p class="lede">This page needs JavaScript to open your content system. Turn it on and load the page again.</p></noscript>
+  </section>
+
+  <section class="paste" id="paste" aria-labelledby="h-paste" hidden>
+    <div class="wrap">
+      <h2 id="h-paste">Copy this and send it to your&nbsp;agent</h2>
+      <p class="under">Your download link is already in it, so there's nothing to fill in. Your agent sets the system up, then asks for your website, some pictures or a description of your brand.</p>
+      <div class="block" id="block">
+        <div class="text" id="text" tabindex="0" role="region" aria-label="The message for your agent"></div>
+        <div class="side"><canvas id="dots" aria-hidden="true"></canvas>
+          <button class="btn big" id="copy" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M9 9h10.500v11.500H9zM15 9V4.500H4.500V16H9"/><path class="b" d="M4.500 12.500 10 18 20 7"/></svg><span id="copyword">Copy</span></button>
+          <p class="until" id="until" role="status"></p>
+          <p>Then make a new folder in your home folder, open Claude Code or Codex in it, paste this in and press return.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="rest" hidden>
+  <section class="files" id="files" aria-labelledby="h-files">
+    <div class="wrap"><div class="top"><h2 id="h-files">Or download it yourself</h2><p id="version"></p></div>
+      <div class="grid" id="grid"></div>
+      <p class="fine">The zip has a licence in it, made out to you: your order number, <b data-ref></b>, and part of your email, <span data-mail></span>.</p></div>
+  </section>
+
+  <section class="next" id="next" aria-labelledby="h-next">
+    <div class="wrap"><h2 id="h-next">What happens next</h2>
+      <ol>
+        <li><b class="num">1</b><div><h3>Your agent gets the system</h3><p>It downloads the zip, unpacks it and reads the setup notes inside. If your app asks to go online, or to run something outside its sandbox, say yes.</p></div></li>
+        <li><b class="num">2</b><div><h3>It asks before it installs</h3><p>It says what it needs, how big that is and where it goes, then waits for your yes.</p></div></li>
+        <li><b class="num">3</b><div><h3>It asks about your brand</h3><p>Give it your website, some pictures or a description. All 199 motion graphics take on your colours, type and corners, and they open in your browser so you can see them.</p></div></li>
+        <li><b class="num">4</b><div><h3>It gets to know you</h3><p>It asks what your videos are about, where you post and how you talk, one question at a time.</p></div></li>
+        <li><b class="num">5</b><div><h3>You choose what's first</h3><p>See what's working in your niche, edit a video you've filmed, make one without you in it, or get a week of posts ready. It asks before it connects an account, spends anything or posts anything.</p></div></li>
+      </ol></div>
+  </section>
+
+  <section class="help" id="help" aria-labelledby="h-help">
+    <div class="wrap"><h2 id="h-help">If you get stuck</h2>
+      <div class="qa">
+        <details open><summary>How do I open this on another computer or phone?</summary><p>Go to theaotp.com/system/unlocked and type the email you paid with, <span data-mail></span>. I'll send a <span class="nb">6-digit</span> code to it. Your system can be open in three browsers at once. Open a fourth, and the one you've gone longest without using closes.</p></details>
+        <details><summary>My download link stopped working</summary><p>Each link works for an hour and four downloads, so one that gets out isn't much use to anyone. Press Copy or Download again and you'll get a new one. You have 10 downloads a day and 20 for each version.</p></details>
+        <details><summary>Where should I keep it?</summary><p>In your home folder, the one with your name on it. It works anywhere, but a Mac won't let anything run by itself from Downloads, Documents or the Desktop, so it couldn't post to your other platforms on its own from there.</p></details>
+        <details><summary>Something isn't working</summary><p>Tell ChatGPT or Claude what you're seeing first, because it can read the system's own notes and fix most things. If that doesn't do it, email me at <a href="mailto:richardeve97@gmail.com">richardeve97@gmail.com</a> with your order number, <b data-ref></b>.</p></details>
+        <details><summary>What do I need to run it?</summary><p>ChatGPT or Claude on a paid plan, a Mac with an Apple chip, and about 10 GB of free space. It runs in their desktop agents, which are called Codex and Claude Code. Any recent phone is fine for filming.</p></details>
+        <details><summary>Do I need any other accounts?</summary><p>Not to start. Editing, scripts, faceless Reels, the motion graphics and research on YouTube work without one. Researching Instagram, TikTok, X and LinkedIn takes treg, posting takes Zernio, and a copy of your own voice takes ElevenLabs. The <a href="/system/#before">FAQs</a> say what each one costs, and your agent tells you again before it connects one.</p></details>
+        <details><summary>Is the motion kit in here?</summary><p>Yes, all 199 motion graphics and the editing skill that uses them. They're already in this zip, so you don't need the kit's own page.</p></details>
+        <details><summary>What am I allowed to do with it?</summary><p>The system is for one person. Use it for your own videos and for work you make for clients, as many as you like. Please don't share it, sell it or lend anyone a code. The full licence is in the zip.</p></details>
+      </div></div>
+  </section>
+</div>
+</main>
+
+<footer class="foot" id="foot"><div class="wrap"><img src="/home/img/lockup-original-white.svg" alt="Art of the Possible" width="150" height="34"><nav aria-label="Footer"><a href="/">Home</a><a href="/system/">The content system</a><a href="/kit/">The motion kit</a><a href="/guides/">Guides</a><a href="/links/#systems">AI content systems</a><a href="https://www.instagram.com/artofthepossible.ai/">Instagram</a><a href="/system/terms/">Refunds and privacy</a></nav></div></footer>
+</body>
+</html>

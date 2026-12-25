@@ -1,0 +1,29 @@
+/* the chat bar that runs down version two */
+.v2{--bar:94px}.v2:not(.still) [class$="-stage"]:not(.open-stage):not(.shut-stage):not(.b2-stage){height:calc(100svh - var(--bar))}
+.ask{position:fixed;left:0;top:0;z-index:40;width:min(560px,calc(100vw - 32px));height:62px;color:var(--ink);--m:0;will-change:transform;visibility:hidden}/* shown by ask.js once it's in its place */
+.ask-b{position:absolute;inset:0;width:100%;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #D3D7E0;display:flex;align-items:center;gap:14px;padding:0 10px 0 12px;text-align:left}.ask-b:hover{box-shadow:0 0 0 1px #8D94A3}.ask-b:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:99px}
+/* the two it runs in */
+.ask-who{flex:none;display:flex;opacity:calc(1 - var(--m)*2)}.ask-who img{box-sizing:content-box;width:22px;height:22px;padding:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #D3D7E0}.ask-who img+img{margin-left:-9px}
+/* a video dropped in with the request */
+.ask-file{flex:none;display:flex;align-items:center;gap:9px;height:44px;margin-left:-4px;padding:0 13px 0 4px;border-radius:12px;background:var(--gl);font:400 15px/1 'Inter',sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;max-width:190px;opacity:calc(1 - var(--m)*2);transition:max-width .5s var(--ease),margin .5s var(--ease),padding .5s var(--ease),transform .6s var(--ease)}.ask-file img{width:21px;height:36px;border-radius:5px;object-fit:cover}.ask-file b{font-weight:400}.ask-file.off{max-width:0;padding:0;margin-left:-14px;transform:translateY(-52px) rotate(-7deg)}
+.ask-t{position:relative;flex:1;min-width:0;overflow:hidden;font:400 clamp(18px,1.450vw,22px)/1.3 'Inter Tight',sans-serif;letter-spacing:-.022em;white-space:nowrap;opacity:calc(1 - var(--m)*2)}.ask-t i{display:inline-block;width:2px;height:1.05em;background:#0282C0;margin-left:2px;vertical-align:-.17em;animation:askc 1.1s steps(1) infinite}@keyframes askc{60%{opacity:0}}
+.ask-go{flex:none;width:42px;height:42px;border-radius:50%;background:var(--act);display:grid;place-items:center;opacity:calc(1 - var(--m)*2);transition:transform .32s var(--ease)}.ask-go svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ask-go.hit{transform:scale(.78);transition-duration:.08s}
+.ask::after{content:'';position:absolute;inset:0;border-radius:99px;background:var(--act);opacity:var(--m);pointer-events:none}.ask-buy{position:absolute;inset:0;z-index:1;display:grid;place-items:center;color:#fff;font:500 17px/1 'Inter',sans-serif;opacity:calc(var(--m)*2 - 1);pointer-events:none}
+.ask-menu{position:absolute;left:0;right:0;bottom:calc(100% + 10px);background:#fff;border-radius:24px;box-shadow:0 0 0 1px #D3D7E0;padding:9px}.ask-menu[hidden]{display:none}.ask-menu a{display:block;padding:10px 14px;border-radius:15px;font:400 clamp(18px,1.350vw,20px)/1.25 'Inter Tight',sans-serif;letter-spacing:-.022em;text-decoration:none}.ask-menu a:hover,.ask-menu a:focus-visible{background:var(--gl)}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){.v2{--bar:82px}.ask{height:56px}.ask-b{gap:11px;padding:0 8px 0 9px}.ask-who img{width:18px;height:18px;padding:7px}.ask-file{padding:0 4px;height:40px}.ask-file b{display:none}.ask-file img{width:18px;height:32px}.ask-go{width:40px;height:40px}.ask-t{font-size:min(4.800vw,19px)}.ask-buy{font-size:17px}
+/* a long request takes two lines */
+.ask.two .ask-t{white-space:normal;text-wrap:balance;font-size:min(4.500vw,18px);line-height:1.22}.ask.two .ask-b,.ask.two::after{border-radius:28px}}
+.still .ask-t i{animation:none}@media print{.ask{display:none}}
+@media (forced-colors:active){.ask::after{display:none}.ask-b{border:1px solid}}
+/* the longest request has to fit on the smallest phones */
+@media (max-width:365px){.ask-t{font-size:4.300vw}}
+/* the corner button (/kit/hover.css) stands level with the bar on a laptop. On a phone it goes in the bar's right end, where the arrow was, so there's one row at the foot of the screen and it never covers a scene.
+   The bar gives up its logos and arrow for it. ask.js puts it there. It leaves once the bar starts turning into the same button */
+.hover{--lift:calc(22px - var(--m))}.ask.turning~.hover>.btn{opacity:0;visibility:hidden}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){.v2 .hover>.btn{min-height:44px;padding:0 17px;font-size:15px;box-shadow:none}
+/* below the price the bar has gone, so the button stands on the words by itself, with the edge it has on the kit's page */
+.v2 .ask.past~.hover>.btn{box-shadow:0 0 0 1px #fff,0 10px 30px rgba(4,55,97,.28),0 1px 3px rgba(4,55,97,.16)}
+.hovering .ask-b{gap:10px;padding:0 calc(var(--buy,136px) + 14px) 0 18px}.hovering :is(.ask-who,.ask-go){display:none}.hovering .ask.two .ask-t{font-size:min(4.100vw,16.500px);line-height:1.2}.hovering .ask-file{margin-left:-8px}}
+@media (max-width:350px){.v2 .hover>.btn{padding:0 12px;font-size:14px}.hovering .ask-b{padding-left:14px}}
+/* on a laptop's first screen "Keep scrolling" stands where the folder has its mark, so the mark steps aside */
+.open .fold-f img{transition:opacity .4s}@media (min-width:761px){.hover:has(>button.on)~main .open .fold-f img{opacity:0}}

@@ -1,0 +1,33 @@
+/* ask once: this Reel, your style, your next Reel. White ground, one row, and it all fits above the chat bar.
+   --th is the height of a Reel, and everything else is measured from it, so the gaps the light crosses stay the same at every size */
+.tweak{position:relative;overflow:hidden;overflow:clip;background:linear-gradient(180deg,#EFEBE7 0,#fff 180px,#fff calc(100% - 150px),#EFEBE7 100%);padding:max(var(--room),86px) 0 calc(var(--bar) + 10px)}
+.tweak-row{--th:clamp(336px,min(calc(100svh - 356px),42vw),640px);position:relative;width:min(calc(100% - 2*var(--gut)),calc(var(--th)*1.125 + 593px));margin:clamp(18px,3svh,30px) auto 0;display:flex;justify-content:space-between;align-items:flex-start}
+.tweak-reel{width:calc(var(--th)*.5625);will-change:transform}.tweak .fr::after{box-shadow:inset 0 0 0 1px #CBD0DB}.tweak-reel figcaption{margin-top:13px;text-align:center;font:400 20px/1.2 'Inter Tight',sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.tweak-mid{width:clamp(326px,31vw,384px);height:var(--th);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+/* the page that remembers. One more sheet slides out from under it each time something is saved */
+.tweak-page{--r:24px;position:relative;padding:26px clamp(24px,2vw,30px) 14px;will-change:transform}
+.tweak-page::before,.tweak-page>i{content:'';position:absolute;inset:0;z-index:-1;border-radius:var(--r);background:#fff;box-shadow:inset 0 0 0 1px #CBD0DB}
+.tweak-page>i{inset:0 7px;z-index:-2;transform:translateY(5px)}.tweak-page>i+i{inset:0 14px;z-index:-3;transform:translateY(10px)}.tweak-page>i+i+i{inset:0 21px;z-index:-4;transform:translateY(15px)}
+.tweak-page h3{font-size:34px;line-height:38px}
+.tweak-page li{display:flex;align-items:center;justify-content:space-between;gap:12px;height:clamp(46px,calc((var(--th) - 256px)/3),116px);border-bottom:1px solid var(--ice-3)}
+.tweak-page b{font:400 clamp(19px,1.590vw,24px)/1.3 'Inter Tight',sans-serif;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;padding:.2em .3em .2em 0;-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--w,1)*130% - 30%),transparent calc(var(--w,1)*130%));mask-image:linear-gradient(90deg,#000 calc(var(--w,1)*130% - 30%),transparent calc(var(--w,1)*130%))}
+.tweak-big{font-size:1.6em;line-height:1;letter-spacing:-.04em}
+/* the same plate as the Reel's */
+.tweak-pink{display:inline-block;margin-left:.08em;padding:.1em .3em .16em;border-radius:.3em;background:#E5007D;color:#fff;line-height:1.1}
+.tweak-page em{flex:none;display:flex;align-items:center;gap:8px;font:500 15px/1 'Inter',sans-serif;letter-spacing:-.01em;color:var(--deep)}
+.tweak-page em svg{width:24px;height:24px;overflow:visible}.tweak-page circle{fill:#026AA1}.tweak-page path{fill:none;stroke:#fff;stroke-width:2.300;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2}
+/* the three requests, for doing it by hand */
+.tweak-asks{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tweak-asks button{min-height:44px;padding:0 20px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px #D3D7E0;font:400 16px/1.2 'Inter',sans-serif;letter-spacing:-.01em;color:var(--ink);transition:background .3s,color .3s,box-shadow .3s,transform .5s var(--ease)}
+.tweak-asks button:hover{box-shadow:0 0 0 1px var(--ink)}.tweak-asks button:active{transform:scale(.97)}.tweak-asks button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:99px}
+.tweak-asks button.on{background:#026AA1;box-shadow:0 0 0 1px #026AA1;color:#fff}
+.tweak-light{position:absolute;left:-24px;top:-26px;width:calc(100% + 48px);height:calc(100% + 40px);pointer-events:none;z-index:3}
+/* a short window: the same row, closer together */
+@media (min-width:761px) and (max-height:779px){.tweak-asks{gap:6px}.tweak-asks button{min-height:36px;font-size:15px}.tweak-page{padding-top:17px;padding-bottom:8px}.tweak-page h3{font-size:28px;line-height:33px}.tweak-page li{height:clamp(44px,calc((var(--th) - 206px)/3),92px)}.tweak-page b{font-size:clamp(19px,1.590vw,22px)}.tweak-big{font-size:1.42em}}
+/* on a phone the page lies under the two Reels, and the light goes round the outside */
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+.tweak-row{width:min(calc(100% - 2*var(--gut)),580px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12%;margin-top:24px}.tweak-reel{width:100%}.tweak-reel figcaption{margin-top:12px;font-size:18px}
+.tweak-mid{order:3;grid-column:1/3;width:100%;height:auto;gap:30px}
+.tweak-page{--r:22px;padding:18px 22px 9px}.tweak-page h3{font-size:28px;line-height:32px}.tweak-page li{height:49px}.tweak-page b{font-size:min(5.100vw,21px)}.tweak-big{font-size:1.45em}.tweak-page em{gap:7px;font-size:14.500px}.tweak-page em svg{width:22px;height:22px}
+.tweak-asks button{min-height:44px;font-size:16px}
+}

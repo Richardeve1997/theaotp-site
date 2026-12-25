@@ -1,0 +1,20 @@
+/* wall: 199 graphics on one curved wall. The section is a fade in, a long run with a window that sticks, and a fade out */
+.wall{position:relative;background:#043761;color:#fff}
+.wall-in{height:42svh;background:linear-gradient(180deg,#EFEBE7 0,#CBDBDF 13%,#9DCBDD 24%,#6DB9DC 34%,#3EA9DA 44%,#1199D7 54%,#0282C0 66%,#026AA1 78%,#024F80 90%,#043761 100%)}
+.wall-out{height:42svh;background:linear-gradient(180deg,#024F80 0,#026AA1 12%,#0282C0 24%,#1199D7 36%,#3EA9DA 47%,#6DB9DC 58%,#9DCBDD 70%,#CBDBDF 84%,#EFEBE7 100%)}
+.wall-run{height:350svh}
+/* the wall runs on behind the chat bar, so this stage is the whole window */
+.wall .wall-stage{height:100svh;background:linear-gradient(180deg,#043761 0,#043761 34%,#024F80 100%)}
+.wall-c{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wall-h{position:relative;padding-top:clamp(40px,7svh,76px);pointer-events:none}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+.wall-run{height:310svh}
+.wall-h{padding-top:clamp(28px,6svh,56px)}
+}
+/* no 3D to draw with, or no scripts: a picture of the finished wall, in one window */
+:is(.wall-flat,html:not(.live,.still) .wall) .wall-stage{display:flex;flex-direction:column}:is(.wall-flat,html:not(.live,.still) .wall) .wall-c{opacity:0}
+:is(.wall-flat,html:not(.live,.still) .wall) .wall-stage::after{content:'';flex:1;min-height:0;margin:28px 28px 14px;background:url(media/wall-flat.webp) 50% 0/contain no-repeat}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){:is(.wall-flat,html:not(.live,.still) .wall) .wall-stage::after{margin:26px 10px calc(var(--bar) + 10px);background-image:url(media/wall-flat-s.webp)}}
+:is(.wall-short,html:not(.live,.still) .wall) .wall-run{height:auto}
+/* without motion: one window, the whole wall in it */
+.still .wall-run{height:auto}.still .wall .wall-stage{height:100svh}

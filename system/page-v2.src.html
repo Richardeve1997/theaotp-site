@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" class="v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A content system for Reels that runs in ChatGPT or Claude | Art of the Possible</title>
+<meta name="description" content="Skills and folders that find what's working in your niche, edit your videos, make faceless Reels, post them across platforms and show you what to make next.">
+<link rel="icon" href="/qualia-symbol.png">
+<link rel="canonical" href="https://theaotp.com/system/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:url" content="https://theaotp.com/system/">
+<meta property="og:title" content="A content system for Reels that runs in ChatGPT or Claude">
+<meta property="og:description" content="Skills and folders that find what's working in your niche, edit your videos, make faceless Reels, post them across platforms and show you what to make next.">
+<meta property="og:image" content="https://theaotp.com/system/media/share-v2.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A folder with six cards standing up in it, called Research, Write, Edit, Faceless, Post and Analytics, under the words: A content system that researches, edits and posts your Reels.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#043761">
+<link rel="preload" href="/home/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="system.css">
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="sec-folder.css">
+{{css}}
+<link rel="stylesheet" href="ask.css">
+<link rel="stylesheet" href="/kit/hover.css">
+<script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'still':'live');
+/* the site's visit counter, on theaotp.com only, so a preview or a test never adds a visit. It counts every film that starts, and dozens start by themselves here, so it never hears about those */
+addEventListener('play',e=>e.stopImmediatePropagation(),true);
+if(/(^|\.)theaotp\.com$/.test(location.hostname))document.head.append(Object.assign(document.createElement('script'),{src:'/f.js'}))</script>
+</head>
+<body>
+<a class="skip" href="#scan">Skip to what it does</a>
+<header class="nav" id="nav">
+  <a class="mark" href="/" aria-label="Art of the Possible, home"><img class="w" src="/home/img/lockup-original-white.svg" alt="" width="150" height="34"><img class="k" src="/home/img/lockup-original.svg" alt="" width="150" height="34"></a>
+  <nav aria-label="Page"><a href="#scan">Research</a><a href="#cut">Edit</a><a href="#brand2">Your brand</a><a href="#less">Faceless</a><a href="#post">Schedule</a><a href="#measure">Analytics</a></nav>
+  <a class="btn sm" href="#price">Get the system</a>
+</header>
+<script>/* the page opens on blue, so the menu starts white; page.js takes over from here */if(!location.hash)document.getElementById('nav').classList.add('up')</script>
+
+<!-- the thing you talk to. It types each request as its section arrives, opens into a list of them, and turns into the buy button at the price -->
+<div class="ask" id="ask" data-keep>
+  <button class="ask-b" type="button" aria-expanded="false" aria-controls="ask-menu" aria-label="Pick a request"><span class="ask-who" aria-hidden="true"><img src="media/logos/chatgpt.svg" alt="" width="24" height="24"><img src="media/logos/claude.svg" alt="" width="26" height="26"></span><span class="ask-file off" aria-hidden="true"><img src="media/ask-take.webp" alt="" width="27" height="48"><b></b></span><span class="ask-t" aria-hidden="true"><span></span><i></i></span><span class="ask-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500"/></svg></span></button>
+  <span class="ask-buy" aria-hidden="true">Get the system</span>
+  <ul class="ask-menu" id="ask-menu" hidden><li><a href="#scan">What's working in my niche?</a></li><li><a href="#cut">Please edit this end to end.</a></li><li><a href="#brand2">Make it look like my website.</a></li><li><a href="#less">Make one without me in it.</a></li><li><a href="#post">Schedule it everywhere this week.</a></li><li><a href="#measure">How did last week go?</a></li><li><a href="#price">How much is it?</a></li></ul>
+</div>
+
+<!-- always to hand: the button in the corner while they scroll, and the nudge when they stop. /kit/ has the same two, from the same files -->
+<section class="hover" id="hover" aria-label="Shortcuts"><a class="btn" href="#price">Get the system</a><button type="button" aria-label="Keep scrolling to the next part"><span>Keep scrolling</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></button></section>
+
+<main>
+{{sec:open}}
+
+{{sec:scan}}
+
+{{sec:cut}}
+
+{{sec:tweak}}
+
+{{sec:wall}}
+
+{{sec:brand}}
+
+{{sec:more}}
+
+{{sec:less}}
+
+{{sec:post}}
+
+{{sec:weekly}}
+
+{{sec:deal}}
+
+{{sec:faqs}}
+</main>
+
+{{sec:shut}}
+
+<script>/* section, what the bar types as it arrives, how far through the scene if it isn't the start, and a file dropped in with it */
+window.ASKS=[["scan","What's working in my niche?"],["scan","Write my version of it.",.7],["cut","Please edit this end to end.",0,"IMG_9389.MOV"],["tweak","Make the captions bigger."],["wall","Put a motion graphic on every point."],["brand2","Make it look like my website."],["more","Please make variations of these I can post as trial Reels."],["less","Make one without me in it."],["post","Schedule it everywhere this week."],["post","Now fill the rest of the week.",.5],["measure","How did last week go?"],["price","How much is it?"]]</script>
+<script src="films.js" defer></script>
+<script src="base.js" defer></script>
+<script src="ask.js" defer></script>
+<script src="data/post.js" defer></script>
+<script src="sec-folder.js" defer></script>
+{{js}}
+<script src="buy.js" defer></script>
+<script src="page.js" defer></script>
+<script src="/kit/hover.js" defer></script>
+</body>
+</html>

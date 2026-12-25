@@ -1,0 +1,47 @@
+/* `less`: five whole Reels on a curved bank of screens, on the deep sky. sec-less.js places the screens; on a phone they're a row you swipe */
+.less{position:relative;color:#fff;overflow:hidden;overflow:clip;scroll-margin-top:calc(-42svh + 52px)}
+.less-in{height:42svh;background:linear-gradient(180deg,#EFEBE7 0,#CBDBDF 13%,#9DCBDD 24%,#6DB9DC 34%,#3EA9DA 44%,#1199D7 54%,#0282C0 66%,#026AA1 78%,#024F80 90%,#043761 100%)}
+.less-out{height:42svh;margin-top:-1px;background:linear-gradient(180deg,#026AA1 0,#0282C0 16%,#1199D7 30%,#3EA9DA 43%,#6DB9DC 55%,#9DCBDD 68%,#CBDBDF 83%,#EFEBE7 100%)}
+/* the header steps away while this passes under it. It starts a little above the heading, so the two never overlap */
+.less-clear{position:absolute;left:0;top:-70px;bottom:0;width:1px;pointer-events:none}
+.less-sky{position:relative;margin-top:-1px;padding-top:clamp(20px,3svh,34px);background:linear-gradient(180deg,#043761 0,#044371 30%,#024F80 58%,#026AA1 100%)}
+.less-br{display:none}.less .head{max-width:calc(var(--max) + 2*var(--gut))}.less .head p{max-width:none}
+.less-row{position:relative;height:var(--less-h,600px);margin-top:clamp(26px,4.4svh,40px)}
+.less-c{position:absolute;left:0;top:0;padding:0;text-align:left;color:#fff;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.less-c:focus-visible{outline:none}.less-c:focus-visible .less-s{outline:3px solid #fff;outline-offset:4px}
+.less-s{position:absolute;background:#024F80;pointer-events:none;will-change:transform}.less-s::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.less-s canvas{opacity:0}.less-c.go .less-s canvas{opacity:1}
+/* under each: how far through the whole Reel it is, its name, and the views it got */
+.less-n{position:absolute;display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:start;pointer-events:none;will-change:transform}
+.less-p{grid-column:1/-1;height:3px;border-radius:3px;background:rgba(255,255,255,.26);overflow:hidden;margin-bottom:12px}.less-p b{display:block;height:100%;border-radius:3px;background:#fff;transform:scaleX(var(--p0,0));transform-origin:0 0}
+.less-w b,.less-w em{display:block;font-style:normal;font-weight:400}.less-w b{font:400 clamp(16px,1.25vw,20px)/1.2 'Inter Tight',sans-serif;letter-spacing:-.018em}.less-w em{font-size:14.500px;line-height:1.35;margin-top:3px}
+.less-o{width:34px;height:34px;padding:6px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:background .3s,color .3s,box-shadow .3s}
+.less-c:hover .less-o,.less-c:focus-visible .less-o{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 1px #fff}
+/* the big view covers the window, so the film can be as tall as the screen allows */
+.less-pop{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:#fff;overflow:hidden;overscroll-behavior:contain;touch-action:pinch-zoom}
+.less-pop::backdrop{background:rgba(3,32,58,.92);transition:opacity .35s linear}.less-pop[open]::backdrop{animation:less-dim .4s linear}.less-pop.off::backdrop{opacity:0}@keyframes less-dim{from{opacity:0}}
+/* the chat bar steps away while it's open, and so do the names, so nothing shows through under the controls */
+html:has(.less-pop[open]:not(.off)) .ask,.less:has(.less-pop[open]:not(.off)) .less-n{opacity:0!important;transition:opacity .25s}
+html:has(.less-pop[open]){overflow:hidden}html:has(.less-pop[open]) body{padding-right:var(--less-sb,0px)}
+.less-big{position:absolute;left:50%;top:var(--bt,28px);height:var(--bh,700px);width:calc(var(--bh,700px)*.5625);margin-left:calc(var(--bh,700px)*-.28125);background:#043761;cursor:pointer}.less-big video{opacity:0;transition:opacity .16s linear}.less-big video.on{opacity:1}.less-big::after{box-shadow:none}
+.less-bar{position:absolute;left:50%;top:calc(var(--bt,28px) + var(--bh,700px) + 8px);width:max(calc(var(--bh,700px)*.5625),300px);transform:translateX(-50%);height:48px;display:flex;align-items:center;gap:10px;transition:opacity .3s}
+.less-play,.less-x{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;color:#fff}.less-play{margin-left:-10px}.less-play svg,.less-x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.less-play .pl{fill:currentColor;display:none}.less-play.held .pl{display:block}.less-play.held .pa{display:none}.less-play:hover,.less-x:hover{background:rgba(255,255,255,.16)}
+.less-pop button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:99px}.less-seek:focus-visible{outline:none}.less-seek:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #03203A,0 0 0 6px #fff}.less-seek:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #03203A,0 0 0 6px #fff}
+.less-x{position:absolute;top:var(--bt,28px);left:calc(50% + var(--bh,700px)*.28125 + 14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);transition:opacity .3s,background .2s}
+.less-seek{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;margin:0;background:none;cursor:pointer;--f:0%;touch-action:none}
+.less-seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--f),rgba(255,255,255,.32) var(--f))}.less-seek::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--f),rgba(255,255,255,.32) var(--f))}
+.less-seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff;border:0}.less-seek::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
+.less-time{flex:none;min-width:5.7em;text-align:right;font-size:14.500px;font-variant-numeric:tabular-nums}
+.less-pop.off :is(.less-bar,.less-x){opacity:0}
+@media (max-width:1000px) and (orientation:landscape){.less-o{display:none}}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+/* the size of one Reel. It goes by the small viewport, which stays the same while a phone's toolbar folds away, so nothing jumps as you scroll */
+.less{--less-w:min(60vw,max(50vw,calc((100svh - 402px)*.5625)),390px);scroll-margin-top:calc(-42svh + 60px)}.less-clear{top:-80px}
+.less-row{display:flex;gap:16px;height:auto;margin-top:22px;padding:8px var(--gut);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.less-row::-webkit-scrollbar{display:none}
+.less-row li{flex:none}.less-c{position:relative;display:block;width:var(--less-w,250px)}.less-s{position:relative;width:100%}.less-n{position:relative;margin-top:14px}
+.less-br{display:inline}@media (min-width:600px){.less-b2{display:none}}/* sized so the longest name always fits on one line beside its button */.less-w b{font-size:clamp(14.500px,calc((var(--less-w) - 38px)/10.7),19px)}.less-w em{font-size:15px}.less-n{column-gap:8px}.less-o{width:28px;height:28px;padding:5px}
+.less-x{left:auto;right:12px;top:10px}
+}
+.still .less-big video,.still .less-pop::backdrop{transition:none;animation:none}
+@media (forced-colors:active){.less-p b{background:CanvasText}.less-seek{appearance:auto;-webkit-appearance:auto}}

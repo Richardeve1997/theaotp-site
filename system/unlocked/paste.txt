@@ -1,0 +1,17 @@
+I bought the AOTP Content System. Please set it up for me.
+
+1. Download the zip from this link, unzip it here in the folder we're in, then delete the zip:
+{{DOWNLOAD_URL}}
+If your sandbox stops the download, ask me to let that one command run outside it. The link is mine, so apart from that question don't repeat it in your answers, save it in a file or send it anywhere else. It only works for about an hour. If it has run out, stop and ask me to press Copy again on my page and paste the new one.
+
+2. Go into the folder it makes, "content-system", and read READ-ME-FIRST.md. Follow it from the top.
+
+3. Before you install anything, tell me what it is, how big it is and where it goes, and wait for my yes.
+
+4. Run the self-test. Then ask me what my videos should look like. I can give you my website, some pictures or a description of my brand. Don't pick a look for me, and don't make anything until I've answered.
+
+5. Put the motion graphics in my brand and open them in my browser, so I can see them moving. Then set me up, one question at a time, starting with what my videos are about.
+
+6. When that's done, ask me what I want first: see what's working in my niche, edit a video I've filmed, make one without me in it, or get a week of posts ready. Then do it with me.
+
+Don't connect an account, spend anything or post anything without asking me. Tell me in plain words what you're doing as you go.

@@ -1,0 +1,13 @@
+/* version two's close. The folder and its cards come from sec-folder.css and sec-open.css */
+.shut{position:relative;color:#fff;background:#024F80}.shut-run{height:215svh}
+.shut-fade{height:46svh;background:linear-gradient(180deg,#EFEBE7 0%,#CBDBDF 13%,#9DCBDD 24%,#6DB9DC 34%,#3EA9DA 44%,#1199D7 54%,#0282C0 66%,#026AA1 78%,#024F80 90%,#043761 100%)}
+.shut-stage{position:sticky;top:0;height:100svh;overflow:hidden;contain:paint;background:linear-gradient(180deg,#043761 0%,#024F80 24%,#026AA1 48%,#0276B0 66%,#0282C0 80%,#0276B0 90%,#026AA1 100%);--cw:252px;--ch:408px;--e:7.412px;--fw:660px;--fh:420px}
+.shut-box,.shut-cards{position:absolute;inset:0}.shut-cards{z-index:1;isolation:isolate}/* a folder the way your computer draws one: a mark on the front, its name underneath */
+.shut .fold-f{padding:0;justify-content:center;align-items:center}.shut .fold-f img{width:calc(var(--fw)*.25);height:auto}
+.shut-name{position:absolute;left:0;top:0;z-index:2;width:var(--fw);text-align:center;font:400 calc(var(--fw)*.066)/1 'Inter Tight',sans-serif;letter-spacing:-.035em;will-change:transform}.shut-name span{display:inline-block;padding:.22em .55em .28em;border-radius:.42em;transition:background .25s,color .25s}.shut-name.on span{background:#fff;color:var(--ink)}
+.shut-say{position:absolute;left:var(--gut);top:50%;transform:translateY(-52%);z-index:3}.shut-say h2{color:#fff;font-size:clamp(60px,min(9.200vw,18svh),190px);letter-spacing:-.062em;line-height:.89;max-width:4.700em}.shut-say .btn{margin-top:clamp(24px,4.600svh,48px);min-height:62px;padding:0 40px;font-size:19px}
+.shut-foot{padding:22px var(--gut) 30px;display:flex;justify-content:space-between;align-items:center;gap:18px 24px;flex-wrap:wrap;font-size:18px;background:linear-gradient(180deg,#026AA1,#024F80)}.shut-foot nav{display:flex;flex-wrap:wrap;gap:0 26px}.shut-foot a{white-space:nowrap;text-underline-offset:5px;text-decoration:none}.shut-foot a:hover{text-decoration:underline}.shut-foot img{height:32px;width:auto}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+.shut-run{height:185svh}.shut-say{top:clamp(72px,10.500svh,110px);transform:none}.shut-say h2{font-size:min(17.500vw,10svh)}.shut-say .btn{min-height:54px;padding:0 26px;font-size:17px;margin-top:22px}.shut-foot{font-size:16px;padding-bottom:22px;flex-direction:column;align-items:flex-start;gap:10px}.shut-foot nav{gap:0 22px}.shut-foot a{padding:8px 0}.shut-foot img{height:26px}
+}
+.still .shut-run{height:auto}.still .shut-box{display:none}.still .shut-stage{position:relative;height:auto;padding:clamp(40px,7vw,100px) var(--gut) clamp(90px,9vw,140px)}.still .shut-say{position:static;transform:none}

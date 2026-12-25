@@ -19,6 +19,7 @@
 //                                      [[send_email]] binding NOTIFY and the secret NOTIFY_TO: the address is never in this repo.
 //                                      Without them the note is still saved and nothing is sent. At most NOTIFY_PER_HOUR a hour.
 //   /kit/...                       -> the motion kit's checkout, unlocked page and downloads (kit.js, since 2026-12-22)
+//   /system/...                    -> the same for the content system (system.js, since 2026-12-23)
 // Until 2026-10-10 signups went to Buttondown, whose API takes at most 100 new subscribers a day;
 // past that every reader was refused and the guide stayed locked. Rich, that day: "switch to
 // collecting the emails ourselves and using resend to eventually send emails".
@@ -30,6 +31,7 @@
 // can't fill the database or run up the bill. Bodies over MAX_BODY are refused before parsing.
 
 import { handleKit } from './kit.js';
+import { handleSystem } from './system.js';
 
 const ALLOWED_ORIGINS = [
   'https://theaotp.com',
@@ -222,6 +224,8 @@ export default {
     // The kit has GET downloads and Stripe's larger, signed bodies, so it is handed over before the gate's own checks.
     if (url.pathname.startsWith('/kit/'))
       return handleKit(request, env, { url, headers, known: ALLOWED_ORIGINS.includes(origin), origin, ip, allowed, later });
+    if (url.pathname.startsWith('/system/'))
+      return handleSystem(request, env, { url, headers, known: ALLOWED_ORIGINS.includes(origin), origin, ip, allowed, later });
     if (request.method !== 'POST')
       return new Response(JSON.stringify({ error: 'POST only' }), { status: 405, headers });
 

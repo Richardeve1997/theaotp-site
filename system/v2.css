@@ -1,0 +1,21 @@
+/* version two wears the kit page's scale (theaotp.com/kit, base.css): the same type, buttons, menu and centred headings, so the two pages read as one family.
+   Loaded after system.css. New scenes take their sizes from here: --h2, --lead, --max, --room */
+.v2{--gut:clamp(20px,4vw,56px);--max:1160px;--h2:clamp(32px,min(3.4vw,6.2svh),56px);--lead:clamp(16px,1.15vw,18px);--room:clamp(64px,6.4vw,100px)}
+.v2 body{font-size:16px}.v2 :is(h1,h2,h3){line-height:1.02}.v2 h2{font-size:var(--h2)}
+.v2 .wrap{max-width:calc(var(--max) + 2*var(--gut))}
+/* every section opens the same way: a headline, one or two lines under it, both in the middle */
+.head{max-width:calc(60rem + 2*var(--gut));margin:0 auto;padding:0 var(--gut);text-align:center}.head p{font-size:var(--lead);line-height:1.5;max-width:37em;margin:clamp(10px,1vw,14px) auto 0;text-wrap:balance}.on-blue :is(h2,h3,p){color:#fff}
+.v2 .btn{min-height:50px;padding:0 28px;font-size:16px}.v2 .btn.sm{min-height:40px;padding:0 20px;font-size:14.500px}.v2 .acts{gap:12px}
+.v2 .nav{padding:14px var(--gut)}.nav.wh:not(.up){background:#fff}.nav.up.solid{background:#043761}.v2 .nav nav{gap:28px;font-size:14.500px}.v2 .nav .mark{padding:10px 0;margin:-6px 0}.v2 .nav .mark img{height:27px}
+/* a Reel, whole: 9 by 16, the same corners everywhere */
+.fr{position:relative;display:block;aspect-ratio:9/16;border-radius:7.5%/4.219%;overflow:hidden;background:#fff}.fr>:is(canvas,img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.fr::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(8,7,11,.12);pointer-events:none}
+/* a sticky scene stops above the chat bar */
+.stick{position:sticky;top:0;height:calc(100svh - var(--bar));overflow:hidden;contain:paint}.still .stick{position:relative;height:auto}
+@media (max-width:1000px){.v2 .nav nav{display:none}}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+.v2{--h2:clamp(30px,8.4vw,46px);--room:72px}.v2 .nav{padding:10px var(--gut);gap:10px}.v2 .nav .mark img{height:23px}.v2 .btn{min-height:48px;padding:0 22px}.v2 .btn.sm{padding:0 16px;font-size:14px}
+}
+/* the smallest phones: the name and the button both fit */
+@media (max-width:359px){.v2 .nav .mark img{height:18px}.v2 .nav .btn{min-height:40px;padding:0 14px;font-size:14px}}
+/* a button's words are white, so on sand its focus ring has to be ink */
+.v2 :is(.nav:not(.up),#price,dialog) .btn:focus-visible{outline-color:var(--ink)}

@@ -1,0 +1,39 @@
+/* the edit, layer by layer. The strip and the phone are drawn; the words, the captions and the labels are type */
+.cut{height:540svh;background:var(--sand);position:relative}
+.cut-stage{--top:clamp(170px,22.6svh,240px);--ph:min(calc(100svh - var(--bar) - var(--top) - clamp(22px,4svh,40px)),690px)}
+.cut-strip{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cut .cut-head{position:relative;z-index:2;max-width:none;padding-top:clamp(74px,9svh,96px)}
+.cut-phone{position:absolute;z-index:2;top:var(--top);left:50%;height:var(--ph);margin-left:calc(var(--ph)*-.28125);background:var(--sand);box-shadow:0 0 0 clamp(7px,.8vw,11px) var(--sand)}
+/* until his picture is there the phone is the same brown as the strip while it loads, never black */
+.cut-phone:not(.in){background:#A8846C}.cut-phone:not(.in)>canvas{opacity:0}
+.cut-caps{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;font-family:'Inter Tight',sans-serif}
+/* the captions exactly as the signature edit sets them */
+.cut-cap{position:absolute;left:0;right:0;margin:0;text-align:center;font-weight:500;font-size:56px;line-height:1;letter-spacing:-.025em;white-space:nowrap;color:var(--ink)}
+.cut-cap span{display:inline-block;padding:6px 13px 12px;margin:0 -3px;border-radius:16px}
+.cut-cap .on{background:var(--ink);color:#fff}
+.cut-cap.face{color:#fff;font-size:62px;text-shadow:0 2px 16px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.45)}.cut-cap.face .on{background:#fff;color:var(--ink);text-shadow:none}
+/* when they first go in they're half as big again, and settle to size with the graphics */
+.cut-cap:first-child{font-size:92px}.cut-cap:first-child span{padding:.097em .21em .194em;margin:0 -.048em;border-radius:.26em}.cut-cap:first-child .on{animation:cutpop .22s var(--ease)}@keyframes cutpop{from{transform:scale(.84)}}
+/* one label at a time, beside the phone */
+.cut-steps{position:absolute;z-index:2;left:calc(50% + var(--ph)*.28125 + clamp(28px,3.4vw,56px));top:calc(var(--top) + var(--ph)*.1);margin:0;padding:0;list-style:none}
+.cut-steps li{position:absolute;left:0;top:0;white-space:nowrap;font:400 clamp(24px,2.3vw,36px)/1.1 'Inter Tight','Inter',sans-serif;letter-spacing:-.035em;color:var(--ink);opacity:0;transform:translateY(16px);transition:opacity .16s,transform .5s var(--ease)}
+.cut-steps li.was{transform:translateY(-16px)}.cut-steps li.on{opacity:1;transform:none;transition:opacity .34s .14s,transform .6s .14s var(--ease)}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+.cut-stage{--top:clamp(148px,24.4svh,236px);--ph:min(calc(100svh - var(--bar) - var(--top) - 72px),108vw)}
+.cut .cut-head{padding-top:clamp(56px,8.4svh,80px)}.cut .cut-head p{white-space:nowrap;font-size:min(var(--lead),4.15vw)}
+/* one label at a time, under the phone */
+.cut-steps{left:0;right:0;top:calc(var(--top) + var(--ph) + 20px);height:34px}
+.cut-steps li{left:0;right:0;text-align:center;font-size:clamp(23px,6.6vw,36px)}
+}
+/* a hair bigger than the phone, so no edge of the picture under it shows */
+.cut-phone .cut-whole{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;transition:opacity .28s linear}.cut-phone .cut-whole.on{opacity:1}
+/* less motion asked for, or a browser that can't draw it: the five steps side by side, each with its sound under it */
+.cut-flat{display:none;margin:0;padding:0;list-style:none}
+.still .cut,.cut.flat{height:auto}#cut.flat .stick{position:relative;height:auto}
+.still .cut :is(.cut-strip,.cut-phone,.cut-steps),.cut.flat :is(.cut-strip,.cut-phone,.cut-steps){display:none}
+.still .cut .cut-flat,.cut.flat .cut-flat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,32px);width:min(1240px,100% - var(--gut)*2);margin:clamp(30px,4.6vw,60px) auto 0;padding-bottom:clamp(64px,9vw,128px)}
+.cut-flat :is(i,b){display:block;background:url(media/cut-steps.webp) 0 0/500% auto no-repeat}.cut-flat b{aspect-ratio:360/80;background-position-y:100%;mix-blend-mode:multiply}
+.cut-flat li:nth-child(2) :is(i,b){background-position-x:25%}.cut-flat li:nth-child(3) :is(i,b){background-position-x:50%}.cut-flat li:nth-child(4) :is(i,b){background-position-x:75%}.cut-flat li:nth-child(5) :is(i,b){background-position-x:100%}
+.cut-flat span{display:block;margin-top:12px;white-space:nowrap;font:400 clamp(17px,1.5vw,22px)/1.2 'Inter Tight','Inter',sans-serif;letter-spacing:-.025em;color:var(--ink)}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){.still .cut .cut-flat,.cut.flat .cut-flat{grid-template-columns:1fr 1fr;gap:30px 16px}.cut-flat span{font-size:min(17px,4.3vw)}.cut-flat li:last-child{grid-column:1/-1;width:min(100%,300px);margin:0 auto}}
+@media (max-height:480px) and (orientation:landscape){.cut.flat .cut-flat{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px;padding-bottom:40px}.cut-flat li:last-child{grid-column:auto;width:auto;margin:0}.cut-flat span{font-size:14px;white-space:normal}}
