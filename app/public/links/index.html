@@ -28,14 +28,17 @@
   Rich, 2026-12-24: "it should open with some pinned links kind like linktree fromat, and have a very prominent search
   bar at the top, the pinned links shoud be the 5 links getting the most attention under heading "free guides"", then
   his homepage and AI advisory (Work with me), with "email me (brand deals only please)" at the top and the email
-  drafted for the brand. That evening: "put content creation system at the top above free guides", so his two systems
-  come straight after the search.
+  drafted for the brand. That evening: "put content creation system at the top above free guides".
+  Rich, 2026-12-26: "my link in bio updatd to have both links - mak ethem more prominent than they are now btw". His Reels
+  end on "tap the link in my bio", so the two things he sells are the first thing here: two tall cards, each one a Reel
+  playing, on the first screen of a phone. His photo is one short row above them, and the email comes after them.
   The five pins sit between the PINS marks and are ranked by people visiting each guide over the last 7 days.
   content-intelligence/bin/links_page.py works them out and rewrites them, and writes /links/words.json: the word each
   video asks for and the guide it means, so typing that word puts the right guide first.
   The search looks through every guide on /guides/guides-all.json and every partner card as you type. ?q= opens the
   page with a search in it. Without JavaScript it sends you to /guides/.
-  A row with data-when-live stays hidden until that page answers, so nobody is sent to a page that isn't up yet.
+  A card with data-when-live goes away if that page isn't there (404), and comes back when it is, so nobody is sent to a
+  page that isn't up. A weak signal changes nothing.
   Partner links carry rel="sponsored"; /f.js records the taps.
   To add or reorder a partner: one <li> in #partners. Offer wording is read from each vendor's own page and
   dated in the line above the list. No em dashes, no bold display, no shadows.
@@ -95,18 +98,19 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 @media (max-width:419.98px){.navlinks .wide{display:none}}
 
 /* ---- Header: the held sky. Everything on it is white and sits in its deep stretch ----------- */
-.head{position:relative;isolation:isolate;padding:92px 0 var(--tail);color:var(--white);
+.head{position:relative;isolation:isolate;padding:62px 0 var(--tail);color:var(--white);
   background:linear-gradient(180deg,#043761 0,#024F80 calc((100% - var(--tail)) * .5),#026AA1 calc(100% - var(--tail)),#0282C0 calc(100% - var(--tail) * .857),#1199D7 calc(100% - var(--tail) * .714),#3EA9DA calc(100% - var(--tail) * .571),#6DB9DC calc(100% - var(--tail) * .429),#9DCBDD calc(100% - var(--tail) * .286),#CBDBDF calc(100% - var(--tail) * .143),#EFEBE7 100%)}
-@media (min-width:640px){.head{padding-top:112px}}
+@media (min-width:640px){.head{padding-top:76px}}
 .col{max-width:calc(620px + 2 * var(--gutter))}
 .head .col{text-align:center}
-.me{display:grid;justify-items:center;gap:12px}
-.me img{width:76px;height:76px;border-radius:50%;border:1px solid var(--white);object-fit:cover}
-.me .who{display:grid;gap:6px}
-.me .name{font:500 19px/1.1 var(--f-text);letter-spacing:-.015em}
+/* Who he is, in one short row, so the two cards under it fit on the first screen of a phone. */
+.me{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
+.me img{width:44px;height:44px;border-radius:50%;border:1px solid var(--white);object-fit:cover}
+.me .who{display:grid;gap:5px}
+.me .name{font:500 17px/1.1 var(--f-text);letter-spacing:-.015em}
 .me .handle{font:400 11px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
 /* Email, for brands: a white hairline pill, quieter than the search below it. */
-.mail{display:inline-grid;grid-template-columns:20px auto;gap:2px 12px;align-items:center;margin-top:18px;padding:11px 22px 11px 18px;border:1px solid var(--white);border-radius:999px;text-align:left;transition:background .2s ease}
+.mail{display:inline-grid;grid-template-columns:20px auto;gap:2px 12px;align-items:center;margin-top:24px;padding:11px 22px 11px 18px;border:1px solid var(--white);border-radius:999px;text-align:left;transition:background .2s ease}
 .mail:hover{background:rgba(255,255,255,.12)}
 .mail svg{grid-row:1 / 3;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .mail .a{font:500 15px/1.25 var(--f-text);letter-spacing:-.01em}
@@ -114,11 +118,34 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .head h1{margin:34px 0 0;font:400 clamp(36px,10vw,60px)/1 var(--f-display);letter-spacing:-.04em;text-wrap:balance}
 .head .lede{margin:12px auto 0;max-width:36ch;font:400 17px/1.45 var(--f-text);letter-spacing:-.012em;text-wrap:balance}
 .head h2{margin:44px 0 0;font:400 32px/1.05 var(--f-display);letter-spacing:-.03em}
-/* His systems sit on the sky, above the free guides (Rich, 2026-12-24: "put content creation system at the top above
-   free guides"). Each row is a glacier card, so its ink stays off the blue. */
-.head .group{margin-top:44px}
-.head .group .rows{text-align:left}
-@media (min-width:640px){.head .group{margin-top:56px}.head h1{margin-top:44px}.head .lede{font-size:18px}.head h2{margin-top:56px;font-size:38px}}
+@media (min-width:640px){.mail{margin-top:32px}.head h1{margin-top:44px}.head .lede{font-size:18px}.head h2{margin-top:56px;font-size:38px}}
+
+/* ---- His two systems: a Reel playing in each, side by side, first on the page (Rich, 2026-12-26: "mak ethem more
+   prominent than they are now"). The whole Reel shows, its foot runs into solid deep blue, and the words sit there, so
+   they read on every frame. No price on or near a button. The same cards are on /guides/ and /links/. ---- */
+.shop{--card:1fr;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,var(--card)));gap:10px;justify-content:center;text-align:left}
+.shop > li{min-width:0}
+.shop > li[hidden]{display:none}
+.shop:has(> li[hidden]){--card:300px;grid-template-columns:minmax(0,var(--card))}
+.reel{position:relative;isolation:isolate;display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.42);border-radius:12px;background:#043761;color:var(--white);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.reel:hover{transform:translateY(-2px)}
+.reel .film{position:relative;z-index:-1;display:block;aspect-ratio:9 / 16}
+.reel .film img,.reel .film video,.reel .film canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.reel .film::after{content:"";position:absolute;inset:auto 0 -1px;height:31%;background:linear-gradient(180deg,rgba(4,55,97,0) 0%,rgba(4,55,97,.1) 14%,rgba(4,55,97,.42) 32%,rgba(4,55,97,.8) 50%,rgba(4,55,97,.95) 66%,#043761 84%)}
+.reel .tx{display:flex;flex:1;flex-direction:column;margin-top:-24%;padding:0 12px 12px}
+/* Both names break over two lines, so the two cards line up. */
+.reel .t{max-width:7.4em;font:400 24px/1.02 var(--f-display);letter-spacing:-.035em;text-wrap:balance}
+.reel .d{margin:7px 0 12px;font:400 13px/1.35 var(--f-text);letter-spacing:-.005em;text-wrap:pretty}
+.reel .btn{width:100%;height:44px;margin-top:auto;padding:0 12px;font-size:15px}
+.reel:hover .btn{background:var(--sky-action-hover) border-box}
+@media (max-width:479.98px){.reel .far{display:none}}
+@media (max-width:374.98px){.reel .t{font-size:22px}}
+@media (min-width:480px){.shop{gap:16px}.reel .tx{margin-top:-20%;padding:0 18px 18px}.reel .t{font-size:32px}.reel .d{margin:10px 0 16px;font-size:16px;line-height:1.4}.reel .btn{height:48px;font-size:16px}}
+/* On this page they come straight under his name. On a wide screen their size follows the window's height, so both
+   buttons show without scrolling. */
+.head .group{margin-top:18px;scroll-margin-top:16px}
+.head .group h2{margin:0 0 14px;font-size:clamp(22px,6.7vw,32px)}
+@media (min-width:640px){.head .group{margin-top:24px}.head .group h2{margin-bottom:20px;font-size:38px}.shop{--card:clamp(220px,calc((100svh - 442px) * .634),302px)}}
 
 /* ---- Search: the biggest control on the page, a solid white field with ink type; matches sit right under it --- */
 .find{margin-top:20px}
@@ -150,7 +177,6 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .hit .lg{width:48px;height:48px;border-radius:10px;object-fit:cover}
 .hit .lg.pad{padding:9px;background:var(--white);border:1px solid var(--ice-3);object-fit:contain}
 .hit .lg.line{background:var(--white);border:1px solid var(--ice-3)}
-.hit .ic{width:48px;height:48px}
 .hit .tx{display:grid;gap:4px;min-width:0}
 .hit .t{font:500 16px/1.25 var(--f-text);letter-spacing:-.012em;text-wrap:balance}
 .hit:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -161,8 +187,9 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .hits .after a:hover{text-decoration-thickness:2px}
 .hits .more-btn{height:44px;padding:0 20px;border:1px solid var(--white);border-radius:999px;background:none;color:var(--white);font:500 15px/1 var(--f-text);cursor:pointer}
 .hits .more-btn:hover{background:rgba(255,255,255,.14)}
-/* While a search is on, the matches are the page: everything below the field steps aside. */
-.searching .head h2,.searching .head .group,.searching main{display:none}
+/* While a search is on, the matches are the page: everything below the field steps aside. The two cards above it stay
+   where they are, so the field doesn't jump under somebody's thumb. */
+.searching #pins-h,.searching main{display:none}
 
 /* ---- The links: one centred column of glacier cards. The first few sit over the foot of the sky ------------- */
 .pins{position:relative;z-index:1;margin-top:calc(var(--rise) * -1)}
@@ -172,8 +199,8 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .row{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:16px;align-items:center;min-height:88px;padding:11px 20px 11px 12px;border:1px solid var(--ice-3);border-radius:12px;background:var(--glacier-2);color:var(--ink);transition:border-color .2s ease,transform .25s cubic-bezier(.16,1,.3,1)}
 .row:hover{border-color:var(--ice);transform:translateY(-2px)}
 .row .cv{width:52px;height:65px;border-radius:5px;object-fit:cover;background:#05416E}
-.row .ic,.hit .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sky-action);color:var(--white)}
-.row .ic svg,.hit .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.row .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sky-action);color:var(--white)}
+.row .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .row .tx{display:grid;gap:4px;min-width:0}
 .row .t{font:500 17px/1.25 var(--f-text);letter-spacing:-.015em;text-wrap:pretty}
 .row .d{font:400 14.5px/1.4 var(--f-text);color:var(--graphite);text-wrap:pretty}
@@ -230,12 +257,16 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .footer-meta{margin:0;font-size:12px;letter-spacing:.08em}
 
 @media (prefers-reduced-motion:reduce){
-  .row,.mail,.btn,.offer,.socials a,.hit{transition:none}
-  .row:hover{transform:none}
+  .row,.reel,.mail,.btn,.offer,.socials a,.hit{transition:none}
+  .row:hover,.reel:hover{transform:none}
 }
 /* Print and forced colours (DESIGN.md 10.1): no skies, ink type, every button an ink outline. */
 @media print, (forced-colors:active){
-  .btn,.btn-ring,a.btn:hover,a:hover > .btn,.row .ic,.hit .ic,.find .send,.find .send:hover{background:none;color:#08070B;border:1px solid #08070B}
+  .btn,.btn-ring,a.btn:hover,a:hover > .btn,.reel:hover .btn,.row .ic,.find .send,.find .send:hover{background:none;color:#08070B;border:1px solid #08070B}
+  /* The words come off the picture and sit under it. */
+  .reel{background:none;color:#08070B;border-color:#08070B}
+  .reel .film::after{display:none}
+  .reel .tx{margin-top:0;padding-top:14px}
 }
 @media print{
   .head,.site-footer{background:none;color:#08070B}
@@ -246,7 +277,9 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
   .pins{margin-top:0}
   .skip{display:none}
   .footer-inner{min-height:0;padding-top:24px}
-  .offer,.rows > li{break-inside:avoid}
+  .shop{grid-template-columns:repeat(2,minmax(0,200px))}
+  .reel .film video,.reel .film canvas{display:none}
+  .offer,.rows > li,.shop{break-inside:avoid}
 }
 @media (forced-colors:active){.btn,.btn-ring{border:1px solid ButtonText}}
 </style>
@@ -277,6 +310,21 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
       <img src="/links/rich.jpg" alt="Richard Eve" width="76" height="76">
       <span class="who"><span class="name">Richard Eve</span><span class="handle">@artofthepossible.ai</span></span>
     </div>
+    <!-- Both are on sale, so both cards are here from the start. bin/links_page.py --write in content-intelligence takes the
+         kit's away while its checkout can't sell, and the script below takes the system's away if its page ever goes. -->
+    <section class="group" id="systems" aria-labelledby="systems-h">
+        <h2 id="systems-h">My content creation systems</h2>
+        <ul class="shop">
+          <li data-when-open="/kit/"><a class="reel" href="/kit/">
+            <span class="film" data-film="/links/media/kit.mp4"><img src="/links/media/kit.webp" alt="" width="432" height="768" fetchpriority="high"></span>
+            <span class="tx"><span class="t">Motion and editing kit</span><span class="d">199 motion graphics and the editing skill<span class="far"> I use on my Reels</span></span><span class="btn btn-ring">See the kit</span></span>
+          </a></li>
+          <li data-when-live="/system/"><a class="reel" href="/system/">
+            <span class="film" data-film="/links/media/system.mp4"><img src="/links/media/system.webp" alt="" width="432" height="768" fetchpriority="high"></span>
+            <span class="tx"><span class="t">Full content system</span><span class="d">Researches, edits and posts your Reels</span><span class="btn btn-ring">See the system</span></span>
+          </a></li>
+        </ul>
+    </section>
     <a class="mail" id="email" href="mailto:richardeve97@gmail.com?subject=Brand%20deal%3A%20%5Byour%20brand%5D%20x%20Art%20of%20the%20Possible&amp;body=Hi%20Richard%2C%0D%0A%0D%0AI%27m%20%5Byour%20name%5D%20from%20%5Byour%20brand%5D%2C%20and%20we%27d%20like%20to%20work%20with%20you.%0D%0A%0D%0AProduct%20and%20link%3A%0D%0AWhat%20we%27d%20like%20%28Reel%2C%20series%2C%20UGC%20or%20something%20else%29%3A%0D%0ABudget%20%28US%24%29%3A%0D%0ADates%3A%0D%0AWill%20you%20run%20it%20as%20paid%20ads%20%28yes%20or%20no%29%3A%0D%0ABrief%20or%20notes%3A%0D%0A%0D%0ABest%2C%0D%0A%5Byour%20name%5D">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
       <span class="a">Email me (brand deals only please)</span>
@@ -298,22 +346,6 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
       <ul class="results" id="results" aria-label="Search results"></ul>
       <p class="after"><button class="more-btn" id="more-btn" type="button" hidden></button><a href="/guides/" id="all-link">Browse every guide</a></p>
     </div>
-    <!-- The kit row waits for its checkout. bin/links_page.py --write in content-intelligence shows it once that can sell. -->
-    <section class="group" id="systems" aria-labelledby="systems-h">
-        <h2 id="systems-h">My content creation systems</h2>
-        <ul class="rows">
-          <li data-when-open="/kit/"><a class="row" href="/kit/">
-            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10.2 9.2 4.8 2.8-4.8 2.8z"/></svg></span>
-            <span class="tx"><span class="t">Motion and editing kit</span><span class="d">199 motion graphics and the editing skill I use on my Reels</span></span>
-            <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-          </a></li>
-          <li data-when-live="/system/" hidden><a class="row" href="/system/">
-            <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4L3.5 9.2"/><path d="M3.5 4.2v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4l2.2-2.2"/><path d="M20.5 19.8v-5h-5"/></svg></span>
-            <span class="tx"><span class="t">Full content system</span><span class="d">Researches, edits and posts your Reels</span></span>
-            <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-          </a></li>
-        </ul>
-    </section>
     <h2 id="pins-h">Free guides</h2>
   </div>
 </header>
@@ -528,9 +560,9 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     return { name: pick('.name'), tag: pick('.tag'), text: pick('.text'), href: a.href, partner: a.getAttribute('data-partner') || '',
       logo: logo ? logo.getAttribute('src') : '', pad: !!(logo && logo.classList.contains('logo-pad')), line: !!(logo && logo.classList.contains('logo-line')) };
   });
-  // What he sells, from its rows above the free guides. A row that's hidden isn't on sale, so the search leaves it out.
-  var shops = [].map.call(document.querySelectorAll('#systems .row'), function (a) {
-    return { title: a.querySelector('.t').textContent, blurb: a.querySelector('.d').textContent, url: a.getAttribute('href'), li: a.closest('li'), icon: a.querySelector('.ic') };
+  // What he sells, from its cards at the top. A card that's hidden isn't on sale, so the search leaves it out.
+  var shops = [].map.call(document.querySelectorAll('#systems .reel'), function (a) {
+    return { title: a.querySelector('.t').textContent, blurb: a.querySelector('.d').textContent, url: a.getAttribute('href'), li: a.closest('li'), still: a.querySelector('img').getAttribute('src') };
   });
   function index() {
     shops.forEach(function (s) { s.k = { t: norm(s.title), s: norm(s.url), o: norm('paid download'), b: norm(s.blurb) }; });
@@ -599,7 +631,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     if (r.kind === 'shop') {
       var s = r.item;
       a.href = s.url;
-      img = s.icon.cloneNode(true);
+      img.className = 'th'; img.src = s.still; img.width = 48; img.height = 60;
       tx.appendChild(el('span', 't', s.title));
       tx.appendChild(el('span', 'd', s.blurb));
       tx.appendChild(el('span', 'm', 'Paid download'));
@@ -672,13 +704,16 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
       var next = list.children[first]; if (next) { var a = next.querySelector('a'); if (a) a.focus(); }
     });
     var start = new URLSearchParams(location.search).get('q');
-    if (start) { input.value = start.slice(0, 80); paint(); }
+    if (start) { input.value = start.slice(0, 80); paint(); document.querySelector('.head h1').scrollIntoView(); }  // the matches are below the cards
   }
 
-  /* ---- The guide list, the word each video asks for, and rows that wait for their page ------- */
+  /* ---- The guide list, the word each video asks for, and cards that go when their page does --- */
   if (!window.fetch) return;
   [].forEach.call(document.querySelectorAll('[data-when-live]'), function (li) {
-    fetch(li.getAttribute('data-when-live'), { method: 'HEAD', credentials: 'omit' }).then(function (r) { if (r.ok) { li.hidden = false; li.closest('section').hidden = false; } }).catch(function () {});
+    fetch(li.getAttribute('data-when-live'), { method: 'HEAD', credentials: 'omit' }).then(function (r) {
+      if (r.ok) { li.hidden = false; li.closest('section').hidden = false; }
+      else if (r.status === 404 || r.status === 410) { li.hidden = true; if (input && input.value.trim()) paint(); }
+    }).catch(function () {});
   });
   fetch('/links/words.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
     if (!json || !json.words) return;
@@ -707,6 +742,48 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     if (m) m.textContent = 'See all ' + all.length + ' free guides';
     if (input) input.placeholder = 'Search ' + all.length + ' guides';
   }).catch(function () {});
+})();
+</script>
+<script>
+/* The two cards at the top play his Reels, with no sound. The stills are there from the start. The films come once the
+   page has loaded, run only while they're on screen, and stay away with reduced motion, data saving or a weak signal. */
+(function () {
+  var boxes = [].slice.call(document.querySelectorAll('#systems [data-film]')), net = navigator.connection || {};
+  if (!boxes.length || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /2g/.test(net.effectiveType || '')) return;
+  // They play by themselves, so /f.js must not count them as taps.
+  addEventListener('play', function (e) { if (e.target.closest && e.target.closest('#systems')) e.stopPropagation(); }, true);
+  var films = [];
+  function sync(tap) {
+    films.forEach(function (f) {
+      if (!f.on || document.hidden) { f.v.pause(); return; }
+      if (f.v.paused || tap) { var p = f.v.play(); if (p) p.catch(function () {}); }
+    });
+  }
+  function add(box) {
+    var v = document.createElement('video'), f = { v: v, on: false }, shown = v;
+    v.muted = v.defaultMuted = v.loop = v.playsInline = true;
+    v.setAttribute('playsinline', ''); v.tabIndex = -1; v.preload = 'auto'; v.disablePictureInPicture = true;
+    v.src = box.getAttribute('data-film');
+    // Chrome holds the page at 30 frames a second while two films show at once, so there each one is painted on a canvas.
+    if (/Chrome\/\d/.test(navigator.userAgent) && v.requestVideoFrameCallback) {
+      shown = document.createElement('canvas');
+      var g = shown.getContext('2d', { alpha: false });
+      (function next() {
+        v.requestVideoFrameCallback(function () {
+          if (shown.width !== v.videoWidth) { shown.width = v.videoWidth; shown.height = v.videoHeight; }
+          g.drawImage(v, 0, 0); shown.style.opacity = 1; next();
+        });
+      })();
+    } else v.addEventListener('playing', function () { v.style.opacity = 1; });
+    shown.style.opacity = 0; shown.setAttribute('aria-hidden', 'true');
+    box.appendChild(shown); films.push(f);
+    new IntersectionObserver(function (seen) { f.on = seen[seen.length - 1].isIntersecting; sync(); }, { threshold: .15 }).observe(box);
+  }
+  function start() { boxes.forEach(add); }
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
+  document.addEventListener('visibilitychange', function () { sync(); });
+  // An iPhone in Low Power Mode starts no film by itself. The first tap anywhere starts them.
+  ['touchend', 'click', 'keydown'].forEach(function (n) { addEventListener(n, function () { if (films.some(function (f) { return f.on && f.v.paused; })) sync(true); }, { capture: true, passive: true }); });
 })();
 </script>
 <script>
