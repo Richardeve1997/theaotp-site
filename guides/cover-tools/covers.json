@@ -1,4 +1,8 @@
 {
+  "rulebook": {
+    "diagram": "ladder",
+    "kicker": "Free guide · RULEBOOK"
+  },
   "opus": {
     "diagram": "tiles",
     "params": {

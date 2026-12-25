@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "rulebook",
+      "title": "Anthropic’s 11 steps for Claude Code",
+      "blurb": "Anthropic’s new Claude Code best practices in 11 plain steps: what to change in your setup, the 14% against 89% test and its copy-paste prompts.",
+      "url": "/rulebook/",
+      "cover": "/guides/covers/rulebook.svg",
+      "topic": "Claude Code",
+      "date": "2026-12-25"
+    },
+    {
       "slug": "opus",
       "title": "Opus 5.6 prompts",
       "blurb": "Five prompts for Claude Opus 5.6: a 3D game of your town, an advert with no camera, five websites for one business, a 3D print and a computer job.",
