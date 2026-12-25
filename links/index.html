@@ -139,8 +139,12 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .reel .btn{width:100%;height:44px;margin-top:auto;padding:0 12px;font-size:15px}
 .reel:hover .btn{background:var(--sky-action-hover) border-box}
 @media (max-width:479.98px){.reel .far{display:none}}
-@media (max-width:374.98px){.reel .t{font-size:22px}}
+/* On a narrow phone the label nearly fills its button, so the gradient stops short of its brightest blue: white stays 4.9 : 1. */
+@media (max-width:389.98px){.reel .btn{padding:0 4px;background:linear-gradient(100deg,#034A7A 0%,#026AA1 52%,#0277B3 100%) border-box}.reel:hover .btn{background:linear-gradient(100deg,#033E68 0%,#025F92 52%,#026AA1 100%) border-box}}
+@media (max-width:374.98px){.reel .t{font-size:22px}.reel .btn{font-size:14px}}
 @media (min-width:480px){.shop{gap:16px}.reel .tx{margin-top:-20%;padding:0 18px 18px}.reel .t{font-size:32px}.reel .d{margin:10px 0 16px;font-size:16px;line-height:1.4}.reel .btn{height:48px;font-size:16px}}
+/* ?q= opens the page at the search, with a little sky above it. */
+.head h1{scroll-margin-top:28px}
 /* On this page they come straight under his name. On a wide screen their size follows the window's height, so both
    buttons show without scrolling. */
 .head .group{margin-top:18px;scroll-margin-top:16px}
@@ -262,7 +266,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 }
 /* Print and forced colours (DESIGN.md 10.1): no skies, ink type, every button an ink outline. */
 @media print, (forced-colors:active){
-  .btn,.btn-ring,a.btn:hover,a:hover > .btn,.reel:hover .btn,.row .ic,.find .send,.find .send:hover{background:none;color:#08070B;border:1px solid #08070B}
+  .btn,.btn-ring,a.btn:hover,a:hover > .btn,.reel .btn,.reel:hover .btn,.row .ic,.find .send,.find .send:hover{background:none;color:#08070B;border:1px solid #08070B}
   /* The words come off the picture and sit under it. */
   .reel{background:none;color:#08070B;border-color:#08070B}
   .reel .film::after{display:none}
