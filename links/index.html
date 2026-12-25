@@ -150,6 +150,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .hit .lg{width:48px;height:48px;border-radius:10px;object-fit:cover}
 .hit .lg.pad{padding:9px;background:var(--white);border:1px solid var(--ice-3);object-fit:contain}
 .hit .lg.line{background:var(--white);border:1px solid var(--ice-3)}
+.hit .ic{width:48px;height:48px}
 .hit .tx{display:grid;gap:4px;min-width:0}
 .hit .t{font:500 16px/1.25 var(--f-text);letter-spacing:-.012em;text-wrap:balance}
 .hit:hover .t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -171,8 +172,8 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 .row{display:grid;grid-template-columns:52px minmax(0,1fr) 20px;gap:16px;align-items:center;min-height:88px;padding:11px 20px 11px 12px;border:1px solid var(--ice-3);border-radius:12px;background:var(--glacier-2);color:var(--ink);transition:border-color .2s ease,transform .25s cubic-bezier(.16,1,.3,1)}
 .row:hover{border-color:var(--ice);transform:translateY(-2px)}
 .row .cv{width:52px;height:65px;border-radius:5px;object-fit:cover;background:#05416E}
-.row .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sky-action);color:var(--white)}
-.row .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.row .ic,.hit .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--sky-action);color:var(--white)}
+.row .ic svg,.hit .ic svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .row .tx{display:grid;gap:4px;min-width:0}
 .row .t{font:500 17px/1.25 var(--f-text);letter-spacing:-.015em;text-wrap:pretty}
 .row .d{font:400 14.5px/1.4 var(--f-text);color:var(--graphite);text-wrap:pretty}
@@ -234,7 +235,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
 }
 /* Print and forced colours (DESIGN.md 10.1): no skies, ink type, every button an ink outline. */
 @media print, (forced-colors:active){
-  .btn,.btn-ring,a.btn:hover,a:hover > .btn,.row .ic,.find .send,.find .send:hover{background:none;color:#08070B;border:1px solid #08070B}
+  .btn,.btn-ring,a.btn:hover,a:hover > .btn,.row .ic,.hit .ic,.find .send,.find .send:hover{background:none;color:#08070B;border:1px solid #08070B}
 }
 @media print{
   .head,.site-footer{background:none;color:#08070B}
@@ -527,7 +528,12 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     return { name: pick('.name'), tag: pick('.tag'), text: pick('.text'), href: a.href, partner: a.getAttribute('data-partner') || '',
       logo: logo ? logo.getAttribute('src') : '', pad: !!(logo && logo.classList.contains('logo-pad')), line: !!(logo && logo.classList.contains('logo-line')) };
   });
+  // What he sells, from its rows above the free guides. A row that's hidden isn't on sale, so the search leaves it out.
+  var shops = [].map.call(document.querySelectorAll('#systems .row'), function (a) {
+    return { title: a.querySelector('.t').textContent, blurb: a.querySelector('.d').textContent, url: a.getAttribute('href'), li: a.closest('li'), icon: a.querySelector('.ic') };
+  });
   function index() {
+    shops.forEach(function (s) { s.k = { t: norm(s.title), s: norm(s.url), o: norm('paid download'), b: norm(s.blurb) }; });
     guides.concat(extra).forEach(function (g) { g.k = { t: norm(g.title), s: norm(g.url), o: norm(g.topic), b: norm(g.blurb) }; });
     partners.forEach(function (p) { p.k = { t: norm(p.name), s: norm(p.partner), o: norm(p.tag), b: norm(p.text) }; });
   }
@@ -551,23 +557,26 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     }
     return total;
   }
+  var RANK = { shop: 0, guide: 1, tool: 2 };  // when two match as well as each other: the order they have on the page
   function find(q) {
     var typed = norm(q).trim().split(' ').filter(Boolean);
     if (!typed.length) return null;
     var out = [], word = typed.join(' '), asked = Object.prototype.hasOwnProperty.call(words, word) ? words[word] : '';
     function look(words, some) {
+      if (!out.length) shops.forEach(function (s, i) { var n = s.li.hidden ? 0 : s.url === asked || s.url === '/' + word + '/' ? 1000 : score(s.k, words, some); if (n) out.push({ kind: 'shop', n: n, item: s, i: i }); });
       guides.concat(extra).forEach(function (g) { var n = g.url === asked ? 1000 : g.only ? 0 : score(g.k, words, some); if (n) out.push({ kind: 'guide', n: n, item: g }); });
       partners.forEach(function (p, i) { var n = score(p.k, words, some); if (n) out.push({ kind: 'tool', n: n, item: p, i: i }); });
     }
     look(typed, false);
-    if (!out.length && typed.length > 1) {
+    // Something he sells doesn't stand in for the free guides: they get their second look all the same.
+    if (typed.length > 1 && !out.some(function (r) { return r.kind !== 'shop'; })) {
       var telling = typed.filter(function (w) { return w.length > 2 && !/^(the|and|for|with|how|can|you|your|what|need|want|get|from|that|this|guide)$/.test(w); });
       if (telling.length) look(telling, true);
     }
     out.sort(function (a, b) {
       if (b.n !== a.n) return b.n - a.n;
-      if (a.kind !== b.kind) return a.kind === 'guide' ? -1 : 1;
-      if (a.kind === 'tool') return a.i - b.i;
+      if (a.kind !== b.kind) return RANK[a.kind] - RANK[b.kind];
+      if (a.kind !== 'guide') return a.i - b.i;
       return a.item.date === b.item.date ? a.item.i - b.item.i : (a.item.date < b.item.date ? 1 : -1);
     });
     return out;
@@ -579,7 +588,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
   var moreBtn = document.getElementById('more-btn'), allLink = document.getElementById('all-link');
   var shown = STEP, last = null;
 
-  // One card per guide or tool, made the first time it matches and reused after, so covers don't reload per key.
+  // One card per guide, tool or paid download, made the first time it matches and reused after, so covers don't reload per key.
   function row(r) {
     if (!r.item.row) r.item.row = card(r);
     return r.item.row;
@@ -587,7 +596,14 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
   function card(r) {
     var a = el('a', 'hit'), tx = el('span', 'tx'), img = el('img');
     img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
-    if (r.kind === 'guide') {
+    if (r.kind === 'shop') {
+      var s = r.item;
+      a.href = s.url;
+      img = s.icon.cloneNode(true);
+      tx.appendChild(el('span', 't', s.title));
+      tx.appendChild(el('span', 'd', s.blurb));
+      tx.appendChild(el('span', 'm', 'Paid download'));
+    } else if (r.kind === 'guide') {
       var g = r.item;
       a.href = g.url;
       if (g.cover) { img.className = 'th'; img.src = g.cover; img.width = 48; img.height = 60; }
@@ -616,10 +632,10 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     document.body.classList.toggle('searching', !!res);
     list.textContent = '';
     if (!res) { hits.hidden = true; status.textContent = ''; return; }
-    var g = 0, t = 0;
-    res.forEach(function (r) { if (r.kind === 'guide') g++; else t++; });
+    var n = { shop: 0, guide: 0, tool: 0 };
+    res.forEach(function (r) { n[r.kind]++; });
     if (!res.length) status.textContent = 'Nothing matches “' + q.trim() + '”. Try another word, or browse every guide.';
-    else status.textContent = [g ? plural(g, 'guide', 'guides') : '', t ? plural(t, 'tool', 'tools') : ''].filter(Boolean).join(' and ') + ' found';
+    else status.textContent = [n.shop && plural(n.shop, 'paid download', 'paid downloads'), n.guide && plural(n.guide, 'guide', 'guides'), n.tool && plural(n.tool, 'tool', 'tools')].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' and $1') + ' found';
     var frag = document.createDocumentFragment();
     res.slice(0, shown).forEach(function (r) { frag.appendChild(row(r)); });
     list.appendChild(frag);
@@ -669,7 +685,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     words = json.words;
     extra = (Array.isArray(json.extra) ? json.extra : []).map(function (g) {
       return { title: String(g.title || ''), blurb: String(g.blurb || ''), topic: '', date: '', i: 0, url: safe(g.url), cover: '', only: true };
-    }).filter(function (g) { return g.url && g.title; });
+    }).filter(function (g) { return g.url && g.title && !shops.some(function (s) { return s.url === g.url; }); });
     index();
     if (input && input.value.trim()) paint();
   }).catch(function () {});
