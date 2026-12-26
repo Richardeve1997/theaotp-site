@@ -119,6 +119,9 @@ def mail_works(cloud, kept):
 
 
 # ---- a world to run it in -----------------------------------------------------------------------------------------------------
+VERSION = re.search(r"^export const VERSION = '(.+)';", (HERE / 'kit.js').read_text(), re.M)[1]      # the one that's on sale
+
+
 class World:
     def __init__(self):
         self.root = Path(tempfile.mkdtemp(prefix='aotp-launch-')).resolve()
@@ -146,7 +149,7 @@ class World:
 
     def git(self, *args): return subprocess.run(['git', '-C', str(self.site), *args], check=True, env=self.env, capture_output=True, text=True).stdout
 
-    def zips(self, version='1.0'):
+    def zips(self, version=VERSION):
         names = [f'{name}-{version}.zip' for name in ('aotp-motion-kit', 'motion-library', 'signature-edit-skill', 'brand-from-website-skill')]
         for name in names:
             with zipfile.ZipFile(self.dist / name, 'w') as z: z.writestr(f"{name.rsplit('-', 1)[0]}/README.md", name)
@@ -351,14 +354,14 @@ def test_live_brings_new_zips_and_code_with_it_and_needs_the_page(world):
     world.publish(); (world.site / 'kit/unlocked/unlocked.js').write_text('newer')
     world.run('live').end(1, "or it's an older one")
     world.publish()
-    with zipfile.ZipFile(world.dist / 'motion-library-1.0.zip', 'w') as z: z.writestr('motion-library/README.md', 'a fixed library')
+    with zipfile.ZipFile(world.dist / f'motion-library-{VERSION}.zip', 'w') as z: z.writestr('motion-library/README.md', 'a fixed library')
     release = json.loads((world.dist / 'release.json').read_text())
-    release['zips']['motion-library-1.0.zip'] = (world.dist / 'motion-library-1.0.zip').stat().st_size
+    release['zips'][f'motion-library-{VERSION}.zip'] = (world.dist / f'motion-library-{VERSION}.zip').stat().st_size
     (world.dist / 'release.json').write_text(json.dumps(release))
     with open(world.worker / 'wrangler.toml', 'a') as toml: toml.write('# a switch\n')
     run = world.run('live'); run.until('Press Return when those are done.'); run.type('\x03'); run.end(130)
     calls = world.calls()
-    assert len(calls) == 2 and 'motion-library-1.0.zip' in calls[0] and calls[1] == 'wrangler deploy --strict', calls
+    assert len(calls) == 2 and f'motion-library-{VERSION}.zip' in calls[0] and calls[1] == 'wrangler deploy --strict', calls
 
 
 def test_a_key_pasted_in_the_wrong_place_is_neither_shown_nor_used(world):
@@ -432,10 +435,10 @@ def test_what_has_to_be_true_first(world):
     piped = subprocess.run(['/bin/bash', str(world.worker / 'launch.sh'), 'test'], env=world.env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
     assert piped.returncode == 1 and 'Terminal app' in piped.stdout, 'an agent or a script cannot run it'
 
-    os.rename(world.dist / 'motion-library-1.0.zip', world.root / 'aside'); stops('missing from'); os.rename(world.root / 'aside', world.dist / 'motion-library-1.0.zip')
-    whole = (world.dist / 'motion-library-1.0.zip').read_bytes()
-    (world.dist / 'motion-library-1.0.zip').write_bytes(whole[:-30]); stops("aren't finished"); (world.dist / 'motion-library-1.0.zip').write_bytes(whole)
-    world.zips('1.1'); stops('version 1.1 and kit.js sells 1.0'); world.zips()
+    os.rename(world.dist / f'motion-library-{VERSION}.zip', world.root / 'aside'); stops('missing from'); os.rename(world.root / 'aside', world.dist / f'motion-library-{VERSION}.zip')
+    whole = (world.dist / f'motion-library-{VERSION}.zip').read_bytes()
+    (world.dist / f'motion-library-{VERSION}.zip').write_bytes(whole[:-30]); stops("aren't finished"); (world.dist / f'motion-library-{VERSION}.zip').write_bytes(whole)
+    world.zips('0.9'); stops(f'version 0.9 and kit.js sells {VERSION}'); world.zips()
     (world.dist / 'release.json').unlink(); stops('Build them with build.py'); world.zips()
 
     page = world.site / 'kit/index.html'

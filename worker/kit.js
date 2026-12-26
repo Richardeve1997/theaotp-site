@@ -36,9 +36,9 @@ export const PRODUCT = { id: 'aotp-motion-kit', name: 'AOTP Motion Kit', cents: 
 // In every query that finds a purchase, because other things can be sold from the same table and buying one of those opens nothing here.
 const THIS_KIT = `product = '${PRODUCT.id}'`;
 
-// What a buyer gets. To ship a new version: change VERSION, run upload-kit.mjs, deploy. Everyone who bought gets it from the same page.
+// What a buyer gets. To ship a new version: change VERSION, then update.sh beside the zips (STRIPE.md, "Later"). Everyone who bought gets it from the same page.
 // `name` is what the page asks for and never changes. `object` is the real file, in the bucket and on their disk.
-export const VERSION = '1.0';
+export const VERSION = '1.1';
 export const KIT_FILES = [
   { name: 'aotp-motion-kit.zip', object: `aotp-motion-kit-${VERSION}.zip`, title: 'The whole kit' },
   { name: 'motion-library.zip', object: `motion-library-${VERSION}.zip`, title: 'The motion library' },

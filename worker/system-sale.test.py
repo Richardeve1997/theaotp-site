@@ -22,6 +22,7 @@ ask = argparse.ArgumentParser(); ask.add_argument('parts', nargs='*', choices=['
 PAGES, SHOP, FAKE = 'http://localhost:8000', f'http://localhost:{ask.port}', f'http://localhost:{ask.port + 1}'
 KEYS = {'STRIPE_SECRET_KEY': 'sk_test_fake', 'STRIPE_WEBHOOK_SECRET': 'whsec_fake', 'SYSTEM_STRIPE_WEBHOOK_TEST': 'whsec_fake_system', 'STRIPE_API': FAKE, 'RESEND_API_KEY': 're_fake', 'RESEND_API': FAKE}
 NEEDED = ('READ-ME-FIRST.md', 'AGENTS.md', 'CLAUDE.md', 'LICENCE.md', 'setup.sh', 'system')
+KIT = re.search(r"^export const VERSION = '(.+)';", (HERE / 'kit.js').read_text(), re.M)[1]      # the version of the motion kit that's on sale
 WRANGLER = 'npx --no-install wrangler'
 PARTS = ['laptop', 'phone', 'slow', 'both', 'safari']
 parts = ask.parts or PARTS
@@ -53,7 +54,7 @@ def start():
     run = lambda *args: subprocess.run(args, cwd=HERE, env=env, check=True, capture_output=True, text=True).stdout.strip()
     run(*WRANGLER.split(), 'd1', 'execute', 'aotp-funnel', *here, '--file=schema.sql')
     print(run('node', 'upload-system.mjs', ask.zip or str(standins(work / 'system', 'content-system', ['aotp-content-system'])), *here))
-    run('node', 'upload-kit.mjs', str(standins(work / 'kit', '', ['aotp-motion-kit', 'motion-library', 'signature-edit-skill', 'brand-from-website-skill'])), *here)
+    run('node', 'upload-kit.mjs', str(standins(work / 'kit', '', ['aotp-motion-kit', 'motion-library', 'signature-edit-skill', 'brand-from-website-skill'], KIT)), *here)
     log = open(work / 'servers.log', 'w')
     background = lambda args, more={}: running.append(subprocess.Popen(args, cwd=HERE, env={**env, **more}, stdout=log, stderr=log, start_new_session=True))
     background(['node', 'system-fake.mjs'], {'PORT': FAKE.rsplit(':', 1)[1], 'WORKER': SHOP})

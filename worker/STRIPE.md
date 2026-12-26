@@ -206,7 +206,13 @@ By Reel, named by the code after `?s=` in that Reel's link:
 npx wrangler d1 execute aotp-funnel --remote --command "SELECT COALESCE(src, 'no code') AS reel, product, COUNT(*) AS sold, SUM(amount)/100.0 AS usd, SUM(refunded_at IS NOT NULL) AS refunded FROM kit_purchases WHERE live = 1 GROUP BY 1, 2 ORDER BY 3 DESC"
 ```
 
-**Send out a new version.** Change `VERSION` in `kit.js`, put the new zips in the `dist` folder, then do steps 5 and 6. Everyone who already bought gets it from the same page, and their count of downloads starts again.
+**Send out a new version.** Build the zips with the same number as `VERSION` in `kit.js`, commit that on the `kit-update` branch, then run this. It catches up with the live site, runs the shops' tests, sends the zips, and puts the site and the worker live.
+
+```bash
+bash ~/content-intelligence/products/motion-kit/update.sh
+```
+
+Everyone who already bought gets it from the same page, and their count of downloads starts again. The last version stays in the bucket.
 
 **Change the price.** `PRODUCT.cents` in `kit.js`, then step 6. The price written on the page is separate, so change that too. A test fails while the two don't match.
 
