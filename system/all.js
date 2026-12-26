@@ -842,7 +842,7 @@ const T0=1.15,story=t=>{const HOLD=L.hold,SHUT=HOLD+1.45,OFF=SHUT+3.1,AGAIN=OFF+
 
 const again=()=>{if(still)draw(REST,0)};
 let px=0,to=0,wait=false,moved=-1e4,off=0,sent=null;
-const F0=film(phone()?'media/deal-films-s.mp4':'media/deal-films.mp4',sec,{poster:'media/deal-films.webp',near:1100});F0.onposter=again;
+const F0=film(phone()?'media/deal-films-s.mp4':'media/deal-films.mp4',sec,{poster:phone()?'media/deal-films-s.webp':'media/deal-films.webp',near:1100});F0.onposter=again;
 const draw=(t,dt)=>{if(!W)return;/* it doesn't shut on someone who's moving over it, or who has only part of it on a phone's screen */const was=story(t-off);if(dt&&!was.l&&!was.r&&(wait||performance.now()-moved<1400))off+=dt;const o=story(t-off);px+=(to-px)*(1-Math.exp(-dt*3.2));
  const f=F0.src;if(F0.fresh&&f){F0.fresh=false;if(f instanceof HTMLVideoElement)load(0,f,false);else if(sent!==f){sent=f;pic(f.src,b=>{if(F0.src!==f)return;load(0,b,false);again()})}}
  n=0;cl=null;LIT=o.lit;const both=max(o.l,o.r),sw=max(sin(PI*o.l),sin(PI*o.r)),dr=still?0:sin(t*.42)*(1-o.near),D=L.eye[2];
