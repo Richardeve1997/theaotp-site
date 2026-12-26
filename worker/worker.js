@@ -20,6 +20,8 @@
 //                                      Without them the note is still saved and nothing is sent. At most NOTIFY_PER_HOUR a hour.
 //   /kit/...                       -> the motion kit's checkout, unlocked page and downloads (kit.js, since 2026-12-22)
 //   /system/...                    -> the same for the content system (system.js, since 2026-12-23)
+//   /feedback/...                  -> the stars and the reason from the email buyers get a week later, which an hourly timer sends (feedback.js,
+//                                     since 2026-12-27)
 // Until 2026-10-10 signups went to Buttondown, whose API takes at most 100 new subscribers a day;
 // past that every reader was refused and the guide stayed locked. Rich, that day: "switch to
 // collecting the emails ourselves and using resend to eventually send emails".
@@ -32,6 +34,7 @@
 
 import { handleKit } from './kit.js';
 import { handleSystem } from './system.js';
+import { handleFeedback, hourly } from './feedback.js';
 
 const ALLOWED_ORIGINS = [
   'https://theaotp.com',
@@ -213,6 +216,11 @@ async function allowed(limiter, key) {
 }
 
 export default {
+  // Every hour, from the crons line in wrangler.toml.
+  async scheduled(event, env, execution) {
+    execution.waitUntil(hourly(env).catch((err) => console.log('hourly check-in failed', String(err))));
+  },
+
   async fetch(request, env, execution) {
     const origin = request.headers.get('Origin') || '';
     const headers = cors(origin);
@@ -226,6 +234,8 @@ export default {
       return handleKit(request, env, { url, headers, known: ALLOWED_ORIGINS.includes(origin), origin, ip, allowed, later });
     if (url.pathname.startsWith('/system/'))
       return handleSystem(request, env, { url, headers, known: ALLOWED_ORIGINS.includes(origin), origin, ip, allowed, later });
+    if (url.pathname.startsWith('/feedback/'))
+      return handleFeedback(request, env, { url, headers, known: ALLOWED_ORIGINS.includes(origin), ip, allowed, later });
     if (request.method !== 'POST')
       return new Response(JSON.stringify({ error: 'POST only' }), { status: 405, headers });
 

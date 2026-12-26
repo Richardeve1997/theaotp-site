@@ -144,3 +144,28 @@ CREATE TABLE IF NOT EXISTS kit_mail (
   problem     TEXT,           -- why the last email was refused, when it means none can go out
   at          TEXT NOT NULL
 );
+
+-- The check-in a week after a sale, since 2026-12-27 (feedback.js). One row per sale that's been asked about, so nobody is asked twice.
+-- What buyers said: npx wrangler d1 execute aotp-funnel --remote --command "SELECT product, stars, reason, stars_at FROM kit_feedback WHERE stars IS NOT NULL AND session NOT LIKE 'sample-%' ORDER BY stars_at DESC"
+CREATE TABLE IF NOT EXISTS kit_feedback (
+  session    TEXT PRIMARY KEY,           -- kit_purchases.session, or sample-<product> for the ones that go to Rich
+  product    TEXT NOT NULL,
+  link       TEXT NOT NULL,              -- hash of the code in that email's links
+  asked_at   TEXT NOT NULL,              -- ISO 8601 UTC, like the rest
+  stars      INTEGER,                    -- 1 to 5
+  how        TEXT,                       -- email: a star in the email. page: pressed on the page, which wins. robot: a scanner opened several, so none counts
+  stars_at   TEXT,
+  reason     TEXT,                       -- as typed, up to 2,000 characters
+  reason_at  TEXT,
+  told_at    TEXT,                       -- when Rich was last emailed about it
+  told       INTEGER NOT NULL DEFAULT 0  -- how many times
+);
+CREATE UNIQUE INDEX IF NOT EXISTS kit_feedback_link ON kit_feedback (link);
+
+-- One row. on_at empty: no buyer is emailed. sample: hash of a code that sends Rich one sample of each email, once.
+CREATE TABLE IF NOT EXISTS kit_feedback_switch (
+  id         INTEGER PRIMARY KEY CHECK (id = 1),
+  on_at      TEXT,
+  sample     TEXT,
+  sample_at  TEXT
+);

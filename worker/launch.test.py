@@ -9,6 +9,7 @@ import hashlib, json, os, pty, re, select, shutil, signal, subprocess, sys, temp
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+SHOP_TABLES = (HERE / 'schema.sql').read_text().count('\nCREATE TABLE IF NOT EXISTS kit_')      # what the shop keeps, and what launch counts
 GATE = 'https://theaotp-gate.theaotp.workers.dev/kit/'
 OTHER = 'https://theaotp-gate.theaotp.workers.dev/system/checkout'  # the content system's, on the same worker and the same Stripe key
 SITE, LOCAL = 'https://theaotp.com', 'http://localhost:'
@@ -54,7 +55,7 @@ def npx(cloud, args):
         if args[2] == 'put': kept.parent.mkdir(exist_ok=True); return shutil.copy(path, kept) and None
         return shutil.copy(kept, path) and None if kept.exists() else fail('The specified key does not exist.')
     if said.startswith('d1 execute aotp-funnel --remote --json --command SELECT COUNT(*)'):
-        return print(json.dumps([{'results': [{'n': 5 if cloud['tables'] else 0}], 'success': True}], indent=2))
+        return print(json.dumps([{'results': [{'n': SHOP_TABLES if cloud['tables'] else 0}], 'success': True}], indent=2))
     if said == 'd1 execute aotp-funnel --remote --yes --file=schema.sql': return cloud.set(tables=True)
     if said == 'deploy --strict': return fail('Aborting the upload operation because of conflicts.') if cloud['conflict'] else cloud.set(deployed=True)
     if said == 'deploy':

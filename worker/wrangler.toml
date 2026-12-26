@@ -51,6 +51,10 @@ KIT_MAIL_FROM = "kit@mail.theaotp.com"    # who buyers' codes come from. Sends n
 [[send_email]]
 name = "NOTIFY"
 
+# The check-in email a week after a sale (feedback.js), every hour at 23 minutes past. It sends nothing until it's switched on: CHECK-IN.md.
+[triggers]
+crons = ["23 * * * *"]
+
 # Log one request in ten, enough to debug without paying for every beacon.
 [observability]
 enabled = true

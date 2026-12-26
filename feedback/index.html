@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How's it going? | Art of the Possible</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- What the stars in a buyer's check-in email open (worker/feedback.js). The link says which email it came from, so: no referrer, no /f.js, no analytics, and the browser may only talk to us and the worker. -->
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://theaotp-gate.theaotp.workers.dev http://localhost:*; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/qualia-symbol.png">
+<meta name="theme-color" content="#043761">
+<link rel="preload" href="/home/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="feedback.css">
+<script src="feedback.js" defer></script>
+</head>
+<body data-state="stars">
+<main>
+<form id="form" novalidate>
+  <div class="sky">
+    <header class="nav"><a href="/" aria-label="Art of the Possible, home"><img src="/home/img/lockup-original-white.svg" alt="" width="150" height="34"></a></header>
+    <div class="say" role="status">
+      <h1 id="h1" tabindex="-1">How's it going?</h1>
+      <p class="lede" id="lede">Press a star, from 1 to 5.</p>
+    </div>
+    <fieldset class="stars" id="stars">
+      <legend class="vh">Your rating</legend>
+      <label><input type="radio" name="stars" value="1"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 2.500l6.600 13.800 15.100 2-11.100 10.500 2.800 15L24 36.500l-13.400 7.300 2.800-15L2.300 18.300l15.100-2z"/></svg><b>1<span class="vh"> star</span></b></label>
+      <label><input type="radio" name="stars" value="2"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 2.500l6.600 13.800 15.100 2-11.100 10.500 2.800 15L24 36.500l-13.400 7.300 2.800-15L2.300 18.300l15.100-2z"/></svg><b>2<span class="vh"> stars</span></b></label>
+      <label><input type="radio" name="stars" value="3"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 2.500l6.600 13.800 15.100 2-11.100 10.500 2.800 15L24 36.500l-13.400 7.300 2.800-15L2.300 18.300l15.100-2z"/></svg><b>3<span class="vh"> stars</span></b></label>
+      <label><input type="radio" name="stars" value="4"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 2.500l6.600 13.800 15.100 2-11.100 10.500 2.800 15L24 36.500l-13.400 7.300 2.800-15L2.300 18.300l15.100-2z"/></svg><b>4<span class="vh"> stars</span></b></label>
+      <label><input type="radio" name="stars" value="5"><svg viewBox="0 0 48 46" aria-hidden="true"><path d="M24 2.500l6.600 13.800 15.100 2-11.100 10.500 2.800 15L24 36.500l-13.400 7.300 2.800-15L2.300 18.300l15.100-2z"/></svg><b>5<span class="vh"> stars</span></b></label>
+    </fieldset>
+    <noscript><p class="lede">This page needs JavaScript. You can reply to the email instead, and it comes straight to me.</p></noscript>
+  </div>
+  <div class="why" id="why" hidden>
+    <label for="reason" id="ask">What would make it a 5?</label>
+    <p id="under">A line or two is plenty. If you're stuck on something, say so and I'll email you back.</p>
+    <textarea id="reason" name="reason" rows="3" maxlength="2000" aria-describedby="under"></textarea>
+    <div class="row"><button class="btn" id="send" type="submit">Send</button><p class="note" id="note" role="status"></p></div>
+  </div>
+  <div class="why done" id="done" hidden>
+    <h2>Posted a video you made?</h2>
+    <p>Reply to my email with the link. I'd love to see it and hear how it goes.</p>
+    <p class="by">Rich</p>
+  </div>
+</form>
+</main>
+</body>
+</html>
