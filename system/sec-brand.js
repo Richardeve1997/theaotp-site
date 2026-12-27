@@ -110,9 +110,11 @@ let sy=scrollY;addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(s
 
 /* ---- size, sight, start ---- */
 const size=()=>{const c=rig.firstElementChild;cw=c?c.offsetWidth:cw;if(calm())fan()};new ResizeObserver(size).observe(ring);
-new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake();else sleep()},{rootMargin:'80px 0px'}).observe(panel);
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();if(!cur)warm('stripe',false)}},{rootMargin:'1200px 0px'}).observe(panel);
-new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return;o.disconnect();pick('stripe');size()},{rootMargin:'0px 0px -18% 0px'}).observe(panel);
+new IntersectionObserver((es,_,e=es[es.length-1])=>{seen=e.isIntersecting;if(seen)wake();else sleep()},{rootMargin:'80px 0px'}).observe(panel);
+new IntersectionObserver((es,o,e=es[es.length-1])=>{if(e.isIntersecting){o.disconnect();if(!cur)warm('stripe',false)}},{rootMargin:'1200px 0px'}).observe(panel);
+new IntersectionObserver((es,o,e=es[es.length-1])=>{if(!e.isIntersecting)return;o.disconnect();pick('stripe');size()},{rootMargin:'0px 0px -18% 0px'}).observe(panel);
+/* this page's own: once it's left behind, a film that hasn't all arrived stops, so on a poor signal what's on screen gets the connection. It's fetched again when the section is back (base.js does the same for the other films) */
+new IntersectionObserver((es,_,e=es[es.length-1])=>{if(!e.isIntersecting)sets.forEach(s=>s.cards.forEach(k=>{const v=k.v,b=v.buffered;if(!v.src||b.length===1&&b.end(0)>v.duration-.2)return;v.pause();k.on=false;v.removeAttribute('src');v.load()}))},{rootMargin:'1800px 0px'}).observe(panel);
 document.addEventListener('visibilitychange',()=>document.hidden?sleep():wake());
 const mode=()=>{root.classList.toggle('calm',calm());if(!cur)return;const id=cur;sleep();sets.slice().forEach(kill);cur=null;pick(id)};mq.addEventListener('change',mode);root.classList.toggle('calm',calm());
 })();

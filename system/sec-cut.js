@@ -49,7 +49,7 @@ void main(){float k=uK.x,W=v1.x;vec2 fw=fwidth(vP);float px=max(fw.x,fw.y),aw=fw
  const names=['raw','cap','fin'],tx=names.map((n,i)=>{const t=texture(gl,i,{mip:true});gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(i<2?[168,132,108,255]:[226,232,238,255]));gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(P.u('u'+n[0].toUpperCase()+n.slice(1)),i);return t});
  /* loudness: row 0 the raw take, row 1 the finished mix */
  {texture(gl,3,{near:true});const b62='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',w=N*C.bars,d=new Uint8Array(w*2);[...C.raw].forEach((c,i)=>d[i]=b62.indexOf(c)/61*255);[...C.fin].forEach((c,i)=>d[w+i]=b62.indexOf(c)/61*255);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,w,2,0,gl.RED,gl.UNSIGNED_BYTE,d);gl.uniform1i(P.u('uWav'),3)}
- const load=i=>fetch(`media/cut-${names[i]}.webp`).then(r=>r.blob()).then(b=>createImageBitmap(b)).then(b=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,b);gl.generateMipmap(gl.TEXTURE_2D);b.close();o.dirty=true}).catch(()=>{});
+ const load=i=>fetch(`media/cut-${names[i]}${small()?'-s':''}.webp`).then(r=>r.blob()).then(b=>createImageBitmap(b)).then(b=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);gl.generateMipmap(gl.TEXTURE_2D);b.close();o.dirty=true}).catch(()=>{});
  let n=0;const Q=[];const o={gl,dirty:true,load,begin:()=>{n=0;Q.length=0},put:(z,v)=>{if(Q.length<max)Q.push([z,v])},
   end:(W,H,d,ex,ey,k,mt,pw,phh)=>{Q.sort((a,b)=>a[0]-b[0]);Q.forEach(([,v],i)=>buf.set(v,i*F));gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform4f(P.u('uV'),W,H,ex,ey);gl.uniform1f(P.u('uD'),D);gl.uniform4f(P.u('uK'),k,mt,pw,phh);gl.uniform1f(P.u('uPx'),d);gl.uniform2f(P.u('uFade'),...fade);gl.uniform3f(P.u('uSand'),.937,.922,.906);gl.bufferSubData(gl.ARRAY_BUFFER,0,buf.subarray(0,Q.length*F));gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,Q.length)}};return o};
 
@@ -74,7 +74,7 @@ void main(){vec2 F=vec2(1080.,1920.),p=v*F,t=(p-pose.yz)/(pose.x*F);float px=108
  float ln=uLine>0.&&uLine<.5?clamp(1.6-abs(abs(v.x-.5)-uLine)*uW,0.,1.):0.;c=mix(c,vec3(.067,.6,.843),ln);o=vec4(c,1.);}`);
  gl.bindVertexArray(gl.createVertexArray());const sheet=texture(gl,0);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([168,132,108,255]));gl.uniform1i(P.u('uS'),0);
  {texture(gl,1,{near:true});const n=C.film.n,d=new Float32Array(n*4);let sh=0;for(let i=0;i<n;i++){while(sh+1<C.film.shots.length&&C.film.shots[sh+1][0]<=i)sh++;d.set([C.film.pose[i*3],C.film.pose[i*3+1],C.film.pose[i*3+2],C.film.shots[sh][1]],i*4)}gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,n,1,0,gl.RGBA,gl.FLOAT,d);gl.uniform1i(P.u('uP'),1)}
- let cw=1,ch=1,ok=false;return{gl,get ok(){return ok},take:s=>{const w=s.videoWidth||s.width,h=s.videoHeight||s.height;if(!w)return;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sheet);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s)}catch(e){return}cw=w/2;ch=h/2;ok=true},
+ let cw=1,ch=1,ok=false;return{gl,get ok(){return ok},take:s=>{const w=s.videoWidth||s.width,h=s.videoHeight||s.height;if(!w)return;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sheet);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s)}catch(e){return}cw=w/2;ch=h/2;ok=true},
   draw:(cssW,g,lit,line,fall)=>{gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(P.u('uC'),cw,ch);gl.uniform1f(P.u('uG'),g);gl.uniform1f(P.u('uLit'),lit);gl.uniform1f(P.u('uLine'),line);gl.uniform1f(P.u('uW'),cssW);gl.uniform3f(P.u('uFall'),...fall);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}};
 
 let rib=ribbon(cv),scr=rib&&screen(pc),wait=0;if(!scr)return flat();const lost=new Set;
@@ -96,9 +96,9 @@ film.v.addEventListener('seeked',()=>film.fresh=true);
 /* a phone short of memory can take a drawing away. It's drawn again when the phone gives it back, and if that doesn't happen the five steps stand in for it */
 for(const c of[cv,pc]){c.addEventListener('webglcontextlost',e=>{e.preventDefault();lost.add(c);clearTimeout(wait);wait=setTimeout(flat,2500)});
  c.addEventListener('webglcontextrestored',()=>{if(c===cv){rib=ribbon(cv);[0,1,2].forEach(i=>rib.load(i))}else scr=screen(pc);film.fresh=true;taken=false;lost.delete(c);if(!lost.size){clearTimeout(wait);lay();size()}})}
-new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();[0,1,2].forEach(i=>rib.load(i));
+new IntersectionObserver((es,o,e=es[es.length-1])=>{if(!e.isIntersecting)return;o.disconnect();[0,1,2].forEach(i=>rib.load(i));
  /* the still that stands in until the film runs. Decoded away from the page's own thread, so nothing above it stutters */
- fetch(`media/cut-sheet${tail}.webp`).then(r=>r.blob()).then(b=>createImageBitmap(b)).then(b=>{film.img=b;film.fresh=true}).catch(()=>{})},{rootMargin:'1800px'}).observe(sec);
+ fetch(`media/cut-sheet${tail}.webp`,{priority:'high'}).then(r=>r.blob()).then(b=>createImageBitmap(b)).then(b=>{film.img=b;film.fresh=true}).catch(()=>{})},{rootMargin:'1800px'}).observe(sec);
 /* the captions, as the signature edit sets them: three words at most, the one he's saying on a plate */
 const shotAt=t=>{let s=0;const f=Math.floor(t*FL.fps+1e-3);for(let i=0;i<FL.shots.length;i++)if(FL.shots[i][0]<=f)s=i;return FL.shots[s]};let was='';
 const say=(t,g)=>{const[f0,mode]=shotAt(t);let n=-1;C.words.forEach((w,i)=>{if(w[0]<=t+1e-4)n=i});const w=C.words[n],off=!w||t>w[1]||(t>=f0/FL.fps&&w[1]-.35<=f0/FL.fps+.02),on=off?-1:w[2].reduce((a,q,i)=>q[1]<=t+1e-4?i:a,0),key=n+'/'+on+'/'+mode;

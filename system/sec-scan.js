@@ -1,16 +1,18 @@
 /* scan: one crowd of covers standing in one 3D place, and one camera that moves through it.
-   1 the crowd pours out of five logos and a band of light keeps passing over it. 2 it lies down and the outliers shoot up. 3 the camera flies to the 25 times one, which becomes a card. 4 its three lines run on to a page, which writes itself.
+   1 the crowd pours out of five logos and a band of light keeps passing over it. 2 it lies down and the outliers shoot up. 3 the camera flies to the 25 times one, which becomes a card. 4 a page stands up beside it. Each line runs to the page's edge, and that part of the script writes itself.
    Drawn here rather than with SY.tiles, because every cover's place is worked out on the graphics card: thousands of them cost the page nothing. */
 (()=>{const {$,$$,clamp,lerp,seg,E,rng,stage,phone,still}=SY,box=$('#scan');if(!box||still)return;
 /* anything taller than it's wide gets the phone's composition */
 const tall=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait),(max-aspect-ratio:1/1)');
-const st=$('.scan-full',box),cv=$('.scan-cv',box),heads=$$('.scan-head',box),logos=$$('.scan-logos li',box),notes=$$('.scan-notes li',box).map(e=>({e,wire:$('i',e),dot:$('u',e),p:$('p',e),tag:$('span',e),txt:$('b',e)})),page=$('.scan-page',box),parts=['.scan-l1','.scan-l2','.scan-l3'].map(s=>$(s,page)),F32=Float32Array;
+const st=$('.scan-full',box),cv=$('.scan-cv',box),heads=$$('.scan-head',box),logos=$$('.scan-logos li',box),notes=$$('.scan-notes li',box).map(e=>({e,wire:$('i',e),dot:$('u',e),p:$('p',e),tag:$('span',e),txt:$('b',e),end:e.appendChild(document.createElement('s'))})),page=$('.scan-page',box),parts=['.scan-l1','.scan-l2','.scan-l3'].map(s=>$(s,page)),F32=Float32Array;
 /* the sheet of covers (media/scan-covers.webp) */
 const A={cols:16,rows:12,n:181},ROWS=74,LANES=13,FALL=1500,LAY=14;
 /* the outliers: how many times the account's usual (real ones, from data/find.js), then where each stands in the second picture: share of the width, distance */
 const TW=[[25,.262,26],[22,.812,29],[20,.108,40],[18,.655,43],[17,.945,46],[15,.445,52],[14,.545,35],[13,.735,60],[12,.355,62],[12,.058,27],[11,.61,22.5],[11,.93,24.5],[10,.882,72],[10,.168,74]],
  TWP=[[25,.27,19.5],[22,.8,23],[18,.53,30],[15,.652,40],[12,.1,34],[12,.86,17],[11,.56,16],[10,.4,45]];
-const T={flood:[-.21,-.035],sweep:[.2,.335],dive:[.2,.35],fly:[.43,.565],read:[.55,.665],pan:[.715,.8],page:[.722,.8]};
+const T={flood:[-.21,-.035],sweep:[.2,.335],dive:[.2,.35],fly:[.43,.565],read:[.55,.665],pan:[.715,.8],page:[.722,.8]},
+/* when each line reaches the page, and when the part it points at is written */
+ JOIN=[.79,.826,.9],WRITE=[[.804,.846],[.842,.916],[.917,.955]];
 
 /* ---- shaders ---- */
 const HEAD='#version 300 es\nprecision highp float;precision highp int;\n',CAM=`uniform vec4 uC,uV;
@@ -64,9 +66,10 @@ const SHADE=HEAD+CAM+`layout(location=0)in vec2 aQ;uniform vec4 uB;out vec2 vP;v
 
 /* ---- the graphics card's side: made once, while the opening is still on the screen, in steps small enough that nothing there stutters ---- */
 let gl=null,on=false,lost=false,dead=false,turn=0,fresh=true,P={},B={},V={},X={},NUM={},font=false,W=0,H=0,dp=1,ph=false,L={},off=0;
-/* no graphics card to draw with: the section turns into the version that doesn't move */
+/* no graphics card to draw with, or a phone held sideways, where there's no room for the card and the page: the section turns into the version that doesn't move */
 const flat=()=>{dead=true;on=false;gl=null;box.classList.add('flat');$$('[style]',box).forEach(e=>e.removeAttribute('style'));$$('.scan-l2 p',box).forEach(e=>e.hidden=false)};
 const tex=(u,wrap)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(wrap));gl.generateMipmap(gl.TEXTURE_2D);return t};
+if(SY.side.matches)flat();else SY.side.addEventListener('change',()=>{if(SY.side.matches&&!dead)flat()});
 const boot=()=>{if(gl||dead)return;gl=cv.getContext('webgl2',{alpha:true,antialias:false,depth:true,premultipliedAlpha:true,powerPreference:'high-performance',preserveDrawingBuffer:/[?&]keep/.test(location.search)});if(!gl)return flat();
  /* the four programs are built side by side in the background, and asked for only once they're done */
  const me=++turn,bg=gl.getExtension('KHR_parallel_shader_compile'),made=Object.entries({crowd:[CROWD,COVER_F],falls:[FALLS,COVER_F],slab:[SLAB,SLAB_F],shade:[SHADE,SHADE_F]}).map(([n,src])=>{const p=gl.createProgram();src.forEach((s,i)=>{const x=gl.createShader(i?gl.FRAGMENT_SHADER:gl.VERTEX_SHADER);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(p,x)});gl.linkProgram(p);return[n,p]});
@@ -78,12 +81,12 @@ const boot=()=>{if(gl||dead)return;gl=cv.getContext('webgl2',{alpha:true,antiali
  const r=rng(5),fa=new F32(FALL*4);for(let i=0;i<FALL;i++)fa.set([i%5,(Math.floor(i/5)%LANES)/(LANES-1)*2-1,r(),r()],i*4);
  B={crowd:buf(),falls:buf(fa),slab:buf(new F32([...Array(LAY).keys()]))};V={crowd:vao(B.crowd,3),falls:vao(B.falls,4),slab:vao(B.slab,1),shade:vao()};
  X={covers:tex(0,[203,210,220,255]),nums:tex(1,[0,0,0,255]),card:tex(2,[0,0,0,255])};const an=gl.getExtension('EXT_texture_filter_anisotropic');if(an){gl.activeTexture(gl.TEXTURE0);gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,4)}
- SY.moved.then(()=>fetch(innerWidth<=760?'media/scan-covers-s.webp':'media/scan-covers.webp')).then(r=>r.blob()).then(b=>createImageBitmap(b)).then(b=>{if(!gl)return;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,X.covers);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,b);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,3);gl.generateMipmap(gl.TEXTURE_2D);b.close()}).catch(()=>{});
+ /* a small sheet of the same covers comes with the page, so the crowd is never grey, and the sharp one follows once somebody scrolls */let sharp=false;const covers=(u,last)=>fetch(u).then(r=>r.blob()).then(b=>createImageBitmap(b)).then(b=>{if(!gl||sharp)return;sharp=last;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,X.covers);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAX_LEVEL,3);gl.generateMipmap(gl.TEXTURE_2D);b.close()}).catch(()=>{});covers('media/scan-covers-0.webp',false);SY.moved.then(()=>covers(innerWidth<=760?'media/scan-covers-s.webp':'media/scan-covers.webp',true));
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);fresh=true;W=0;
  document.fonts.load('400 200px "Inter Tight"','25× their usual views').then(()=>{font=true;if(me===turn&&W)paint()},()=>{})};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;on=false});cv.addEventListener('webglcontextrestored',()=>{lost=false;gl=null;boot()});
 /* the numbers, drawn once: a sheet of them for the slabs, and the card's own face at its real size */
-const paint=()=>{if(!gl||!font)return;const up=(u,t,c)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D)},
+const paint=()=>{if(!gl||!font)return;const up=(u,t,c)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D)},
  sheet=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{alpha:false});g.fillStyle='#000';g.fillRect(0,0,w,h);g.textAlign='center';g.globalCompositeOperation='lighter';return[c,g]},
  word=(g,s,x,y,size,wide,snug=.058)=>{g.save();g.translate(x,y);g.font=`400 ${size}px "Inter Tight"`;g.letterSpacing=(-size*snug).toFixed(1)+'px';const w=g.measureText(s).width+size*snug,z=Math.min(1,wide/w);g.scale(z,z);g.fillText(s,-size*snug/2,0);g.restore()};
  if(NUM.gl!==gl||NUM.ph!==ph){const z=ph?.5:1,[c,g]=sheet(2048*z,1024*z);g.scale(z,z);g.fillStyle='#f00';NUM={gl,ph};[...new Set([...TW,...TWP].map(t=>t[0]))].forEach((n,i)=>{NUM[n]=i;word(g,n+'×',(i%4)*512+256,Math.floor(i/4)*256+212,236,392)});up(1,X.nums,c)}
@@ -98,7 +101,7 @@ let seats=null;const MID=30,who=(l,k)=>{const w=2*MID+1;if(!seats){const R=rng(9
  return Math.abs(l)<=MID?seats[k*w+l+MID]:Math.abs(l*7919+k*104729)%A.n};
 
 /* ---- every size, worked out once for each window ---- */
-const words=[];parts.forEach((part,i)=>{const w=document.createTreeWalker(part,NodeFilter.SHOW_TEXT),list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(s=>{if(!s.trim()){if(s)f.append(' ');return}const e=document.createElement('span');e.textContent=s;f.append(e);words.push({e,i,a:-1})});n.replaceWith(f)});const b=document.createElement('i');b.className='scan-mark';b.setAttribute('aria-hidden','true');part.append(b);part._mark=b});
+const words=[];parts.forEach((part,i)=>{const w=document.createTreeWalker(part,NodeFilter.SHOW_TEXT),list=[];while(w.nextNode())list.push(w.currentNode);list.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(s=>{if(!s.trim()){if(s)f.append(' ');return}const e=document.createElement('span');e.textContent=s;f.append(e);words.push({e,i,a:-1})});n.replaceWith(f)})});
 const caret=document.createElement('i');caret.className='scan-caret';caret.setAttribute('aria-hidden','true');page.append(caret);
 const lay=()=>{W=st.clientWidth;H=st.clientHeight;if(!W||!H)return;ph=tall.matches;dp=Math.min(devicePixelRatio||1,phone()?2:1.75);cv.width=Math.round(W*dp);cv.height=Math.round(H*dp);const snap=v=>Math.round(v*dp)/dp;
  const F=Math.min((ph?2.4:1.4)*W/2,H*1.35),foot=e=>e.offsetTop+e.offsetHeight,bar=phone()?82:94,lg=foot(heads[0])+(W<=760?40:52),yf=lg+(ph?96:lerp(100,146,clamp((H-680)/200))),k0=ph?Math.max(1,Math.sqrt(W*H)/552):Math.sqrt(W*H)/1140,qn=k0*(ph?22.5:42),qf=k0*(ph?4.4:7.6),zf=F/qf,
@@ -112,16 +115,18 @@ const lay=()=>{W=st.clientWidth;H=st.clientHeight;if(!W||!H)return;ph=tall.match
  const c2={h:8,hy:H*(ph?.42:.385),z:14},tw=(ph?TWP:TW).map(([m,x,d])=>({m,x:(x*W-W/2)*d/F,z:c2.z+d}));L.tw=tw;const T0=tw[0];
  /* the card, and the page beside it: 9 by 16, between the heading and the bar */
  const edge=Math.max(16,W*.035);notes.forEach(o=>{o.txt.style.maxWidth=ph?W-2*edge-W*.49-14+'px':''});const wide=ph?0:Math.max(...notes.map(o=>o.txt.offsetWidth)),gap=ph?14:38,max=Math.min(W-(ph?32:112),1160*Math.max(1,H/860)),top=foot(heads[2])+(ph?22:30),bot=H-bar-(ph?14:20),cw=snap(ph?Math.min(W*.49,(bot-top-50)*9/16):Math.min((bot-top)*9/16,(max-wide-2*gap)/2)),ch=snap(cw*16/9),cy=snap(ph?Math.max(top+40,top+(bot-top-ch)*.45):bot-ch-Math.max(0,(bot-top-ch)*.35)),len=ph?W-2*edge-cw:Math.max(wide+gap+26,max*.36),
- x3=snap(ph?edge:W/2-(cw+len)/2)+cw/2,x4=ph?edge+2-cw/2:snap(W/2-max/2)+cw/2,pw=snap(ph?Math.min((bot-top)*9/16,W-120):cw),pH=pw*16/9,px=ph?W-edge-pw/2:snap(W/2+max/2-cw)+cw/2,py=ph?bot-pH:cy,b=cy+ch;
+ x3=snap(ph?edge:W/2-(cw+len)/2)+cw/2,x4=ph?0:snap(W/2-max/2)+cw/2,pw=snap(ph?Math.min((bot-top)*9/16,W-120):cw),pH=pw*16/9,px=ph?W-edge-pw/2:snap(W/2+max/2-cw)+cw/2,py=ph?bot-pH:cy,b=cy+ch;
  page.style.width=pw+'px';page.style.height=pH+'px';page.style.setProperty('--k',pw/304+'px');
  /* on a small page the list is as long as it can be without being cut */
- const li=[...parts[1].children].filter(e=>e.tagName==='P');li.forEach(e=>e.hidden=false);const end=page.clientHeight-parseFloat(getComputedStyle(page).paddingBottom);for(let i=li.length-1;i>2&&foot(parts[2])>end+3;i--)li[i].hidden=true;
+ const li=[...parts[1].children].filter(e=>e.tagName==='P');li.forEach(e=>e.hidden=false);const end=page.clientHeight-parseFloat(getComputedStyle(page).paddingBottom);for(let i=li.length-2;i>0&&foot(parts[2])>end+3;i--)li[i].hidden=true;/* the last one is the top of the ranking, so it stays */
  L.y=parts.map(e=>(e.offsetTop+e.offsetHeight/2)/pH);words.forEach(o=>{o.x=o.e.offsetLeft+o.e.offsetWidth;o.y=o.e.offsetTop;o.h=o.e.offsetHeight;o.on=o.h>0;let q=o.e.offsetParent;while(q&&q!==page){o.x+=q.offsetLeft;o.y+=q.offsetTop;q=q.offsetParent}});L.words=[0,1,2].map(i=>words.filter(o=>o.i===i&&o.on));
  notes.forEach(o=>{o.drop=o.p.offsetHeight-o.tag.offsetHeight});Object.assign(L,{cw,ch,cy,pw,pH,px,py,x3,x4,gap,len,usual:ph?.335:.325});
  /* the camera is described by where the 25 times one is on the screen: its middle, its foot, the size of one unit there, and the horizon. Between two places those four move, so nothing swings on the way */
- const at=c=>{const q=F/(T0.z-c.z);return{X:W/2+T0.x*q,Y:c.hy+c.h*q,q,hy:c.hy}},low=b-(ph?H*.13:H*.2);L.k=[at(L.wide),at(c2),{X:x3,Y:b,q:cw/3,hy:low},{X:x4,Y:b,q:cw/3,hy:low}];
+ const at=c=>{const q=F/(T0.z-c.z);return{X:W/2+T0.x*q,Y:c.hy+c.h*q,q,hy:c.hy}},low=b-(ph?H*.13:H*.2),
+  /* on a phone it comes closer as it moves across, until the card is as tall as the page, so every line runs level from one to the other */
+  b4=ph?py+pH:b,low4=ph?b4-H*.13:low,q3=(ph?pw:cw)/3,X4=ph?edge+2-pw/2:x4;L.k=[at(L.wide),at(c2),{X:x3,Y:b,q:cw/3,hy:low},{X:X4,Y:b4,q:q3,hy:low4}];
  /* the page stands on the same floor as the card: nearer, if its foot is lower on the screen */
- const q3=cw/3,hh=(b-low)/q3,qp=(py+pH-low)/hh,z4=T0.z-F/q3,x0=T0.x-(x4-W/2)/q3;L.page={x:x0+(px-W/2)/qp,z:z4+F/qp,w:pw/qp,h:pH/qp};paint()};
+ const hh=(b4-low4)/q3,qp=(py+pH-low4)/hh,z4=T0.z-F/q3,x0=T0.x-(X4-W/2)/q3;L.page={x:x0+(px-W/2)/qp,z:z4+F/qp,w:pw/qp,h:pH/qp};paint()};
 
 /* ---- one frame ---- */
 const camAt=(p,t)=>{if(p<T.dive[0]){const u=clamp((p+.14)/(T.dive[0]+.14)),v=u*u*(3-2*u),a=L.near,b=L.wide,h=lerp(a.h,b.h,v);return{x:0,h,z:lerp(a.z,b.z,v),F:L.F,ox:W/2,hy:lerp(a.hy,b.hy,v),q:1,X:W/2,Y:0,v}}const k=L.k,a=seg(p,...T.dive),b=seg(p,...T.fly),c=seg(p,...T.pan);let i=0,u=a;if(b>0){i=1;u=b}if(c>0){i=2;u=c}const m=k[i],n=k[i+1],q=Math.exp(lerp(Math.log(m.q),Math.log(n.q),u)),X=lerp(m.X,n.X,u),Y=lerp(m.Y,n.Y,u),hy=lerp(m.hy,n.hy,u),o=L.tw[0],
@@ -131,7 +136,7 @@ let shown=[-1,-1,-1];
 const draw=(p,t,dt)=>{if(!gl&&!lost)boot();if(dead)return;if(fresh){fresh=false;if(!W||st.clientWidth!==W||st.clientHeight!==H)lay()}if(!W)return;
  const flow=1.05*(1-seg(p,.19,.27,'lin'));off=dt>0?off+flow*dt/L.dz:t*1.05/L.dz;const C=camAt(p,t),sw=seg(p,...T.sweep,'lin'),fl=seg(p,...T.fly),dive=seg(p,...T.dive),pg=seg(p,...T.page);
  /* where each outlier is: the sweep sets it off, and on the way in to the big one the rest go down again */
- const xs=lerp(-W*.25,W*1.4,sw),list=L.tw.map((o,i)=>{const q=C.F/(o.z-C.z),X=C.ox+(o.x-C.x)*q,Y=C.hy+C.h*q,s0=L.k[1],g=sw>=1?1:clamp((xs-(C.ox+(o.x-C.x)*q)-.28*(Y-H*.6)-W*.08)/(W*.42)),d=i?1-seg(p,T.fly[0]+.01*(i%4),T.fly[0]+.06+.01*(i%4),'in'):1,u=g<=0||d<=0?0:E.back(g)*d,h0=o.m*.5;return{...o,i,q,X,Y,g,u,w:3*E.out(clamp(g*2.2))*(i?lerp(.5,1,clamp(u*2)):1),h:!i&&fl>0?lerp(h0*L.k[1].q,L.ch,fl)/C.q:h0*u}}),
+ const xs=lerp(-W*.25,W*1.4,sw),list=L.tw.map((o,i)=>{const q=C.F/(o.z-C.z),X=C.ox+(o.x-C.x)*q,Y=C.hy+C.h*q,s0=L.k[1],g=sw>=1?1:clamp((xs-(C.ox+(o.x-C.x)*q)-.28*(Y-H*.6)-W*.08)/(W*.42)),d=i?1-seg(p,T.fly[0]+.01*(i%4),T.fly[0]+.06+.01*(i%4),'in'):1,u=g<=0||d<=0?0:E.back(g)*d,h0=o.m*.5;return{...o,i,q,X,Y,g,u,w:3*E.out(clamp(g*2.2))*(i?lerp(.5,1,clamp(u*2)):1),h:!i&&fl>0?lerp(h0*L.k[1].q,L.ch*(p>T.pan[0]?C.q*3/L.cw:1),fl)/C.q:h0*u}}),
   a=list[0],R=a.u>.002&&{x:a.X-a.w*a.q/2,y:a.Y-a.h*a.q,w:a.w*a.q,h:a.h*a.q,side:Math.max(0,C.ox+(a.x+a.w/2-C.x)*C.F/(a.z+.26-C.z)-(a.X+a.w*a.q/2))};
  if(on){gl.viewport(0,0,cv.width,cv.height);gl.depthMask(true);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  const use=n=>{const {p,u}=P[n];gl.useProgram(p);gl.uniform4f(u.uC,C.x,C.h,C.z,C.F);gl.uniform4f(u.uV,W,H,C.ox,C.hy);gl.bindVertexArray(V[n]);if(u.uSand){gl.uniform1i(u.uX,0);gl.uniform3f(u.uSand,.937,.922,.906);gl.uniform3f(u.uPale,.968,.962,.953);gl.uniform1f(u.uT,t)}return u};
@@ -140,28 +145,30 @@ const draw=(p,t,dt)=>{if(!gl&&!lost)boot();if(dead)return;if(fresh){fresh=false;
   const Q=new F32(56);list.forEach((o,i)=>Q.set([o.x,o.z,i&&p>T.fly[0]?0:o.g,.05*o.m],i*4));gl.uniform4fv(u.uQ,Q);
   /* rows are stored far to near; the ones that have gone round are the farthest, so they're drawn first */
   const wrap=((off%ROWS)+ROWS)%ROWS,w=Math.ceil(wrap),row=L.n*12;gl.bindBuffer(gl.ARRAY_BUFFER,B.crowd);[[ROWS-w,w],[0,ROWS-w]].forEach(([a,c])=>{if(c>0){gl.vertexAttribPointer(1,3,gl.FLOAT,false,0,a*row);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,c*L.n)}})}
- const dry=seg(p,.185,.24,'lin');if(dry<1){const u=use('falls');gl.uniform1fv(u.uP,logos.map(e=>e._x-W/2));gl.uniform4f(u.uF,C.z+C.F/L.fall[0],C.z+C.F/L.fall[1],C.h-(L.lg-C.hy)/L.fall[0],dry);gl.uniform2f(u.uW,L.fall[3],C.z+C.F/L.fall[2]);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,FALL)}
+ /* it slides in from the right as it gets up, so it never leans over the words beside it */const slip=(1-pg)*L.page.w*.36;const dry=seg(p,.185,.24,'lin');if(dry<1){const u=use('falls');gl.uniform1fv(u.uP,logos.map(e=>e._x-W/2));gl.uniform4f(u.uF,C.z+C.F/L.fall[0],C.z+C.F/L.fall[1],C.h-(L.lg-C.hy)/L.fall[0],dry);gl.uniform2f(u.uW,L.fall[3],C.z+C.F/L.fall[2]);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,FALL)}
  const up=list.filter(o=>o.u>.002&&o.z-C.z>1).sort((a,b)=>b.z-a.z);
- if(up.length){const u=use('shade');gl.depthMask(false);const shade=(x,z,w,d,a)=>{gl.uniform4f(u.uB,x,z,w,d);gl.uniform1f(u.uA,a);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};up.forEach(o=>shade(o.x,o.z+.1,3.4,1.9,.32*clamp(o.u*3)));if(pg>0)shade(L.page.x,L.page.z+.1,L.page.w/2+1.9,1.9,.2*pg);gl.depthMask(true);
+ if(up.length){const u=use('shade');gl.depthMask(false);const shade=(x,z,w,d,a)=>{gl.uniform4f(u.uB,x,z,w,d);gl.uniform1f(u.uA,a);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};up.forEach(o=>shade(o.x,o.z+.1,3.4,1.9,.32*clamp(o.u*3)));if(pg>0)shade(L.page.x+slip,L.page.z+.1,L.page.w/2+1.9,1.9,.2*pg);gl.depthMask(true);
   const v=use('slab');gl.uniform1i(v.uX,1);gl.uniform1i(v.uX2,2);gl.uniform3f(v.uEdge,.012,.19,.33);gl.uniform3f(v.uTop,.24,.66,.855);const read=seg(p,...T.read,'lin'),lit=seg(p,T.read[0],T.read[0]+.007,'lin')*(1-seg(p,T.read[1]-.012,T.read[1],'lin'));
   up.forEach(o=>{gl.uniform4f(v.uB,o.x,o.z,o.w,o.h);gl.uniform4f(v.uD,lerp(.55,.26,o.i?0:fl),0,0,0);gl.uniform4f(v.uK,o.i?NUM[o.m]||0:-1,.06,1,seg(o.h,1.8,2.6,'lin'));gl.uniform4f(v.uE,read*1.02,o.i?0:lit,seg(p,.54,.56,'lin')*.88,seg(p,.525,.56,'lin'));gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,LAY)});
   /* a blank tile gets up off the floor and becomes the page */
-  if(pg>0){const s=lerp(1/L.page.w,1,E.out(clamp(pg*1.3)));gl.uniform3f(v.uEdge,.80,.82,.855);gl.uniform3f(v.uTop,1,1,1);gl.uniform4f(v.uB,L.page.x,L.page.z,L.page.w*s,L.page.h*s);gl.uniform4f(v.uD,.2,0,(1-pg)*1.5707,1);gl.uniform4f(v.uK,0,0,1,0);gl.uniform4f(v.uE,0,0,0,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,LAY)}}}
+  if(pg>0){const s=lerp(1/L.page.w,1,E.out(clamp(pg*1.3)));gl.uniform3f(v.uEdge,.80,.82,.855);gl.uniform3f(v.uTop,1,1,1);gl.uniform4f(v.uB,L.page.x+slip,L.page.z,L.page.w*s,L.page.h*s);gl.uniform4f(v.uD,.2,0,(1-pg)*1.5707,1);gl.uniform4f(v.uK,0,0,1,0);gl.uniform4f(v.uE,0,0,0,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,LAY)}}}
  /* ---- the words over it ---- */
  const hd=(i,a,b)=>{const e=heads[i],v=a*(1-b);e.style.opacity=v.toFixed(3);e.style.transform=`translateY(${((1-a)*26-b*22).toFixed(1)}px)`;e.style.visibility=v>.004?'visible':'hidden'};
  hd(0,1,seg(p,.205,.232,'in'));hd(1,seg(p,.238,.275,'out'),seg(p,.44,.468,'in'));hd(2,seg(p,.482,.52,'out'),seg(p,.705,.73,'in'));hd(3,seg(p,.745,.785,'out'),0);
  const lo=seg(p,.195,.24,'in');logos.forEach((e,i)=>{const a=1-clamp(lo*1.6-i*.1);e.style.opacity=a.toFixed(3);e.style.transform=`translate(${e._x.toFixed(1)}px,${(e._y-(1-a)*30).toFixed(1)}px) scale(${lerp(.8,1,a).toFixed(3)})`});
- const read=seg(p,...T.read,'lin')*1.02,pl=C.ox+(L.page.x-C.x)*C.F/(L.page.z-C.z)-L.pw/2,pan=seg(p,...T.pan,'lin');
- notes.forEach((o,i)=>{if(!R){o.e.style.opacity=0;return}const a=clamp((read-L.y[i])/.11),v=E.out(a),x0=R.x+R.w+R.side,y0=R.y+L.y[i]*R.h,run=E.move(clamp((pan-.1*i)/.8)),x1=lerp(x0+L.len,pl+11*L.pw/304,run),n=x1-x0;o.e.style.opacity=a>0?1:0;if(a<=0)return;
+ const read=seg(p,...T.read,'lin')*1.13,pl=C.ox+(L.page.x-C.x)*C.F/(L.page.z-C.z)-L.pw/2,pan=seg(p,...T.pan,'lin');
+ notes.forEach((o,i)=>{if(!R){o.e.style.opacity=0;return}const a=clamp((read-L.y[i])/.11),v=E.out(a),x0=R.x+R.w+R.side,y0=R.y+L.y[i]*R.h,run=E.move(clamp((pan-.1*i)/.8)),
+  /* a line stops at the page's edge, on a dot, and only once the page is standing. Nothing of it is ever on the page */
+  x1=lerp(lerp(x0+L.len,Math.min(x0+L.len,pl-(ph?9:24)),clamp(pan*4)),pl,seg(p,JOIN[i],JOIN[i]+.022)),n=x1-x0,hit=seg(p,JOIN[i]+.015,JOIN[i]+.032,'back');o.end.style.transform=`translateX(${n.toFixed(1)}px) scale(${hit.toFixed(3)})`;o.e.style.opacity=a>0?1:0;if(a<=0)return;
   o.e.style.transform=`translate(${x0.toFixed(1)}px,${y0.toFixed(1)}px)`;o.wire.style.transform=`scaleX(${(n*v).toFixed(1)})`;const sd=Math.round(R.side);if(o.sd!==sd)o.e.style.setProperty('--s',(o.sd=sd)+'px');o.p.style.opacity=clamp(a*2-.6).toFixed(3);o.p.style.transform=`translate(${L.gap}px,${((1-v)*14).toFixed(1)}px)`;
-  if(ph){const r=E.move(clamp((run-.25)/.75));o.txt.style.opacity=(1-clamp(run*3.4)).toFixed(3);o.tag.style.transform=`translate(${(-6*r).toFixed(1)}px,${(r*o.drop).toFixed(1)}px)`}
+  if(ph){const r=E.move(clamp((run-.25)/.75));o.txt.style.opacity=(1-clamp(pan*3.4)).toFixed(3);o.tag.style.transform=`translate(${(-6*r).toFixed(1)}px,${(r*o.drop).toFixed(1)}px)`}
   /* something keeps running along each line, from the video to the script */
   const f=(t/2.8+i*.31)%1;o.dot.style.opacity=(v>=1?clamp(Math.min(f,1-f)*9):0).toFixed(3);o.dot.style.transform=`translateX(${(n*E.move(f)).toFixed(1)}px)`});
- const wr=[seg(p,.782,.83,'lin'),seg(p,.812,.915,'lin'),seg(p,.905,.945,'lin')];page.style.visibility=wr[0]>0?'visible':'hidden';page.style.transform=`translate(${pl.toFixed(1)}px,${L.py.toFixed(1)}px)`;let last=null;
- wr.forEach((u,i)=>{const l=L.words[i],n=u*(l.length+2);if(u>0){const w=l[Math.min(l.length-1,Math.floor(n)-1)];if(w)last=w}parts[i]._mark.style.transform=`scaleY(${E.out(clamp(u*4)).toFixed(3)})`;if(shown[i]===n)return;shown[i]=n;l.forEach((o,j)=>{const a=clamp((n-j)/2);if(o.a!==a){o.a=a;o.e.style.opacity=a.toFixed(2)}})});
+ const wr=WRITE.map(w=>seg(p,...w,'lin'));page.style.visibility=wr[0]>0?'visible':'hidden';page.style.transform=`translate(${pl.toFixed(1)}px,${L.py.toFixed(1)}px)`;let last=null;
+ wr.forEach((u,i)=>{const l=L.words[i],n=u*(l.length+2);if(u>0){const w=l[Math.min(l.length-1,Math.floor(n)-1)];if(w)last=w}if(shown[i]===n)return;shown[i]=n;l.forEach((o,j)=>{const a=clamp((n-j)/2);if(o.a!==a){o.a=a;o.e.style.opacity=a.toFixed(2)}})});
  caret.classList.toggle('done',wr[2]>=1);if(last)caret.style.cssText=`transform:translate(${(last.x+2).toFixed(1)}px,${(last.y+last.h*.12).toFixed(1)}px);height:${(last.h*.78).toFixed(1)}px;opacity:1`;else caret.style.opacity=0};
 stage(box,draw,{rest:1,smooth:12});
 /* get ready while the opening is still playing, so nothing hitches when this arrives */
-new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();(self.requestIdleCallback||setTimeout)(boot,{timeout:1500})},{rootMargin:'220%'}).observe(box);
+new IntersectionObserver((es,o,e=es[es.length-1])=>{if(!e.isIntersecting)return;o.disconnect();(self.requestIdleCallback||setTimeout)(boot,{timeout:1500})},{rootMargin:'220%'}).observe(box);
 addEventListener('resize',()=>{fresh=true});document.fonts.ready.then(()=>{fresh=true;W=0});
 })();

@@ -52,7 +52,7 @@ const hang=()=>{const n=phone()?'ph':'lap';if(L===LAY[n])return;L=LAY[n];const t
  let i=0,j=0;for(let y=0;y<tall;y++)for(let x=0;x<wide;x++){if(taken.has(x+'_'+y))continue;if(L.mid(x,y)){const[, ,w,h]=L.ring,[, ,bw,bh]=L.big,k=j++;k<9?put(x,y,1,1,L.ring,3*bw+k%3*w,bh+(k/3|0)*h):put(x,y,1,1,L.ring,(k-9)*w,2*bh)}else{const[fw,,w,h]=L.all,c=fw/w,k=i++;put(x,y,1,0,L.all,k%c*w,(k/c|0)*h)}}
  count=o.length/11;gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(o),gl.STATIC_DRAW);[[1,4,0],[2,4,16],[3,3,32]].forEach(([l,s,f])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,44,f);gl.vertexAttribDivisor(l,1)});
  dress(L,n)};
-const load=(i,s)=>{if(!gl)return;gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D)};
+const load=(i,s)=>{if(!gl)return;gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);gl.generateMipmap(gl.TEXTURE_2D)};
 /* without motion nothing else would draw it, so draw it now */
 const paint=()=>{if(still)draw(1,0,0)};
 /* pictures arrive in three steps, so a slow connection never shows blank screens: a tiny soft copy of them all (about 40 KB), a sharp still of each one at its best moment, then the films. Where films don't start, the stills stay. They're unpacked off the main thread, so they never stop the scroll */
@@ -78,7 +78,7 @@ const draw=(p,t,dt)=>{if(!gl||!W)return;feed();
 const says='A huge curved wall of screens. Each one is a different motion graphic, 199 in all. Across the wall their colours go from blue to violet, green, orange and pink.',flat=(...c)=>sec.classList.add('wall-flat',...c),
  wake=()=>{if(!start()){gl=null;cv.setAttribute('aria-label',says);return flat('wall-short')}size();new ResizeObserver(size).observe(st);document.fonts.ready.then(size);mq.addEventListener('change',size);
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;flat()});cv.addEventListener('webglcontextrestored',()=>{L=null;if(start()){sec.classList.remove('wall-flat');size()}})};
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();wake()}},{rootMargin:'2000px 0px'}).observe(sec);
+new IntersectionObserver((es,o,e=es[es.length-1])=>{if(e.isIntersecting){o.disconnect();wake()}},{rootMargin:'2000px 0px'}).observe(sec);
 if(still)cv.setAttribute('aria-label',says);
 if(matchMedia('(hover:hover)').matches){st.addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1},{passive:true});st.addEventListener('pointerleave',()=>{mx=my=0})}
 const h=SY.stage(sec,draw,{rest:1}),sk=h.seek,fr=h.free;/* for photographs: scroll and time give the weather directly */h.seek=(p,t=0)=>{held=true;const n=sec.offsetHeight-innerHeight,q=(p*n-run.offsetTop)/Math.max(1,run.offsetHeight-H);w=4*clamp((q-.53)/.45)+t*.25;sk(p,t)};h.free=()=>{held=false;fr()};

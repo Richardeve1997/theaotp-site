@@ -33,14 +33,20 @@ src = re.sub(r'((?:href|src)=")([\w./-]+\.(?:css|js))"', stamp, src)
 # the corner button and "Keep scrolling" are the kit's own files, so they're stamped from there
 src = re.sub(r'((?:href|src)=")/(kit/hover\.(?:css|js))"', lambda m: f'{m[1]}/{m[2]}?v={hashlib.md5((D.parent/m[2]).read_bytes()).hexdigest()[:8]}"', src)
 # ---- the page that goes live
+ONE = "try{\n%s\n}catch(e){setTimeout(()=>{throw e})}"; SOON = ("page.js", "/kit/hover.js")
 FIRST = ["films.js", "base.js", "ask.js", "sec-folder.js", "sec-open.js"]      # what the first screen runs on
 lean = lambda t: re.sub(r"(?m)^[ \t]*/\*(?:(?!\*/)[\s\S])*\*/[ \t]*(?:\n|$)", "", t).strip()      # without the comments that have a line of their own
 path = lambda f: D.parent/f.lstrip("/") if f.startswith("/") else D/f
 svg = lambda f: "data:image/svg+xml," + re.sub("[%#<>]", lambda m: f"%{ord(m[0]):02X}", re.sub(r"\s+", " ", path(f).read_text().strip()).replace('"', "'"))
 def js(files):
     """each script keeps its own try, so one that fails can't stop the others"""
-    t = "\n".join("try{\n%s\n}catch(e){setTimeout(()=>{throw e})}" % lean(path(f).read_text()) for f in files)
+    return read("\n".join(ONE % lean(path(f).read_text()) for f in files))
+def turns(files):
+    """the menu and the buttons start straight away, then the sections one at a time, each in a turn of its own. All together they held a slow phone's scroll up for a third of a second"""
+    now = [f for f in files if f in SOON]; return js(now) + read("\n;(()=>{const Q=[%s],c=new MessageChannel(),go=()=>{const f=Q.shift();if(f){f();c.port2.postMessage(0)}};c.port1.onmessage=go;go()})();" % ",\n".join("()=>{" + ONE % lean(path(f).read_text()) + "}" for f in files if f not in now))
+def read(t):
     if re.search(r"</script|<!--", t, re.I): sys.exit("a script has a tag in it that would end it early")
+    if re.search(r"IntersectionObserver\(\s*(?:\(\s*)?\[|\bes\[0\]", t): sys.exit("a script reads only the first change its IntersectionObserver is handed, so a busy phone can leave its section empty. Read the last one: (es,o,e=es[es.length-1])=>")
     r = subprocess.run(["node", "--check", "-"], input=t, capture_output=True, text=True)
     if r.returncode: sys.exit("a script doesn't read: " + r.stderr[:400])
     return t
@@ -50,7 +56,7 @@ def one(src):
     if [f for f in scripts if f in FIRST] != FIRST: sys.exit(f"the opening's scripts have changed: {scripts}")
     style = f'<style data-from="{" ".join(sheets)}">' + "\n".join(lean(path(f).read_text()) for f in sheets) + "</style>\n"; done = []
     src = re.sub(r'<link rel="stylesheet" href="[^"]+">\n?', lambda m: done.append(1) or (style if len(done) == 1 else ""), src)
-    logos = {n: svg(f"media/logos/{n}.svg") for n in re.findall(r'<li data-l="(\w+)">', src)}; all_js = f"/* Made by build.py from {', '.join(rest)}. Change those, not this. */\n{js(rest)}\n"
+    logos = {n: svg(f"media/logos/{n}.svg") for n in re.findall(r'<li data-l="(\w+)">', src)}; all_js = f"/* Made by build.py from {', '.join(rest)}. Change those, not this. */\n{turns(rest)}\n"
     now = f'<script data-from="{" ".join(FIRST)}">window.LOGOS={json.dumps(logos)};\n{js(FIRST)}\nSY.ask.begin()</script>'; later = f'<script src="all.js?v={hashlib.md5(all_js.encode()).hexdigest()[:8]}" data-from="{" ".join(rest)}" defer></script>'
     def tag(m): f = m[1]; return m[0] if f == "buy.js" else now if f == FIRST[0] else later if f == rest[-1] else ""
     src = re.sub(r'<script src="([^"?]+)[^"]*" defer></script>', tag, src); a, b = src.split('<section class="scan"', 1)      # everything before the second section is on the first screen

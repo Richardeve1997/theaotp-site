@@ -1277,6 +1277,7 @@ test('page: the first question says what else a buyer needs and what each one co
   const html = read('system/index.html'), faqs = html.slice(html.indexOf('id="before"')), first = words(faqs.slice(0, faqs.indexOf('</details>')));
   assert.match(first, /What else do I need, and what does it cost\?/); assert.match(faqs, /<details[^>]*\bopen\b/, 'it is open from the start');
   for (const [who, cost] of [['ChatGPT or Claude', /\$20 a month/], ['treg', /cents/i], ['Zernio', /\$24 a month/], ['ElevenLabs', /\$6 a month/]]) { const i = first.indexOf(who); assert.ok(i > 0, who); assert.match(first.slice(i), cost, who); }
+  assert.match(first, /Zernio Free for 2 accounts/, 'Rich, 27 December 2026: "Make zernio clearly free for 2 accounts"');
   assert.match(first, /skills and folders that your own AI agent runs/); assert.match(first, /you pay those companies directly/); assert.doesNotMatch(words(html), /apify/i);
   assert.match(html.slice(html.indexOf('id="price"'), html.indexOf('id="before"')), /href="#before"/, 'a link beside the price');
 });

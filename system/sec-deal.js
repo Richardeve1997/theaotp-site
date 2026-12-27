@@ -246,7 +246,7 @@ const fit=()=>{ph=phone();L=ph?PHO:LAP;k=view.clientHeight/L.h;W=cv.clientWidth;
  let i=0;const hs=new Float32Array(40);for(const p of[0,1,2]){let at=i;for(const c of L.cells.filter(c=>c.p===p)){hs.set(c.r,i*4);c.at=at;i++}}gl.uniform4fv(un.uH,hs);sheet()};
 let rs=0;const re=()=>{cancelAnimationFrame(rs);rs=requestAnimationFrame(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H||phone()!==ph)fit();again()})};
 fit();clock(sec,draw,{rest:REST});addEventListener('resize',re);document.fonts.ready.then(()=>Promise.all(['400 20px "Inter Tight"','400 14px Inter'].map(f=>document.fonts.load(f)))).then(()=>{sheet();again()});
-new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();pic('media/deal-art.webp',b=>{load(1,b,true);again()})},{rootMargin:'1100px'}).observe(sec);
+new IntersectionObserver((es,o,e=es[es.length-1])=>{if(!e.isIntersecting)return;o.disconnect();pic('media/deal-art.webp',b=>{load(1,b,true);again()})},{rootMargin:'1800px'}).observe(sec);
 if(!still){if(matchMedia('(hover:hover)').matches){let lx=0,ly=0;view.addEventListener('pointermove',e=>{to=clamp(e.clientX/innerWidth*2-1,-1,1);if(abs(e.screenX-lx)+abs(e.screenY-ly)>2)moved=performance.now();lx=e.screenX;ly=e.screenY});view.addEventListener('pointerleave',()=>{to=0;moved=-1e4})}
- else new IntersectionObserver(([e])=>{wait=ph&&e.intersectionRatio<.62},{threshold:[.5,.62,.75]}).observe(view)}
+ else new IntersectionObserver((es,_,e=es[es.length-1])=>{wait=ph&&e.intersectionRatio<.62},{threshold:[.5,.62,.75]}).observe(view)}
 })();

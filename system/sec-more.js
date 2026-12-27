@@ -46,7 +46,7 @@ const deal=(t,dt)=>{if(D[0]<1e8&&D[1]<1e8)return;wait+=dt;
  for(const h of [0,1])if(D[h]>1e8&&(!ph||seen[h])&&t>.4){D[h]=t+.02;if(!h&&film.f.v.readyState>1)film.f.v.currentTime=0}};   /* the film starts over as they go, on its best moment */
 const h=clock(sec,draw,{rest:9});for(const k of ['seek','set']){const f=h[k];h[k]=s=>{one=true;D=[1.35,1.35];f(s)}}
 /* on a phone the second hand is further down, and waits until it's on screen */
-new IntersectionObserver(([e])=>{if(e.isIntersecting)seen[1]=true},{threshold:.5}).observe(C[4].b);
+new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))seen[1]=true},{threshold:.5}).observe(C[4].b);
 /* pointing, tabbing or tapping brings one forward */
 const can=matchMedia('(hover:hover)').matches;C.forEach((c,i)=>{if(can){c.b.addEventListener('pointerenter',()=>{over=i});c.b.addEventListener('pointerleave',()=>{if(over===i)over=-1})}
  c.b.addEventListener('focus',()=>{if(c.b.matches(':focus-visible'))pick=i});c.b.addEventListener('blur',()=>{if(pick===i)set(-1)});c.b.addEventListener('click',()=>set(pick===i?-1:i))});

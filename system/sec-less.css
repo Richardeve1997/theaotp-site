@@ -29,11 +29,15 @@ html:has(.less-pop[open]){overflow:hidden}html:has(.less-pop[open]) body{padding
 .less-play .pl{fill:currentColor;display:none}.less-play.held .pl{display:block}.less-play.held .pa{display:none}.less-play:hover,.less-x:hover{background:rgba(255,255,255,.16)}
 .less-pop button:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:99px}.less-seek:focus-visible{outline:none}.less-seek:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #03203A,0 0 0 6px #fff}.less-seek:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #03203A,0 0 0 6px #fff}
 .less-x{position:absolute;top:var(--bt,28px);left:calc(50% + var(--bh,700px)*.28125 + 14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);transition:opacity .3s,background .2s}
+/* the sound is off until somebody asks for it. On a laptop the button stands beside the film, opposite the cross, so it never covers the picture */
+.less-snd{position:absolute;top:var(--bt,28px);right:calc(50% + var(--bh,700px)*.28125 + 14px);height:44px;padding:0 18px 0 13px;display:flex;align-items:center;gap:8px;border-radius:99px;background:#fff;color:#043761;font:500 16px/1 'Inter',sans-serif;letter-spacing:-.01em;white-space:nowrap;transition:opacity .3s,background .2s,color .2s}
+.less-snd svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.less-snd .sp{fill:currentColor}.less-snd .wv,.less-snd.on .no{display:none}.less-snd.on .wv{display:block}
+.less-snd:hover{background:#E9F4FA}.less-snd.on{background:none;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}.less-snd.on:hover{background:rgba(255,255,255,.16)}
 .less-seek{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;margin:0;background:none;cursor:pointer;--f:0%;touch-action:none}
 .less-seek::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--f),rgba(255,255,255,.32) var(--f))}.less-seek::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff var(--f),rgba(255,255,255,.32) var(--f))}
 .less-seek::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border-radius:50%;background:#fff;border:0}.less-seek::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:0}
 .less-time{flex:none;min-width:5.7em;text-align:right;font-size:14.500px;font-variant-numeric:tabular-nums}
-.less-pop.off :is(.less-bar,.less-x){opacity:0}
+.less-pop.off :is(.less-bar,.less-x,.less-snd){opacity:0}
 @media (max-width:1000px) and (orientation:landscape){.less-o{display:none}}
 @media (max-width:760px),(max-width:1000px) and (orientation:portrait){
 /* the size of one Reel. It goes by the small viewport, which stays the same while a phone's toolbar folds away, so nothing jumps as you scroll */
@@ -41,7 +45,7 @@ html:has(.less-pop[open]){overflow:hidden}html:has(.less-pop[open]) body{padding
 .less-row{display:flex;gap:16px;height:auto;margin-top:22px;padding:8px var(--gut);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}.less-row::-webkit-scrollbar{display:none}
 .less-row li{flex:none}.less-c{position:relative;display:block;width:var(--less-w,250px)}.less-s{position:relative;width:100%}.less-n{position:relative;margin-top:14px}
 .less-br{display:inline}@media (min-width:600px){.less-b2{display:none}}/* sized so the longest name always fits on one line beside its button */.less-w b{font-size:clamp(14.500px,calc((var(--less-w) - 38px)/10.7),19px)}.less-w em{font-size:15px}.less-n{column-gap:8px}.less-o{width:28px;height:28px;padding:5px}
-.less-x{left:auto;right:12px;top:10px}
+.less-x{left:auto;right:12px;top:10px}.less-snd{right:auto;left:14px;top:10px}
 }
 .still .less-big video,.still .less-pop::backdrop{transition:none;animation:none}
 @media (forced-colors:active){.less-p b{background:CanvasText}.less-seek{appearance:auto;-webkit-appearance:auto}}

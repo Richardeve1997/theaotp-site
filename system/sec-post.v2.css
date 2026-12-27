@@ -5,3 +5,6 @@ html:not(.still) .post{height:320svh}
 /* the bar at the foot of the screen does the asking here, so the scene's own yes goes */
 .post-yes{display:none!important}
 @media (max-width:760px),(max-width:1000px) and (orientation:portrait){.post-say{top:70px}.post-say h2{font-size:var(--h2)}.post-say p,.post-two p{font-size:16px}.post-days{left:12px;right:12px;top:clamp(160px,22svh,200px);bottom:12px}.post-days b{font-size:15px}}
+/* a phone held sideways: one small line of words, and the pictures get the rest of the window */
+@media (max-height:480px) and (orientation:landscape){.post-say{top:18px}.post-say h2{font-size:26px}.post-say p,.post-two p{font-size:14px;line-height:1.35;max-width:none;margin-top:6px}.post-days{top:76px;bottom:8px;gap:8px;left:var(--gut);right:var(--gut)}.post-days li{padding:6px 8px;justify-content:center}.post-days b{font-size:15px}
+.post-caps li{grid-template-columns:18px 1fr;gap:0 6px}.post-caps li::before{width:18px;height:18px}.post-caps h3{font-size:15px;letter-spacing:-.02em}.post-caps b{font-size:13px;margin:3px 0 0}.post-caps p{display:none}}
