@@ -1,6 +1,6 @@
 # The check-in email
 
-Seven days after somebody buys the motion kit or the content system, they get one email from Rich. It asks if they got set up all right, has
+Seven days after somebody buys the motion kit or the content system, they get one email from Rich. It asks if they got set up all right and how their videos look, has
 five stars to press, and asks for a link if they've posted a video. Replies go to Rich.
 
 ## Turning it on and off

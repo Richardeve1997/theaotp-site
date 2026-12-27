@@ -68,8 +68,9 @@ test('a week after paying, the buyer gets one email about what they bought, and 
   assert.equal(email.reply_to, HELP, 'a reply goes to Rich');
   for (const part of [email.text, email.html]) {
     assert.match(part, /set up all right\?/);
-    assert.match(part, /help with/);
-    assert.match(part, /post any of the videos/);
+    assert.match(part, /How are your videos looking\?/);
+    assert.match(part, /just reply to this email or give a rating and your thoughts by clicking below/);
+    assert.match(part, /posted any videos online/);
     assert.match(part, new RegExp(ref));
     assert.doesNotMatch(part, /content system|undefined|null|—|–/);
   }

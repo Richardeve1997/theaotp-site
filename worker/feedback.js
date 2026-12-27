@@ -60,13 +60,10 @@ const html8 = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export function checkIn(product, ref, code) {
   const { name, title } = PRODUCTS[product];
   const link = (stars) => `${SITE}/feedback/?r=${code}&s=${stars}`;
-  const before = [
-    'Hi,',
-    `You bought the ${name} about a week ago, so I wanted to check in.`,
-    "Did you get set up all right? If you're stuck, or there's anything I can help with, just reply. It comes straight to me.",
-  ];
-  const rate = 'How would you rate it so far?';
-  const after = ["And if you post any of the videos you make, send me the link. I'd love to hear how they go.", 'Rich'];
+  const before = ['Hi,', `You bought the ${name} about a week ago. How's it going?`];
+  const questions = ['Did you get set up all right?', 'How are your videos looking?'];
+  const rate = 'Would love your feedback, just reply to this email or give a rating and your thoughts by clicking below. I read every one.';
+  const after = ["If you've posted any videos online, I'd love to see them!", 'Rich'];
   const small = `You're getting this because you bought the ${title}, order ${ref}. It's the only check-in I'll send about it.`;
 
   const p = (text, style = '') => `<p style="margin:0 0 18px;${style}">${html8(text)}</p>`;
@@ -75,7 +72,8 @@ export function checkIn(product, ref, code) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${html8(`How's the ${name} going?`)}</title></head>
 <body style="margin:0;padding:24px 16px;background-color:#ffffff"><div style="max-width:540px;${FONT};font-size:16px;line-height:1.55;color:#1d1c20">
 ${before.map((line) => p(line)).join('\n')}
-${p(rate, 'margin-bottom:10px;font-weight:600')}
+<ul style="margin:0 0 18px;padding:0 0 0 22px">${questions.map((line) => `<li style="margin:0 0 4px">${html8(line)}</li>`).join('')}</ul>
+${p(rate, 'margin-bottom:14px')}
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr>${[1, 2, 3, 4, 5].map(star).join('')}</tr>
 <tr><td colspan="2" style="padding-top:6px;${FONT};font-size:13px;color:#66656b">Not for me</td><td></td><td colspan="2" align="right" style="padding:6px 6px 0 0;${FONT};font-size:13px;color:#66656b">Love it</td></tr></table>
 <div style="height:22px;line-height:22px">&nbsp;</div>
@@ -83,7 +81,7 @@ ${after.map((line) => p(line)).join('\n')}
 <p style="margin:28px 0 0;font-size:13px;line-height:1.5;color:#66656b">${html8(small)}</p>
 </div></body></html>
 `;
-  const text = [...before, `${rate} Press one:`, [5, 4, 3, 2, 1].map((n) => `${n} ${n === 1 ? 'star' : 'stars'}: ${link(n)}`).join('\n'), ...after, small].join('\n\n') + '\n';
+  const text = [...before, questions.map((line) => `* ${line}`).join('\n'), rate, [5, 4, 3, 2, 1].map((n) => `${n} ${n === 1 ? 'star' : 'stars'}: ${link(n)}`).join('\n'), ...after, small].join('\n\n') + '\n';
   return { subject: `How's the ${name} going?`, text, html };
 }
 
