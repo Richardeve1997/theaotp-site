@@ -20,7 +20,7 @@ const word=i=>{if(i===cur)return;cur=i;words.forEach((e,k)=>e.classList.toggle('
 const loop=n=>{if(!on)return;requestAnimationFrame(loop);if(document.hidden)return;const t=((n-t0)/1000)%LOOP;word(t<0?-1:SAY.findIndex(([a,b])=>t>=a&&t<b));draw(Math.max(0,t))};
 const fit=()=>{size();if(still)draw(1.55)};
 if(!still)me.classList.add('low');
-new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();fit();if(!me.complete)me.addEventListener('load',fit)},{rootMargin:'600px'}).observe(box);
+new IntersectionObserver((es,o,e=es[es.length-1])=>{if(!e.isIntersecting)return;o.disconnect();fit();if(!me.complete)me.addEventListener('load',fit)},{rootMargin:'600px'}).observe(box);
 addEventListener('resize',fit);document.fonts.ready.then(fit);
-if(!still)new IntersectionObserver(([e])=>{const was=on;on=e.isIntersecting;if(on&&!was){me.classList.remove('low');t0=performance.now()+450;requestAnimationFrame(loop)}},{threshold:.28}).observe(box);
+if(!still)new IntersectionObserver((es,_,e=es[es.length-1])=>{const was=on;on=e.isIntersecting;if(on&&!was){me.classList.remove('low');t0=performance.now()+450;requestAnimationFrame(loop)}},{threshold:.28}).observe(box);
 })();

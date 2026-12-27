@@ -63,5 +63,5 @@ const draw=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;const p=stil
  const c=clamp(sp/.34);copy.style.opacity=1-c*c;copy.style.transform=`translate3d(0,${(-sp*vh*.55).toFixed(1)}px,0)`;copy.style.visibility=c<1?'visible':'hidden'};
 if(still){draw(0);return}
 let run=false;const loop=n=>{if(!on||document.hidden){run=false;return}draw(n);requestAnimationFrame(loop)},go=()=>{if(!run){run=true;ly=scrollY;last=performance.now();requestAnimationFrame(loop)}};
-new IntersectionObserver(([e])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().catch(()=>{}):o.v.pause());if(on)go()},{rootMargin:'80px'}).observe(hero);document.addEventListener('visibilitychange',go);go();
+new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().catch(()=>{}):o.v.pause());if(on)go()},{rootMargin:'80px'}).observe(hero);document.addEventListener('visibilitychange',go);go();
 })();

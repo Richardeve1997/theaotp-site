@@ -118,7 +118,7 @@
     }
     requestAnimationFrame(frame);
   }
-  new IntersectionObserver(([e]) => { up = e.isIntersecting; }, { rootMargin: '200px' }).observe(hero);
+  new IntersectionObserver((es,_,e=es[es.length-1]) => { up = e.isIntersecting; }, { rootMargin: '200px' }).observe(hero);
   hero.addEventListener('pointermove', (e) => { const t = now(); if (t - last > .5) { last = t; floor.drop(e.clientX, e.clientY + scrollY, t, .7); } }, { passive: true });
   addEventListener('resize', () => { measure(); if (still) { floor.draw(9); if (cards.length) drawRing(0); } });
   measure();
@@ -237,7 +237,7 @@
     fillPaste(); fillFiles(); play(ring);
     if (!dots) {
       dots = dotFloor($('#dots'), { colour: '#1199D7', gap: 46, horizon: .3, top: 1.1 });
-      new IntersectionObserver(([e]) => { dotsOn = e.isIntersecting; if (dotsOn) dots.drop($('#dots').offsetWidth / 2, $('#dots').offsetHeight * .8, now(), .8); }, { threshold: .2 }).observe($('#dots'));
+      new IntersectionObserver((es,_,e=es[es.length-1]) => { dotsOn = e.isIntersecting; if (dotsOn) dots.drop($('#dots').offsetWidth / 2, $('#dots').offsetHeight * .8, now(), .8); }, { threshold: .2 }).observe($('#dots'));
       if (still) dots.draw(9); else rise($$('.next li'), 0);
     }
     scrollTo(0, 0); born = now(); measure(); last = born; floor.drop(G.v / 2, G.low, born, 2.2); if (still) drawRing(0);

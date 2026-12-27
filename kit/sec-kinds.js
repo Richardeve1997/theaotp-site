@@ -126,6 +126,6 @@ hold.addEventListener('click',()=>{if(still){k=(k+1)%E[open].length;cut();return
 measure();/* side by side they arrive all the same width, stepping down like stairs, then the first one opens. On a phone it's open from the start */
 if(!still){S.forEach(s=>{s.y=G.ph?20+8*s.i:G.H*(.12+.05*s.i);if(G.ph)s.o=+!s.i});draw()}
 label();tell();document.fonts.ready.then(measure);let rw=0;addEventListener('resize',()=>{cancelAnimationFrame(rw);rw=requestAnimationFrame(measure)});
-new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();for(const s of S){const n=view(K[s.i]).n,i=s.img;i.onload=()=>{const f=()=>s.w.classList.add('in');i.decode?i.decode().then(f,f):f()};i.src=`loops/${n}.webp`}cut();if(!still)load(P.find(q=>q!==cur),after().film)},{rootMargin:'1100px'}).observe(box);
-if(!still){new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){if(!born)born=performance.now();run()}else rest()},{rootMargin:'-10% 0px -16% 0px'}).observe(box);document.addEventListener('visibilitychange',()=>document.hidden?rest():run())}
+new IntersectionObserver((es,o,e=es[es.length-1])=>{if(!e.isIntersecting)return;o.disconnect();for(const s of S){const n=view(K[s.i]).n,i=s.img;i.onload=()=>{const f=()=>s.w.classList.add('in');i.decode?i.decode().then(f,f):f()};i.src=`loops/${n}.webp`}cut();if(!still)load(P.find(q=>q!==cur),after().film)},{rootMargin:'1100px'}).observe(box);
+if(!still){new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;if(on){if(!born)born=performance.now();run()}else rest()},{rootMargin:'-10% 0px -16% 0px'}).observe(box);document.addEventListener('visibilitychange',()=>document.hidden?rest():run())}
 })();
