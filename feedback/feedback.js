@@ -14,7 +14,7 @@
   const THANKS = ['', 'Thanks for telling me.', 'Thanks for telling me.', 'Thanks, that helps.', 'Thanks, that helps.', "Thanks, I'm glad you like it."];
   const ASK = ['', 'What went wrong?', 'What went wrong?', 'What would make it a 5?', 'What would make it a 5?', 'What do you like most?'];
   const count = (n) => n + (n === 1 ? ' star' : ' stars');
-  let stars = 0, name = '', latest = 0;
+  let stars = 0, name = '', latest = 0, retry = 0;
 
   async function say(body) {
     const res = await fetch(API + '/feedback/say', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ r, ...body }), signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
@@ -44,6 +44,7 @@
   // Saves the star. Pressing three in a row only cares about the last one's answer.
   async function save(n, from) {
     const turn = ++latest;
+    retry = 0;
     show(n);
     document.body.classList.add('wait');
     try {
@@ -54,19 +55,33 @@
     } catch (err) {
       if (turn !== latest) return;
       if (err.status === 404) return broken();
+      retry = n;
       $('lede').textContent = "That didn't save. Check you're online, then press it again.";
     } finally {
       if (turn === latest) document.body.classList.remove('wait');
     }
   }
 
-  inputs.forEach((input) => input.addEventListener('change', () => { $('note').textContent = ''; save(Number(input.value)); }));
+  inputs.forEach((input) => {
+    const rating = Number(input.value);
+    const choose = () => { $('note').textContent = ''; save(rating); };
+    input.addEventListener('change', choose);
+    // A checked radio gets another click, but no change event. Only retry a failed save.
+    input.addEventListener('click', () => { if (retry === rating) choose(); });
+    // Space on an already selected radio can be silent, even when it has focus.
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== ' ' || !input.checked || retry !== rating) return;
+      event.preventDefault();
+      if (!event.repeat) choose();
+    });
+  });
 
   $('form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const button = $('send');
     if (!stars || button.disabled) return;
     latest++;
+    retry = 0;
     button.disabled = true; button.textContent = 'Sending'; $('note').textContent = '';
     try {
       const reason = $('reason').value.trim();
