@@ -15,6 +15,7 @@ GATE = 'https://theaotp-gate.theaotp.workers.dev/'
 SITE, LOCAL = 'https://theaotp.com', 'http://localhost:'
 PORTS = '8795 8796 8797'      # for the page he buys from in a test, so a real one on 8000 is left alone
 SHOP = ('worker.js', 'kit.js', 'kit-zip.js', 'schema.sql', 'wrangler.toml')
+VERSION = re.search(r"^export const VERSION = '(.+)';", (HERE / 'system.js').read_text(), re.M)[1]      # the one that's on sale
 sha = lambda text: hashlib.sha256(text.encode()).hexdigest()
 
 
@@ -97,7 +98,7 @@ def why_shut(cloud, origin):
     if (origin == SITE) != (mode == 'live'): return f'{mode} key'
     if kept.get('SYSTEM_STRIPE_WEBHOOK_' + mode.upper(), ['', ''])[1] != 'hook': return 'no webhook'
     if not cloud['tables'] or cloud['old_tables']: return 'no tables'
-    if not (cloud.folder / 'bucket/aotp-content-system-1.0.zip').exists(): return 'no zip'
+    if not (cloud.folder / f'bucket/aotp-content-system-{VERSION}.zip').exists(): return 'no zip'
     return '' if mail_works(cloud, kept) else 'no email'
 
 
@@ -161,7 +162,7 @@ class World:
 
     def git(self, *args): return subprocess.run(['git', '-C', str(self.site), *args], check=True, env=self.env, capture_output=True, text=True).stdout
 
-    def zip(self, version='1.0', extra=()):
+    def zip(self, version=VERSION, extra=()):
         path = self.dist / f'aotp-content-system-{version}.zip'
         with zipfile.ZipFile(path, 'w') as z:
             for name in ('READ-ME-FIRST.md', 'AGENTS.md', 'CLAUDE.md', 'LICENCE.md', 'setup.sh', 'system', *extra): z.writestr(f'content-system/{name}', name)
@@ -310,7 +311,7 @@ def test_live_from_nothing_before_the_kit(world):
     assert (world.kept('RESEND_API_KEY'), world.kept('SYSTEM_STRIPE_WEBHOOK_LIVE'), world.kept('STRIPE_SECRET_KEY')) == (sha(RESEND), sha(LIVEHOOK), sha(LIVE)), 'each key arrives as typed'
     assert not world.kept('STRIPE_WEBHOOK_SECRET'), "the kit's own webhook secret is the kit's to add"
     his = his_kit_command(world)
-    end = world.run('live').end(0, 'pay with your own card')
+    end = world.run('live').end(0, 'Nobody has been emailed')
     assert f'bash {his}' in end and 'launch.sh' not in end, "and Rich has one command for the kit, so that's the one to name"
 
 
@@ -336,8 +337,9 @@ def test_live_after_the_kit_asks_for_one_thing(world):
 
 def test_running_it_again_changes_nothing(world):
     launched(world)
-    end = world.run('live').end(0, 'pay with your own card')
+    end = world.run('live').end(0, 'Nobody has been emailed')
     assert 'already in, and the content system is on sale' in end and 'Copied it?' not in end and 'SELL' not in end
+    assert f'Version {VERSION} is live' in end and 'pay with your own card' not in end, 'he bought it himself the first time. A new version only says who gets it'
     world.run('test').end(1, 'closes both shops')
     assert world.calls() == [], 'and neither of those sent anything'
 
@@ -427,6 +429,19 @@ def test_a_key_pasted_in_the_wrong_place_is_neither_shown_nor_used(world):
     assert world.kept('RESEND_API_KEY') == sha(RESEND)
 
 
+def test_a_key_pasted_the_moment_a_question_shows_stays_hidden_on_a_busy_mac(world):
+    """stty is a program of its own, and on a busy Mac it can take half a second to start. The echo has to be off before the question is on the screen."""
+    slow = world.root / 'bin/stty'; slow.write_text('#!/bin/sh\nsleep .6\nexec /bin/stty "$@"\n'); slow.chmod(0o755)
+    world.know(slow=1)
+    run = world.run('live')
+    run.until('Copied it?'); run.type(world.key(RESEND) + '\r')
+    run.until('was ignored'); run.type(RESEND + '\r'); run.until('Uploaded secret RESEND_API_KEY')
+    run.until('when those are done.'); run.type('\r'); run.give('SYSTEM_STRIPE_WEBHOOK_LIVE', LIVEHOOK)
+    for _ in range(2): run.until('or STOP to leave it for now.'); run.type(world.key(LIVE) + '\r'); run.until('was ignored')
+    run.until('or STOP to leave it for now.'); run.type('STOP\r'); run.end(1, "isn't on sale")
+    assert world.kept('RESEND_API_KEY') == sha(RESEND)
+
+
 def test_the_wrong_keys_are_caught(world):
     run = world.run('live')
     run.give('RESEND_API_KEY', RESEND); run.until('when those are done.'); run.type('\r')
@@ -488,11 +503,11 @@ def test_what_has_to_be_true_first(world):
     piped = subprocess.run(['/bin/bash', str(world.worker / 'launch-system.sh'), 'live'], env=world.env, stdin=subprocess.DEVNULL, capture_output=True, text=True)
     assert piped.returncode == 1 and 'Terminal app' in piped.stdout, 'an agent or a script cannot run it'
 
-    path = world.dist / 'aotp-content-system-1.0.zip'
+    path = world.dist / f'aotp-content-system-{VERSION}.zip'
     os.rename(path, world.root / 'aside'); stops('is missing from'); os.rename(world.root / 'aside', path)
     whole = path.read_bytes(); path.write_bytes(whole[:-30]); stops("isn't finished"); path.write_bytes(whole)
     world.zip(extra=['you/keys.env']); stops("shouldn't be sold")
-    path.unlink(); world.zip('1.1'); stops('version 1.1 and system.js sells 1.0'); world.zip()
+    path.unlink(); world.zip('0.9'); stops(f'version 0.9 and system.js sells {VERSION}'); world.zip()
     (world.dist / 'release.json').unlink(); stops('Build it with build.py'); world.zip()
 
     page = world.site / 'system/index.html'

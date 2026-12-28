@@ -103,13 +103,13 @@ cd ~/projects/theaotp-site-wt/content-system/worker && npx wrangler d1 execute a
 
 ## Later
 
-For a new version, ask Claude to build the zip, change `VERSION` in `system.js` and publish it. Then run this, which uploads the zip and puts the new code live. It won't ask for a key.
+For a new version, ask Claude to build the zip and change `VERSION` in `system.js`. Then run this. It shows you what's going up and waits for your YES, then publishes it, uploads the zip and puts the new code live. It won't ask for a key.
 
 ```bash
-bash ~/projects/theaotp-site-wt/content-system/worker/launch-system.sh live
+bash ~/content-intelligence/products/content-system/open.sh
 ```
 
-Everyone who bought gets the new version from the same page.
+Everyone who bought gets the new version from the same page. The tests read the version from `system.js`, so changing it there is enough.
 
 Resend is free for 100 emails a day, and a sale sends about two, so that's around 50 sales a day across the kit and the content system. When the emails run out, both checkouts shut until they can be sent again. Before a big push, move to Resend's Pro plan, US$20 a month.
 

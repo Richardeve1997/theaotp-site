@@ -456,6 +456,7 @@ test('system: a shared download link stops after an hour or four uses, and says 
   assert.notEqual(fresh.path, path);
   const burst = await Promise.all(Array.from({ length: 9 }, () => get(fresh.path)));
   assert.equal(burst.filter((r) => r.status === 200).length, LIMITS.linkUses);
+  assert.equal(s.sales()[0].downloads, 2 + LIMITS.linkUses, 'an exhausted link never counts against the order');
   assert.equal(burst.filter((r) => r.status === 410).length, 9 - LIMITS.linkUses);
   // One link, one file. And nothing in the database is a link.
   const other = await (await me.link()).json();
@@ -472,6 +473,7 @@ test('system: ten downloads a day and twenty a version, and a new version starts
   const links = await Promise.all(Array.from({ length: 4 }, async () => (await (await me.link()).json()).path));
   const burst = await Promise.all(Array.from({ length: 16 }, (_, i) => s.send(links[i % 4], { method: 'GET' })));
   assert.equal(burst.filter((r) => r.status === 200).length, 10);
+  assert.equal(s.env.DB.rows('SELECT sum(uses) AS n FROM kit_links')[0].n, 10, 'a refused download never spends a link use');
   assert.match(await burst.find((r) => r.status === 429).text(), /10 downloads for today/);
   const today = await me.link();
   assert.deepEqual([today.status, await today.json()], [429, { limit: 'day', ref: me.page.ref }]);
@@ -492,6 +494,39 @@ test('system: ten downloads a day and twenty a version, and a new version starts
   s.env.DB.raw.exec("UPDATE kit_purchases SET version = '0.9', downloads = 20, day_downloads = 0");  // as if they had all been of the last version
   assert.equal((await me.get()).status, 200);
   assert.deepEqual(s.env.DB.rows('SELECT downloads, day_downloads, version_downloads FROM kit_purchases'), [{ downloads: 21, day_downloads: 1, version_downloads: 1 }]);
+});
+
+test('system: a failure writing either download counter leaves the same link and order intact', async (t) => {
+  clockOf(t);
+  const s = shop(), me = await s.buyer(), { path } = await (await me.link()).json();
+  const start = () => s.send(path, { method: 'GET' });
+  const counters = () => s.env.DB.rows('SELECT uses, downloads, day_downloads, version_downloads FROM kit_links JOIN kit_purchases USING(session)')[0];
+  for (const column of ['downloads ON kit_purchases', 'uses ON kit_links']) {
+    s.env.DB.raw.exec(`CREATE TRIGGER fail_write BEFORE UPDATE OF ${column} BEGIN SELECT RAISE(ABORT, 'simulated write failure'); END`);
+    for (let i = 0; i < LIMITS.linkUses; i++) {
+      assert.equal((await start()).status, 503);
+      assert.deepEqual(counters(), { uses: 0, downloads: 0, day_downloads: 0, version_downloads: 0 });
+    }
+    s.env.DB.raw.exec('DROP TRIGGER fail_write');
+  }
+  assert.equal((await start()).status, 200);
+  assert.deepEqual(counters(), { uses: 1, downloads: 1, day_downloads: 1, version_downloads: 1 });
+});
+
+// Storage that failed as a download started used to spend the link and the day's count, so the buyer was locked out of a zip they never got.
+test('system: a zip that goes missing, changes or can\'t be read as a download starts costs the buyer nothing', async (t) => {
+  clockOf(t);
+  const s = shop(), me = await s.buyer(), { path } = await (await me.link()).json(), { get } = s.env.KIT;
+  const start = () => s.send(path, { method: 'GET' });
+  const counts = () => s.env.DB.rows('SELECT l.uses, p.downloads, p.day_downloads, p.version_downloads FROM kit_links l JOIN kit_purchases p ON p.session = l.session')[0];
+  const whole = (how) => how.range && how.range.offset === 0;  // the last read, the one that sends the zip
+  for (const broken of [() => null, () => ({ size: 1, etag: 'another file' }), () => { throw new Error('storage is down'); }]) {
+    s.env.KIT.get = async (name, how = {}) => (whole(how) ? broken() : get(name, how));
+    for (let i = 0; i < 6; i++) assert.deepEqual([(await start()).status, counts()], [503, { uses: 0, downloads: 0, day_downloads: 0, version_downloads: 0 }]);
+  }
+  s.env.KIT.get = get;
+  assert.equal((await start()).status, 200, 'and the same link works once the zip is back');
+  assert.deepEqual(counts(), { uses: 1, downloads: 1, day_downloads: 1, version_downloads: 1 });
 });
 
 test('system: a refund closes the page, the links and the codes, twice is the same as once, and a failed refund opens them again', async (t) => {
@@ -1184,10 +1219,12 @@ const site = new URL('../', import.meta.url), read = (file) => readFileSync(new 
 const words = (html) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
 
 // Runs a page's buy.js the way a browser would. Answers what window.AOTPKit.buy() sent, and what the browser kept.
+// The browser is an older one: Safari before 16 and Chrome before 103 have no AbortSignal.timeout, and buying has to work there too.
+class OldSignal { static get timeout() { return undefined; } }
 async function press(file, { aotpCtx, kept = new Map(), answer = () => new Response('{}', { status: 503 }), button } = {}) {
   const window = { aotpCtx }, sent = [];
   runInNewContext(read(file), {
-    window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal, addEventListener() {}, document: { querySelector: () => null },
+    window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal: OldSignal, AbortController, setTimeout: (work, ms) => setTimeout(work, ms).unref(), addEventListener() {}, document: { querySelector: () => null },
     location: { hostname: 'theaotp.com', assign: (url) => sent.push({ went: url }) },
     localStorage: { getItem: (name) => kept.get(name) ?? null, setItem: (name, value) => kept.set(name, value) },
     fetch: async (url, init) => { sent.push({ url, ...JSON.parse(init.body) }); return answer(); },
@@ -1225,6 +1262,48 @@ test('page: the button goes to the checkout, and says so in plain words when the
   assert.match((await tell(() => new Response('{}', { status: 429 })))[1], /^That's a lot of tries in a row\./);
   for (const broken of [() => new Response('{}', { status: 502 }), () => { throw new Error('offline'); }, () => Response.json({})])
     assert.deepEqual(await tell(broken), [false, "The checkout didn't open, and you haven't been charged. Please try again in a minute."]);
+});
+
+// Rich, 28 December 2026, "yes" to recording what happens after Buy. Until then a press was the last thing anyone knew about somebody who didn't pay.
+test('page: what happens after the press is recorded: the checkout opened, it didn\'t and why, or they came back without paying', async () => {
+  const URL_ = 'https://checkout.stripe.com/c/pay/cs_test_a';
+  // One tab: a page of it at a time, with what the tab keeps, what the page reported and where it went.
+  const tab = (now = 1e12) => {
+    const kept = new Map(), said = [], went = [];
+    const page = ({ counts = true, answer = () => Response.json({ url: URL_ }), refuses = false } = {}) => {
+      const window = counts ? { aotpEvent: (type, label) => said.push([type, label]) } : {}, shows = [];
+      const store = { getItem: (k) => { if (refuses) throw new Error('blocked'); return kept.get(k) ?? null; }, setItem: (k, v) => { if (refuses) throw new Error('blocked'); kept.set(k, String(v)); }, removeItem: (k) => kept.delete(k) };
+      runInNewContext(readFileSync(new URL('../system/buy.js', import.meta.url), 'utf8'), {
+        window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal: OldSignal, AbortController, Date: { now: () => now }, setTimeout: (work, ms) => setTimeout(work, ms).unref(),
+        addEventListener: (what, then, how) => { if (what === 'pageshow') shows.push([then, how]); }, document: { querySelector: () => null, readyState: 'loading', addEventListener() {} },
+        location: { hostname: 'theaotp.com', assign: (url) => went.push(url) }, localStorage: { getItem: () => null, setItem() {} }, sessionStorage: store, fetch: async () => answer(),
+      });
+      const show = (persisted) => shows.splice(0).forEach(([then, how]) => { then({ persisted }); if (!(how && how.once)) shows.push([then, how]); });
+      show(false);
+      return { buy: () => window.AOTPKit.buy(), show };
+    };
+    return { page, said, went, wait: (seconds) => { now += seconds * 1000; } };
+  };
+  const opened = ['click', 'checkout:opened'];
+  // Opened, and back with the browser's own button, which shows the page as it was left. Once, however often it's shown after that.
+  let t = tab(), page = t.page();
+  assert.deepEqual(t.said, [], 'a visit on its own says nothing');
+  await page.buy(); assert.deepEqual([t.said, t.went], [[opened], [URL_]]);
+  t.wait(35); page.show(true); page.show(true);
+  assert.deepEqual(t.said, [opened, ['click', 'checkout:back after 35 s']]);
+  // Back with Stripe's own arrow, which loads the page again.
+  t = tab(); await t.page().buy(); t.wait(4); t.page();
+  assert.deepEqual(t.said, [opened, ['click', 'checkout:back after 4 s']]);
+  // They paid: the page they land on counts nobody, and the sales page they open afterwards doesn't take it for turning back.
+  t = tab(); await t.page().buy(); t.wait(90); t.page({ counts: false }); t.page();
+  assert.deepEqual(t.said, [opened]);
+  // It didn't open.
+  for (const [answer, why] of [[() => new Response('{}', { status: 503 }), '503'], [() => new Response('{}', { status: 429 }), '429'], [() => Response.json({}), '200'], [() => { throw new TypeError('offline'); }, 'no answer'], [() => { throw Object.assign(new Error('gave up'), { name: 'AbortError' }); }, 'too slow']]) {
+    t = tab(); await t.page({ answer }).buy(); t.page();
+    assert.deepEqual([t.said, t.went], [[['click', 'checkout:failed ' + why]], []]);
+  }
+  // A browser that counts nobody, or keeps nothing, still gets to the checkout.
+  for (const how of [{ counts: false }, { refuses: true }]) { t = tab(); await t.page(how).buy(); assert.deepEqual(t.went, [URL_]); }
 });
 
 test('page: the kit and the system keep nothing in the browser under the same name', async () => {

@@ -62,11 +62,13 @@ has()   { case $KEYS in *"\"$1\""*) return 0 ;; esac; return 1; }   # is there a
 
 # What's typed at this script's own prompts, up to Return, one letter at a time. A letter is kept and shown only while it goes on
 # spelling one of the words this is given, so a key pasted in the wrong place is neither. Leaves the word in $typed, and $stray says
-# whether anything else came.
+# whether anything else came. $1 is the question, and it shows once the echo is off: stty is a program of its own, and on a busy Mac a key
+# pasted while it was still starting would be on the screen. With $hold the echo stays off afterwards, because a key comes next.
 listen() {
-  local letter word fits
+  local ask=$1 letter word fits; shift
   typed= stray=
   stty -echo -icanon -isig min 1 time 0
+  printf '\n%s ' "$ask"
   while IFS= read -rsn1 letter && [ -n "$letter" ]; do
     case $letter in $'\003' | $'\004') quit ;; esac
     fits=
@@ -74,18 +76,18 @@ listen() {
     if [ -z "$stray" ] && [ -n "$fits" ]; then typed=$typed$letter; printf %s "$letter"
     else stray=yes; fi
   done
-  stty "$TTY"
+  stty "$TTY" ${hold:+-echo}
   say
 }
-wait_for_return() { printf '\n%s ' "$1"; listen ''; }
+wait_for_return() { listen "$1" ''; }
 
 # The last key to go in puts it on sale, so he says so before he goes to get it: with nothing copied yet, nothing can be pasted here.
 # Return goes on at every other line, so it can't mean "stop" at this one. It just asks again. $1 is what else to know if he'd rather stop.
 agree() {
+  local hold=yes
   say "This is the last one. The content system is on sale from the moment it goes in."
   while :; do
-    printf '\nType SELL to put it on sale, or STOP to leave it for now. '
-    listen SELL STOP
+    listen 'Type SELL to put it on sale, or STOP to leave it for now.' SELL STOP
     if [ -n "$stray" ]; then say "That was ignored. It takes the word SELL, in capitals. The key comes after that."
     elif [ "$typed" = SELL ]; then say; return
     elif [ "$typed" = STOP ]; then stop "The content system isn't on sale. The same command carries on from here.$1"
@@ -101,6 +103,7 @@ put() {
 }
 # One key: a wait while he copies it, then wrangler.
 key() {
+  local hold=yes
   wait_for_return "Copied it? Press Return, then paste it after \"Enter a secret value\"."
   [ -z "$stray" ] || say 'What you pasted was ignored, because this line is only for Return. Paste it below instead.'
   put "$1"
@@ -405,7 +408,13 @@ END
   check_sale $SITE live SYSTEM_STRIPE_WEBHOOK_LIVE
 fi
 
-title "The content system is on sale"
+if [ "$now" = open ]; then      # it was on sale before this started, so this was a new version
+  say
+  say "Version $(sed -n "s/^export const VERSION = '\(.*\)';.*/\1/p" system.js) is live. New buyers get it from now on."
+  say "Everyone who already bought gets it from the page they have, theaotp.com/system/unlocked/, and their downloads start from nought again."
+  say "Nobody has been emailed about it."
+else
+  title "The content system is on sale"
 cat << END
 Buy it once yourself before you tell anyone:
 
@@ -417,6 +426,7 @@ Buy it once yourself before you tell anyone:
 
 How to see the sales, refund someone or stop selling is in SYSTEM-SHOP.md.
 END
+fi
 kit_sells || cat << END
 
 The motion kit isn't on sale yet. When you want it to be, it only needs a webhook

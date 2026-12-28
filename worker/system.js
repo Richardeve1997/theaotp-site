@@ -46,7 +46,7 @@ const SYSTEM = `product = '${PRODUCT.id}'`;
 
 // What a buyer gets. To ship a new version: change VERSION, run upload-system.mjs, deploy. Everyone who bought gets it from the same page.
 // `name` is what the page asks for and never changes. `object` is the real file, in the bucket and on their disk.
-export const VERSION = '1.0';
+export const VERSION = '1.1';
 export const FILES = [{ name: 'aotp-content-system.zip', object: `aotp-content-system-${VERSION}.zip`, title: 'The content system' }];
 
 // How far one purchase stretches: a phone, a computer, an agent and a few retries. The page says these numbers too (system/unlocked/index.html),
@@ -483,10 +483,12 @@ async function download(request, env, path) {
   const file = FILES.find((f) => f.name === name);
   if (!KEY_RE.test(link) || !file) return plain(404, 'That download link is not right. Copy it again from your content system page.');
   if (!env.DB || !env.KIT) return plain(503, 'Downloads are closed for a moment. Try again in a few minutes.');
+  let body;
   try {
     const key = await hash(link), since = ago(LIMITS.linkMinutes);
-    const row = await env.DB.prepare(`SELECT p.*, l.uses, l.made_at FROM kit_links l JOIN kit_purchases p ON p.session = l.session
-                                      WHERE l.link = ?1 AND l.file = ?2 AND (p.live = 1 OR ?3 = 1) AND ${SYSTEM}`).bind(key, file.name, testMode(env) ? 1 : 0).first();
+    const lookup = env.DB.prepare(`SELECT p.*, l.uses, l.made_at FROM kit_links l JOIN kit_purchases p ON p.session = l.session
+                                      WHERE l.link = ?1 AND l.file = ?2 AND (p.live = 1 OR ?3 = 1) AND ${SYSTEM}`).bind(key, file.name, testMode(env) ? 1 : 0);
+    const row = await lookup.first();
     if (!row) return plain(404, RAN_OUT);
     if (row.refunded_at) return plain(403, REFUNDED);
     if (row.made_at <= since || row.uses >= LIMITS.linkUses) return plain(410, RAN_OUT);
@@ -503,35 +505,44 @@ async function download(request, env, path) {
       'Referrer-Policy': 'no-referrer',
     };
     if (request.method === 'HEAD') return new Response(null, { headers });
-    // Each checked and counted in one step, so a burst of requests can't slip past a limit.
-    const now = new Date().toISOString();
-    if (!(await env.DB.prepare('UPDATE kit_links SET uses = uses + 1 WHERE link = ?1 AND uses < ?2 AND made_at > ?3 RETURNING uses').bind(key, LIMITS.linkUses, since).first()))
-      return plain(410, RAN_OUT);
-    const counted = await env.DB.prepare(`UPDATE kit_purchases SET downloads = downloads + 1, last_download_at = ?2,
-                                            day_downloads = CASE WHEN substr(last_download_at, 1, 10) = substr(?2, 1, 10) THEN day_downloads + 1 ELSE 1 END,
-                                            version_downloads = CASE WHEN version = ?3 THEN version_downloads + 1 ELSE 1 END, version = ?3
-                                          WHERE session = ?1 AND refunded_at IS NULL
-                                            AND (last_download_at IS NULL OR substr(last_download_at, 1, 10) <> substr(?2, 1, 10) OR day_downloads < ?4)
-                                            AND (version IS NULL OR version <> ?3 OR version_downloads < ?5)
-                                          RETURNING session`).bind(row.session, now, VERSION, LIMITS.downloadsADay, LIMITS.downloadsAVersion).first();
-    if (!counted) {
-      const row2 = await env.DB.prepare('SELECT * FROM kit_purchases WHERE session = ?1').bind(row.session).first();  // as it is now: others may have got in between
-      if (row2.refunded_at) return plain(403, REFUNDED);
-      return plain(429, spent(row2, now) === 'version'
+    // Opened before it's counted, so a file that has gone, is changing or can't be read costs the buyer nothing.
+    const files = await env.KIT.get(file.object, { range: { offset: 0, length: end.start }, onlyIf: { etagMatches: end.etag } });
+    if (!files || !files.body) return plain(503, 'That file is being replaced. Try again in a minute.');
+    body = files.body;
+    const refuse = (...answer) => { body.cancel().catch(() => {}); return plain(...answer); };
+    // One D1 transaction. The purchase checks both limits and the link again after the storage read.
+    // SQLite changes() is 1 only if that purchase was counted. If either write fails, both roll back.
+    const now = new Date().toISOString(), cutoff = ago(LIMITS.linkMinutes);
+    const [counted] = await env.DB.batch([
+      env.DB.prepare(`UPDATE kit_purchases SET downloads = downloads + 1, last_download_at = ?2,
+                      day_downloads = CASE WHEN substr(last_download_at, 1, 10) = substr(?2, 1, 10) THEN day_downloads + 1 ELSE 1 END,
+                      version_downloads = CASE WHEN version = ?3 THEN version_downloads + 1 ELSE 1 END, version = ?3
+                    WHERE session = ?1 AND refunded_at IS NULL AND ${SYSTEM}
+                      AND (last_download_at IS NULL OR substr(last_download_at, 1, 10) <> substr(?2, 1, 10) OR day_downloads < ?4)
+                      AND (version IS NULL OR version <> ?3 OR version_downloads < ?5)
+                      AND EXISTS (SELECT 1 FROM kit_links WHERE link = ?6 AND session = ?1 AND file = ?7 AND uses < ?8 AND made_at > ?9)
+                    RETURNING session`)
+        .bind(row.session, now, VERSION, LIMITS.downloadsADay, LIMITS.downloadsAVersion, key, file.name, LIMITS.linkUses, cutoff),
+      env.DB.prepare('UPDATE kit_links SET uses = uses + 1 WHERE link = ?1 AND changes() = 1').bind(key),
+    ]);
+    if (!counted.results.length) {
+      const row2 = await lookup.first();
+      if (row2?.refunded_at) return refuse(403, REFUNDED);
+      if (!row2 || row2.made_at <= cutoff || row2.uses >= LIMITS.linkUses) return refuse(410, RAN_OUT);
+      return refuse(429, spent(row2, now) === 'version'
         ? `This purchase has had its ${LIMITS.downloadsAVersion} downloads of version ${VERSION}. Email Rich at ${HELP} with order number ${row.ref}.`
         : `This purchase has had its ${LIMITS.downloadsADay} downloads for today. It opens again tomorrow.`, { 'Retry-After': '3600' });
     }
-    const files = await env.KIT.get(file.object, { range: { offset: 0, length: end.start }, onlyIf: { etagMatches: end.etag } });
-    if (!files || !files.body) return plain(503, 'That file is being replaced. Try again in a minute.');
     const { readable, writable } = new FixedLengthStream(end.start + rest.length);
     (async () => {
-      await files.body.pipeTo(writable, { preventClose: true });
+      await body.pipeTo(writable, { preventClose: true });
       const last = writable.getWriter();
       await last.write(rest);
       await last.close();
     })().catch(() => {});  // they stopped the download
     return new Response(readable, { headers });
   } catch (err) {
+    body?.cancel().catch(() => {});
     console.log('system download failed', String(err));
     return plain(503, 'The download did not start. Try again in a minute.');
   }
