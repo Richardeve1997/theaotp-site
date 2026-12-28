@@ -1094,13 +1094,15 @@ test('kit: a sale remembers the Reel that sent the buyer, and an odd code is dro
   }
 });
 
+// The browser is an older one: Safari before 16 and Chrome before 103 have no AbortSignal.timeout, and buying has to work there too.
+class OldSignal { static get timeout() { return undefined; } }
 test('kit: the buy button sends this browser\'s hash and the Reel\'s code, and nothing else /f.js knows', async () => {
   const script = readFileSync(new URL('../kit/unlocked/buy.js', import.meta.url), 'utf8');
   const press = async (aotpCtx) => {
     const kept = new Map(), window = { aotpCtx };
     let sent;
     runInNewContext(script, {
-      window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal, addEventListener() {}, document: { querySelector: () => null }, location: { hostname: 'theaotp.com' },
+      window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal: OldSignal, AbortController, setTimeout: (work, ms) => setTimeout(work, ms).unref(), addEventListener() {}, document: { querySelector: () => null }, location: { hostname: 'theaotp.com' },
       localStorage: { getItem: (name) => kept.get(name) ?? null, setItem: (name, value) => kept.set(name, value) },
       fetch: async (url, init) => { sent = JSON.parse(init.body); return new Response('{}', { status: 503 }); },
     });
@@ -1113,6 +1115,48 @@ test('kit: the buy button sends this browser\'s hash and the Reel\'s code, and n
   assert.deepEqual(await press(() => ({ ...knows, src: 'kit-3f9a' })), { src: 'kit-3f9a' });
   for (const none of [undefined, () => ({ ...knows, src: '' }), () => ({ ...knows, src: 'not a code' }), () => ({ ...knows, src: ['kit-3f9a'] }), () => null, () => { throw new Error('blocked'); }])
     assert.deepEqual(await press(none), {});
+});
+
+// Rich, 28 December 2026, "yes" to recording what happens after Buy. Until then a press was the last thing anyone knew about somebody who didn't pay.
+test('kit: what happens after the press is recorded: the checkout opened, it didn\'t and why, or they came back without paying', async () => {
+  const URL_ = 'https://checkout.stripe.com/c/pay/cs_test_a';
+  // One tab: a page of it at a time, with what the tab keeps, what the page reported and where it went.
+  const tab = (now = 1e12) => {
+    const kept = new Map(), said = [], went = [];
+    const page = ({ counts = true, answer = () => Response.json({ url: URL_ }), refuses = false } = {}) => {
+      const window = counts ? { aotpEvent: (type, label) => said.push([type, label]) } : {}, shows = [];
+      const store = { getItem: (k) => { if (refuses) throw new Error('blocked'); return kept.get(k) ?? null; }, setItem: (k, v) => { if (refuses) throw new Error('blocked'); kept.set(k, String(v)); }, removeItem: (k) => kept.delete(k) };
+      runInNewContext(readFileSync(new URL('../kit/unlocked/buy.js', import.meta.url), 'utf8'), {
+        window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal: OldSignal, AbortController, Date: { now: () => now }, setTimeout: (work, ms) => setTimeout(work, ms).unref(),
+        addEventListener: (what, then, how) => { if (what === 'pageshow') shows.push([then, how]); }, document: { querySelector: () => null, readyState: 'loading', addEventListener() {} },
+        location: { hostname: 'theaotp.com', assign: (url) => went.push(url) }, localStorage: { getItem: () => null, setItem() {} }, sessionStorage: store, fetch: async () => answer(),
+      });
+      const show = (persisted) => shows.splice(0).forEach(([then, how]) => { then({ persisted }); if (!(how && how.once)) shows.push([then, how]); });
+      show(false);
+      return { buy: () => window.AOTPKit.buy(), show };
+    };
+    return { page, said, went, wait: (seconds) => { now += seconds * 1000; } };
+  };
+  const opened = ['click', 'checkout:opened'];
+  // Opened, and back with the browser's own button, which shows the page as it was left. Once, however often it's shown after that.
+  let t = tab(), page = t.page();
+  assert.deepEqual(t.said, [], 'a visit on its own says nothing');
+  await page.buy(); assert.deepEqual([t.said, t.went], [[opened], [URL_]]);
+  t.wait(35); page.show(true); page.show(true);
+  assert.deepEqual(t.said, [opened, ['click', 'checkout:back after 35 s']]);
+  // Back with Stripe's own arrow, which loads the page again.
+  t = tab(); await t.page().buy(); t.wait(4); t.page();
+  assert.deepEqual(t.said, [opened, ['click', 'checkout:back after 4 s']]);
+  // They paid: the page they land on counts nobody, and the sales page they open afterwards doesn't take it for turning back.
+  t = tab(); await t.page().buy(); t.wait(90); t.page({ counts: false }); t.page();
+  assert.deepEqual(t.said, [opened]);
+  // It didn't open.
+  for (const [answer, why] of [[() => new Response('{}', { status: 503 }), '503'], [() => new Response('{}', { status: 429 }), '429'], [() => Response.json({}), '200'], [() => { throw new TypeError('offline'); }, 'no answer'], [() => { throw Object.assign(new Error('gave up'), { name: 'AbortError' }); }, 'too slow']]) {
+    t = tab(); await t.page({ answer }).buy(); t.page();
+    assert.deepEqual([t.said, t.went], [[['click', 'checkout:failed ' + why]], []]);
+  }
+  // A browser that counts nobody, or keeps nothing, still gets to the checkout.
+  for (const how of [{ counts: false }, { refuses: true }]) { t = tab(); await t.page(how).buy(); assert.deepEqual(t.went, [URL_]); }
 });
 
 // Something else, sold from the same tables to the same person in the same browser, and written down the way its own code would.

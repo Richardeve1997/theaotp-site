@@ -250,7 +250,9 @@
   }
 
   /* ---------- asking the worker ---------- */
-  const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ browser: secret(), ...body }), signal: AbortSignal.timeout(20000) });
+  // An answer that takes too long is given up on. AbortSignal.timeout would say it shorter, but Safari before 16 and Chrome before 103 don't have it.
+  const within = (ms) => { const stop = new AbortController(); setTimeout(() => stop.abort(), ms); return stop.signal; };
+  const post = (path, body) => fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ browser: secret(), ...body }), signal: within(20000) });
   // The email a code was asked for, for as long as the code works. Phones drop a page while someone looks in their mail app, so it has to survive that.
   let askedNow = null;
   function asked(email) {
@@ -341,6 +343,8 @@
     if (!still) { const r = code.getBoundingClientRect(); floor.drop(r.left + r.width * (digits.length - .5) / 6, r.bottom + scrollY + 20, now(), .55); }
     if (digits.length === 6) enter.requestSubmit();
   };
+  // The answer to a right code can get lost on the way back, on a phone above all. The code is used up by then, but this browser has been let in, so ask before saying it didn't work.
+  const letIn = async () => { try { const data = await (await post('/kit/unlock', {})).json(); if (data.state === 'open') await open(data); return data.state === 'open'; } catch (err) { return false; } };
   enter.onsubmit = (e) => {
     e.preventDefault();
     if (code.value.length !== 6) { enterNote.textContent = 'The code has six digits.'; code.focus(); return; }
@@ -350,9 +354,10 @@
         const data = await (await post('/kit/enter', { code: code.value })).json();
         if (data.state === 'open') { await open(data); return; }
         if (data.state) { await show(SAY[data.state] ? data.state : 'busy'); return; }
+        if (data.problem === 'over' && await letIn()) return;
         enterNote.textContent = data.problem === 'wrong' ? `That isn't the code. You have ${data.left} more ${data.left === 1 ? 'try' : 'tries'}.` : data.problem === 'over' ? 'That code has run out. Send a new one.' : SLOW;
         if (data.problem) { code.value = ''; void code.offsetWidth; code.classList.add('no'); }
-      } catch (err) { enterNote.textContent = navigator.onLine === false ? "You're offline. Try again when you're back." : SLOW; }
+      } catch (err) { if (await letIn()) return; enterNote.textContent = navigator.onLine === false ? "You're offline. Try again when you're back." : SLOW; }
       code.focus();
     });
   };

@@ -16,9 +16,11 @@
 .foot a:hover{text-decoration:underline}
 .foot img{height:28px;width:auto}
 
-@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+@media (max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait){
 .close{background:linear-gradient(180deg,#EFEBE7 0%,#CBDBDF 3.5%,#9DCBDD 6%,#6DB9DC 8.500%,#3EA9DA 11%,#1199D7 14%,#0282C0 24%,#026AA1 50%,#024F80 100%)}
 .close-in{grid-template-columns:1fr;min-height:0;padding-top:158px;text-align:center}
 .close-say{padding-bottom:26px}.close h2{font-size:clamp(46px,14.200vw,84px);margin-bottom:24px}
 .close-me{width:min(88vw,46svh,480px);margin:0 auto}
 .foot .wrap{flex-direction:column;align-items:flex-start;padding-top:28px;padding-bottom:30px}.foot nav{gap:2px 24px}}
+/* a phone held sideways: him beside the line, all of it on one screen */
+@media (orientation:landscape) and (max-height:560px){.close-in{min-height:100svh;padding-top:64px}.close-say{padding-bottom:24px}.close h2{font-size:clamp(40px,13svh,60px);margin-bottom:18px}.close-me{width:min(42vw,76svh);margin-right:0}}

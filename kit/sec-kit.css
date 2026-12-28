@@ -100,3 +100,4 @@
 .live .pk:not(.in) .pk-d{transform:translate3d(16px,74px,-30px) rotateY(-9deg) rotateX(4deg)}
 .pay{display:grid;grid-template-columns:1fr;gap:7px}.pay span{display:flex;justify-content:space-between}.pay small{margin-top:4px}
 }
+@media (orientation:landscape) and (max-height:560px) and (max-width:760px){.pk-band .fine{font-size:13px}}

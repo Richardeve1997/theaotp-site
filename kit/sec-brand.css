@@ -55,7 +55,7 @@
 #brand2 .b2-ctl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #brand2 .b2-ctl .pl,#brand2.held .b2-ctl .pa{display:none}#brand2.held .b2-ctl .pl{display:block}
 #brand2.calm .b2-ctl [data-hold]{display:none}
-@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+@media (max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait){
  #brand2{--u:1px;--cw:min(58vw,280px);--sh:calc(var(--cw)*1.45 + 64px)}
  #brand2 .b2-tabs{gap:6px}#brand2 .b2-tabs button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:5px;padding:8px 2px 8px;min-height:68px;text-align:center}#brand2 .b2-tabs span{font-size:12.5px;letter-spacing:-.01em}
  #brand2 .b2-stage{display:block;min-height:0;margin:26px 0 0}
@@ -67,3 +67,12 @@
  #brand2 .b2-floor canvas{width:calc(var(--cw)*3);height:calc(var(--cw)*3);left:calc(var(--cw)*-1.5);top:calc(var(--cw)*-2.05)}
  #brand2 .b2-ctl{position:relative;justify-content:center;top:auto;right:auto;margin-top:10px}
 }
+/* a phone held sideways: the page and the ring share the width, and one look takes in both. The names start at the left, so the arrows have the right to themselves */
+@media (orientation:landscape) and (max-height:560px){
+ #brand2{--gap:30px;--air:20px;--cw:min((100vw - 2*var(--gut) - var(--gap))/5.5,(100svh - 118px)/1.45,256px);--site:calc(var(--cw)*2.2);--sh:calc(var(--cw)*1.45 + 40px);padding:32px 0 34px}
+ #brand2 .b2-tabs{justify-content:flex-start;gap:5px}#brand2 .b2-tabs button{min-height:44px;gap:7px;padding:5px 10px 5px 6px}#brand2 .b2-tabs i{width:30px;height:30px}#brand2 .b2-tabs span{font-size:14px;letter-spacing:-.01em}
+ #brand2 .b2-ctl{right:var(--gut);top:calc(-44px - var(--air));gap:6px}
+ #brand2 .b2-shot b{font-size:14px}
+ #brand2 .b2-chips{bottom:-24px;gap:4px}#brand2 .b2-chip{gap:5px;height:34px;padding:0 8px 0 6px;border-radius:10px;font-size:13.5px;letter-spacing:-.01em}
+ #brand2 .b2-chip u i{width:18px;height:18px}#brand2 .b2-chip em{font-size:20px}#brand2 .b2-chip s{width:15px;height:15px;border-width:3px 0 0 3px}}
+@media (orientation:landscape) and (max-height:560px) and (max-width:740px){#brand2 .b2-ctl [data-go]{display:none}}

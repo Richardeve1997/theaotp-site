@@ -4,7 +4,7 @@ const sec=document.getElementById('layers2');if(!sec)return;
 /* no film, no section: never leave an empty band with loose words on it */
 const pic=sec.querySelector('img'),gone=()=>{sec.hidden=true;document.dispatchEvent(new Event('kit:height'))};if(pic.complete&&!pic.naturalWidth&&pic.currentSrc)gone();else pic.addEventListener('error',gone,{once:true});
 const film=document.getElementById('l2-film'),v=document.getElementById('l2-video'),li=[...document.querySelectorAll('#l2-labels li')],btn=document.getElementById('l2-pause');
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),tall=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)');
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),tall=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait),(orientation:landscape) and (max-height:560px)');
 /* seconds each name is lit, in the order of the list. Kept in step with K.lit in the film's own source */
 const LIT=[[1.55,2.02],[1.9,2.37],[2.25,2.72],[2.6,3.07],[2.95,14.1]];
 const light=t=>li.forEach((e,i)=>e.classList.toggle('on',t>=LIT[i][0]&&t<LIT[i][1]));

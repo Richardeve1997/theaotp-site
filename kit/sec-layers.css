@@ -15,5 +15,11 @@
 @media (max-width:760px),(max-width:1000px) and (orientation:portrait){
 #layers2 .l2-film{width:min(100%,560px,calc((100svh - 200px)*2/3));aspect-ratio:2/3}
 #layers2 .l2-foot{gap:6px}#layers2 ol{gap:2px 15px}#layers2 li{font-size:14px}}
+/* a phone held sideways: the film stands on the left, as tall as the screen, with the words beside it */
+@media (orientation:landscape) and (max-height:560px){
+#layers2:not([hidden]){display:grid;grid-template-columns:auto minmax(0,27rem);grid-template-rows:1fr auto auto 1fr;justify-content:center;column-gap:clamp(20px,4vw,48px);padding:20px var(--gut)}
+#layers2 .l2-film{grid-column:1;grid-row:1/-1;width:calc((100svh - 40px)*2/3);aspect-ratio:2/3;margin:0}
+#layers2 .l2-head{grid-column:2;grid-row:2;margin:0;padding:0;text-align:left}#layers2 .l2-head p{margin-left:0}
+#layers2 .l2-foot{grid-column:2;grid-row:3;justify-content:flex-start;gap:14px;margin-top:12px;padding:0}#layers2 ol{justify-content:flex-start;gap:2px 16px}}
 @media (prefers-reduced-motion:reduce){#layers2 .l2-film{transform:none!important}#layers2 video,#layers2 button{display:none}#layers2 li,#layers2 li::after{transition:none}}
 @media (forced-colors:active){#layers2 li.on{color:Highlight}}

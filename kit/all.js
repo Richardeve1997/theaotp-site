@@ -7,7 +7,7 @@ try{
 const sec=document.getElementById('layers2');if(!sec)return;
 const pic=sec.querySelector('img'),gone=()=>{sec.hidden=true;document.dispatchEvent(new Event('kit:height'))};if(pic.complete&&!pic.naturalWidth&&pic.currentSrc)gone();else pic.addEventListener('error',gone,{once:true});
 const film=document.getElementById('l2-film'),v=document.getElementById('l2-video'),li=[...document.querySelectorAll('#l2-labels li')],btn=document.getElementById('l2-pause');
-const calm=matchMedia('(prefers-reduced-motion:reduce)'),tall=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)');
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),tall=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait),(orientation:landscape) and (max-height:560px)');
 const LIT=[[1.55,2.02],[1.9,2.37],[2.25,2.72],[2.6,3.07],[2.95,14.1]];
 const light=t=>li.forEach((e,i)=>e.classList.toggle('on',t>=LIT[i][0]&&t<LIT[i][1]));
 let near=false,seen=false,held=false,raf=0;
@@ -28,7 +28,7 @@ try{
 const root=document.getElementById('brand2');if(!root)return;
 const $=(s,e=root)=>e.querySelector(s),$$=(s,e=root)=>[...e.querySelectorAll(s)],mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 const mq=matchMedia('(prefers-reduced-motion: reduce)'),calm=()=>mq.matches||document.documentElement.classList.contains('still');
-const phone=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)');
+const phone=matchMedia('(max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait)');
 const VA=['vault','Rich talking, with a safe that shuts on your keys'],TU=['turn','A dial turned from 0 to 7'];
 const B={
  stripe:{n:'Stripe',u:'stripe.com',m:'#533AFD',c:['#533AFD','#FE83DE','#FFA511'],at:[[.12,.6],[.9,.62],[.85,.3]],ty:[.2,.32],co:[.145,.575],w:500,r:4,t:['#F3F0FF','#D9D1FF'],
@@ -167,6 +167,17 @@ try{
     429: "That's a lot of tries in a row. Wait a minute, then press it again.",
     0: "The checkout didn't open, and you haven't been charged. Please try again in a minute.",
   };
+  // An answer that takes too long is given up on. AbortSignal.timeout would say it shorter, but Safari before 16 and Chrome before 103 don't have it.
+  const within = (ms) => { const stop = new AbortController(); setTimeout(() => stop.abort(), ms); return stop.signal; };
+  // What became of the press, kept beside the press itself in the site's own count (/f.js): the checkout opened, it didn't and why, or they came back
+  // without paying. The tab remembers when they left. The unlocked page counts nobody, so for someone who paid it's only forgotten.
+  const AWAY = 'aotp_kit_away';
+  const count = (what) => { try { window.aotpEvent('click', 'checkout:' + what); } catch (e) {} };
+  addEventListener('pageshow', () => {
+    let left = 0;
+    try { left = Number(sessionStorage.getItem(AWAY)); sessionStorage.removeItem(AWAY); } catch (e) {}
+    if (left) count('back after ' + Math.round((Date.now() - left) / 1000) + ' s');
+  });
   let busy = false;
 
   async function buy(button) {
@@ -193,12 +204,15 @@ try{
     addEventListener('pageshow', (event) => { if (event.persisted) back(); }, { once: true });
     try {
       const body = JSON.stringify({ browser: await seal(), src: reel() });
-      const res = await fetch(API + '/kit/checkout', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, signal: AbortSignal.timeout(15000) });
+      const res = await fetch(API + '/kit/checkout', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, signal: within(15000) });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.url) { location.assign(data.url); return; }
-      say(NOTES[res.status] || NOTES[0]);
+      if (res.ok && data.url) {
+        try { sessionStorage.setItem(AWAY, Date.now()); } catch (e) {}
+        count('opened'); location.assign(data.url); return;
+      }
+      count('failed ' + res.status); say(NOTES[res.status] || NOTES[0]);
     } catch (e) {
-      say(NOTES[0]);
+      count('failed ' + (e && e.name === 'AbortError' ? 'too slow' : 'no answer')); say(NOTES[0]);
     }
     back();
   }
@@ -209,7 +223,7 @@ try{
 try{
 (()=>{
 const box=document.getElementById('ki'),K=window.KIT&&KIT.kinds;if(!box||!K)return;
-const root=document.documentElement,sec=box.closest('section'),still=root.classList.contains('still'),small=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)');
+const root=document.documentElement,sec=box.closest('section'),still=root.classList.contains('still'),small=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)'),flat=matchMedia('(orientation:landscape) and (max-height:560px)');
 const N=K.length,FW=1280,FH=932,AR=FW/FH,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,u)=>a+(b-a)*u,ramp=(x,a,b)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u)};
 
 const CUT={maze:[.7,1.3],'fan-out':[.6,1],bridge:[.9,1.35],orb:[1.2,1.3],seed:[1,1.45],'flap-list':[1.5,1],tiles:[.75,1],wheel:[.4,1.1],race:[.3,1],comment:[.35,1],unbox:[.45,1.1],laptop:[.25,1.1],'click-through':[1.9,1.2],handset:[.25,1.1],button:[.35,1],
@@ -234,8 +248,9 @@ const S=[...row.children].map((el,i)=>{const q=s=>el.querySelector(s);return{i,e
 let G={},was=false;
 const widest=(()=>{let w=0;return()=>{if(w)return w;const g=document.createElement('canvas').getContext('2d');g.font='400 100px "Inter Tight",Inter,sans-serif';for(const e of E.flat())for(const p of e.p)w=Math.max(w,p.reduce((a,q)=>a+g.measureText(q).width-3.5*q.length,0)+36*(p.length-1)+30);const r=w/100;if(!document.fonts.check('400 20px "Inter Tight"'))w=0;else w=r;return r}})();
 const measure=()=>{const W=box.clientWidth,ph=small.matches,st=box.style;if(!W)return;
- if(ph){const pad=6,bar=48,g=6,fw=W-2*pad,fh=Math.round(fw/AR),fs=clamp((fw-20)/widest(),18,38),cap=Math.round(fs*2.3),open=pad+fh+cap+bar;G={ph,W,pad,bar,g,fw,fh,fs,shut:bar,open,H:open+(N-1)*(bar+g),nm:17}}
- else{const pad=W>1080?8:6,g=W>1080?8:6,bar=W>1080?54:48,fs0=clamp(W*.0286,25,44),cap=Math.round(fs0*1.95),cs=getComputedStyle(sec),head=box.getBoundingClientRect().top-sec.getBoundingClientRect().top,room=clamp(innerHeight-head-parseFloat(cs.paddingBottom),400,700);
+ /* held sideways, the line stands beside the film instead of under it, so both are on the screen at once */const side=ph&&flat.matches;box.classList.toggle('side',side);
+ if(ph){const pad=6,bar=48,g=6,fw=side?Math.round(Math.min(W*.5,(innerHeight-96)*AR)):W-2*pad,fh=Math.round(fw/AR),fs=clamp(((side?W-2*pad-fw:fw)-20)/widest(),18,38),cap=side?0:Math.round(fs*2.3),open=pad+fh+cap+bar;G={ph,W,pad,bar,g,fw,fh,fs,shut:bar,open,H:open+(N-1)*(bar+g),nm:17}}
+ else{const pad=W>1080?8:6,g=W>1080?8:6,bar=W>1080?54:48,fs0=clamp(W*.0286,25,44),cap=Math.round(fs0*1.95),cs=getComputedStyle(sec),head=box.getBoundingClientRect().top-sec.getBoundingClientRect().top,room=clamp(innerHeight-head-parseFloat(cs.paddingBottom),flat.matches?300:400,700);
   const fw0=Math.min((room-pad-cap-bar)*AR,W*.47-2*pad),shut=Math.floor((W-(fw0+2*pad)-(N-1)*g)/(N-1)),open=W-(N-1)*(shut+g),fw=open-2*pad,fh=Math.round(fw/AR);G={ph,W,pad,bar,g,fw,fh,fs:Math.min(fs0,(fw-24)/widest()),shut,open,H:pad+fh+cap+bar,nm:clamp(shut*.156,13,17.5)}}
  for(const[k,v]of Object.entries({'--kh':G.H,'--fw':G.fw,'--fh':G.fh,'--pad':G.pad,'--bar':G.bar,'--cap':G.fs,'--nm':G.nm}))st.setProperty(k,v.toFixed(2)+'px');if(box.classList.toggle('stack',ph)!==was){was=ph;for(const s of S)for(const e of[s.el,s.w,s.f,s.n,s.pan])e.style.cssText=''}
  for(const s of S){const{x,wide,y,z,hide,span}=view(K[s.i]),h=G.H-G.pad-G.bar,iw=Math.max(h*z*AR,span?(G.shut-2*G.pad)/span:0),ih=iw/AR,nw=s.n.firstElementChild.offsetWidth,l=G.pad+(ph?8:4)+nw+(ph?14:18);
@@ -320,7 +335,7 @@ try{
 (()=>{
 const box=document.getElementById('skill');if(!box)return;
 const cv=box.querySelector('.sk-tl canvas'),mg=cv.getContext('2d'),flat=document.createElement('canvas'),fg=flat.getContext('2d'),steps=box.querySelector('.sk-steps'),li=[...steps.querySelectorAll('li')],stage=box.querySelector('.sk-stage'),wrap=box.querySelector('.sk-tl'),fall=box.querySelector('.sk-fall'),outro=box.querySelector('.sk-out');let g=mg;
-const still=document.documentElement.classList.contains('still'),mq=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)');
+const still=document.documentElement.classList.contains('still'),mq=matchMedia('(max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait)');
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,u)=>a+(b-a)*u,mv=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,out=u=>1-Math.pow(1-u,4),back=u=>1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2);
 const W='Number .1 .31|one, .4 .57|think .73 .96|way 1.13 1.4|bigger 1.45 1.66|than 1.69 1.82|emails. 1.9 2.22|He 2.5 2.64|stressed 2.66 2.98|that 3.01 3.13|most 3.26 3.47|people 3.52 3.76|are 3.83 3.9|still 4.01 4.25|using 4.34 4.54|this 4.55 4.69|for 4.71 4.82|email. 4.88 5.1|But 5.29 5.38|what 5.41 5.51|they 5.53 5.65|should 5.74 5.95|be 6 6.09|doing 6.12 6.35|is 6.42 6.49|setting 6.54 6.77|up 6.8 6.88|several 7.1 7.45|parallel 7.52 7.94|agents 8.01 8.27|to 8.32 8.41|run, 8.48 8.67|to 9 9.09|build 9.19 9.51|and 9.56 9.63|automate 9.72 10.03|workflows 10.08 10.55|end 10.57 10.83|to 10.89 10.94|end. 11.02 11.2|And 11.45 11.54|the 11.58 11.66|sky 11.7 12|really 12.09 12.37|is 12.47 12.58|the 12.61 12.7|limit 12.73 12.93|here. 12.98 13.2'.split('|').map(s=>{const a=s.split(' ');return{w:a[0],s:+a[1],e:+a[2]}});
 const CH=[];W.forEach((q,i)=>{const c=CH[CH.length-1],p=W[i-1];if(!c||c.i.length>2||/[.,]$/.test(p.w)||q.s-p.e>.3)CH.push({i:[i],s:q.s,e:q.e});else{c.i.push(i);c.e=q.e}});
@@ -395,9 +410,9 @@ const typed=line.querySelector('span'),ch=[...typed.textContent].map(c=>{const e
 let Q=null,c=0,os=0,at_=0,picked=false,turn=0,seen='';
 const pick=i=>{at_=i;const n=who[i].textContent;who.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));ph_.textContent='Message '+n;const s=who[i].querySelector('img').getAttribute('src');if(reImg.getAttribute('src')!==s){reImg.src=s;if(!still&&reImg.animate)reImg.animate([{transform:'scale(.5)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'})}};
 who.forEach((b,i)=>b.onclick=()=>{picked=true;pick(i)});
-const lay=()=>{stage.style.setProperty('--ct',wrap.offsetTop-Math.round(innerHeight*.012)+'px');const x=cw.offsetLeft+win.offsetLeft+1,y=cw.offsetTop+win.offsetTop+1,p=bar.offsetLeft,top=who[0].parentNode.offsetTop+who[0].parentNode.offsetHeight+p,H=win.clientHeight;
- Q={x,y,W:win.offsetWidth,sx:x+say.offsetLeft+slot.offsetLeft,sy:y+say.offsetTop+slot.offsetTop,sw:slot.offsetWidth,sh:slot.offsetHeight,dx:p+6-say.offsetLeft,dy:Math.max(0,(H-top-p-54-say.offsetHeight)/2),low:54,tall:H-top-p,gx:x+win.clientWidth-p-27,gy:y+H-p-27,
-  px:ch.map(e=>[e.offsetLeft+e.offsetWidth,e.offsetTop]),kx:kit.offsetLeft,ky:kit.offsetTop,kw:kit.offsetWidth};seen=''};
+const lay=()=>{stage.style.setProperty('--ct',wrap.offsetTop-Math.round(innerHeight*.012)+'px');const x=cw.offsetLeft+win.offsetLeft+1,y=cw.offsetTop+win.offsetTop+1,l=bar.offsetLeft,p=win.clientWidth-l-bar.offsetWidth,low=parseFloat(getComputedStyle(win).getPropertyValue('--in')),W=who[0].parentNode,top=(W.offsetLeft+W.offsetWidth<l?0:W.offsetTop+W.offsetHeight)+p,H=win.clientHeight;
+ Q={x,y,W:win.offsetWidth,sx:x+say.offsetLeft+slot.offsetLeft,sy:y+say.offsetTop+slot.offsetTop,sw:slot.offsetWidth,sh:slot.offsetHeight,dx:l+6-say.offsetLeft,dy:Math.max(0,(H-top-p-low-say.offsetHeight)/2),low,tall:H-top-p,gx:x+win.clientWidth-p-low/2,gy:y+H-p-low/2,
+  px:ch.map(e=>[e.offsetLeft+e.offsetWidth,e.offsetTop]),kx:kit.offsetLeft,ky:kit.offsetTop,kw:kit.offsetWidth};/* a small take has no room for its name */tag.style.display='';if(tag.offsetWidth+4>Q.sw)tag.style.display='none';seen=''};
 const roll=a=>{const s=v.readyState>=2?v:pic;if(s)tg.drawImage(s,0,lerp(0,165,a),540,lerp(960,337.5,a),0,0,240,427)};
 const chat=(c,o)=>{if(!Q)return;const q=(a,b)=>clamp((c-a)/(b-a)),sent=mv(q(SEND+.08,SENT)),dx=lerp(Q.dx,0,sent),dy=lerp(Q.dy,0,sent),key=c.toFixed(3)+o.toFixed(4);
  const m=mv(clamp(o/.46));if(o<.56)roll(m);if(key===seen&&(c>=END||c<=0)&&c>0)return;seen=key;
@@ -550,7 +565,11 @@ const film1=v=>{near.observe(v);seenV.observe(v)},vid=(n,c='',dir='loops')=>`<vi
  new IntersectionObserver((es,o,e=es[es.length-1])=>{if(e.isIntersecting){restGo.then(load);o.disconnect()}},{rootMargin:'1200px'}).observe(box);
  const put=(e,x,y,s,ry=0,o=1)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1500px) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(4)}) translate(-180px,-320px)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
  const tag=(e,x,y,o)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
- const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?70:26);
+ const flat=matchMedia('(orientation:landscape) and (max-height:560px)'),tall=st.dataset.stopsTall,turned=()=>st.dataset.stopsTall=flat.matches?st.dataset.stops:tall;turned();flat.addEventListener('change',turned);
+ const sideways=(x,w,h,c)=>{const y0=top.offsetTop+top.offsetHeight+14,room=h-y0-14,tw=lab[0].offsetWidth,S=Math.max(.1,Math.min(room/640,(tw/.45-tw-12)/360)),pw=360*S,col=pw+12+tw,y=y0+(room-640*S)*.4+320*S,A=seg(x,-.62,-.12),B=seg(x,.22,.8),
+   left=[lerp(lerp(c-col/2,c-col-8,A),c-col*1.5-16,B),lerp(lerp(w+20,c+8,A),c-col/2,B),lerp(w+20,c+col/2+16,B)],come=[1,A,B];
+  ph.forEach((p,i)=>{const u=come[i];p.style.clipPath='none';p.style.zIndex=i+1;put(p,left[i]+pw/2,y,S*lerp(1.1,1,u),lerp(-34,0,u),u>0?1:0);tag(lab[i],left[i]+pw+12,y-lab[i].offsetHeight/2,i?seg(u,.6,.95,'lin'):1)})};
+ const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?70:26);if(flat.matches)return sideways(x,w,h,c);
   if(phone()){const s=Math.min(room/640,(w-92)/360),y=t0+320*s,A=seg(x,.12,.5),B=seg(x,.68,1.06),yl=y+320*s+16;ph.forEach((p,i)=>put(p,c,y,s));ph[1].style.clipPath=`inset(-9px -9px -9px ${lerp(103,-3,A).toFixed(2)}%)`;ph[2].style.clipPath=`inset(-9px -9px -9px ${lerp(103,-3,B).toFixed(2)}%)`;
    tag(lab[0],c,yl,1-seg(A,.35,.6,'lin'));tag(lab[1],c,yl,seg(A,.5,.8,'lin')*(1-seg(B,.35,.6,'lin')));tag(lab[2],c,yl,seg(B,.5,.8,'lin'));return}
   const S=Math.min(room/640,w*(w<1000?.262:.225)/360,.84),sm=S*.84,g=Math.min(w*.042,58),W=(360*S+2*360*sm+2*g),x3=c+W/2-180*S,x2=x3-180*S-g-180*sm,x1=x2-360*sm-g,y=t0+room/2,foot=y+320*S,A=seg(x,-.62,-.12),B=seg(x,.22,.8),mid=360*S*.92+g;

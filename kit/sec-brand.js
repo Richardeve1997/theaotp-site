@@ -4,7 +4,7 @@
 const root=document.getElementById('brand2');if(!root)return;
 const $=(s,e=root)=>e.querySelector(s),$$=(s,e=root)=>[...e.querySelectorAll(s)],mk=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
 const mq=matchMedia('(prefers-reduced-motion: reduce)'),calm=()=>mq.matches||document.documentElement.classList.contains('still');
-const phone=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)');
+const phone=matchMedia('(max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait)');
 const VA=['vault','Rich talking, with a safe that shuts on your keys'],TU=['turn','A dial turned from 0 to 7'];
 /* c: colours read off the page, at: where on the page each one is, ty and co: where the type and a corner are, r: the corner, t: the ground */
 const B={

@@ -23,8 +23,13 @@ const film1=v=>{near.observe(v);seenV.observe(v)},vid=(n,c='',dir='loops')=>`<vi
  new IntersectionObserver((es,o,e=es[es.length-1])=>{if(e.isIntersecting){restGo.then(load);o.disconnect()}},{rootMargin:'1200px'}).observe(box);
  const put=(e,x,y,s,ry=0,o=1)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) perspective(1500px) rotateY(${ry.toFixed(2)}deg) scale(${s.toFixed(4)}) translate(-180px,-320px)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
  const tag=(e,x,y,o)=>{e.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;e.style.opacity=o;e.style.visibility=o>.004?'visible':'hidden'};
+ /* a phone held sideways has no height to spare, and the corner button is at the foot of it, so the words go beside each take. The takes come in one after the other from the right, the way they do on a laptop */
+ const flat=matchMedia('(orientation:landscape) and (max-height:560px)'),tall=st.dataset.stopsTall,turned=()=>st.dataset.stopsTall=flat.matches?st.dataset.stops:tall;turned();flat.addEventListener('change',turned);
+ const sideways=(x,w,h,c)=>{const y0=top.offsetTop+top.offsetHeight+14,room=h-y0-14,tw=lab[0].offsetWidth,S=Math.max(.1,Math.min(room/640,(tw/.45-tw-12)/360)),pw=360*S,col=pw+12+tw,y=y0+(room-640*S)*.4+320*S,A=seg(x,-.62,-.12),B=seg(x,.22,.8),
+   left=[lerp(lerp(c-col/2,c-col-8,A),c-col*1.5-16,B),lerp(lerp(w+20,c+8,A),c-col/2,B),lerp(w+20,c+col/2+16,B)],come=[1,A,B];
+  ph.forEach((p,i)=>{const u=come[i];p.style.clipPath='none';p.style.zIndex=i+1;put(p,left[i]+pw/2,y,S*lerp(1.1,1,u),lerp(-34,0,u),u>0?1:0);tag(lab[i],left[i]+pw+12,y-lab[i].offsetHeight/2,i?seg(u,.6,.95,'lin'):1)})};
  /* x is how many screens the page has moved since this section locked in place. Two takes are up by the time it does, the third comes in after half a screen */
- const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?70:26);
+ const lay=()=>{const x=still?3:clamp(-box.getBoundingClientRect().top/H(),-1,3),w=V(),h=H(),c=w/2,t0=top.offsetTop+top.offsetHeight+(phone()?18:30),lh=phone()?78:84,room=h-t0-lh-(phone()?70:26);if(flat.matches)return sideways(x,w,h,c);
   if(phone()){const s=Math.min(room/640,(w-92)/360),y=t0+320*s,A=seg(x,.12,.5),B=seg(x,.68,1.06),yl=y+320*s+16;ph.forEach((p,i)=>put(p,c,y,s));ph[1].style.clipPath=`inset(-9px -9px -9px ${lerp(103,-3,A).toFixed(2)}%)`;ph[2].style.clipPath=`inset(-9px -9px -9px ${lerp(103,-3,B).toFixed(2)}%)`;
    tag(lab[0],c,yl,1-seg(A,.35,.6,'lin'));tag(lab[1],c,yl,seg(A,.5,.8,'lin')*(1-seg(B,.35,.6,'lin')));tag(lab[2],c,yl,seg(B,.5,.8,'lin'));return}
   const S=Math.min(room/640,w*(w<1000?.262:.225)/360,.84),sm=S*.84,g=Math.min(w*.042,58),W=(360*S+2*360*sm+2*g),x3=c+W/2-180*S,x2=x3-180*S-g-180*sm,x1=x2-360*sm-g,y=t0+room/2,foot=y+320*S,A=seg(x,-.62,-.12),B=seg(x,.22,.8),mid=360*S*.92+g;

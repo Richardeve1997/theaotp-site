@@ -7,14 +7,14 @@
 .sk-tl,.ck-take,.ck-cur{pointer-events:none}
 /* the chat */
 .ck-wrap{position:absolute;left:0;right:0;top:var(--ct,24svh);bottom:clamp(16px,3svh,32px);display:grid;place-items:center;padding:0 var(--gut);pointer-events:none}
-.ck{--th:clamp(120px,25svh,226px);--p:16px;position:relative;width:100%;max-width:900px;margin-bottom:1.5svh;background:#fff;border:1px solid var(--ice);border-radius:28px;padding:var(--p) var(--p) calc(var(--p)*2 + 54px);pointer-events:auto}
+.ck{--th:clamp(120px,25svh,226px);--p:16px;--in:54px;position:relative;width:100%;max-width:900px;margin-bottom:1.5svh;background:#fff;border:1px solid var(--ice);border-radius:28px;padding:var(--p) var(--p) calc(var(--p)*2 + var(--in));pointer-events:auto}
 .ck-who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .ck-who button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ice);font-size:14.5px;color:var(--ink);transition:box-shadow .25s}.ck-who button:hover{box-shadow:inset 0 0 0 1px var(--ash)}.ck-who button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}.ck-who button:focus-visible{border-radius:14px;outline-color:var(--deep);outline-offset:2px}
 .ck-who img,.ck-re img{width:22px;height:22px;object-fit:contain;flex:none}
 /* where you type. It's tall while the message is being written, and one line once it's sent */
-.ck-in{position:absolute;left:var(--p);right:var(--p);bottom:var(--p);height:54px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--ice);transition:box-shadow .2s}.ck-in.over{box-shadow:inset 0 0 0 2px #026AA1}
-.ck-in>svg{position:absolute;left:16px;bottom:15px;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}.ck-in>span{position:absolute;left:54px;bottom:0;line-height:54px;font-size:16px;color:var(--ash)}
-.ck-in>b{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ice);transition:background .2s}.ck-in>b.ready{background:var(--act)}.ck-in b svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ck-in{position:absolute;left:var(--p);right:var(--p);bottom:var(--p);height:var(--in);border-radius:22px;box-shadow:inset 0 0 0 1px var(--ice);transition:box-shadow .2s}.ck-in.over{box-shadow:inset 0 0 0 2px #026AA1}
+.ck-in>svg{position:absolute;left:16px;bottom:calc((var(--in) - 24px)/2);width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}.ck-in>span{position:absolute;left:54px;bottom:0;line-height:var(--in);font-size:16px;color:var(--ash)}
+.ck-in>b{position:absolute;right:calc((var(--in) - 38px)/2);bottom:calc((var(--in) - 38px)/2);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ice);transition:background .2s}.ck-in>b.ready{background:var(--act)}.ck-in b svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ck-say{--b:1;position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,1.6vw,24px);align-items:center;width:min(100%,43rem);margin:var(--p) 0 0 auto;padding:16px clamp(14px,1.6vw,24px) 16px 16px}
 .ck-say:before{content:"";position:absolute;inset:0;border-radius:22px;background:var(--gl);opacity:var(--b)}
 .ck-slot{position:relative;height:var(--th);aspect-ratio:9/16;border-radius:14px;border:1.5px dashed var(--ash)}
@@ -34,7 +34,7 @@
 .sk-out i{position:absolute;top:50%;right:calc(100% + clamp(22px,3vw,44px));width:calc(2*var(--rw,150px));aspect-ratio:9/16;transform:translateY(-50%);pointer-events:none}
 .sk-out{position:absolute;left:calc(50% + var(--rw,150px) + clamp(22px,3vw,44px));top:50%;width:15em;opacity:0;visibility:hidden;font-size:15px;line-height:1.45;will-change:transform,opacity}.sk-out b{display:block;font:400 22px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;color:var(--ink);margin-bottom:4px}
 .still .sk{height:auto}.still .sk-stage{position:relative;height:auto;padding:var(--room) 0}.still .sk-steps li{--u:1!important}
-@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+@media (max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait){
 /* the bottom 68px belong to the button in the corner and "Keep scrolling" */
 .sk-fall{height:14svh}.sk{height:calc(14svh + 401svh)}.sk-stage{padding-bottom:68px}.ck-wrap{bottom:66px}.still .sk-stage{padding-bottom:var(--room)}
 .sk-tl{width:100%;height:clamp(220px,42svh,400px)}
@@ -46,3 +46,15 @@
 .still .sk-steps{display:block;min-height:0}.still .sk-steps li{height:auto;background:none;padding:14px 0;border-top:2px solid #026AA1}.still .sk-steps li:after{display:none}.still .sk-steps b,.still .sk-steps span{position:static;opacity:1;visibility:visible}.still .sk-steps span{margin-top:6px}}
 @media (max-height:640px) and (min-width:761px){.sk-steps span{display:none}}
 @media (max-height:600px) and (max-width:760px){.live .sk .head p{display:none}}
+/* a phone held sideways: a small heading, the chat with its agents down the left and its arrow clear of the button in the corner, a timeline that takes the height that's left, and one step at a time. The step's words end before the middle, so "Keep scrolling" and the button in the corner have the rest of the row */
+@media (orientation:landscape) and (max-height:560px){
+.live .sk-stage{padding:14px 0;justify-content:flex-start}
+.live .sk .head h2{font-size:24px}.live .sk .head p{display:block;font-size:14.5px;line-height:1.45;margin-top:4px}
+.live .sk-tl{flex:1 1 0;min-height:0;height:auto;margin:12px auto}
+.live .ck-wrap{bottom:12px}.live .ck{--th:clamp(84px,31svh,126px);--p:12px;--in:46px;--who:146px;margin:0;border-radius:22px;padding-left:calc(var(--who) + 2*var(--p))}
+.live .ck-who{position:absolute;left:var(--p);top:var(--p);bottom:var(--p);width:var(--who);grid-template-columns:1fr;gap:6px}.live .ck-who button{justify-content:flex-start;min-height:44px;padding:0 0 0 12px;font-size:14px}
+.live .ck-in{left:calc(var(--who) + 2*var(--p));border-radius:18px}.live .ck-in>b{right:112px}.live .ck-say{width:100%;margin-top:0;padding:10px 16px 10px 10px}.live .ck-say:before{border-radius:18px}.live .ck-re{min-height:34px;margin-top:6px;font-size:15.5px}
+.live .sk-steps{flex:none;position:relative;gap:6px;height:74px}.live .sk-steps li{position:static;padding:0;height:3px;background:var(--ice);border-radius:2px}.live .sk-steps li:before{display:none}.live .sk-steps li:after{position:static;display:block;height:3px}
+.live .sk-steps b,.live .sk-steps span{display:block;position:absolute;left:0;width:max(250px,50% - 90px);opacity:0;visibility:hidden;transition:opacity .22s}.live .sk-steps b{top:12px}.live .sk-steps span{top:35px;margin:0;font-size:14px;line-height:1.36}
+.live .sk-steps li.on b,.live .sk-steps li.on span{opacity:1;visibility:visible}}
+@media (orientation:landscape) and (max-height:560px) and (max-height:359px){.live .sk .head p{display:none}}

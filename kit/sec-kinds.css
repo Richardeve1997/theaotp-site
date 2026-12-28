@@ -47,6 +47,7 @@
 .stack .ks-s{inset:0;background:none}
 .stack .ks-f{left:0;top:0;right:auto;width:var(--fw);height:var(--fh);transform-origin:0 0}
 .stack .ks-c{left:var(--pad);margin-left:0;bottom:var(--bar)}
+.side .ks-c{left:calc(var(--pad) + var(--fw));right:var(--pad);top:var(--pad);width:auto}
 .stack .ks-n{left:calc(var(--pad) + 8px);white-space:nowrap}.stack .ks-n>span{width:auto}
 .stack .ks-b{gap:12px}.stack .ks-b em{min-width:0;font-size:13px}
 .stack .ks:after{content:'';position:absolute;right:17px;bottom:16.500px;width:15px;height:15px;background:linear-gradient(var(--ink),var(--ink)) center/15px 1.500px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.500px 15px no-repeat;transition:opacity .2s}

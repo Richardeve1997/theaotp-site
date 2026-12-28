@@ -47,4 +47,6 @@ details p{padding:0 32px 20px 0;max-width:40em}
 .before .wrap{grid-template-columns:minmax(0,1fr)}
 }
 .ty.all .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+/* a phone held sideways: what's written about each take sits beside it, in three columns. page.js works out the takes from the width of the words */
+@media (orientation:landscape) and (max-height:560px){.hcopy{padding-top:62px}.hcopy h1{font-size:clamp(28px,8.6svh,34px)}.hcopy p{margin:8px 0 14px}.tgrid{grid-template-columns:repeat(3,1fr)}.hover>button.on.on{visibility:hidden}.ctop{top:16px}.clab{width:calc(min(300px,(100vw - 2*var(--gut) - 32px)/3)*.45);margin-left:0;text-align:left}.clab b{font-size:18px}.clab span{text-wrap:wrap}}
 @media (max-width:480px){.ty.all .btn{padding:0 14px;font-size:14px}}

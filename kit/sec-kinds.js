@@ -3,7 +3,7 @@
    Two films are ever loaded at once, the one playing and the one after it. Until a film can play, and whenever the browser won't let it, its still is shown and the edit carries on. */
 (()=>{
 const box=document.getElementById('ki'),K=window.KIT&&KIT.kinds;if(!box||!K)return;
-const root=document.documentElement,sec=box.closest('section'),still=root.classList.contains('still'),small=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)');
+const root=document.documentElement,sec=box.closest('section'),still=root.classList.contains('still'),small=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)'),flat=matchMedia('(orientation:landscape) and (max-height:560px)');
 const N=K.length,FW=1280,FH=932,AR=FW/FH,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,u)=>a+(b-a)*u,ramp=(x,a,b)=>{const u=clamp((x-a)/(b-a));return u*u*(3-2*u)};
 
 /* where each film is picked up, in seconds, and how fast it runs, so the part worth seeing lands inside the shot and the first frame is never empty */
@@ -35,8 +35,9 @@ const S=[...row.children].map((el,i)=>{const q=s=>el.querySelector(s);return{i,e
 let G={},was=false;
 const widest=(()=>{let w=0;return()=>{if(w)return w;const g=document.createElement('canvas').getContext('2d');g.font='400 100px "Inter Tight",Inter,sans-serif';for(const e of E.flat())for(const p of e.p)w=Math.max(w,p.reduce((a,q)=>a+g.measureText(q).width-3.5*q.length,0)+36*(p.length-1)+30);const r=w/100;if(!document.fonts.check('400 20px "Inter Tight"'))w=0;else w=r;return r}})();
 const measure=()=>{const W=box.clientWidth,ph=small.matches,st=box.style;if(!W)return;
- if(ph){const pad=6,bar=48,g=6,fw=W-2*pad,fh=Math.round(fw/AR),fs=clamp((fw-20)/widest(),18,38),cap=Math.round(fs*2.3),open=pad+fh+cap+bar;G={ph,W,pad,bar,g,fw,fh,fs,shut:bar,open,H:open+(N-1)*(bar+g),nm:17}}
- else{const pad=W>1080?8:6,g=W>1080?8:6,bar=W>1080?54:48,fs0=clamp(W*.0286,25,44),cap=Math.round(fs0*1.95),cs=getComputedStyle(sec),head=box.getBoundingClientRect().top-sec.getBoundingClientRect().top,room=clamp(innerHeight-head-parseFloat(cs.paddingBottom),400,700);
+ /* held sideways, the line stands beside the film instead of under it, so both are on the screen at once */const side=ph&&flat.matches;box.classList.toggle('side',side);
+ if(ph){const pad=6,bar=48,g=6,fw=side?Math.round(Math.min(W*.5,(innerHeight-96)*AR)):W-2*pad,fh=Math.round(fw/AR),fs=clamp(((side?W-2*pad-fw:fw)-20)/widest(),18,38),cap=side?0:Math.round(fs*2.3),open=pad+fh+cap+bar;G={ph,W,pad,bar,g,fw,fh,fs,shut:bar,open,H:open+(N-1)*(bar+g),nm:17}}
+ else{const pad=W>1080?8:6,g=W>1080?8:6,bar=W>1080?54:48,fs0=clamp(W*.0286,25,44),cap=Math.round(fs0*1.95),cs=getComputedStyle(sec),head=box.getBoundingClientRect().top-sec.getBoundingClientRect().top,room=clamp(innerHeight-head-parseFloat(cs.paddingBottom),flat.matches?300:400,700);
   const fw0=Math.min((room-pad-cap-bar)*AR,W*.47-2*pad),shut=Math.floor((W-(fw0+2*pad)-(N-1)*g)/(N-1)),open=W-(N-1)*(shut+g),fw=open-2*pad,fh=Math.round(fw/AR);G={ph,W,pad,bar,g,fw,fh,fs:Math.min(fs0,(fw-24)/widest()),shut,open,H:pad+fh+cap+bar,nm:clamp(shut*.156,13,17.5)}}
  for(const[k,v]of Object.entries({'--kh':G.H,'--fw':G.fw,'--fh':G.fh,'--pad':G.pad,'--bar':G.bar,'--cap':G.fs,'--nm':G.nm}))st.setProperty(k,v.toFixed(2)+'px');if(box.classList.toggle('stack',ph)!==was){was=ph;for(const s of S)for(const e of[s.el,s.w,s.f,s.n,s.pan])e.style.cssText=''}
  for(const s of S){const{x,wide,y,z,hide,span}=view(K[s.i]),h=G.H-G.pad-G.bar,iw=Math.max(h*z*AR,span?(G.shut-2*G.pad)/span:0),ih=iw/AR,nw=s.n.firstElementChild.offsetWidth,l=G.pad+(ph?8:4)+nw+(ph?14:18);

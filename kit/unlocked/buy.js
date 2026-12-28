@@ -41,6 +41,17 @@
     429: "That's a lot of tries in a row. Wait a minute, then press it again.",
     0: "The checkout didn't open, and you haven't been charged. Please try again in a minute.",
   };
+  // An answer that takes too long is given up on. AbortSignal.timeout would say it shorter, but Safari before 16 and Chrome before 103 don't have it.
+  const within = (ms) => { const stop = new AbortController(); setTimeout(() => stop.abort(), ms); return stop.signal; };
+  // What became of the press, kept beside the press itself in the site's own count (/f.js): the checkout opened, it didn't and why, or they came back
+  // without paying. The tab remembers when they left. The unlocked page counts nobody, so for someone who paid it's only forgotten.
+  const AWAY = 'aotp_kit_away';
+  const count = (what) => { try { window.aotpEvent('click', 'checkout:' + what); } catch (e) {} };
+  addEventListener('pageshow', () => {
+    let left = 0;
+    try { left = Number(sessionStorage.getItem(AWAY)); sessionStorage.removeItem(AWAY); } catch (e) {}
+    if (left) count('back after ' + Math.round((Date.now() - left) / 1000) + ' s');
+  });
   let busy = false;
 
   async function buy(button) {
@@ -67,12 +78,15 @@
     addEventListener('pageshow', (event) => { if (event.persisted) back(); }, { once: true });
     try {
       const body = JSON.stringify({ browser: await seal(), src: reel() });
-      const res = await fetch(API + '/kit/checkout', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, signal: AbortSignal.timeout(15000) });
+      const res = await fetch(API + '/kit/checkout', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, signal: within(15000) });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.url) { location.assign(data.url); return; }
-      say(NOTES[res.status] || NOTES[0]);
+      if (res.ok && data.url) {
+        try { sessionStorage.setItem(AWAY, Date.now()); } catch (e) {}
+        count('opened'); location.assign(data.url); return;
+      }
+      count('failed ' + res.status); say(NOTES[res.status] || NOTES[0]);
     } catch (e) {
-      say(NOTES[0]);
+      count('failed ' + (e && e.name === 'AbortError' ? 'too slow' : 'no answer')); say(NOTES[0]);
     }
     back();
   }

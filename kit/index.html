@@ -82,6 +82,7 @@ ul,ol{list-style:none;padding:0}
 .btn{min-height:48px;padding:0 22px}
 .btn.sm{padding:0 16px;font-size:14px}
 }
+@media (orientation:landscape) and (max-height:560px){:root{--h2:30px;--room:56px}}
 @media print,(forced-colors:active){
 .btn,.num{background:none!important;color:#08070B!important;-webkit-text-fill-color:#08070B!important}
 .btn{border:1px solid #08070B!important}
@@ -130,6 +131,7 @@ details p{padding:0 32px 20px 0;max-width:40em}
 .before .wrap{grid-template-columns:minmax(0,1fr)}
 }
 .ty.all .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+@media (orientation:landscape) and (max-height:560px){.hcopy{padding-top:62px}.hcopy h1{font-size:clamp(28px,8.6svh,34px)}.hcopy p{margin:8px 0 14px}.tgrid{grid-template-columns:repeat(3,1fr)}.hover>button.on.on{visibility:hidden}.ctop{top:16px}.clab{width:calc(min(300px,(100vw - 2*var(--gut) - 32px)/3)*.45);margin-left:0;text-align:left}.clab b{font-size:18px}.clab span{text-wrap:wrap}}
 @media (max-width:480px){.ty.all .btn{padding:0 14px;font-size:14px}}
 .hover{--m:clamp(14px,1.7vw,26px)}
 .hover>.btn,.hover>button{position:fixed;z-index:40;bottom:calc(var(--m) + var(--lift,0px) + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s linear .4s}
@@ -195,7 +197,8 @@ for(const n of ['touchend','click','keydown'])addEventListener(n,()=>{if(asleep)
 try{
 (()=>{
 const $=s=>document.querySelector(s),hero=$('#hero'),cv=$('#wall'),copy=$('#hcopy'),stage=$('#hstage');
-const still=document.documentElement.classList.contains('still'),small=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)').matches;
+const still=document.documentElement.classList.contains('still'),mq=matchMedia('(max-width:760px),(max-width:1000px) and (orientation:portrait)'),small=mq.matches;
+const flat=matchMedia('(orientation:landscape) and (max-height:560px)');
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,u)=>a+(b-a)*u,io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,out=u=>1-Math.pow(1-u,4);
 const FILMS=small?['wall-s']:['wall-a','wall-b'],COLS=16,ROWS=3,SEG=10,W=1,H=16/9,GAP=.085,R=COLS*(W+GAP)/(2*Math.PI);
 const gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
@@ -229,23 +232,23 @@ const T=FILMS.map((n,i)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE
  const o={t,v:newFilm(true),fresh:false,film:false,has:0},v=o.v;tiny[i].then(im=>put(o,i,im,1));pic(n).then(im=>put(o,i,im,2));
  if(!still){v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';wallUp.then(()=>{v.src=`media/${n}.mp4`;if(on)v.play().catch(()=>{})});const tick=()=>{o.fresh=true;rest();v.requestVideoFrameCallback&&v.requestVideoFrameCallback(tick)};v.requestVideoFrameCallback?v.requestVideoFrameCallback(tick):v.ontimeupdate=()=>o.fresh=true}return o});
 const up=(i,src)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,T[i].t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)};
-let t0=0,on=true,vw=0,vh=0;let cb=0;const size=()=>{vw=stage.clientWidth;vh=stage.clientHeight;cb=copy.offsetTop+copy.offsetHeight;const d=Math.min(devicePixelRatio||1,small?2:1.75);cv.width=Math.round(vw*d);cv.height=Math.round(vh*d);gl.viewport(0,0,cv.width,cv.height)};size();document.fonts.ready.then(size);addEventListener('resize',()=>{size();if(still)draw(0)});
+let t0=0,on=true,vw=0,vh=0;let cb=0,climb=0;const head=copy.querySelector('h1'),bar=$('#nav');const size=()=>{vw=stage.clientWidth;vh=stage.clientHeight;cb=copy.offsetTop+copy.offsetHeight;climb=Math.max(0,copy.offsetTop+head.offsetTop-bar.offsetHeight);const d=Math.min(devicePixelRatio||1,small?2:1.75);cv.width=Math.round(vw*d);cv.height=Math.round(vh*d);gl.viewport(0,0,cv.width,cv.height)};size();document.fonts.ready.then(size);addEventListener('resize',()=>{size();if(still)draw(0)});
 const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o};
 const cam=(x,y,z,yaw,pitch,f,sy)=>{const A=vw/vh,n=.05,fa=60,P=new Float32Array([f,0,0,0, 0,f*A,0,0, 0,-sy,-(fa+n)/(fa-n),-1, 0,0,-2*fa*n/(fa-n),0]),cy=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  return mul(mul(P,mul(new Float32Array([1,0,0,0, 0,cp,sp,0, 0,-sp,cp,0, 0,0,0,1]),new Float32Array([cy,0,s,0, 0,1,0,0, -s,0,cy,0, 0,0,0,1]))),new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, -x,-y,-z,1]))};
 const off=[.2,.7,.45],DIR=[-1,1,1],off32=new Float32Array(3),y32=new Float32Array(3);let vel=0,ly=scrollY,mx=0,my=0,tx=0,ty=0,last=0,sp=0;
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-const draw=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;const p=still?0:clamp(-hero.getBoundingClientRect().top/(hero.offsetHeight-vh||1)),y=scrollY;
+const draw=now=>{const dt=Math.min(.05,(now-last)/1000||0),side=flat.matches,small=mq.matches&&!side;last=now;const p=still?0:clamp(-hero.getBoundingClientRect().top/(hero.offsetHeight-vh||1)),y=scrollY;
  vel+=((y-ly)-vel)*.18;ly=y;mx+=(tx-mx)*.05;my+=(ty-my)*.05;sp+=(p-sp)*(1-Math.exp(-dt*11));if(still)sp=0;
  for(let r=0;r<3;r++){off[r]+=DIR[r]*(dt*(r?.10:.13)+vel*(small?.0016:.00105));off32[r]=off[r]}
  const a=io(clamp(sp/.72)),step=H+GAP*1.15;
- const S=small?{y:-H*.5,z:.9,f:2.35}:{y:-H*.5,z:clamp(1.62-vh/vw*1.05,.7,1.3),f:1.08};S.sy=1-2*(cb+(small?26:44))/vh-S.f*vw/vh*H/(R+S.z);const E=small?{y:0,z:1.75,f:2.62,sy:0}:{y:0,z:1.5,f:1.04*Math.max(1,1.6*vh/vw),sy:0};
+ const S=small?{y:-H*.5,z:.9,f:2.35}:{y:-H*.5,z:clamp(1.62-vh/vw*1.05,.7,1.3),f:1.08};S.sy=1-2*(cb+(small||side?26:44))/vh-S.f*vw/vh*H/(R+S.z);const E=small?{y:0,z:1.75,f:2.62,sy:0}:{y:0,z:1.5,f:1.04*Math.max(1,1.6*vh/vw),sy:0};
  y32[0]=0;y32[1]=-step;y32[2]=step+(1-a)*(small?4.6:3.2);
  gl.uniform1fv(U.off,off32);gl.uniform1fv(U.y,y32);gl.uniform1f(U.in,still?1:t0?clamp((now-t0)/1500):0);gl.uniform1f(U.push,clamp(vel/60,-1,1));
  gl.uniformMatrix4fv(U.m,false,cam(mx*.25,lerp(S.y,E.y,a),lerp(S.z,E.z,a),mx*.07,-my*.03+lerp(0,.0,a),lerp(S.f,E.f,a),lerp(S.sy,E.sy,a)));
  T.forEach((o,i)=>{if(o.fresh&&o.v.readyState>=2){up(i,o.v);o.fresh=false;o.film=true;if(!t0)start()}});
  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);if(t0)gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,(SEG+1)*2,COLS*ROWS);
- const c=clamp(sp/.34);copy.style.opacity=1-c*c;copy.style.transform=`translate3d(0,${(-sp*vh*.55).toFixed(1)}px,0)`;copy.style.visibility=c<1?'visible':'hidden'};
+ const c=clamp(sp/(small||side?.24:.27));copy.style.opacity=1-c*c;copy.style.transform=`translate3d(0,${(-Math.min(sp*vh*.55,climb)).toFixed(1)}px,0)`;copy.style.visibility=c<1?'visible':'hidden'};
 if(still){draw(0);return}
 let run=false;const loop=n=>{if(!on||document.hidden){run=false;return}draw(n);requestAnimationFrame(loop)},go=()=>{if(!run){run=true;ly=scrollY;last=performance.now();requestAnimationFrame(loop)}};
 new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEach(o=>on?o.v.play().catch(()=>{}):o.v.pause());if(on)go()},{rootMargin:'80px'}).observe(hero);document.addEventListener('visibilitychange',go);go();
@@ -267,6 +270,11 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
 @media (max-width:760px),(max-width:1000px) and (orientation:portrait){
 #layers2 .l2-film{width:min(100%,560px,calc((100svh - 200px)*2/3));aspect-ratio:2/3}
 #layers2 .l2-foot{gap:6px}#layers2 ol{gap:2px 15px}#layers2 li{font-size:14px}}
+@media (orientation:landscape) and (max-height:560px){
+#layers2:not([hidden]){display:grid;grid-template-columns:auto minmax(0,27rem);grid-template-rows:1fr auto auto 1fr;justify-content:center;column-gap:clamp(20px,4vw,48px);padding:20px var(--gut)}
+#layers2 .l2-film{grid-column:1;grid-row:1/-1;width:calc((100svh - 40px)*2/3);aspect-ratio:2/3;margin:0}
+#layers2 .l2-head{grid-column:2;grid-row:2;margin:0;padding:0;text-align:left}#layers2 .l2-head p{margin-left:0}
+#layers2 .l2-foot{grid-column:2;grid-row:3;justify-content:flex-start;gap:14px;margin-top:12px;padding:0}#layers2 ol{justify-content:flex-start;gap:2px 16px}}
 @media (prefers-reduced-motion:reduce){#layers2 .l2-film{transform:none!important}#layers2 video,#layers2 button{display:none}#layers2 li,#layers2 li::after{transition:none}}
 @media (forced-colors:active){#layers2 li.on{color:Highlight}}
 @font-face{font-family:'b2-stripe';src:url(brands2/stripe/aa.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -318,7 +326,7 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
 #brand2 .b2-ctl svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #brand2 .b2-ctl .pl,#brand2.held .b2-ctl .pa{display:none}#brand2.held .b2-ctl .pl{display:block}
 #brand2.calm .b2-ctl [data-hold]{display:none}
-@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+@media (max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait){
  #brand2{--u:1px;--cw:min(58vw,280px);--sh:calc(var(--cw)*1.45 + 64px)}
  #brand2 .b2-tabs{gap:6px}#brand2 .b2-tabs button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:5px;padding:8px 2px 8px;min-height:68px;text-align:center}#brand2 .b2-tabs span{font-size:12.5px;letter-spacing:-.01em}
  #brand2 .b2-stage{display:block;min-height:0;margin:26px 0 0}
@@ -330,6 +338,14 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
  #brand2 .b2-floor canvas{width:calc(var(--cw)*3);height:calc(var(--cw)*3);left:calc(var(--cw)*-1.5);top:calc(var(--cw)*-2.05)}
  #brand2 .b2-ctl{position:relative;justify-content:center;top:auto;right:auto;margin-top:10px}
 }
+@media (orientation:landscape) and (max-height:560px){
+ #brand2{--gap:30px;--air:20px;--cw:min((100vw - 2*var(--gut) - var(--gap))/5.5,(100svh - 118px)/1.45,256px);--site:calc(var(--cw)*2.2);--sh:calc(var(--cw)*1.45 + 40px);padding:32px 0 34px}
+ #brand2 .b2-tabs{justify-content:flex-start;gap:5px}#brand2 .b2-tabs button{min-height:44px;gap:7px;padding:5px 10px 5px 6px}#brand2 .b2-tabs i{width:30px;height:30px}#brand2 .b2-tabs span{font-size:14px;letter-spacing:-.01em}
+ #brand2 .b2-ctl{right:var(--gut);top:calc(-44px - var(--air));gap:6px}
+ #brand2 .b2-shot b{font-size:14px}
+ #brand2 .b2-chips{bottom:-24px;gap:4px}#brand2 .b2-chip{gap:5px;height:34px;padding:0 8px 0 6px;border-radius:10px;font-size:13.5px;letter-spacing:-.01em}
+ #brand2 .b2-chip u i{width:18px;height:18px}#brand2 .b2-chip em{font-size:20px}#brand2 .b2-chip s{width:15px;height:15px;border-width:3px 0 0 3px}}
+@media (orientation:landscape) and (max-height:560px) and (max-width:740px){#brand2 .b2-ctl [data-go]{display:none}}
 .kinds{position:relative;background:var(--sign);color:#fff;padding:calc(var(--room)*.8) 0;margin-bottom:-1px;overflow:hidden;overflow:clip}
 .kinds h2{color:#fff}
 .ki{--pad:8px;--bar:54px;--cap:38px;--r:16px;position:relative;width:min(100% - 2*var(--gut),1560px);margin:clamp(24px,4.4svh,44px) auto 0}
@@ -371,6 +387,7 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
 .stack .ks-s{inset:0;background:none}
 .stack .ks-f{left:0;top:0;right:auto;width:var(--fw);height:var(--fh);transform-origin:0 0}
 .stack .ks-c{left:var(--pad);margin-left:0;bottom:var(--bar)}
+.side .ks-c{left:calc(var(--pad) + var(--fw));right:var(--pad);top:var(--pad);width:auto}
 .stack .ks-n{left:calc(var(--pad) + 8px);white-space:nowrap}.stack .ks-n>span{width:auto}
 .stack .ks-b{gap:12px}.stack .ks-b em{min-width:0;font-size:13px}
 .stack .ks:after{content:'';position:absolute;right:17px;bottom:16.500px;width:15px;height:15px;background:linear-gradient(var(--ink),var(--ink)) center/15px 1.500px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.500px 15px no-repeat;transition:opacity .2s}
@@ -381,13 +398,13 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
 .sk-tl{position:relative;flex:none;width:calc(100% - 2*var(--gut));max-width:var(--max);height:clamp(220px,45svh,410px);margin:clamp(18px,3.6svh,36px) auto clamp(18px,3.2svh,30px)}.sk-tl canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 .sk-tl,.ck-take,.ck-cur{pointer-events:none}
 .ck-wrap{position:absolute;left:0;right:0;top:var(--ct,24svh);bottom:clamp(16px,3svh,32px);display:grid;place-items:center;padding:0 var(--gut);pointer-events:none}
-.ck{--th:clamp(120px,25svh,226px);--p:16px;position:relative;width:100%;max-width:900px;margin-bottom:1.5svh;background:#fff;border:1px solid var(--ice);border-radius:28px;padding:var(--p) var(--p) calc(var(--p)*2 + 54px);pointer-events:auto}
+.ck{--th:clamp(120px,25svh,226px);--p:16px;--in:54px;position:relative;width:100%;max-width:900px;margin-bottom:1.5svh;background:#fff;border:1px solid var(--ice);border-radius:28px;padding:var(--p) var(--p) calc(var(--p)*2 + var(--in));pointer-events:auto}
 .ck-who{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .ck-who button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ice);font-size:14.5px;color:var(--ink);transition:box-shadow .25s}.ck-who button:hover{box-shadow:inset 0 0 0 1px var(--ash)}.ck-who button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}.ck-who button:focus-visible{border-radius:14px;outline-color:var(--deep);outline-offset:2px}
 .ck-who img,.ck-re img{width:22px;height:22px;object-fit:contain;flex:none}
-.ck-in{position:absolute;left:var(--p);right:var(--p);bottom:var(--p);height:54px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--ice);transition:box-shadow .2s}.ck-in.over{box-shadow:inset 0 0 0 2px #026AA1}
-.ck-in>svg{position:absolute;left:16px;bottom:15px;width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}.ck-in>span{position:absolute;left:54px;bottom:0;line-height:54px;font-size:16px;color:var(--ash)}
-.ck-in>b{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ice);transition:background .2s}.ck-in>b.ready{background:var(--act)}.ck-in b svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ck-in{position:absolute;left:var(--p);right:var(--p);bottom:var(--p);height:var(--in);border-radius:22px;box-shadow:inset 0 0 0 1px var(--ice);transition:box-shadow .2s}.ck-in.over{box-shadow:inset 0 0 0 2px #026AA1}
+.ck-in>svg{position:absolute;left:16px;bottom:calc((var(--in) - 24px)/2);width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}.ck-in>span{position:absolute;left:54px;bottom:0;line-height:var(--in);font-size:16px;color:var(--ash)}
+.ck-in>b{position:absolute;right:calc((var(--in) - 38px)/2);bottom:calc((var(--in) - 38px)/2);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ice);transition:background .2s}.ck-in>b.ready{background:var(--act)}.ck-in b svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ck-say{--b:1;position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(14px,1.6vw,24px);align-items:center;width:min(100%,43rem);margin:var(--p) 0 0 auto;padding:16px clamp(14px,1.6vw,24px) 16px 16px}
 .ck-say:before{content:"";position:absolute;inset:0;border-radius:22px;background:var(--gl);opacity:var(--b)}
 .ck-slot{position:relative;height:var(--th);aspect-ratio:9/16;border-radius:14px;border:1.5px dashed var(--ash)}
@@ -406,7 +423,7 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
 .sk-out i{position:absolute;top:50%;right:calc(100% + clamp(22px,3vw,44px));width:calc(2*var(--rw,150px));aspect-ratio:9/16;transform:translateY(-50%);pointer-events:none}
 .sk-out{position:absolute;left:calc(50% + var(--rw,150px) + clamp(22px,3vw,44px));top:50%;width:15em;opacity:0;visibility:hidden;font-size:15px;line-height:1.45;will-change:transform,opacity}.sk-out b{display:block;font:400 22px/1.2 'Inter Tight',Inter,sans-serif;letter-spacing:-.025em;color:var(--ink);margin-bottom:4px}
 .still .sk{height:auto}.still .sk-stage{position:relative;height:auto;padding:var(--room) 0}.still .sk-steps li{--u:1!important}
-@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+@media (max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait){
 .sk-fall{height:14svh}.sk{height:calc(14svh + 401svh)}.sk-stage{padding-bottom:68px}.ck-wrap{bottom:66px}.still .sk-stage{padding-bottom:var(--room)}
 .sk-tl{width:100%;height:clamp(220px,42svh,400px)}
 .sk-steps{gap:6px;min-height:104px;position:relative}.sk-steps li{position:static;padding:0;height:3px;background:var(--ice);border-radius:2px;overflow:visible}.sk-steps li:before{display:none}.sk-steps li:after{position:static;display:block;height:3px;border-radius:2px}
@@ -417,6 +434,17 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
 .still .sk-steps{display:block;min-height:0}.still .sk-steps li{height:auto;background:none;padding:14px 0;border-top:2px solid #026AA1}.still .sk-steps li:after{display:none}.still .sk-steps b,.still .sk-steps span{position:static;opacity:1;visibility:visible}.still .sk-steps span{margin-top:6px}}
 @media (max-height:640px) and (min-width:761px){.sk-steps span{display:none}}
 @media (max-height:600px) and (max-width:760px){.live .sk .head p{display:none}}
+@media (orientation:landscape) and (max-height:560px){
+.live .sk-stage{padding:14px 0;justify-content:flex-start}
+.live .sk .head h2{font-size:24px}.live .sk .head p{display:block;font-size:14.5px;line-height:1.45;margin-top:4px}
+.live .sk-tl{flex:1 1 0;min-height:0;height:auto;margin:12px auto}
+.live .ck-wrap{bottom:12px}.live .ck{--th:clamp(84px,31svh,126px);--p:12px;--in:46px;--who:146px;margin:0;border-radius:22px;padding-left:calc(var(--who) + 2*var(--p))}
+.live .ck-who{position:absolute;left:var(--p);top:var(--p);bottom:var(--p);width:var(--who);grid-template-columns:1fr;gap:6px}.live .ck-who button{justify-content:flex-start;min-height:44px;padding:0 0 0 12px;font-size:14px}
+.live .ck-in{left:calc(var(--who) + 2*var(--p));border-radius:18px}.live .ck-in>b{right:112px}.live .ck-say{width:100%;margin-top:0;padding:10px 16px 10px 10px}.live .ck-say:before{border-radius:18px}.live .ck-re{min-height:34px;margin-top:6px;font-size:15.5px}
+.live .sk-steps{flex:none;position:relative;gap:6px;height:74px}.live .sk-steps li{position:static;padding:0;height:3px;background:var(--ice);border-radius:2px}.live .sk-steps li:before{display:none}.live .sk-steps li:after{position:static;display:block;height:3px}
+.live .sk-steps b,.live .sk-steps span{display:block;position:absolute;left:0;width:max(250px,50% - 90px);opacity:0;visibility:hidden;transition:opacity .22s}.live .sk-steps b{top:12px}.live .sk-steps span{top:35px;margin:0;font-size:14px;line-height:1.36}
+.live .sk-steps li.on b,.live .sk-steps li.on span{opacity:1;visibility:visible}}
+@media (orientation:landscape) and (max-height:560px) and (max-height:359px){.live .sk .head p{display:none}}
 .kit{padding:clamp(56px,8.4svh,96px) 0 var(--room);overflow:hidden;overflow:clip}
 .pk{--bh:clamp(410px,56.5svh,500px);--by:24px;--bd:76px;--deep:92px;--far:1500px;position:relative;isolation:isolate;height:var(--bh);margin-top:clamp(36px,5.1svh,52px);perspective:var(--far);perspective-origin:50% -330px}
 .pk-in{position:absolute;inset:0;transform-style:preserve-3d}
@@ -510,6 +538,7 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
 .live .pk:not(.in) .pk-d{transform:translate3d(16px,74px,-30px) rotateY(-9deg) rotateX(4deg)}
 .pay{display:grid;grid-template-columns:1fr;gap:7px}.pay span{display:flex;justify-content:space-between}.pay small{margin-top:4px}
 }
+@media (orientation:landscape) and (max-height:560px) and (max-width:760px){.pk-band .fine{font-size:13px}}
 .close{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#EFEBE7 0%,#CBDBDF 5%,#9DCBDD 10%,#6DB9DC 15%,#3EA9DA 20%,#1199D7 26%,#0282C0 36%,#026AA1 56%,#024F80 100%)}
 .close>canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .close-in{position:relative;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:24px;min-height:clamp(540px,90svh,800px);padding-top:clamp(120px,19svh,170px)}
@@ -526,12 +555,13 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
 .foot a:hover{text-decoration:underline}
 .foot img{height:28px;width:auto}
 
-@media (max-width:760px),(max-width:1000px) and (orientation:portrait){
+@media (max-width:760px) and (min-height:561px),(max-width:1000px) and (orientation:portrait){
 .close{background:linear-gradient(180deg,#EFEBE7 0%,#CBDBDF 3.5%,#9DCBDD 6%,#6DB9DC 8.500%,#3EA9DA 11%,#1199D7 14%,#0282C0 24%,#026AA1 50%,#024F80 100%)}
 .close-in{grid-template-columns:1fr;min-height:0;padding-top:158px;text-align:center}
 .close-say{padding-bottom:26px}.close h2{font-size:clamp(46px,14.200vw,84px);margin-bottom:24px}
 .close-me{width:min(88vw,46svh,480px);margin:0 auto}
-.foot .wrap{flex-direction:column;align-items:flex-start;padding-top:28px;padding-bottom:30px}.foot nav{gap:2px 24px}}</style>
+.foot .wrap{flex-direction:column;align-items:flex-start;padding-top:28px;padding-bottom:30px}.foot nav{gap:2px 24px}}
+@media (orientation:landscape) and (max-height:560px){.close-in{min-height:100svh;padding-top:64px}.close-say{padding-bottom:24px}.close h2{font-size:clamp(40px,13svh,60px);margin-bottom:18px}.close-me{width:min(42vw,76svh);margin-right:0}}</style>
 
 <!-- 2: the same take, three ways -->
 <section class="cmp" id="compare" aria-labelledby="h-cmp">
@@ -554,9 +584,9 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
   </div>
   <div class="l2-film" id="l2-film">
     <picture>
-      <source media="(prefers-reduced-motion:reduce) and (max-width:760px),(prefers-reduced-motion:reduce) and (max-width:1000px) and (orientation:portrait)" srcset="media/layers-tall-open.webp" width="1080" height="1620">
+      <source media="(prefers-reduced-motion:reduce) and (max-width:760px),(prefers-reduced-motion:reduce) and (max-width:1000px) and (orientation:portrait),(prefers-reduced-motion:reduce) and (orientation:landscape) and (max-height:560px)" srcset="media/layers-tall-open.webp" width="1080" height="1620">
       <source media="(prefers-reduced-motion:reduce)" srcset="media/layers-wide-open.webp" width="1920" height="1080">
-      <source media="(max-width:760px),(max-width:1000px) and (orientation:portrait)" srcset="media/layers-tall.webp" width="1080" height="1620">
+      <source media="(max-width:760px),(max-width:1000px) and (orientation:portrait),(orientation:landscape) and (max-height:560px)" srcset="media/layers-tall.webp" width="1080" height="1620">
       <img src="media/layers-wide.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="One of my Reels opens into five layers. The motion graphic comes to the front and turns from a black hole into a globe, a glass ball, falling dominoes and a tree, then everything folds back into the Reel.">
     </picture>
     <video id="l2-video" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>
@@ -675,6 +705,6 @@ new IntersectionObserver((es,_,e=es[es.length-1])=>{on=e.isIntersecting;T.forEac
   <div class="foot"><div class="wrap"><img loading="lazy" src="/home/img/lockup-original-white.svg" alt="Art of the Possible" width="897" height="112"><nav aria-label="Footer"><a href="/">Home</a><a href="/guides/">Guides</a><a href="https://www.instagram.com/artofthepossible.ai/">Instagram</a><a href="/kit/unlocked/">Open your kit</a><a href="/kit/terms/">Refunds and privacy</a></nav></div></div>
 </footer>
 
-<script src="all.js?v=fd2531eb" data-from="page-data.js sec-layers.js sec-brand.js unlocked/buy.js sec-kinds.js sec-skill.js sec-kit.js sec-close.js page.js hover.js"></script>
+<script src="all.js?v=d06a5a70" data-from="page-data.js sec-layers.js sec-brand.js unlocked/buy.js sec-kinds.js sec-skill.js sec-kit.js sec-close.js page.js hover.js"></script>
 </body>
 </html>
