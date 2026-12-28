@@ -46,7 +46,7 @@ function sqliteDb({ fail = false } = {}) {
   const check = () => { if (fail) throw new Error('d1 down'); };
   const prepare = (sql) => ({
     bind: (...args) => ({
-      exec: () => db.prepare(sql).run(...args),
+      exec: () => ({ results: db.prepare(sql).all(...args) }),
       run: async () => { check(); db.prepare(sql).run(...args); },
       first: async () => { check(); return db.prepare(sql).get(...args) ?? null; },
       all: async () => { check(); return { results: db.prepare(sql).all(...args) }; },
@@ -58,8 +58,9 @@ function sqliteDb({ fail = false } = {}) {
       check();
       db.exec('BEGIN');
       try {
-        statements.forEach((s) => s.exec());
+        const results = statements.map((s) => s.exec());
         db.exec('COMMIT');
+        return results;
       } catch (err) {
         db.exec('ROLLBACK');
         throw err;
@@ -840,6 +841,7 @@ test('kit: a shared download link stops after an hour or four uses, and says wha
   assert.notEqual(fresh.path, path);
   const burst = await Promise.all(Array.from({ length: 9 }, () => get(fresh.path)));
   assert.equal(burst.filter((r) => r.status === 200).length, LIMITS.linkUses);
+  assert.equal(s.sales()[0].downloads, 2 + LIMITS.linkUses, 'an exhausted link never counts against the order');
   assert.equal(burst.filter((r) => r.status === 410).length, 9 - LIMITS.linkUses);
   // One link, one file. And nothing in the database is a link.
   const other = await (await me.link()).json();
@@ -856,6 +858,7 @@ test('kit: ten downloads a day and twenty a version, and a new version starts th
   const links = await Promise.all(Array.from({ length: 4 }, async () => (await (await me.link()).json()).path));
   const burst = await Promise.all(Array.from({ length: 16 }, (_, i) => s.send(links[i % 4], { method: 'GET' })));
   assert.equal(burst.filter((r) => r.status === 200).length, 10);
+  assert.equal(s.env.DB.rows('SELECT sum(uses) AS n FROM kit_links')[0].n, 10, 'a refused download never spends a link use');
   assert.match(await burst.find((r) => r.status === 429).text(), /10 downloads for today/);
   const today = await me.link();
   assert.deepEqual([today.status, await today.json()], [429, { limit: 'day', ref: me.page.ref }]);
@@ -876,6 +879,39 @@ test('kit: ten downloads a day and twenty a version, and a new version starts th
   s.env.DB.raw.exec("UPDATE kit_purchases SET version = '0.9', downloads = 20, day_downloads = 0");  // as if they had all been of the last version
   assert.equal((await me.get()).status, 200);
   assert.deepEqual(s.env.DB.rows('SELECT downloads, day_downloads, version_downloads FROM kit_purchases'), [{ downloads: 21, day_downloads: 1, version_downloads: 1 }]);
+});
+
+test('kit: a failure writing either download counter leaves the same link and order intact', async (t) => {
+  clockOf(t);
+  const s = shop(), me = await s.buyer(), { path } = await (await me.link()).json();
+  const start = () => s.send(path, { method: 'GET' });
+  const counters = () => s.env.DB.rows('SELECT uses, downloads, day_downloads, version_downloads FROM kit_links JOIN kit_purchases USING(session)')[0];
+  for (const column of ['downloads ON kit_purchases', 'uses ON kit_links']) {
+    s.env.DB.raw.exec(`CREATE TRIGGER fail_write BEFORE UPDATE OF ${column} BEGIN SELECT RAISE(ABORT, 'simulated write failure'); END`);
+    for (let i = 0; i < LIMITS.linkUses; i++) {
+      assert.equal((await start()).status, 503);
+      assert.deepEqual(counters(), { uses: 0, downloads: 0, day_downloads: 0, version_downloads: 0 });
+    }
+    s.env.DB.raw.exec('DROP TRIGGER fail_write');
+  }
+  assert.equal((await start()).status, 200);
+  assert.deepEqual(counters(), { uses: 1, downloads: 1, day_downloads: 1, version_downloads: 1 });
+});
+
+// Storage that failed as a download started used to spend the link and the day's count, so the buyer was locked out of a zip they never got.
+test('kit: a zip that goes missing, changes or can\'t be read as a download starts costs the buyer nothing', async (t) => {
+  clockOf(t);
+  const s = shop(), me = await s.buyer(), { path } = await (await me.link()).json(), { get } = s.env.KIT;
+  const start = () => s.send(path, { method: 'GET' });
+  const counts = () => s.env.DB.rows('SELECT l.uses, p.downloads, p.day_downloads, p.version_downloads FROM kit_links l JOIN kit_purchases p ON p.session = l.session')[0];
+  const whole = (how) => how.range && how.range.offset === 0;  // the last read, the one that sends the zip
+  for (const broken of [() => null, () => ({ size: 1, etag: 'another file' }), () => { throw new Error('storage is down'); }]) {
+    s.env.KIT.get = async (name, how = {}) => (whole(how) ? broken() : get(name, how));
+    for (let i = 0; i < 6; i++) assert.deepEqual([(await start()).status, counts()], [503, { uses: 0, downloads: 0, day_downloads: 0, version_downloads: 0 }]);
+  }
+  s.env.KIT.get = get;
+  assert.equal((await start()).status, 200, 'and the same link works once the zip is back');
+  assert.deepEqual(counts(), { uses: 1, downloads: 1, day_downloads: 1, version_downloads: 1 });
 });
 
 test('kit: a refund closes the page, the links and the codes, twice is the same as once, and a failed refund opens them again', async (t) => {

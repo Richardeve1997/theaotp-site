@@ -36,7 +36,7 @@ function sqliteDb({ fail = false } = {}) {
   const check = () => { if (fail) throw new Error('d1 down'); };
   const prepare = (sql) => ({
     bind: (...args) => ({
-      exec: () => db.prepare(sql).run(...args),
+      exec: () => ({ results: db.prepare(sql).all(...args) }),
       run: async () => { check(); db.prepare(sql).run(...args); },
       first: async () => { check(); return db.prepare(sql).get(...args) ?? null; },
       all: async () => { check(); return { results: db.prepare(sql).all(...args) }; },
@@ -48,8 +48,9 @@ function sqliteDb({ fail = false } = {}) {
       check();
       db.exec('BEGIN');
       try {
-        statements.forEach((s) => s.exec());
+        const results = statements.map((s) => s.exec());
         db.exec('COMMIT');
+        return results;
       } catch (err) {
         db.exec('ROLLBACK');
         throw err;
