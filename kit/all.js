@@ -180,6 +180,33 @@ try{
   });
   let busy = false;
 
+  // The checkout is asked for before anybody presses, as soon as a buy button is near the screen, so the press goes straight to Stripe's page. Asked
+  // for at the press, it's two to three seconds on a phone before Stripe's own page even starts to load.
+  // One that failed, or that has been waiting for most of the day Stripe keeps a checkout open, is asked for again at the press.
+  let next = null;
+  async function ask() {
+    try {
+      const body = JSON.stringify({ browser: await seal(), src: reel() });
+      const res = await fetch(API + '/kit/checkout', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, signal: within(15000) });
+      const { url } = await res.json().catch(() => ({}));
+      return res.ok && url ? { url } : { why: String(res.status), note: NOTES[res.status] };
+    } catch (e) { return { why: e && e.name === 'AbortError' ? 'too slow' : 'no answer' }; }
+  }
+  function ready() {
+    if (!next || Date.now() - next.at > 20 * 3600 * 1000) next = { at: Date.now(), answer: ask() };
+    return next.answer;
+  }
+  // A browser without IntersectionObserver asks at the press.
+  function watch() {
+    if (typeof IntersectionObserver !== 'function') return;
+    const eye = new IntersectionObserver((seen) => {
+      if (!seen.some((s) => s.isIntersecting)) return;
+      eye.disconnect(); ready();
+      const line = document.createElement('link'); line.rel = 'preconnect'; line.href = 'https://checkout.stripe.com'; document.head.append(line);
+    }, { rootMargin: '150% 0px' });
+    document.querySelectorAll('[data-buy]').forEach((b) => eye.observe(b));
+  }
+
   async function buy(button) {
     if (busy) return;
     busy = true;
@@ -201,21 +228,23 @@ try{
       button.removeAttribute('aria-busy');
     };
     // Coming back with the browser's back button shows this page as it was left, so put the button right again.
-    addEventListener('pageshow', (event) => { if (event.persisted) back(); }, { once: true });
-    try {
-      const body = JSON.stringify({ browser: await seal(), src: reel() });
-      const res = await fetch(API + '/kit/checkout', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, signal: within(15000) });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.url) {
-        try { sessionStorage.setItem(AWAY, Date.now()); } catch (e) {}
-        count('opened'); location.assign(data.url); return;
-      }
-      count('failed ' + res.status); say(NOTES[res.status] || NOTES[0]);
-    } catch (e) {
-      count('failed ' + (e && e.name === 'AbortError' ? 'too slow' : 'no answer')); say(NOTES[0]);
+    let stuck;
+    addEventListener('pageshow', (event) => { if (event.persisted) { clearTimeout(stuck); back(); ready(); } }, { once: true });
+    const early = next;
+    let got = await ready();
+    if (!got.url && early === next) { next = null; got = await ready(); }
+    next = null;  // the next press gets a checkout of its own: this one may be paid by then
+    if (got.url) {
+      try { sessionStorage.setItem(AWAY, Date.now()); } catch (e) {}
+      count('opened'); location.assign(got.url);
+      stuck = setTimeout(back, 12000);  // still here: they stopped Stripe's page from loading, so the button works again
+      return;
     }
+    count('failed ' + got.why); say(got.note || NOTES[0]);
     back();
   }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 
   window.AOTPKit = { API, buy, secret, been: () => Boolean(kept()) };
 })();

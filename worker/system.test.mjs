@@ -1274,7 +1274,7 @@ test('page: what happens after the press is recorded: the checkout opened, it di
       const window = counts ? { aotpEvent: (type, label) => said.push([type, label]) } : {}, shows = [];
       const store = { getItem: (k) => { if (refuses) throw new Error('blocked'); return kept.get(k) ?? null; }, setItem: (k, v) => { if (refuses) throw new Error('blocked'); kept.set(k, String(v)); }, removeItem: (k) => kept.delete(k) };
       runInNewContext(readFileSync(new URL('../system/buy.js', import.meta.url), 'utf8'), {
-        window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal: OldSignal, AbortController, Date: { now: () => now }, setTimeout: (work, ms) => setTimeout(work, ms).unref(),
+        window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal: OldSignal, AbortController, Date: { now: () => now }, setTimeout: (work, ms) => setTimeout(work, ms).unref(), clearTimeout,
         addEventListener: (what, then, how) => { if (what === 'pageshow') shows.push([then, how]); }, document: { querySelector: () => null, readyState: 'loading', addEventListener() {} },
         location: { hostname: 'theaotp.com', assign: (url) => went.push(url) }, localStorage: { getItem: () => null, setItem() {} }, sessionStorage: store, fetch: async () => answer(),
       });
@@ -1304,6 +1304,52 @@ test('page: what happens after the press is recorded: the checkout opened, it di
   }
   // A browser that counts nobody, or keeps nothing, still gets to the checkout.
   for (const how of [{ counts: false }, { refuses: true }]) { t = tab(); await t.page(how).buy(); assert.deepEqual(t.went, [URL_]); }
+});
+
+// 30 December 2026: asking for the checkout at the press was the part of the wait we could take away.
+test('page: the checkout is asked for once the price is near, and the press goes straight to it', async () => {
+  const pay = (n) => 'https://checkout.stripe.com/c/pay/cs_test_' + n, settle = () => new Promise((done) => setTimeout(done, 5));
+  const visit = ({ answers = [], eyes = true } = {}) => {
+    let now = 1e12, near = () => {};
+    const asked = [], said = [], went = [], shows = [], timers = [], left = [...answers], kept = new Map(), window = { aotpEvent: (type, label) => said.push(label), aotpCtx: () => ({ src: 'sys-3f9a' }) };
+    class Eye { constructor(then) { near = () => then([{ isIntersecting: true }]); } observe() {} disconnect() { near = () => {}; } }
+    const store = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, String(v)), removeItem: (k) => kept.delete(k) };
+    runInNewContext(readFileSync(new URL('../system/buy.js', import.meta.url), 'utf8'), {
+      window, crypto, btoa, TextEncoder, Uint8Array, AbortSignal: OldSignal, AbortController, Date: { now: () => now }, ...(eyes ? { IntersectionObserver: Eye } : {}),
+      setTimeout: (work, ms) => { const t = setTimeout(work, ms).unref(); timers.push({ work, ms, t }); return t; }, clearTimeout: (t) => { clearTimeout(t); timers.forEach((x) => { if (x.t === t) x.off = true; }); },
+      addEventListener: (what, then) => { if (what === 'pageshow') shows.push(then); }, localStorage: store, sessionStorage: store, location: { hostname: 'theaotp.com', assign: (url) => went.push(url) },
+      document: { querySelector: () => null, querySelectorAll: () => [{}], createElement: () => ({}), head: { append() {} }, readyState: 'complete' },
+      fetch: async (url, init) => { asked.push(JSON.parse(init.body)); return (left.shift() || (() => Response.json({ url: pay(asked.length) })))(); },
+    });
+    return { asked, said, went, kept, timers, near: async () => { near(); await settle(); }, buy: () => window.AOTPKit.buy(), wait: (seconds) => { now += seconds * 1000; }, back: async () => { shows.forEach((then) => then({ persisted: true })); await settle(); } };
+  };
+  // Nobody near the price: nothing is asked for. Near it: once, with the same two things a press sends, and nothing is said about it.
+  let v = visit(); await settle(); assert.deepEqual([v.asked, v.said, v.went], [[], [], []]);
+  await v.near(); await v.near();
+  assert.deepEqual([v.asked, v.said, v.went], [[{ browser: sha(v.kept.get('aotp_system_browser')), src: 'sys-3f9a' }], [], []]);
+  // The press uses it, asks for nothing more, and the next press gets a new one: the first may be paid by then.
+  await v.buy(); assert.deepEqual([v.asked.length, v.said, v.went], [1, ['checkout:opened'], [pay(1)]]);
+  v.wait(9); await v.back(); assert.deepEqual([v.asked.length, v.said], [2, ['checkout:opened', 'checkout:back after 9 s']]);
+  await v.buy(); assert.deepEqual([v.asked.length, v.went], [2, [pay(1), pay(2)]]);
+  // Pressed while it's still on its way: the press waits for that one.
+  let send; v = visit({ answers: [() => new Promise((done) => { send = () => done(Response.json({ url: pay('late') })); })] });
+  await v.near(); const pressed = v.buy(); await settle(); assert.deepEqual([v.asked.length, v.went], [1, []]);
+  send(); await pressed; assert.deepEqual([v.asked.length, v.went, v.said], [1, [pay('late')], ['checkout:opened']]);
+  // The early one failed: the press asks again, and only what became of the press is written down.
+  v = visit({ answers: [() => new Response('{}', { status: 503 })] }); await v.near(); assert.deepEqual(v.said, []);
+  await v.buy(); assert.deepEqual([v.asked.length, v.went, v.said], [2, [pay(2)], ['checkout:opened']]);
+  v = visit({ answers: [() => { throw new TypeError('offline'); }, () => new Response('{}', { status: 502 })] }); await v.near(); await v.buy();
+  assert.deepEqual([v.asked.length, v.went, v.said], [2, [], ['checkout:failed 502']]);
+  // Stripe closes a checkout after a day. One from yesterday isn't used.
+  v = visit(); await v.near(); v.wait(21 * 3600); await v.buy(); assert.deepEqual([v.asked.length, v.went], [2, [pay(2)]]);
+  v = visit(); await v.near(); v.wait(19 * 3600); await v.buy(); assert.deepEqual([v.asked.length, v.went], [1, [pay(1)]]);
+  // A browser too old to say what's near still buys, asking at the press. A press that fails there isn't tried twice.
+  v = visit({ eyes: false }); await v.near(); assert.equal(v.asked.length, 0); await v.buy(); assert.deepEqual([v.asked.length, v.went], [1, [pay(1)]]);
+  v = visit({ eyes: false, answers: [() => new Response('{}', { status: 503 })] }); await v.buy(); assert.deepEqual([v.asked.length, v.said], [1, ['checkout:failed 503']]);
+  // They stopped Stripe's page from loading, so they never left: the button works again after a while. Somebody who left and came back isn't interrupted.
+  v = visit(); await v.near(); await v.buy(); await v.buy(); assert.equal(v.went.length, 1, 'a second press while it opens does nothing');
+  v.timers.find((t) => t.ms === 12000).work(); await v.buy(); assert.equal(v.went.length, 2);
+  v = visit(); await v.near(); await v.buy(); await v.back(); assert.equal(v.timers.find((t) => t.ms === 12000).off, true);
 });
 
 test('page: the kit and the system keep nothing in the browser under the same name', async () => {
