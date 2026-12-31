@@ -272,6 +272,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 }
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/handy/">
@@ -303,7 +304,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
    "mainEntityOfPage": "https://theaotp.com/handy/",
    "inLanguage": "en",
    "datePublished": "2026-10-19",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -375,7 +376,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "Does Handy work offline?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Handy downloads a speech model once, and after that it transcribes on your own computer without the internet. You can test it by turning off Wi-Fi and dictating again. Your audio never goes to a server unless you switch on AI clean-up."
+      "text": "Yes. Handy downloads a speech model once, and after that it transcribes on your own computer without the internet. You can test it by turning off Wi-Fi and dictating again. Your audio never goes to a server. If you turn on the optional AI clean-up, your text goes to the provider you pick."
      }
     },
     {
@@ -415,7 +416,6 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -433,7 +433,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Handy setup kit</li></ol></nav>
   <h2 id="gi-intro-h">How to set up Handy, the free offline dictation app</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;FREE&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Handy is and what it replaces in Wispr Flow, job by job</li><li>What it costs next to Wispr Flow Pro, for one person and for a team</li><li>A prompt that has Claude Code install, test and set up Handy for you</li><li>Your first ten minutes: model, permissions, a test and the shortcut</li><li>Tips, including custom words, dictating notes and keeping it fully private</li></ul></div>
@@ -687,7 +687,7 @@ Work through the steps below in order. Before each step, tell me in one line wha
 </section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>Is Handy really free?</h3><p>Yes. Handy is open source under the MIT licence, with no account, subscription or word limit. The only possible cost is the optional AI clean-up feature, which uses your own API key, so the provider behind that key bills you if you turn it on.</p></div><div class="gi-qa"><h3>Does Handy work offline?</h3><p>Yes. Handy downloads a speech model once, and after that it transcribes on your own computer without the internet. You can test it by turning off Wi-Fi and dictating again. Your audio never goes to a server unless you switch on AI clean-up.</p></div><div class="gi-qa"><h3>How does Handy compare to Wispr Flow?</h3><p>Both type what you say into any app. Wispr Flow transcribes in the cloud, polishes text with AI and has mobile apps, with Pro at $15 a month or $12 billed annually. Handy runs locally on Mac, Windows and Linux, costs nothing and has no mobile app.</p></div><div class="gi-qa"><h3>What is the keyboard shortcut for Handy?</h3><p>By default, hold option and space on a Mac, or ctrl and space on Windows and Linux, talk, then let go. Under Shortcut Behavior you can choose Auto, Hold or Toggle. On Linux with Wayland, set a desktop shortcut that runs handy --toggle-transcription.</p></div><div class="gi-qa"><h3>Why doesn&#x27;t Handy type anything after I speak?</h3><p>Open History in Handy&#x27;s settings. If your words are there, Handy heard you and the paste step is failing: on a Mac, switch on Accessibility for Handy, and on Linux install xdotool or wtype. If History is empty, check which microphone Handy is using.</p></div><div class="gi-qa"><h3>Can someone set up private AI tools for my whole team?</h3><p>Yes, I can, as paid advisory work. You tell me what you want AI to do and which information has to stay private. I work out which tools suit, then get your team using them. Anything that has to be built goes to an AI engineer from my network. Send me a short note at <a href="https://theaotp.com/?g=handy#work">theaotp.com/#work</a>. For dictation on your own computer, the free prompt in this guide is enough.</p></div><!-- offer question --></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Is Handy really free?</h3><p>Yes. Handy is open source under the MIT licence, with no account, subscription or word limit. The only possible cost is the optional AI clean-up feature, which uses your own API key, so the provider behind that key bills you if you turn it on.</p></div><div class="gi-qa"><h3>Does Handy work offline?</h3><p>Yes. Handy downloads a speech model once, and after that it transcribes on your own computer without the internet. You can test it by turning off Wi-Fi and dictating again. Your audio never goes to a server. If you turn on the optional AI clean-up, your text goes to the provider you pick.</p></div><div class="gi-qa"><h3>How does Handy compare to Wispr Flow?</h3><p>Both type what you say into any app. Wispr Flow transcribes in the cloud, polishes text with AI and has mobile apps, with Pro at $15 a month or $12 billed annually. Handy runs locally on Mac, Windows and Linux, costs nothing and has no mobile app.</p></div><div class="gi-qa"><h3>What is the keyboard shortcut for Handy?</h3><p>By default, hold option and space on a Mac, or ctrl and space on Windows and Linux, talk, then let go. Under Shortcut Behavior you can choose Auto, Hold or Toggle. On Linux with Wayland, set a desktop shortcut that runs handy --toggle-transcription.</p></div><div class="gi-qa"><h3>Why doesn&#x27;t Handy type anything after I speak?</h3><p>Open History in Handy&#x27;s settings. If your words are there, Handy heard you and the paste step is failing: on a Mac, switch on Accessibility for Handy, and on Linux install xdotool or wtype. If History is empty, check which microphone Handy is using.</p></div><div class="gi-qa"><h3>Can someone set up private AI tools for my whole team?</h3><p>Yes, I can, as paid advisory work. You tell me what you want AI to do and which information has to stay private. I work out which tools suit, then get your team using them. Anything that has to be built goes to an AI engineer from my network. Send me a short note at <a href="https://theaotp.com/?g=handy#work">theaotp.com/#work</a>. For dictation on your own computer, the free prompt in this guide is enough.</p></div><!-- offer question --></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>

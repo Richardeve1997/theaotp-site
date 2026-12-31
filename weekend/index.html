@@ -274,6 +274,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 }
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/weekend/">
@@ -305,7 +306,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
    "mainEntityOfPage": "https://theaotp.com/weekend/",
    "inLanguage": "en",
    "datePublished": "2026-10-12",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -377,7 +378,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "Which Claude plan do I need for Claude Code?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Claude Code in the desktop app needs a paid plan: Pro, Max, Team or Enterprise. You also need the Claude desktop app, which runs on Mac and Windows, with Linux in beta. The free claude.ai plan doesn't include Claude Code."
+      "text": "Claude Code in the desktop app needs a paid plan: Pro, Max, Ultra, Team or Enterprise. You also need the Claude desktop app, which runs on Mac and Windows, with Linux in beta. The free claude.ai plan doesn't include Claude Code."
      }
     },
     {
@@ -393,7 +394,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "Can Claude connect to my bank account?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not directly for an ordinary bank account at the time of writing: there's no bank connector in Claude's directory. Export a statement or CSV from your bank or accounting software, remove account numbers where you can, and let Claude read the file. Some accounting software has its own connector in the directory."
+      "text": "In the US, yes, with Personal Finance. It's a beta for the Pro, Max and Ultra plans and it's still rolling out. It links your bank through Plaid so Claude can read your accounts in a chat, but it can't move money and it doesn't work in Claude Code. Anywhere else, export a statement or CSV from your bank or accounting software, remove account numbers where you can, and let Claude read the file. Some business accounts and accounting tools, such as Mercury and Xero, have their own connector in Claude's directory."
      }
     },
     {
@@ -409,7 +410,6 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -421,13 +421,13 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
       <h1>Five Claude projects worth your weekend.<br> Here's the full guide.</h1>
     </div>
-    <p class="dek">Five Claude projects for a free weekend, for business owners who want to learn by building: a content engine, a website, a second brain, an admin dashboard and a weekly review agent. Each has what you end up with, what you need, the tools by name, the steps and roughly how long it takes. I didn't make any of these tools, and none of the links are affiliate links.</p>
+    <p class="dek">Five Claude projects for a free weekend, for business owners who want to learn by building: a content engine, a website, a second brain, an admin dashboard and a weekly review agent. Each has what you end up with, what you need, the tools by name, the steps and roughly how long it takes. I didn't make any of the tools in the steps, and none of the links are affiliate links.</p>
   </div>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Weekend guide</li></ol></nav>
   <h2 id="gi-intro-h">Five Claude projects to build for your business this weekend</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;weekend&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>A content engine: find what works in your market with Apify, make your version, post through Zernio</li><li>A one-page website built in Claude&#x27;s Code tab and published free with Netlify Drop</li><li>A second brain for your business, built on Andrej Karpathy&#x27;s LLM Wiki idea</li><li>A private admin dashboard fed by Gmail, Google Calendar and your bank export</li><li>A weekly review agent that reads your AI chats and suggests skills to build</li></ul></div>
@@ -485,7 +485,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <div class="step-kicker">Start here</div>
   <div>
     <h2>Five projects. Pick one.</h2>
-    <p class="lede">Each one teaches you more than a Claude course ever could, and each can make you money or save you time. You don't have to do all five this weekend.</p>
+    <p class="lede">Each one teaches you more than a Claude course ever could, and each leaves you with something you can use in your business. You don't have to do all five this weekend.</p>
     <ol class="index">
       <li><span class="n">01</span><a href="#engine">A content engine</a><span class="st">About a day</span></li>
       <li><span class="n">02</span><a href="#website">A real website</a><span class="st">An afternoon</span></li>
@@ -495,7 +495,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     </ol>
 
     <p class="inst">What you need for all five</p>
-    <p>A paid Claude plan. Claude Code in the desktop app needs Pro, Max, Team or Enterprise. You also need the <a href="https://claude.com/download" target="_blank" rel="noopener">Claude desktop app</a>, which runs on Mac and Windows (Linux is in beta). Make a new, empty folder for each project and keep everything for it in there.</p>
+    <p>A paid Claude plan. Claude Code in the desktop app needs Pro, Max, Ultra, Team or Enterprise. You also need the <a href="https://claude.com/download" target="_blank" rel="noopener">Claude desktop app</a>, which runs on Mac and Windows (Linux is in beta). Make a new, empty folder for each project and keep everything for it in there.</p>
 
     <p class="inst">How you'll work in Claude</p>
     <p>Most of the work happens in the Code tab of the desktop app, and the routine is the same every time. <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Anthropic's desktop guide</a> has the detail.</p>
@@ -517,7 +517,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <p class="lede">Stop consuming so much content and start making it. This sets up a loop that finds what's working in your market, helps you make your own version and posts it to your accounts. Don't pay the invisibility tax.</p>
     <ul class="try">
       <li><strong>You end up with</strong> A weekly loop for your business: ideas pulled from posts that already worked, your own versions made with an AI agent, and every post saved as a draft until you approve it.</li>
-      <li><strong>You need</strong> A paid Claude plan, a free Apify account and a Zernio account with your social accounts connected. HyperFrames Studio for video, which runs on Mac and Linux and signs you in with a HeyGen account. Five to ten accounts in your market to learn from.</li>
+      <li><strong>You need</strong> A paid Claude plan, a free Apify account and a Zernio account with your social accounts connected. HyperFrames Studio for video, which runs on Mac, Windows and Linux and signs you in with a HeyGen account. Five to ten accounts in your market to learn from.</li>
       <li><strong>Tools</strong> <a href="https://apify.com/" target="_blank" rel="noopener">Apify</a> and its <a href="https://apify.com/apify/instagram-scraper" target="_blank" rel="noopener">Instagram Scraper</a>, <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a>, and <a href="https://zernio.com/" target="_blank" rel="noopener">Zernio</a>.</li>
       <li><strong>Rough time</strong> About a day for the first loop.</li>
     </ul>
@@ -543,8 +543,8 @@ Give me the ten best as one-line topics, with the angle each one took and your g
     <ul class="lessons">
       <li><strong><span class="k">4</span>Make your version, not a copy.</strong>
         <p>Take the topic and the angle, then add something only you have: a customer story, a number from your business, a mistake you made. Ask Claude to draft the post in your voice. Use the ideas, never someone else's words or footage.</p>
-        <p>For video and graphics, use <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a>, an open-source tool from HeyGen that turns HTML into video and is built for agents. HyperFrames Studio is its desktop app for Mac and Linux. Go to <a href="https://hyperframes.dev/studio" target="_blank" rel="noopener">hyperframes.dev/studio</a>, choose Download for macOS, open the disk image, double-click Install HyperFrames, then choose Open HyperFrames. A short survey comes first and every answer is optional. Studio then asks you to sign in with HeyGen: choose Continue with HeyGen and finish signing in within two minutes. When you send your first request it offers to install Claude Code and sign you in. The Studio docs I read don't say what Studio costs, so check before you build a habit on it.</p>
-        <p>On Home, type your website address so it picks up your fonts, colors and logo, or describe your idea, then choose Use this cut. When the agent finishes, choose Export. MP4 at 1080p is the default, and the file lands in your Downloads folder. Studio's runs bill to the Claude account your agent signs in with.</p>
+        <p>For video and graphics, use <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames</a>, an open-source tool from HeyGen that turns HTML into video and is built for agents. HyperFrames Studio is its desktop app for Mac, Windows and Linux. Go to <a href="https://hyperframes.dev/studio" target="_blank" rel="noopener">hyperframes.dev/studio</a>. On a Mac, choose Download for macOS, open the disk image, double-click Install HyperFrames, then choose Open HyperFrames. On Windows, choose Download for Windows and double-click the installer. A short survey comes first and every answer is optional. Studio then asks you to sign in with HeyGen: choose Continue with HeyGen and finish signing in within 10 minutes. Then pick Claude Code in the agent menu. Studio installs it if you don't have it and helps you sign in. If you skip that, your first request can go to HyperFrames' own agent, which runs on HyperFrames credits. Studio has a free plan, with no limit on videos you export on your own computer. Pro was $25 a month on 31 December 2026.</p>
+        <p>On Home, type your website address so it picks up your fonts, colors and logo, or describe your idea, then choose Use this cut. When the agent finishes, choose Export. MP4 at 1080p is the default, and the file lands in your Downloads folder. With Claude Code as the agent, runs bill to the Claude account it signs in with.</p>
       </li>
       <li><strong><span class="k">5</span>Post through Zernio.</strong>
         <p>Sign up for <a href="https://zernio.com/" target="_blank" rel="noopener">Zernio</a>, create a profile and connect your social accounts in the dashboard. Then open the API keys page and click Create API key. Copy it straight away, because Zernio never shows it again, and treat it like a password. Don't paste it into the chat. Ask Claude to help you save it as a setting on your computer called ZERNIO_API_KEY, which is where Zernio's own tools look for it.</p>
@@ -555,9 +555,9 @@ Give me the ten best as one-line topics, with the angle each one took and your g
         <p>You decide what goes out. Check the names, numbers and claims in each draft, then schedule or publish it. A few checked posts a week is plenty to start.</p>
       </li>
     </ul>
-    <div class="note">I run my own version of this: Apify to find what's working, Zernio to post it. I didn't make any of these tools.</div>
-    <p class="inst">On Windows, or if you like the command line</p>
-    <p>HyperFrames Studio is a Mac and Linux download. You can use HyperFrames from the command line instead. It needs Node.js 22 or newer and FFmpeg. These are the README's commands:</p>
+    <div class="note">I run my own version of this: Apify to find what's working, Zernio to post it. I didn't make Apify, HyperFrames or Zernio.</div>
+    <p class="inst">If you like the command line</p>
+    <p>You can use HyperFrames without Studio. It needs Node.js 22.19 or newer and FFmpeg. These are the README's commands:</p>
     <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>npx hyperframes init my-video
 cd my-video
 npx hyperframes preview
@@ -587,7 +587,7 @@ claude plugin install hyperframes@hyperframes</pre></div>
       </li>
       <li><strong><span class="k">2</span>Let Claude interview you first (optional).</strong>
         <p><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener">Matt Pocock's skills</a> are a free, open-source set of saved instructions for AI coding assistants. He wrote them for software developers, and his README points to /grill-me as the one for non-code uses. It has Claude ask you detailed questions about what you're building before it starts.</p>
-        <p>To add them without a terminal, open a Code tab session, click + next to the prompt box, choose Plugins, then Add plugin and search for mattpocock-skills (<a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Anthropic's desktop guide</a>). Or run the README's command in a terminal (Terminal on a Mac, PowerShell on Windows):</p>
+        <p>To add them without a terminal, open a Code tab session, click + next to the prompt box, choose Add plugins (or Plugins, then Browse plugins) and search for mattpocock-skills (<a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">Anthropic's desktop guide</a>). Or run the README's command in a terminal (Terminal on a Mac, PowerShell on Windows):</p>
       </li>
     </ul>
     <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>claude plugin install mattpocock-skills@claude-plugins-official</pre></div>
@@ -703,10 +703,10 @@ Ask before you move, rename or delete anything.
 
     <ul class="lessons">
       <li><strong><span class="k">1</span>Connect Gmail and Google Calendar.</strong>
-        <p>In the Claude desktop app, click Customize in the sidebar, then Connectors, then Discover. Open Gmail, click Connect to Claude and sign in to Google. Do the same for Google Calendar. Both show as Connected under Your connectors (<a href="https://claude.com/docs/connectors/getting-started" target="_blank" rel="noopener">Anthropic's connector steps</a>).</p>
+        <p>In the Claude desktop app, click Customize in the sidebar, then Connectors, then Discover. If your sidebar says Plugins instead of Customize, click that. Open Gmail, click Connect to Claude and sign in to Google. Do the same for Google Calendar. Both are then in your list of connectors, with no Connect button beside them (<a href="https://claude.com/docs/connectors/getting-started" target="_blank" rel="noopener">Anthropic's connector steps</a>).</p>
       </li>
       <li><strong><span class="k">2</span>Set the safety switches.</strong>
-        <p>Gmail's connector can search and read your mail, draft emails, and send, reply and forward. By default Claude asks for your approval before each send, reply or forward, and you should leave it that way. On a connector's page, Tool permissions let you set each tool to Always allow, Needs approval or Blocked. Claude only accesses your data when you ask for something that needs it (<a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">Anthropic's help article</a>).</p>
+        <p>Gmail's connector can search and read your mail, draft emails, and send, reply and forward. By default, outside Auto mode, Claude asks for your approval before each send, reply or forward, and you should leave it that way. On a connector's page, Tool permissions let you set each tool to Always allow, Needs approval or Blocked. Claude reads your data when you ask for something that needs it. Claude Duet, if you use it, also checks your connected apps every few hours (<a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors" target="_blank" rel="noopener">Anthropic's help article</a>).</p>
       </li>
       <li><strong><span class="k">3</span>Switch them on in your session.</strong>
         <p>In a Code tab session, click + next to the prompt box, choose Connectors and turn on Gmail and Google Calendar.</p>
@@ -729,7 +729,7 @@ Show me a plan first.</pre></div>
 
     <ul class="lessons">
       <li><strong><span class="k">5</span>Bring in the money.</strong>
-        <p>I couldn't find a connector for an ordinary bank account in Claude's directory, so money comes in by export. Download a statement or CSV from your bank or accounting software, take out the account numbers if you can, and save it in a folder inside the project. Ask Claude to fill the Money panel from it, and replace the file when you want fresh numbers. If your accounting software has its own connector, you'll find it in the same directory.</p>
+        <p>Money comes in by export. In the US, Claude's Personal Finance beta can read your bank accounts in a chat, but not in Claude Code, which is where you're building this. Download a statement or CSV from your bank or accounting software, take out the account numbers if you can, and save it in a folder inside the project. Ask Claude to fill the Money panel from it, and replace the file when you want fresh numbers. If your accounting software or business account has its own connector, you'll find it in Anthropic's directory.</p>
       </li>
       <li><strong><span class="k">6</span>Act from the same session.</strong>
         <p>The page shows what needs doing, and you do it by asking. Draft a reply to the third email. Find a free hour on Thursday. Gmail's connector can create drafts, and Google Calendar's can suggest times and create events. Read each draft before you send it.</p>
@@ -748,26 +748,26 @@ Show me a plan first.</pre></div>
     <h2>Project 5: a weekly review agent.</h2>
     <p class="lede">An agent that looks back over your week with AI, tells you what's going well and what isn't, and points to where a new skill or automation would save you time. It's the project that keeps you learning.</p>
     <ul class="try">
-      <li><strong>You end up with</strong> A report every week on how you use AI in your business, saved as a file and opened for you in the app.</li>
+      <li><strong>You end up with</strong> A report every week on how you use AI in your business, saved as a file on your computer.</li>
       <li><strong>You need</strong> A paid Claude plan, the Claude desktop app (version 1.1.5368 or later), and the app open with your computer awake at the scheduled time.</li>
-      <li><strong>Tools</strong> Routines in the Code tab of the Claude desktop app (<a href="https://code.claude.com/docs/en/desktop-scheduled-tasks" target="_blank" rel="noopener">Anthropic's routines guide</a>), and the built-in /insights report if you want a no-setup version.</li>
+      <li><strong>Tools</strong> Scheduled tasks in the Code tab of the Claude desktop app (<a href="https://code.claude.com/docs/en/desktop-scheduled-tasks" target="_blank" rel="noopener">Anthropic's guide to them</a>), and the built-in /insights report if you want a no-setup version.</li>
       <li><strong>Rough time</strong> An hour or two to set up, then a few minutes a week to read the report.</li>
     </ul>
 
     <p class="inst">What it can and can't see</p>
     <p>It reads the Claude Code conversations saved on your computer. Claude Code stores each session as a plain-text file under <code>~/.claude/projects/</code> and clears out old ones after 30 days by default, though sessions you start in the desktop app are kept longer (<a href="https://code.claude.com/docs/en/claude-directory" target="_blank" rel="noopener">Anthropic's docs on saved sessions</a>).</p>
-    <p>It can't see conversations from other devices, or your chats on claude.ai. To include your claude.ai chats, click your initials, then Settings, then Privacy, then Export data. Claude emails you a link that expires after 24 hours (<a href="https://support.claude.com/en/articles/9450526-export-your-claude-data" target="_blank" rel="noopener">Anthropic's export steps</a>). Save the file in the folder the routine uses, and the prompt below tells it to read it. Team and Enterprise members can't export this way, and chats in other AI tools are only included if you export them and add them to the folder yourself.</p>
-    <p>A cloud routine won't work for this. Cloud routines run on a fresh copy of your code and have no access to files on your computer, so choose Local.</p>
+    <p>It can't see conversations from other devices, or your chats on claude.ai. To include your claude.ai chats, click your initials, then Settings, then Privacy, then Export data. Claude emails you a link that expires after 24 hours (<a href="https://support.claude.com/en/articles/9450526-export-your-claude-data" target="_blank" rel="noopener">Anthropic's export steps</a>). Save the file in the folder the task uses, and the prompt below tells it to read it. On a Team or Enterprise plan, an owner has to switch member exports on first. Chats in other AI tools are only included if you export them and add them to the folder yourself.</p>
+    <p>A cloud task won't work for this. Cloud tasks run on a fresh copy of your code and have no access to files on your computer, so keep this one on your computer.</p>
 
     <ul class="lessons">
-      <li><strong><span class="k">1</span>Create the routine.</strong>
-        <p>In the Code tab, click Routines in the sidebar (or in the sidebar's More menu), click New routine and choose Local.</p>
+      <li><strong><span class="k">1</span>Create the task.</strong>
+        <p>In the Code tab, click Scheduled in the sidebar (or in the sidebar's More menu), then New task. If a menu opens, choose Set up manually, or Local if that's what it offers. If your app still says Routines, click that, then New routine, then Local.</p>
       </li>
       <li><strong><span class="k">2</span>Fill it in.</strong>
-        <p>Name it weekly-review and add a short description. Paste the prompt below into Instructions. Choose a folder: make a new one called weekly-reviews, because the report is saved there. You can't save the routine without a folder.</p>
+        <p>Name it weekly-review and paste the prompt below into the box under the name. In the same box, set the permission mode to Accept edits, so a run can save its report without stopping to ask you. Open Advanced settings and turn on Only on this computer. Then choose a local folder: make a new one called weekly-reviews, because the report is saved there. You can't create the task without a folder. If you chose Local in step 1, there's no switch to turn on, and the form also wants a short description.</p>
       </li>
       <li><strong><span class="k">3</span>Set the schedule.</strong>
-        <p>Choose Weekly, then a day and a time. Sunday evening or Monday morning suits a review of the week just gone.</p>
+        <p>Under Trigger (or Schedule), choose Weekly, then a day and a time. Sunday evening or Monday morning suits a review of the week just gone.</p>
       </li>
     </ul>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>Look back at all my conversations with AI over the past week.
@@ -789,13 +789,13 @@ Don't change, move or delete anything else. Leave out passwords, API keys and an
 
     <ul class="lessons">
       <li><strong><span class="k">4</span>Run it once now.</strong>
-        <p>Click Run now and watch for permission prompts. If it asks to read your conversation files, approve it and choose Always allow so later runs don't stall. You can review or revoke approvals on the routine's page, under Always allowed.</p>
+        <p>Click Create, then Run now, and watch for permission prompts. If it asks to read your conversation files, approve it and choose Always allow so later runs don't stall. You can review or revoke approvals on the task's page, under Always allowed.</p>
       </li>
       <li><strong><span class="k">5</span>Keep the computer awake.</strong>
-        <p>A local routine only runs while the app is open and your computer is awake. If the computer was asleep at the scheduled time, the app runs the routine once when it wakes. To stop the computer sleeping, turn on Keep computer awake in Settings, then This computer, then System.</p>
+        <p>A local task only runs while the app is open and your computer is awake. If the computer was asleep at the scheduled time, the app runs the task once when it wakes. To stop the computer sleeping, turn on Keep computer awake in Settings, then This computer, then System.</p>
       </li>
       <li><strong><span class="k">6</span>Read it and pick one.</strong>
-        <p>Each week a new session appears under Scheduled in the sidebar and you get a desktop notification. Read the report and pick one opportunity. A skill is a saved set of instructions Claude can reuse, and an automation is a routine like this one. Ask Claude to build the one you picked.</p>
+        <p>Each week, click Scheduled in the sidebar, open weekly-review and click the newest run under History. Read the report and pick one opportunity. A skill is a saved set of instructions Claude can reuse, and an automation is a scheduled task like this one. Ask Claude to build the one you picked.</p>
       </li>
     </ul>
 
@@ -827,7 +827,7 @@ Don't change, move or delete anything else. Leave out passwords, API keys and an
 </section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>What can I build with Claude Code if I&#x27;m not a developer?</h3><p>Plenty, using the Code tab in the Claude desktop app with Plan mode switched on so Claude explains what it will do first. This guide covers five examples for a business owner: a content loop, a one-page website, a second brain of your documents, an admin dashboard and a weekly review agent.</p></div><div class="gi-qa"><h3>Which Claude plan do I need for Claude Code?</h3><p>Claude Code in the desktop app needs a paid plan: Pro, Max, Team or Enterprise. You also need the Claude desktop app, which runs on Mac and Windows, with Linux in beta. The free claude.ai plan doesn&#x27;t include Claude Code.</p></div><div class="gi-qa"><h3>What is an LLM wiki or second brain?</h3><p>It&#x27;s Andrej Karpathy&#x27;s idea for organising knowledge with AI. Instead of searching your documents every time, Claude reads each one once, writes a summary page in a folder of linked pages, and keeps an index and a log up to date. A rules file tells Claude how the wiki is organised, and it answers questions from the pages.</p></div><div class="gi-qa"><h3>Can Claude connect to my bank account?</h3><p>Not directly for an ordinary bank account at the time of writing: there&#x27;s no bank connector in Claude&#x27;s directory. Export a statement or CSV from your bank or accounting software, remove account numbers where you can, and let Claude read the file. Some accounting software has its own connector in the directory.</p></div><div class="gi-qa"><h3>Do I have to build the content engine myself?</h3><p>No. My content system is a ready-made version for Reels, and it&#x27;s paid: <a href="https://theaotp.com/system/?s=guide-weekend">theaotp.com/system</a>. It runs in your own ChatGPT or Claude, finds videos that did far better than usual in your niche, writes with you, edits your clips and posts to six platforms. Nothing goes on Instagram until you say yes. You need a paid plan and an Apple chip Mac. For the other four projects there&#x27;s my paid advisory work: <a href="https://theaotp.com/?g=weekend#work">theaotp.com/#work</a>.</p></div><!-- offer question --></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What can I build with Claude Code if I&#x27;m not a developer?</h3><p>Plenty, using the Code tab in the Claude desktop app with Plan mode switched on so Claude explains what it will do first. This guide covers five examples for a business owner: a content loop, a one-page website, a second brain of your documents, an admin dashboard and a weekly review agent.</p></div><div class="gi-qa"><h3>Which Claude plan do I need for Claude Code?</h3><p>Claude Code in the desktop app needs a paid plan: Pro, Max, Ultra, Team or Enterprise. You also need the Claude desktop app, which runs on Mac and Windows, with Linux in beta. The free claude.ai plan doesn&#x27;t include Claude Code.</p></div><div class="gi-qa"><h3>What is an LLM wiki or second brain?</h3><p>It&#x27;s Andrej Karpathy&#x27;s idea for organising knowledge with AI. Instead of searching your documents every time, Claude reads each one once, writes a summary page in a folder of linked pages, and keeps an index and a log up to date. A rules file tells Claude how the wiki is organised, and it answers questions from the pages.</p></div><div class="gi-qa"><h3>Can Claude connect to my bank account?</h3><p>In the US, yes, with Personal Finance. It&#x27;s a beta for the Pro, Max and Ultra plans and it&#x27;s still rolling out. It links your bank through Plaid so Claude can read your accounts in a chat, but it can&#x27;t move money and it doesn&#x27;t work in Claude Code. Anywhere else, export a statement or CSV from your bank or accounting software, remove account numbers where you can, and let Claude read the file. Some business accounts and accounting tools, such as Mercury and Xero, have their own connector in Claude&#x27;s directory.</p></div><div class="gi-qa"><h3>Do I have to build the content engine myself?</h3><p>No. My content system is a ready-made version for Reels, and it&#x27;s paid: <a href="https://theaotp.com/system/?s=guide-weekend">theaotp.com/system</a>. It runs in your own ChatGPT or Claude, finds videos that did far better than usual in your niche, writes with you, edits your clips and posts to six platforms. Nothing goes on Instagram until you say yes. You need a paid plan and an Apple chip Mac. For the other four projects there&#x27;s my paid advisory work: <a href="https://theaotp.com/?g=weekend#work">theaotp.com/#work</a>.</p></div><!-- offer question --></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>

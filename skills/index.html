@@ -74,6 +74,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 .shots2 .shot{margin:0}
 @media(max-width:800px){.navlinks{display:none}.kit-head{padding-top:58px}.gate-grid,.step{grid-template-columns:1fr;gap:18px}.gate-grid>*,.step>*{min-width:0}.copybtn{position:static;display:inline-block;margin:0 0 0 28px}.promptbox pre{padding-right:28px}td:first-child{white-space:normal}.shots2{grid-template-columns:1fr}}
 </style><script src="/f.js"></script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/skills/">
@@ -105,7 +106,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "mainEntityOfPage": "https://theaotp.com/skills/",
    "inLanguage": "en",
    "datePublished": "2026-09-09",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -193,7 +194,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
      "name": "Does this work in Codex as well as Claude Code?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. The skill files, criteria files and lessons journal are the same. Codex has no hook runner, so the prompt adds a note to AGENTS.md telling it to print the lessons digest itself at the start of each session and follow the same two rules."
+      "text": "Yes. The skill files, criteria files and lessons journal are the same, and Codex can run the hook that prints the lessons digest at the start of each session. It skips the second hook, the one that looks for missed corrections, so the prompt adds a note to AGENTS.md telling Codex to follow the same two rules itself."
      }
     },
     {
@@ -217,7 +218,6 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
 <nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=skills#work">Work with me</a></div></nav>
@@ -230,7 +230,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Self-improving skills</li></ol></nav>
   <h2 id="gi-intro-h">How to set up self-improving skills in Claude Code</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the setup you commented &quot;SKILLS&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The idea behind Google Research&#x27;s WikiSkill paper, redrawn as one diagram</li><li>My version: a skill file, a criteria file and your chat corrections written back in</li><li>The full setup prompt for Claude Code or Codex, step by step</li><li>Six screenshots of the loop running in a real repo, plus the paper&#x27;s own numbers</li></ul></div>
@@ -295,7 +295,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       </svg>
     </div>
     <p class="cap">Google's loop, redrawn. Four agents, three folders on disk (raw traces, the wiki, the skills).</p>
-    <div class="note">Credit where it is due: this is a Google Research paper, not a shipped Google product, and I did not write it. Authors are Liyan Tang, Cyrus Rashtchian, Chun-Sung Ferng, Andrew Tomkins, Da-Cheng Juan and Tu Vu. The only code on GitHub is a third-party reimplementation, linked in section 05. I earn nothing from either.</div>
+    <div class="note">Credit where it is due: this is a Google Research paper, not a shipped Google product, and I did not write it. Authors are Liyan Tang, Cyrus Rashtchian, Chun-Sung Ferng, Andrew Tomkins, Da-Cheng Juan and Tu Vu. The paper doesn't link to any code of its own. GitHub has several versions built by other people, and section 05 links to one. I earn nothing from any of them.</div>
   </div>
 </section>
 
@@ -338,7 +338,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       </svg>
     </div>
     <p class="cap">One correction, two possible destinations. The skill file learns the process, the criteria file learns the bar.</p>
-    <p>The part WikiSkill does with a fourth agent, I do with two small hooks. A session-start hook prints the newest lessons. A stop hook runs a cheap model over the last few messages after every turn and folds any correction I gave into the right file, in case the skill itself did not. That is the whole system. Plain Markdown, no database, works the same in Claude Code and Codex.</p>
+    <p>The part WikiSkill does with a fourth agent, I do with two small hooks. A session-start hook prints the newest lessons. A stop hook runs a cheap model over the last few messages after every turn and flags any correction that didn't make it into the right file. Claude Code waits for it, so each turn takes a little longer to finish. That is the whole system. Plain Markdown, no database, works in Claude Code and Codex.</p>
   </div>
 </section>
 
@@ -365,8 +365,8 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 
 6. HOOKS (Claude Code). In .claude/settings.json add two hooks:
    - SessionStart: run bin/lessons_digest.sh, so every session opens with the freshest corrections already in context.
-   - Stop: an async agent hook on a small fast model with this prompt: "You are the reflector for this repo. Scan the last few user messages for corrections ('don't', 'stop', 'never', 'going forward', 'always', 'fix and update') or strong validations ('yes exactly, keep doing that'). Ignore typos and one-off clarifications. Decide which SKILL.md the lesson shapes; if you cannot tell, journal only. If it generalises, edit that SKILL.md (replace the contradicted rule) and/or add one line to evals/&lt;skill&gt;/criteria.md, then append the four-field entry to pipeline/_lessons/&lt;skill&gt;.md. Never edit code. Never touch files outside .claude/skills, evals and pipeline/_lessons."
-   If I also use Codex, add a short note to AGENTS.md: it has no hook runner, so it must run bin/lessons_digest.sh itself at session start and honour the same two contracts.
+   - Stop: an agent hook on a small fast model with this prompt: "You are the reflector for this repo. Scan the last few user messages for corrections ('don't', 'stop', 'never', 'going forward', 'always', 'fix and update') or strong validations ('yes exactly, keep doing that'). Ignore typos and one-off clarifications. Decide which SKILL.md the lesson shapes; if you cannot tell, journal only. You can read files but not write them, so if a lesson isn't in the files yet, answer ok: false with the edit as your reason: the rule to replace in that SKILL.md and/or the one line to add to evals/&lt;skill&gt;/criteria.md, plus the four-field entry for pipeline/_lessons/&lt;skill&gt;.md. If nothing is missing, or stop_hook_active is true, answer ok: true. Never suggest a change to code, or to files outside .claude/skills, evals and pipeline/_lessons." On ok: false, Claude Code hands you that reason, and you make the edit.
+   If I also use Codex, put the same SessionStart hook in .codex/hooks.json and remind me to trust it with /hooks. Codex skips agent hooks, so add a short note to AGENTS.md telling it to honour the same two contracts itself.
 
 7. STEERING. Add a small /learnings skill that can show the last lessons, undo one, remove one, or blocklist a topic the reflector should ignore, so I stay in control of what the loop writes.
 
@@ -394,7 +394,7 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
     <div class="shot"><img src="img/shot-skill-selfeval.png" alt="The Self-eval and Self-improvement sections at the end of a SKILL.md file" loading="lazy"></div>
     <p style="margin-top:34px">A criteria file. Verifiable lines name the command that proves them. Judged lines are the bar the model scores itself against.</p>
     <div class="shot"><img src="img/shot-criteria.png" alt="evals/ig-script/criteria.md with [verifiable] and [judged] lines" loading="lazy"></div>
-    <p style="margin-top:34px">The two hooks. Session start prints the digest. Stop runs the reflector on a small model after every turn.</p>
+    <p style="margin-top:34px">The two hooks. Session start prints the digest. Stop runs the reflector on a small model after every turn. The Stop hook in the prompt above is newer than the one in this picture, so use the prompt's.</p>
     <div class="shot"><img src="img/shot-stop-hook.png" alt=".claude/settings.json showing the SessionStart digest hook and the Stop reflector agent hook" loading="lazy"></div>
     <p style="margin-top:34px">What a lesson looks like once it is written. My words, where the rule went, the rule, and why.</p>
     <div class="shot"><img src="img/shot-lessons.png" alt="A dated journal entry in pipeline/_lessons/ig-assemble.md with trigger, promoted to, rule added and why" loading="lazy"></div>
@@ -443,7 +443,7 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
     <ul>
       <li><strong>If you already have skills in a repo:</strong> paste the prompt from 03, approve the diffs, then give it one real correction and check the journal entry appeared.</li>
       <li><strong>If you have no skills yet:</strong> write one first. Take the task you repeat most, ask the agent to write a SKILL.md for it, run it twice, then come back to 03.</li>
-      <li><strong>If you use Codex, not Claude Code:</strong> everything works, only the hooks in step 6 are Claude-specific. The AGENTS.md note covers the gap, you run the digest yourself.</li>
+      <li><strong>If you use Codex, not Claude Code:</strong> everything works except the Stop hook in step 6, because Codex skips agent hooks. The AGENTS.md note covers that gap. Type <code>/hooks</code> once to trust the hook that prints the digest.</li>
       <li><strong>If it writes a rule you disagree with:</strong> that is what the /learnings skill in step 7 is for. Undo it, and blocklist the topic if it keeps coming back.</li>
       <li><strong>If the hooks never seem to fire:</strong> type <code>/hooks</code> in Claude Code. It lists every hook it has loaded and where each one comes from, so you can see straight away if the two from step 6 are missing or sit in the wrong settings file. If the digest is empty, there are no journal entries yet: give the agent one real correction first.</li>
       <li><strong>If the criteria file grows into a wish list:</strong> cut it back to lines you would check by hand. Ten honest lines beat forty vague ones, because the skill scores itself against every one of them on every run.</li>
@@ -465,7 +465,7 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
 </section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>What is a Claude skill?</h3><p>A skill is a folder with a SKILL.md file that tells the agent how to do one job, plus any scripts or reference files it needs. Claude loads it when the task matches. Skills work in Claude Code, in the Claude apps and in Codex, which reads the same format from its own skills folder.</p></div><div class="gi-qa"><h3>What does a self-improving skill actually change?</h3><p>Two plain Markdown files. When you correct how the job is done, the SKILL.md rule changes. When you describe what a good result looks like, a line goes into that skill&#x27;s criteria file. The skill scores its output against the criteria before handing it back, so the correction holds on every later run.</p></div><div class="gi-qa"><h3>Do I need to know how to code to set this up?</h3><p>No. You paste one prompt into Claude Code or Codex and approve the changes it proposes. You do need to be comfortable opening a project folder in one of those tools and reading a short diff before saying yes.</p></div><div class="gi-qa"><h3>Does this work in Codex as well as Claude Code?</h3><p>Yes. The skill files, criteria files and lessons journal are the same. Codex has no hook runner, so the prompt adds a note to AGENTS.md telling it to print the lessons digest itself at the start of each session and follow the same two rules.</p></div><div class="gi-qa"><h3>What is WikiSkill?</h3><p>WikiSkill is a Google Research paper from August 2026. One agent runs a skill, another writes lessons from the run into a wiki that never resets, a third proposes an edit to the skill, and a fourth tests the edit and keeps it only if the score improves. It is a paper, not a Google product.</p></div><div class="gi-qa"><h3>Can my whole team share skills that learn like this?</h3><p>Yes. The files are plain Markdown in your repo, so a team can share one set, as long as somebody decides which corrections stick. I can set that up with you as paid advisory work: I rank the jobs you want AI to do by effort and value, and we set up the first skills together. An AI engineer from my network does the bigger builds. It starts with a short note at <a href="https://theaotp.com/?g=skills#work">theaotp.com/#work</a>.</p></div><!-- offer question --></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is a Claude skill?</h3><p>A skill is a folder with a SKILL.md file that tells the agent how to do one job, plus any scripts or reference files it needs. Claude loads it when the task matches. Skills work in Claude Code, in the Claude apps and in Codex, which reads the same format from its own skills folder.</p></div><div class="gi-qa"><h3>What does a self-improving skill actually change?</h3><p>Two plain Markdown files. When you correct how the job is done, the SKILL.md rule changes. When you describe what a good result looks like, a line goes into that skill&#x27;s criteria file. The skill scores its output against the criteria before handing it back, so the correction holds on every later run.</p></div><div class="gi-qa"><h3>Do I need to know how to code to set this up?</h3><p>No. You paste one prompt into Claude Code or Codex and approve the changes it proposes. You do need to be comfortable opening a project folder in one of those tools and reading a short diff before saying yes.</p></div><div class="gi-qa"><h3>Does this work in Codex as well as Claude Code?</h3><p>Yes. The skill files, criteria files and lessons journal are the same, and Codex can run the hook that prints the lessons digest at the start of each session. It skips the second hook, the one that looks for missed corrections, so the prompt adds a note to AGENTS.md telling Codex to follow the same two rules itself.</p></div><div class="gi-qa"><h3>What is WikiSkill?</h3><p>WikiSkill is a Google Research paper from August 2026. One agent runs a skill, another writes lessons from the run into a wiki that never resets, a third proposes an edit to the skill, and a fourth tests the edit and keeps it only if the score improves. It is a paper, not a Google product.</p></div><div class="gi-qa"><h3>Can my whole team share skills that learn like this?</h3><p>Yes. The files are plain Markdown in your repo, so a team can share one set, as long as somebody decides which corrections stick. I can set that up with you as paid advisory work: I rank the jobs you want AI to do by effort and value, and we set up the first skills together. An AI engineer from my network does the bigger builds. It starts with a short note at <a href="https://theaotp.com/?g=skills#work">theaotp.com/#work</a>.</p></div><!-- offer question --></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>

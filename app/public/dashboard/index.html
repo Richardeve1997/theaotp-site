@@ -332,6 +332,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 }
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/dashboard/">
@@ -363,7 +364,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
    "mainEntityOfPage": "https://theaotp.com/dashboard/",
    "inLanguage": "en",
    "datePublished": "2026-11-05",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -475,7 +476,6 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -493,7 +493,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">ChatGPT Money Dashboard</li></ol></nav>
   <h2 id="gi-intro-h">How to build a money dashboard in ChatGPT</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;DASHBOARD&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>A budget report from your bank statements, with transfers and card repayments matched so nothing counts twice</li><li>A cost check that compares your bills with current offers and shows the saving per month and per year</li><li>A private dashboard in ChatGPT Work with Sites, with estimates kept apart from real figures</li><li>A monthly scheduled task that keeps the dashboard current</li><li>What to remove from statements before you upload, and the privacy setting to check</li></ul></div>
@@ -576,7 +576,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <li><strong><span class="k">1</span>Remove what identifies you.</strong>Black out or delete account and card numbers, your address and any reference numbers. Keep the dates, amounts and merchant names. That's all the report needs.</li>
       <li><strong><span class="k">2</span>Decide on model training.</strong>On personal Free, Plus and Pro accounts, <b>Improve the model for everyone</b> is on by default. While it's on, OpenAI says it may use information from your projects to train its models. To turn it off, open <b>Settings</b>, select <b>Data controls</b> and switch it off. Your chats stay where they are.</li>
       <li><strong><span class="k">3</span>Skip the thumbs.</strong>If you rate a response with a thumbs up or down, OpenAI says the whole conversation may be used for training, even with that setting off.</li>
-      <li><strong><span class="k">4</span>Know how to delete it.</strong>You can delete any file from the project's sources list. Deleting the whole project removes its chats, instructions and files, and OpenAI says it clears them from its systems within 30 days unless it has to keep them for legal or security reasons.</li>
+      <li><strong><span class="k">4</span>Know how to delete it.</strong>You can delete any file from the project's sources list. Deleting the whole project removes its chats, its instructions and any files stored only there. OpenAI says a file that was also saved to your Library or Space stays until you delete it there too. It clears what you delete from its systems within 30 days unless it has to keep it for legal or security reasons.</li>
     </ul>
     <div class="note">On Business, Enterprise and Edu workspaces, OpenAI doesn't train on your content by default, and your organisation's own retention rules apply. The dashboard starts private too: a new Site opens only for you, plus workspace admins on a work account, until you change who can visit.</div>
   </div>
@@ -592,7 +592,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <li><strong><span class="k">2</span>Download your statements.</strong>Get the last few months from each bank account and credit card, as PDFs or spreadsheet exports. Three months is a good start, and more history gives the estimates more to work with.</li>
       <li><strong><span class="k">3</span>Upload them to the project.</strong>Add them to the project's sources, up to 10 files at a time, so every chat in the project can use them. ChatGPT doesn't connect to your bank here. It only sees what you upload.</li>
     </ul>
-    <div class="note"><b>Keep the project on default memory.</b> OpenAI's help page says ChatGPT Work isn't available in a project that uses project-only memory, and you need Work for the dashboard. Shared projects always use project-only memory, which is one more reason to keep this one to yourself.</div>
+    <div class="note"><b>Keep the project on default memory.</b> OpenAI's help page says some tools and reasoning levels may be missing from a project that uses project-only memory, and you need them for the dashboard. Shared projects always use project-only memory, which is one more reason to keep this one to yourself.</div>
     <div class="note">In the US, OpenAI also has Finances, which links bank accounts to ChatGPT through Plaid. You don't need it for anything on this page.</div>
   </div>
 </section>
@@ -639,6 +639,7 @@ For every suggestion, show the estimated saving per month and per year, the tran
   <div>
     <h2>Build a private dashboard in ChatGPT Work.</h2>
     <p class="lede">Start a ChatGPT Work chat in the same project and paste prompt 3. It asks what you expect to earn and spend, then uses Sites to build a dashboard of your spending, your savings goal and estimates for the rest of the year.</p>
+    <p>No Work tab? OpenAI <a href="https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt" target="_blank" rel="noopener">started moving Work into the normal chat</a> on 14 December 2026. Open a new chat in the project, select the model name in the message box and move the slider to Medium or higher. Do the same wherever this page says ChatGPT Work.</p>
     <div class="viz"><svg data-viz="dash" role="img" aria-label="A sketch of the dashboard layout prompt 3 asks for, with no real figures. Along the top: income, spending, money left over and progress towards your savings goal. Below: income and spending by month, with actual months solid and estimated months dashed after today, and spending by category. Along the bottom: scenarios you can switch on, such as half the takeaway, your savings by your target date at your current pace and with your changes, and how each figure is worked out."></svg></div>
     <p class="vizcap">A sketch of the layout prompt 3 asks for. Yours will look different.</p>
     <p class="inst">Prompt 3 &middot; The dashboard</p>
@@ -709,7 +710,7 @@ If there are no new statements yet, send the reminder only and change nothing. K
     <ul>
       <li><strong>It can't read a statement:</strong> scanned PDFs are the usual cause. Download a CSV or spreadsheet export from your bank instead.</li>
       <li><strong>The totals don't match:</strong> ask it to list the transactions behind the gap. It's nearly always a transfer between your own accounts or a card repayment counted twice.</li>
-      <li><strong>There's no ChatGPT Work or Sites option:</strong> check your plan in the table in section <a href="#how">01</a>, and check the project isn't set to project-only memory.</li>
+      <li><strong>There's no ChatGPT Work or Sites option:</strong> set the slider in the normal chat, as in section <a href="#dashboard">06</a>. If that doesn't help, check your plan in the table in section <a href="#how">01</a>, and check the project isn't set to project-only memory.</li>
       <li><strong>The monthly task can't see your files:</strong> that's expected. A task made inside a project can't read the project's files, so use the Google Drive folder or the by-hand route in section <a href="#monthly">07</a>.</li>
     </ul>
   </div>
@@ -719,7 +720,7 @@ If there are no new statements yet, send the reminder only and change nothing. K
   <div class="step-kicker"><span>09</span>Sources</div>
   <div>
     <h2>Where all of this comes from.</h2>
-    <p class="lede">Every feature and plan on this page comes from OpenAI's own pages, first checked on 5 November 2026 and checked again on 9 December 2026.</p>
+    <p class="lede">Every feature and plan on this page comes from OpenAI's own pages, first checked on 5 November 2026 and checked again on 9 December 2026. The lines on the Work tab, project memory and deleting files were checked on 31 December 2026.</p>
     <ol class="index">
       <li><span class="n">01</span><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">Projects in ChatGPT</a><span class="st">Help Center</span></li>
       <li><span class="n">02</span><a href="https://learn.chatgpt.com/docs/projects" target="_blank" rel="noopener">Projects and chats</a><span class="st">Docs</span></li>

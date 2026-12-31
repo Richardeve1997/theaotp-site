@@ -305,6 +305,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 code.nw{white-space:nowrap}
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/gym/">
@@ -336,7 +337,7 @@ code.nw{white-space:nowrap}
    "mainEntityOfPage": "https://theaotp.com/gym/",
    "inLanguage": "en",
    "datePublished": "2026-11-30",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -440,7 +441,6 @@ code.nw{white-space:nowrap}
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -458,7 +458,7 @@ code.nw{white-space:nowrap}
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Gym Admin Automation</li></ol></nav>
   <h2 id="gi-intro-h">How to automate gym membership admin in n8n</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;GYM&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The whole flow in one picture: one Google Sheet and four small workflows</li><li>Each workflow node by node, linked to n8n&#x27;s own docs</li><li>A WhatsApp reminder template written to pass Meta&#x27;s approval</li><li>A copy-ready prompt for the morning report&#x27;s Code node</li><li>Two free n8n templates and what the setup costs to run</li></ul></div>
@@ -612,7 +612,7 @@ Treat a blank or badly formatted date as unknown and count those separately, so 
       <tbody>
         <tr><td><b>n8n</b></td><td>Free to self-host: n8n's docs call the Community edition "the free edition", though you still pay for the server it runs on. On n8n Cloud, the cheapest plan on its <a href="https://n8n.io/pricing/" target="_blank" rel="noopener">pricing page</a> in December 2026 is Starter at &euro;20 a month, billed annually, with 2,500 executions a month.</td></tr>
         <tr><td><b>Google account</b></td><td>A free one is enough for the sheet and Gmail.</td></tr>
-        <tr><td><b>WhatsApp Business account from Meta</b></td><td>A Meta business account, a business WhatsApp number and a message template that Meta has approved. Meta bills each delivered template message by its category and the recipient's country, and its pricing page doesn't print the rates. Expect a fraction of a cent to about a cent per reminder, depending on country. Check Meta's rate card for yours.</td></tr>
+        <tr><td><b>WhatsApp Business account from Meta</b></td><td>A Meta business account, a business WhatsApp number and a message template that Meta has approved. Meta bills each delivered template message by its category and the recipient's country, and its pricing page doesn't print the rates. On its US dollar rate card, a reminder costs about a third of a cent in the US, 2.2 cents in the UK and 5.5 cents in Germany. Check the card for your country.</td></tr>
         <tr><td><b>Stripe</b></td><td>A Stripe account. Stripe's own processing fees apply to each payment and are not covered here.</td></tr>
       </tbody>
     </table>

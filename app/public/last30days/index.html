@@ -319,6 +319,7 @@ code.nw{white-space:nowrap}
 }
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/last30days/">
@@ -350,7 +351,7 @@ code.nw{white-space:nowrap}
    "mainEntityOfPage": "https://theaotp.com/last30days/",
    "inLanguage": "en",
    "datePublished": "2026-12-02",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -462,7 +463,6 @@ code.nw{white-space:nowrap}
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -480,7 +480,7 @@ code.nw{white-space:nowrap}
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Intelligence Pipeline</li></ol></nav>
   <h2 id="gi-intro-h">How to set up a weekly intelligence brief with last30days</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;INTELLIGENCE&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What the last30days skill does and the three ways to install it</li><li>The first run: the setup wizard, the sources and what each one costs</li><li>Topic lines to copy, for your industry, a competitor or a decision</li><li>The weekly prompt that schedules a Monday summary in Claude Code</li><li>How to add sources like TikTok, Bluesky or your own notes, and what to do if it fails</li></ul></div>
@@ -553,8 +553,8 @@ code.nw{white-space:nowrap}
     <h2>The skill is last30days.</h2>
     <p class="lede">You give it a topic. It searches Reddit, X, YouTube, Hacker News, Polymarket and the web at the same time, then writes one summary with its sources.</p>
     <p>I think the most important thing you can do right now is unlearn: update what you believe is true in your industry, because what was true last month might not be true this month. This pipeline is how I put that into action. Every week it reads those six sources on the two topics I follow, AI research and AI product management, and writes me one summary.</p>
-    <div class="chips"><span class="chip">82.6K stars</span><span class="chip">+5,043 in one week</span><span class="chip">MIT licence</span><span class="chip">v4.9.0</span></div>
-    <p>Matt Van Horn built it and gives it away under the MIT licence. It's one of the fastest growing skills on GitHub: 5,043 new stars in the week to 29 November, and about 82,600 in total at the time of writing (December 2026). The latest release is v4.9.0, from 2 December. I didn't write it and I earn nothing from it.</p>
+    <div class="chips"><span class="chip">82.6K stars</span><span class="chip">+5,043 in one week</span><span class="chip">MIT licence</span><span class="chip">v5</span></div>
+    <p>Matt Van Horn built it and gives it away under the MIT licence. It's one of the fastest growing skills on GitHub: 5,043 new stars in the week to 29 November, and about 82,600 in total at the time of writing (December 2026). Version 5 came out on 18 December. I didn't write it and I earn nothing from it.</p>
     <figure class="viz">
 <svg viewBox="0 0 480 262" role="img" aria-label="last30days searches Reddit, X, YouTube, Hacker News, Polymarket and the web at the same time, ranks what it finds by upvotes, likes and real money, then writes one summary with its sources.">
 <rect class="bx" x="1" y="1" width="150" height="38" rx="8"/><text class="s l" x="76" y="26" text-anchor="middle">Reddit</text>
@@ -591,9 +591,10 @@ code.nw{white-space:nowrap}
     <div class="cmds"><button class="kc" type="button" data-copy-text="/last30days AI research --days=7" aria-label="Copy /last30days AI research --days=7"><code>/last30days AI research <span class="nw">--days=7</span></code><span class="cp">Copy</span></button></div>
     <p>A setup wizard runs before the research starts. Every question in it is optional:</p>
     <ul>
-      <li>It asks to read your browser's x.com login. Say yes if you want X in your summary. It uses the session you're already logged in with and never saves the cookie values.</li>
+      <li>It asks to read your browser's x.com login. Say yes if you want X in your summary. It uses the session you're already logged in with and never saves the cookie values. Its own docs say this carries some risk to your X account, and the other five sources work without it.</li>
       <li>It asks whether it can search Reddit as your own logged-in account, for more threads and live scores. Its own docs warn this may breach Reddit's terms. Reddit works without it, so no is a fine answer.</li>
       <li>It offers a free ScrapeCreators key, set up through your GitHub account, with 10,000 free calls. That key turns on TikTok and Instagram. The six sources in this guide don't need it.</li>
+      <li>Since version 5, it also offers to sign you in to treg, a paid service that adds LinkedIn and Amazon reviews. You pay treg for each search, and this guide doesn't need it, so you can skip it.</li>
     </ul>
     <p>Setup also installs the free tools some sources need, such as yt-dlp for YouTube. Here's what each of the six needs:</p>
     <table class="installs">

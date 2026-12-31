@@ -269,6 +269,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 }
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/risk-report/">
@@ -300,7 +301,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
    "mainEntityOfPage": "https://theaotp.com/risk-report/",
    "inLanguage": "en",
    "datePublished": "2026-12-15",
-   "dateModified": "2026-12-15",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -412,7 +413,6 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -430,7 +430,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Anthropic&#x27;s December Risk Report</li></ol></nav>
   <h2 id="gi-intro-h">Anthropic&#x27;s December 2026 risk report, summarised</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 15 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my carousel? This is the guide you commented &quot;REPORT&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The full 49-page PDF, straight from Anthropic</li><li>Where Model 7 sits against Opus 5.5</li><li>Why only four benchmarks are still harder than it</li><li>The 2.17x speedup and how much of it is AI</li><li>What Anthropic changed in response</li></ul></div>
@@ -519,7 +519,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <div>
     <h2>Only four benchmarks are still harder than Model 7.</h2>
     <p class="lede">Anthropic tracks 500 versions of 206 benchmarks, and nearly all of them now sit below Model 7.</p>
-    <p>Each benchmark gets a difficulty score: the point on the index where a model is expected to land halfway between the floor and the ceiling (page 43). In the report's words: "Only four of the benchmarks shown have an estimated difficulty above the AECI score of Model 7" (page 42).</p>
+    <p>Each benchmark gets a difficulty score: the point on the index where a model is expected to land halfway between the floor and the ceiling (page 43). In the report's words: "Only four of the benchmarks shown have an estimated difficulty above the AECI score of Model 7" (page 42). The report doesn't name the four. On the chart below they're dots with no label: two in long context, one in life sciences and one in AI research.</p>
     <table>
       <tr><th>Benchmark</th><th>Difficulty, read off the chart</th></tr>
       <tr><td>GSM8K</td><td>about 106</td></tr>

@@ -319,6 +319,7 @@ code.nw{white-space:nowrap}
 }
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/five-projects/">
@@ -350,7 +351,7 @@ code.nw{white-space:nowrap}
    "mainEntityOfPage": "https://theaotp.com/five-projects/",
    "inLanguage": "en",
    "datePublished": "2026-12-05",
-   "dateModified": "2026-12-16",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -454,7 +455,6 @@ code.nw{white-space:nowrap}
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -472,7 +472,7 @@ code.nw{white-space:nowrap}
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Five Fable Projects</li></ol></nav>
   <h2 id="gi-intro-h">Five Claude Code project ideas, step by step</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 16 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;projects&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>An AI agent built with LangGraph that you can trace and test in LangSmith</li><li>A portfolio site built from a template that already moves, published with Netlify Drop</li><li>A content engine that runs on my free Content Intelligence Kit</li><li>A one-page brief on your industry, written every Monday</li><li>A finance tracker that checks its own assumptions every week</li></ul></div>
@@ -785,12 +785,12 @@ Don't invent projects, employers, numbers or testimonials. If I haven't given yo
   <div class="step-kicker"><span>03</span>Content engine</div>
   <div>
     <h2>Project 3: a content engine.</h2>
-    <p class="lede">If you're still consuming more content than you create, you're going to fall behind. Distribution is the skill to build, and this is the system I run my own content with.</p>
+    <p class="lede">If you're still consuming more content than you create, you're going to fall behind. Distribution is the skill to build, and this is the free, public version of the system I run my own content with.</p>
     <ul class="try">
       <li><strong>You end up with</strong> Your own copy of my Content Intelligence Kit. It researches what's working for the creators you watch, turns your raw takes into finished Reels and, with Zernio, schedules them on six platforms.</li>
       <li><strong>You need</strong> A Mac with Apple silicon (M1 or newer), 20 GB of free disk space, and Claude Code on a Claude Max plan or Codex on a paid ChatGPT plan.</li>
       <li><strong>Skills</strong> They come inside the repo: <code>onboard</code>, <code>research</code>, <code>ui-story</code>, <code>mini-me</code>, <code>review</code>, <code>post</code> and <code>learnings</code>.</li>
-      <li><strong>Rough time</strong> Setup is one conversation of 30 to 45 minutes. Allow about a day to get to your first finished video.</li>
+      <li><strong>Rough time</strong> The quick setup takes about 10 minutes of your time, plus the downloads. The full one is a conversation of 30 to 45 minutes. Allow about a day to get to your first finished video.</li>
     </ul>
     <div class="read">
       <div class="src">My repo &middot; public template &middot; MIT licence</div>
@@ -827,7 +827,7 @@ Don't invent projects, employers, numbers or testimonials. If I haven't given yo
         <p>Or press <b>Use this template</b> on the GitHub page and make the new repository private. Clone it, don't fork it. GitHub keeps a fork of a public repo public, and your copy will hold your voice samples, photos and scripts.</p>
       </li>
       <li><strong><span class="k">3</span>Say "set me up".</strong>
-        <p>Run <code>claude</code> inside the kit's folder and type "set me up" into the agent, not into Terminal. It checks your Mac, learns your brand, your voice, your audience and the creators you want to learn from, then finishes with a short test clip in your colours. It asks about one thing at a time and saves after every step, so you can stop and come back.</p>
+        <p>Run <code>claude</code> inside the kit's folder and type "set me up" into the agent, not into Terminal. It asks if you want the quick setup or the full one. Either way it checks your Mac, learns your brand, your voice, your audience and the creators you want to learn from, then finishes with a short test clip in your colours. It asks about one thing at a time and saves after every step, so you can stop and come back.</p>
       </li>
       <li><strong><span class="k">4</span>Make your first video by talking to it.</strong>
         <p>Each job starts with a plain sentence. In order: "run my research", "give me hooks for number 2", "plan the video for number 2". You film the take. Then "here's my raw take, edit it" and "post it everywhere tomorrow at 6pm". Lost? Say "what's next".</p>

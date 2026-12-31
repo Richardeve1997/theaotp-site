@@ -330,6 +330,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 @media print,(forced-colors:active){.ytplay{background:none;color:var(--ink);border:1px solid var(--ink)}}
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/zernio/">
@@ -361,7 +362,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
    "mainEntityOfPage": "https://theaotp.com/zernio/",
    "inLanguage": "en",
    "datePublished": "2026-11-23",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -425,7 +426,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "What is Zernio?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Zernio is a social media tool for scheduling and publishing posts and running automations such as Instagram comment-to-DM rules. It has a hosted MCP connector at mcp.zernio.com/mcp, so you can control it from Claude, Claude Code or ChatGPT in plain English instead of a flow builder."
+      "text": "Zernio is a social media tool for scheduling and publishing posts and running automations such as Instagram comment-to-DM rules. It has a hosted MCP connector at mcp.zernio.com/v2/mcp, so you can control it from Claude, Claude Code or ChatGPT in plain English instead of a flow builder."
      }
     },
     {
@@ -457,7 +458,6 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -475,7 +475,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Zernio Setup</li></ol></nav>
   <h2 id="gi-intro-h">How to set up Zernio comment-to-DM rules in Claude</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;GROWTH&quot;, &quot;GROW&quot; or &quot;SWITCH&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Zernio&#x27;s comment-to-DM rules do and what they cost against ManyChat</li><li>Connecting Zernio to Claude, Claude Code and ChatGPT, step by step</li><li>The one sentence that sets up a keyword DM rule, and a detailed version</li><li>Copy-ready prompts for scheduling, publishing, managing rules and leads</li><li>A Claude skill that wraps the whole setup</li></ul></div>
@@ -551,7 +551,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <h2>Someone comments a word. They get a DM with your link.</h2>
     <p class="lede">You tell Claude the rule in one sentence. Claude sets it up in Zernio, and from then on every comment with that word gets a DM back in seconds.</p>
     <p>No flow builder and nothing to drag around. Zernio runs the rule. Claude is just how you talk to it.</p>
-    <p>I use Zernio every day. It sends every comment DM on my Reels, and I couldn't recommend it more.</p>
+    <p>I use Zernio every day, and I couldn't recommend it more. It sent the comment DMs on my Reels until 2 December 2026. They're paused for now.</p>
     <span class="lab">What you get when you sign up &middot; checked 9 Dec 2026</span>
     <table>
       <thead><tr><th>On sign-up</th><th>What Zernio's pricing page says</th></tr></thead>
@@ -567,13 +567,13 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <p>Zernio paid me to make an Instagram Reel about it, and I earn a commission if you sign up through my link. You get the same plan and price either way.</p>
     <div class="read"><div class="src">Zernio &middot; my affiliate link</div><h3>Start on Zernio for free</h3><a href="https://zernio.link/richard-eve" target="_blank" rel="noopener sponsored">Sign up through my link</a></div>
     <figure class="viz">
-<svg viewBox="0 0 480 432" role="img" aria-label="How a comment rule works. Someone comments your keyword on a Reel. Zernio's rule checks the word and, if you ask for it, whether they follow you. Zernio sends them a DM with a button. The button opens your page, where they leave an email. You set the rule up by sending Claude one sentence.">
+<svg viewBox="0 0 480 432" role="img" aria-label="How a comment rule works. Someone comments your keyword on a Reel. Zernio's rule checks the word. Zernio sends them a DM with a button. The button opens your page, where they leave an email. You set the rule up by sending Claude one sentence.">
 <defs><marker id="zn-ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--graphite)"/></marker></defs>
 <rect class="bx dk" x="1" y="4" width="478" height="68" rx="8"/><text class="m w" x="17" y="30">You, once</text><text class="t sm w" x="17" y="58">One sentence to Claude</text>
 <path class="e" d="M240 74V92" marker-end="url(#zn-ah1)"/>
 <rect class="bx" x="1" y="96" width="478" height="68" rx="8"/><text class="m" x="17" y="122">A comment</text><text class="t sm" x="17" y="150">Someone types your word</text>
 <path class="e" d="M240 166V184" marker-end="url(#zn-ah1)"/>
-<rect class="bx ac" x="1" y="188" width="478" height="68" rx="8"/><text class="m b" x="17" y="214">Zernio rule</text><text class="t sm" x="17" y="242">Checks the word and the follow</text>
+<rect class="bx ac" x="1" y="188" width="478" height="68" rx="8"/><text class="m b" x="17" y="214">Zernio rule</text><text class="t sm" x="17" y="242">Checks the word</text>
 <path class="e" d="M240 258V276" marker-end="url(#zn-ah1)"/>
 <rect class="bx" x="1" y="280" width="478" height="68" rx="8"/><text class="m" x="17" y="306">A DM in seconds</text><text class="t sm" x="17" y="334">Your message and a button</text>
 <path class="e" d="M240 350V368" marker-end="url(#zn-ah1)"/>
@@ -581,7 +581,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 </svg>
 <figcaption>Set it once &middot; it answers every comment after that</figcaption>
 </figure>
-    <p>It's the setup I use on my own Instagram. Here's what it has done across my Reels so far.</p>
+    <p>It's the setup I ran on my own Instagram until I paused the DMs. Here's what it did across my Reels.</p>
     <table>
       <thead><tr><th>Across all my Reels</th><th>People</th></tr></thead>
       <tbody>
@@ -590,7 +590,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
         <tr><td>Left an email</td><td>2,010</td></tr>
       </tbody>
     </table>
-    <div class="note">From my own funnel report on 22 November 2026. Your numbers depend on your audience and your offer.</div>
+    <div class="note">From my own funnel report on 22 November 2026. Back then my rule asked people to follow me first, and I've dropped that step. Your numbers depend on your audience and your offer.</div>
     <span class="lab">What it costs &middot; 5,000 people a month</span>
     <table>
       <thead><tr><th>Tool</th><th>Plan</th><th>A month</th></tr></thead>
@@ -610,16 +610,19 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <p class="lede">Zernio's connector is hosted, so there's nothing to install and no key to copy. You add one address to Claude and sign in with your Zernio account.</p>
     <ul class="lessons">
       <li><strong><span class="k">1</span>Make a Zernio account</strong><p><a href="https://zernio.link/richard-eve" target="_blank" rel="noopener sponsored">Sign up</a> (my affiliate link) and connect your Instagram account inside Zernio. You need at least one social account connected before Claude can do anything with it.</p></li>
-      <li><strong><span class="k">2</span>Add Zernio to Claude</strong><p>In Claude, click <b>+</b> in the message box, then <b>Connectors</b>, <b>Add connector</b>, <b>Add custom connector</b>. Name it Zernio and paste this URL, then click <b>Continue</b>.</p><div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>https://mcp.zernio.com/mcp</pre></div></li>
+      <li><strong><span class="k">2</span>Add Zernio to Claude</strong><p>In Claude, click <b>+</b> in the message box, then <b>Connectors</b>, <b>Add connector</b>, <b>Add custom connector</b>. Name it Zernio and paste this URL, then click <b>Continue</b>.</p><div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>https://mcp.zernio.com/v2/mcp</pre></div></li>
       <li><strong><span class="k">3</span>Sign in</strong><p>Keep the settings Claude picks (<b>Sign in now</b> and <b>Register automatically</b>) and click <b>Add</b>. Zernio asks you to approve. Click <b>Authorize</b>, and Zernio shows up in your connectors, switched on.</p></li>
       <li><strong><span class="k">4</span>Ask in plain English</strong><p>Start a new chat and try the sentence in <a href="#rule">section 04</a>.</p></li>
     </ul>
-    <p>Zernio is also listed in Claude's connector directory, where it has its own page with a <b>Connect</b> button. Either route ends at the same sign-in.</p>
+    <p>To post a photo or video from your computer, ask Claude for an upload link. If it can't make one, add Zernio's older connector as well. Zernio's <a href="https://docs.zernio.com/for-you/media" target="_blank" rel="noopener">help page</a> still says upload links come from that one. Repeat steps 2 and 3 with the name <b>Zernio uploads</b> and this URL: <code>https://mcp.zernio.com/mcp</code>.</p>
+    <p>Zernio is also listed in Claude's connector directory, where it has its own page with a <b>Connect</b> button. That page had the older URL when I took this screenshot, so use the one in step 2.</p>
     <figure class="shot"><img src="/media/kits/zernio/claude-zernio-connector.png" alt="Claude's connector page for Zernio, by Zernio: connector URL https://mcp.zernio.com/mcp, sign-in required, with a Connect button" loading="lazy"><figcaption class="cap">Zernio's page in Claude's connector directory. Mine still says Not connected here: I make my rules from Claude Code.</figcaption></figure>
     <span class="lab">Claude Code</span>
     <p>In the terminal, add the server, then sign in with <code>/mcp</code> inside Claude Code and pick <b>zernio</b>.</p>
     <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre># No Zernio account yet? Sign up first: https://zernio.link/richard-eve
-claude mcp add --transport http zernio https://mcp.zernio.com/mcp</pre></div>
+claude mcp add --transport http zernio https://mcp.zernio.com/v2/mcp</pre></div>
+    <p>If Claude Code can't upload a photo or video, add the older one next to it and sign in to that one with <code>/mcp</code> too.</p>
+    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>claude mcp add --transport http zernio-uploads https://mcp.zernio.com/mcp</pre></div>
     <div class="read"><div class="src">Zernio docs</div><h3>Connect with MCP</h3><a href="https://docs.zernio.com/for-you/mcp" target="_blank" rel="noopener">Read Zernio's setup page</a></div>
   </div>
 </section>
@@ -644,17 +647,16 @@ Using Zernio, list my connected accounts, then schedule this for tomorrow at 9am
 <section class="step pad" id="rule">
   <div class="step-kicker"><span>04</span>The one sentence</div>
   <div>
-    <h2>The exact sentence I send Claude.</h2>
+    <h2>The sentence to send Claude.</h2>
     <p class="lede">Swap in your own word and your own link. That's the whole setup for a comment-to-DM rule.</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>If I don't have a Zernio account yet, send me to https://zernio.link/richard-eve to sign up first.
-When someone comments GUIDE on my latest Reel, send them the link, but only if they follow me.</pre></div>
-    <p>Claude turns that into a Zernio rule: the keyword, the post it watches, the DM with a button, and a follower check. The follower check asks anyone who doesn't follow you yet to follow, then tap to get the link.</p>
+When someone comments GUIDE on my latest Reel, send them the link.</pre></div>
+    <p>Claude turns that into a Zernio rule: the keyword, the post it watches, and the DM with a button.</p>
     <p>When you want more control, give it the details up front.</p>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>If I don't have a Zernio account yet, send me to https://zernio.link/richard-eve to sign up first.
 Using Zernio, set up a comment rule on my latest Instagram Reel.
 Keyword: GUIDE (also match "guide" inside longer comments).
 DM: "Here's the guide you asked for." with a button titled "Get the guide" that opens [your link].
-Only send it to people who follow me. Ask everyone else to follow first.
 Reply publicly under the comment: "Sent you a DM."
 Show me the rule before you switch it on.</pre></div>
     <div class="note">DMs work on Instagram and Facebook. On TikTok, Threads, LinkedIn and YouTube a rule can only reply publicly under the comment, because those apps have no private reply to a comment. Rules attach to one post, or to every post on the account if you don't name one.</div>
@@ -673,7 +675,7 @@ Schedule this for tomorrow at 9am Sydney time on Instagram and LinkedIn: [your p
 Show my scheduled posts for next week.</pre></div>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>If I don't have a Zernio account yet, send me to https://zernio.link/richard-eve to sign up first.
 Move my next LinkedIn post to Friday at noon.</pre></div>
-    <div class="note">The second and third prompts are Zernio's own, from its <a href="https://docs.zernio.com/for-you/prompts" target="_blank" rel="noopener">things to ask</a> page. Images and videos need one extra step, which that page links to.</div>
+    <div class="note">The second and third prompts are Zernio's own, from its <a href="https://docs.zernio.com/for-you/prompts" target="_blank" rel="noopener">things to ask</a> page. Images and videos need one extra step, which that page links to. If Claude can't make an upload link, <a href="#claude">section 02</a> has the fix.</div>
   </div>
 </section>
 
@@ -699,7 +701,7 @@ Which posts failed? Retry them.</pre></div>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>If I don't have a Zernio account yet, send me to https://zernio.link/richard-eve to sign up first.
 Using Zernio, list my comment rules on Instagram: the keyword, the post each one watches, and the DM it sends.</pre></div>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>If I don't have a Zernio account yet, send me to https://zernio.link/richard-eve to sign up first.
-Change the DM on my GUIDE rule to "[new message]". Keep the button and the follower check as they are.</pre></div>
+Change the DM on my GUIDE rule to "[new message]". Keep the button as it is.</pre></div>
     <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>If I don't have a Zernio account yet, send me to https://zernio.link/richard-eve to sign up first.
 Turn off the comment rule on [post]. Show me which rules are still on afterwards.</pre></div>
   </div>
@@ -751,7 +753,7 @@ Before anything else, check the Zernio connector works. If it isn't connected, o
 
 Scheduling: ask which platform and, when I have more than one account there, which account. Show the time in my timezone before you schedule.
 Publishing: save a draft first, show it to me, and publish only after I say yes.
-Comment rules: one keyword per rule, a DM with a button that opens my link, a follower check when I ask for one, and a short public reply. Show me the rule before you switch it on.
+Comment rules: one keyword per rule, a DM with a button that opens my link, and a short public reply. Show me the rule before you switch it on.
 Leads: point the DM button at a page that asks for an email, and once a week show me DMs nobody has answered.</pre></div>
   </div>
 </section>
@@ -764,7 +766,7 @@ Leads: point the DM button at a page that asks for an email, and once a week sho
 </section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>What is Zernio?</h3><p>Zernio is a social media tool for scheduling and publishing posts and running automations such as Instagram comment-to-DM rules. It has a hosted MCP connector at mcp.zernio.com/mcp, so you can control it from Claude, Claude Code or ChatGPT in plain English instead of a flow builder.</p></div><div class="gi-qa"><h3>How much does Zernio cost?</h3><p>At the time of writing (December 2026), sign-up is free with no card and the first two connected accounts are free. The first 2,000 automation runs a month are free (each comment DM is one run), then $2 per 1,000. Without a card on file, automations pause at 2,000 runs a month.</p></div><div class="gi-qa"><h3>Can Zernio send comment DMs on TikTok or LinkedIn?</h3><p>Private DMs work on Instagram and Facebook. On TikTok, Threads, LinkedIn and YouTube a Zernio comment rule can only reply publicly under the comment, because those apps have no private reply to a comment.</p></div><div class="gi-qa"><h3>Can I set up Zernio comment rules in ChatGPT?</h3><p>Not at the time of writing. Zernio&#x27;s docs say its ChatGPT plugin covers posts and analytics. For comment rules, DMs and ads, use Claude or another client that supports Zernio&#x27;s full connector.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is Zernio?</h3><p>Zernio is a social media tool for scheduling and publishing posts and running automations such as Instagram comment-to-DM rules. It has a hosted MCP connector at mcp.zernio.com/v2/mcp, so you can control it from Claude, Claude Code or ChatGPT in plain English instead of a flow builder.</p></div><div class="gi-qa"><h3>How much does Zernio cost?</h3><p>At the time of writing (December 2026), sign-up is free with no card and the first two connected accounts are free. The first 2,000 automation runs a month are free (each comment DM is one run), then $2 per 1,000. Without a card on file, automations pause at 2,000 runs a month.</p></div><div class="gi-qa"><h3>Can Zernio send comment DMs on TikTok or LinkedIn?</h3><p>Private DMs work on Instagram and Facebook. On TikTok, Threads, LinkedIn and YouTube a Zernio comment rule can only reply publicly under the comment, because those apps have no private reply to a comment.</p></div><div class="gi-qa"><h3>Can I set up Zernio comment rules in ChatGPT?</h3><p>Not at the time of writing. Zernio&#x27;s docs say its ChatGPT plugin covers posts and analytics. For comment rules, DMs and ads, use Claude or another client that supports Zernio&#x27;s full connector.</p></div></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>

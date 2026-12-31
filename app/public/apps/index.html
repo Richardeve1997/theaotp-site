@@ -273,6 +273,7 @@ code.nw{white-space:nowrap}
 @media(max-width:800px){.quote{font-size:17px}}
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/apps/">
@@ -304,7 +305,7 @@ code.nw{white-space:nowrap}
    "mainEntityOfPage": "https://theaotp.com/apps/",
    "inLanguage": "en",
    "datePublished": "2026-12-16",
-   "dateModified": "2026-12-16",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -408,7 +409,6 @@ code.nw{white-space:nowrap}
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -424,7 +424,7 @@ code.nw{white-space:nowrap}
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Connect Claude to Your Apps</li></ol></nav>
   <h2 id="gi-intro-h">How to connect Claude to your apps</h2>
-  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 16 December 2026.</p>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;APPS&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Connectors versus apps with no connector</li><li>Connecting Gmail in Claude</li><li>Keeping email sends on approval</li><li>Installing CLI-Anything in Claude Code</li><li>Its limits and a safe first test</li></ul></div>
@@ -493,7 +493,7 @@ code.nw{white-space:nowrap}
 <section class="step pad" id="gmail">
   <div class="step-kicker"><span>02</span>Setup 1: Gmail</div>
   <div>
-    <h2>Connect your inbox in three clicks.</h2>
+    <h2>Connect your inbox in four steps.</h2>
     <p class="lede">The Gmail connector works on every Claude plan: Free, Pro, Max, Ultra, Team and Enterprise.</p>
     <ul class="lessons">
       <li><strong><span class="k">1</span>Open the Connectors directory.</strong>In claude.ai, go to <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">the Connectors directory</a>.</li>
@@ -522,7 +522,7 @@ code.nw{white-space:nowrap}
   <div class="step-kicker"><span>04</span>Three first prompts</div>
   <div>
     <h2>Start by asking, not sending.</h2>
-    <p class="lede">Read-only questions first, so you see what it finds before you let it write anything.</p>
+    <p class="lede">Two of these only read your email. The overdue replies prompt writes drafts, and it tells Claude not to send them.</p>
     <span class="lab">Supplier catch-up</span>
 <div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>What did my suppliers send me this week? List anything that needs a reply or a payment.</pre></div>
     <span class="lab">Overdue replies</span>
@@ -544,7 +544,7 @@ code.nw{white-space:nowrap}
       <li><strong>Claude Code:</strong> it runs as a Claude Code plugin, not in the Claude chat app. Claude Code needs a paid Claude plan: Anthropic's setup page lists Pro, Max, Ultra, Team, Enterprise or Console.</li>
       <li><strong>Python 3.10 or newer</strong> on your computer.</li>
       <li><strong>The app itself:</strong> a ready-made tool drives the real program, so LibreOffice has to be installed for the LibreOffice tool to work.</li>
-      <li><strong>On Windows:</strong> Git for Windows or WSL, because Claude Code runs commands through bash.</li>
+      <li><strong>On Windows:</strong> Git for Windows or WSL. CLI-Anything says its commands may fail without one of them.</li>
     </ul>
     <span class="lab">1. In Claude Code, add the plugin</span>
 <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>/plugin marketplace add HKUDS/CLI-Anything</pre></div><div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>/plugin install cli-anything</pre></div>

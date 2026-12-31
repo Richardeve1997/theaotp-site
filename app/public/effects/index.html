@@ -347,6 +347,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 @media (max-width:800px){.fxv{justify-self:start;max-width:220px}.map.map4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style><script src="/f.js"></script>
 <script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Rich Eve">
 <link rel="canonical" href="https://theaotp.com/effects/">
@@ -482,7 +483,6 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
  ]
 }
 </script>
-<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="#work"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
 </head><body>
 <div class="page">
 <header class="kit-head pad">
@@ -559,11 +559,11 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <div>
     <h2>Twenty effects, one set of ingredients.</h2>
     <p class="lede">Every effect is a short script. Most also use a cut-out of you, and some need an empty shot of the room.</p>
-    <p>I built these in Claude Code from my content system, with no editing app and no timeline. Below, each effect has a looping preview and the prompt I'd give Claude Code to build it. Run the setup prompt once, then add effects one at a time.</p>
+    <p>I built these in Claude Code, with no editing app and no timeline. Below, each effect has a looping preview and the prompt I'd give Claude Code to build it. Run the setup prompt once, then add effects one at a time.</p>
     <figure class="viz"><svg viewBox="0 0 480 380" role="img" aria-label="Three ingredients. Your video goes in. From it you make a cut-out of you on every frame, an empty shot of the room, and one short script per effect. Together they give you all twenty effects."><defs><marker id="fa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#034C7C"/></marker></defs><rect class="bx ac" x="140" y="10" width="200" height="64" rx="10"/><text class="t" x="240" y="49" text-anchor="middle">Your video</text><path class="e b" d="M240 74V96H80V122" marker-end="url(#fa1)"/><path class="e b" d="M240 96V122" marker-end="url(#fa1)"/><path class="e b" d="M240 96H400V122" marker-end="url(#fa1)"/><rect class="bx" x="10" y="126" width="140" height="104" rx="10"/><text class="t" x="80" y="166" text-anchor="middle">Cut-out</text><text class="t" x="80" y="192" text-anchor="middle">of you</text><text class="m" x="80" y="216" text-anchor="middle">every frame</text><rect class="bx" x="170" y="126" width="140" height="104" rx="10"/><text class="t" x="240" y="166" text-anchor="middle">Empty</text><text class="t" x="240" y="192" text-anchor="middle">room</text><text class="m" x="240" y="216" text-anchor="middle">clean plate</text><rect class="bx" x="330" y="126" width="140" height="104" rx="10"/><text class="t" x="400" y="166" text-anchor="middle">A script</text><text class="t" x="400" y="192" text-anchor="middle">per effect</text><text class="m" x="400" y="216" text-anchor="middle">one prompt</text><path class="e b" d="M80 230V262H400V230M240 230V290" marker-end="url(#fa1)"/><rect class="bx dk" x="120" y="294" width="240" height="70" rx="10"/><text class="t w" x="240" y="337" text-anchor="middle">20 effects</text></svg><figcaption>Three ingredients · each effect uses what it needs</figcaption></figure>
     <p class="inst">The setup prompt (run this first)</p><div class="promptbox"><button class="copybtn" data-copy>Copy</button><pre>I have a vertical talking-head video, talk.mp4 (1080x1920, 60 fps), filmed on a tripod. Set up a small Python project that adds effects to it with ffmpeg, numpy, OpenCV and Pillow.
 
-First build the two things every effect will use:
+First build the two things the effects will use:
 1. A cut-out of me on every frame: an alpha matte made with Robust Video Matting (mobilenetv3), saved as matte.mp4 in greyscale.
 2. A clean plate of the empty room: average the frames where the matte says the background is visible, then fill any area I never move out of.
 
@@ -619,7 +619,7 @@ Then write one compositor that reads the video, the matte and the plate frame by
 <section class="step pad" id="repo">
   <div class="step-kicker"><span>06</span>The free repo</div>
   <div>
-    <h2>The system behind it.</h2>
+    <h2>A free kit to build on.</h2>
     <p class="lede">The Content Intelligence Kit is a smaller, public version of the setup I make my Reels with. It's free, and you get your own copy.</p>
     <p>It covers the whole loop in Claude Code or Codex: research what's working for the creators you watch, plan and film, edit in two video styles, review, then post through Zernio. These 20 effects aren't part of it; the prompts above are how to build them on top.</p>
     <div class="read"><div class="src">GitHub · Richardeve1997</div><h3>Content Intelligence Kit</h3><a href="https://github.com/Richardeve1997/content-intelligence-kit" target="_blank" rel="noopener">Open the repo &rarr;</a></div>
