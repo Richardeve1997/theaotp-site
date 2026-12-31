@@ -141,6 +141,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Matt and Lauren Kit](https://theaotp.com/eng/): Install Matt Pocock's agent skills and Lauren Tan's pstack in Claude Code, Codex or Cursor, where to start, and two habits from their live stream.
 - [The Matt Pocock Guide](https://theaotp.com/matt-pocock/): A plain summary of Matt Pocock's two-hour NetworkChuck interview on building software with AI, with all 27 of his skills linked and how to install them.
 - [The Model-on-a-Chip Guide](https://theaotp.com/chip/): Taalas builds one AI model into a chip, and AMD paid up to $2.9 billion for it. The live demo, the real numbers and what it means for a business.
+- [The most installed Claude skills](https://theaotp.com/million/): Five of the most installed Claude skills of 2026, each past a million installs: what it does, the line that installs it and a first prompt to try.
 - [The Notion AI Second Brain](https://theaotp.com/notion/): Notion's official setup prompt for a second brain that Claude, ChatGPT and your other agents share, how its co-founder runs his, and 10 tips for businesses.
 - [The Parallax Website Setup](https://theaotp.com/parallax/): Build a 3D scroll website with Google's free Nano Banana parallax skill. Fable builds it in Claude Code, Astra reviews it in Codex. Prompts and costs inside.
 - [The PhoneBox Setup Guide](https://theaotp.com/phonebox/): Set up PhoneBox, the free GitHub app that turns an old Android phone into a desk panel, with Claude Code's Allow and Deny prompts on the phone.

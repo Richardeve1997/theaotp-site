@@ -1,4 +1,8 @@
 {
+  "million": {
+    "diagram": "stepchart",
+    "kicker": "Free guide · MILLION"
+  },
   "salary": {
     "diagram": "steps",
     "kicker": "Free guide · SALARY"

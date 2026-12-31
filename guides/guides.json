@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "million",
+      "title": "The most installed Claude skills",
+      "blurb": "Five of the most installed Claude skills of 2026, each installed more than a million times: what it does, the line that installs it and a first prompt.",
+      "url": "/million/",
+      "cover": "/guides/covers/million.svg",
+      "topic": "Skills",
+      "date": "2026-12-30"
+    },
+    {
       "slug": "salary",
       "title": "Claude Corps and the free courses",
       "blurb": "Anthropic funds 12-month jobs at US nonprofits that pay $85,000. The two free courses you need first, who can apply, and one more worth doing.",
