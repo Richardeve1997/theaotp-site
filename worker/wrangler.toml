@@ -41,10 +41,12 @@ bucket_name = "aotp-motion-kit"
 # The motion kit. What each line does: STRIPE.md.
 [vars]
 KIT_MAIL_FROM = "kit@mail.theaotp.com"    # who buyers' codes come from. Sends nothing until the domain is verified at Resend and RESEND_API_KEY is in
+NOTE_MAIL_FROM = "notes@mail.theaotp.com" # who the Work with me alerts to Rich come from
 # KIT_MANAGED_PAYMENTS = "on"             # Stripe becomes the seller and handles sales tax and VAT, for 3.5% more
 # KIT_SELL_WITHOUT_CODES = "yes"          # open the checkout even though codes can't be emailed. Buyers are then stuck in the browser they paid in
 
-# Work with me notes are emailed to Rich (2026-12-09). Needs Email Routing switched on for theaotp.com, with his
+# Work with me notes are emailed to Rich (2026-12-09) from NOTE_MAIL_FROM through Resend (2026-12-25: the first one, sent from
+# notes@theaotp.com, went to spam). The binding below is the way back if Resend won't take one. It needs Email Routing switched on for theaotp.com, with his
 # address added and verified as a destination there. The address itself is a secret, never this file:
 #   npx wrangler secret put NOTIFY_TO
 # No destination_address here, so the binding may send only to addresses verified in Email Routing.

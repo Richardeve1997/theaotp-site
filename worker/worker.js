@@ -15,9 +15,17 @@
 //                                      Anything but ok makes the page fall back to copying the note for Instagram.
 //                                      Each saved note is also emailed to Rich (since 2026-12-09, Rich: "send me an email to my
 //                                      personal address when we get inbound"), after the answer, so a slow or failed send never
-//                                      changes it. Needs Email Routing on theaotp.com with his address verified there, the
-//                                      [[send_email]] binding NOTIFY and the secret NOTIFY_TO: the address is never in this repo.
+//                                      changes it. Goes through Resend from NOTE_MAIL_FROM on mail.theaotp.com, the kit's sender
+//                                      (since 2026-12-25: the first alert landed in spam, because theaotp.com itself has no SPF or
+//                                      DKIM record and its DMARC policy is quarantine). If Resend won't take it, the [[send_email]]
+//                                      binding NOTIFY sends it from notes@theaotp.com as before. His address is only in the secret
+//                                      NOTIFY_TO, never in this repo.
 //                                      Without them the note is still saved and nothing is sent. At most NOTIFY_PER_HOUR a hour.
+//                                      `draft` is the form's id on /draft: the finished note settles its unfinished copy.
+//   POST /draft      {id, email?, business?, ideas?, pressed?, ctx?} -> 204: what somebody has typed into that form so far, kept in
+//                                      D1 `enquiry_drafts` (since 2026-12-31, Rich: "can we just in future record whatever is
+//                                      fillled in so far?"). One row per form, the newest words, and a line on the form says so.
+//                                      Never emailed, never on the list, and clearing the form deletes it.
 //   /kit/...                       -> the motion kit's checkout, unlocked page and downloads (kit.js, since 2026-12-22)
 //   /system/...                    -> the same for the content system (system.js, since 2026-12-23)
 //   /feedback/...                  -> the stars and the reason from the email buyers get a week later, which an hourly timer sends (feedback.js,
@@ -142,6 +150,32 @@ async function saveEnquiry(env, email, body, ctx) {
     .run();
 }
 
+// What is in a Work with me form that hasn't been sent, as typed: an address may be half an address. `id` is made by the page,
+// one per form, so somebody who comes back to it changes their row and doesn't add one. A form that was sent stays settled,
+// because the copy saved as they left the last field can arrive after the note itself.
+const DRAFT_ID = /^[0-9a-f]{32}$/;
+const draftId = (value) => (typeof value === 'string' && DRAFT_ID.test(value) ? value : '');
+async function saveDraft(env, id, body, ctx) {
+  const typed = (value, max) => clip(typeof value === 'string' ? value.trim() : '', max) || null;
+  const email = typed(body.email, 254), business = typed(body.business, 120), ideas = typed(body.ideas, 600);
+  if (!email && !business && !ideas) {
+    await env.DB.prepare('DELETE FROM enquiry_drafts WHERE id = ?1 AND sent_at IS NULL').bind(id).run();
+    return;
+  }
+  await env.DB.prepare(`INSERT INTO enquiry_drafts (id, started_at, updated_at, email, business, ideas, pressed, page, campaign_code, visitor_id)
+                        VALUES (?1, ?2, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+                        ON CONFLICT(id) DO UPDATE SET updated_at = ?2, email = ?3, business = ?4, ideas = ?5, pressed = MAX(pressed, ?6)
+                        WHERE sent_at IS NULL`)
+    .bind(id, new Date().toISOString(), email, business, ideas, body.pressed === true ? 1 : 0, ctx.page || null, ctx.src || null, ctx.vid || null)
+    .run();
+}
+// The note itself is in `enquiries` now, so its unfinished copy keeps no words.
+async function settleDraft(env, id) {
+  await env.DB.prepare(`INSERT INTO enquiry_drafts (id, started_at, updated_at, sent_at) VALUES (?1, ?2, ?2, ?2)
+                        ON CONFLICT(id) DO UPDATE SET updated_at = ?2, sent_at = ?2, email = NULL, business = NULL, ideas = NULL`)
+    .bind(id, new Date().toISOString()).run();
+}
+
 // The email Rich gets for a Work with me note: the note as the visitor saw it on the form, who sent it and from where.
 // Built by hand as one plain text part: the subject is encoded (RFC 2047) and the body is base64, so nothing a visitor
 // types can start a new header. Reply-To is their address only when it is a plain one, so Reply in Gmail answers them.
@@ -182,23 +216,40 @@ export function noteEmail({ to, from, email, business, ideas, page, campaign, at
     'Content-Type: text/plain; charset=utf-8',
     'Content-Transfer-Encoding: base64',
   ];
-  return { subject, raw: headers.join('\r\n') + '\r\n\r\n' + body.replace(/\r\n$/, '') + '\r\n' };
+  return { subject, text: lines.join('\n') + '\n', replyTo: reply ? email : '', raw: headers.join('\r\n') + '\r\n\r\n' + body.replace(/\r\n$/, '') + '\r\n' };
 }
 
-// Sends the email for a note that is already saved. Quiet when the binding or the address is missing, and past
+// The alert through Resend, on the domain that is set up to send. True only when Resend took it. Logs the status, never the address.
+async function resendNote(env, { subject, text, replyTo }) {
+  if (!env.RESEND_API_KEY || !env.NOTE_MAIL_FROM) return false;
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'User-Agent': 'theaotp-gate' },
+      body: JSON.stringify({ from: `Art of the Possible <${env.NOTE_MAIL_FROM}>`, to: [env.NOTIFY_TO], ...(replyTo ? { reply_to: replyTo } : {}), subject, text }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (res.ok) return true;
+    console.log('enquiry email: Resend answered', res.status);
+  } catch (err) { console.log('enquiry email: no answer from Resend', String(err && err.name)); }
+  return false;
+}
+
+// Sends the email for a note that is already saved. Quiet when there is no way to send or no address, and past
 // NOTIFY_PER_HOUR notes in the last hour (a flood stays in D1 for the weekly report, not in his inbox).
 async function notifyEnquiry(env, email, body, ctx) {
-  if (!env.NOTIFY || !env.NOTIFY_TO || !env.DB) return;
+  if (!env.NOTIFY_TO || !env.DB || !(env.NOTIFY || (env.RESEND_API_KEY && env.NOTE_MAIL_FROM))) return;
   const at = new Date();
   const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM enquiries WHERE received_at > ?1')
     .bind(new Date(at.getTime() - 3600e3).toISOString()).first();
   if (recent && recent.n > NOTIFY_PER_HOUR) { console.log('enquiry email skipped: over the hourly cap'); return; }
   const typed = (value, max) => clip(typeof value === 'string' ? value.trim() : '', max);
   const from = env.NOTIFY_FROM || 'notes@theaotp.com';
-  const { raw } = noteEmail({ to: env.NOTIFY_TO, from, email, business: typed(body.business, 120), ideas: typed(body.ideas, 600),
+  const note = noteEmail({ to: env.NOTIFY_TO, from, email, business: typed(body.business, 120), ideas: typed(body.ideas, 600),
     page: ctx.page, campaign: ctx.src, at });
+  if (await resendNote(env, note) || !env.NOTIFY) return;
   const { EmailMessage } = await import('cloudflare:email');
-  await env.NOTIFY.send(new EmailMessage(from, env.NOTIFY_TO, raw));
+  await env.NOTIFY.send(new EmailMessage(from, env.NOTIFY_TO, note.raw));
 }
 
 // Tracking must never break the gate: swallow and log every failure.
@@ -241,10 +292,10 @@ export default {
 
     // Beacons can't show an error, so an oversized one is dropped quietly like any other junk.
     const tooLarge = () =>
-      url.pathname === '/e'
+      url.pathname === '/e' || url.pathname === '/draft'
         ? new Response(null, { status: 204, headers })
         : new Response(JSON.stringify({ error: 'too large' }), { status: 413, headers });
-    const cap = url.pathname === '/enquire' ? MAX_ENQUIRY : MAX_BODY;
+    const cap = url.pathname === '/enquire' || url.pathname === '/draft' ? MAX_ENQUIRY : MAX_BODY;
     if (Number(request.headers.get('Content-Length') || 0) > cap) return tooLarge();
     const text = await request.text();
     if (text.length > cap) return tooLarge();
@@ -264,6 +315,17 @@ export default {
         later((async () => {
           if (!(await allowed(env.BEACON_PER_IP, ip)) || !(await allowed(env.D1_WRITE_BUDGET, 'all'))) return;
           await record(env, ctx, body.type, clip(body.label, 200), body.meta);
+        })());
+      return new Response(null, { status: 204, headers });
+    }
+
+    if (url.pathname === '/draft') {
+      // A beacon like /e, with the same checks: nobody waits for it, and a failure is only logged.
+      const id = draftId(body.id);
+      if (id && env.DB && ALLOWED_ORIGINS.includes(origin) && !BOT_RE.test(request.headers.get('User-Agent') || ''))
+        later((async () => {
+          if (!(await allowed(env.BEACON_PER_IP, ip)) || !(await allowed(env.D1_WRITE_BUDGET, 'all'))) return;
+          await saveDraft(env, id, body, context(body.ctx));
         })());
       return new Response(null, { status: 204, headers });
     }
@@ -301,6 +363,7 @@ export default {
         return new Response(JSON.stringify({ error: 'not saved' }), { status: 503, headers });
       }
       later(notifyEnquiry(env, from, body, noteCtx));
+      if (draftId(body.draft)) later(settleDraft(env, body.draft));
       return new Response(JSON.stringify({ ok: true }), { headers });
     }
 

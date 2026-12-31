@@ -421,6 +421,44 @@ test('no email without the binding or the address, and a failed send still answe
   assert.equal(enquiries(DB).length, 1);
 });
 
+// Resend for the alert: `answer` is the status it gives, or an Error for no answer at all.
+const withResend = async (answer, run) => {
+  const calls = [], was = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { calls.push({ url: String(url), init, body: JSON.parse(init.body) }); if (answer instanceof Error) throw answer; return new Response('{}', { status: answer }); };
+  try { await run(calls); } finally { globalThis.fetch = was; }
+};
+const RESEND = { RESEND_API_KEY: 're_fake', NOTE_MAIL_FROM: 'notes@mail.theaotp.com', NOTIFY_TO: TO };
+
+test('the alert goes through Resend from mail.theaotp.com, once, with the visitor as reply-to', () => withResend(200, async (calls) => {
+  for (const NOTIFY of [mailbox(), undefined]) {
+    calls.length = 0;
+    const DB = sqliteDb();
+    const res = await post('/enquire', { email: 'Owner@Example.com', business: 'run a café\r\nBcc: evil@example.com', ideas: 'automate my admin work', ctx: NOTE_CTX }, { env: { DB, NOTIFY, ...RESEND } });
+    assert.deepEqual(await res.json(), { ok: true });
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0].url, 'https://api.resend.com/emails');
+    assert.equal(calls[0].init.headers.Authorization, 'Bearer re_fake');
+    const { body } = calls[0];
+    assert.equal(body.from, 'Art of the Possible <notes@mail.theaotp.com>');
+    assert.deepEqual(body.to, [TO]);
+    assert.equal(body.reply_to, 'owner@example.com');
+    assert.deepEqual(Object.keys(body).sort(), ['from', 'reply_to', 'subject', 'text', 'to']);
+    assert.match(body.text, /I want your help using AI to automate my admin work\nReach me at owner@example\.com/);
+    if (NOTIFY) assert.equal(NOTIFY.sent.length, 0);
+  }
+}));
+
+test('when Resend refuses or does not answer, the old way sends it, and the visitor is told ok either way', async () => {
+  for (const answer of [403, 500, new Error('down')]) await withResend(answer, async (calls) => {
+    const DB = sqliteDb(), NOTIFY = mailbox();
+    assert.deepEqual(await (await post('/enquire', { email: 'a@example.com', business: 'x' }, { env: { DB, NOTIFY, ...RESEND } })).json(), { ok: true });
+    assert.equal(calls.length, 1);
+    assert.equal(NOTIFY.sent.length, 1);
+    assert.equal(NOTIFY.sent[0].from, 'notes@theaotp.com');
+    assert.deepEqual(await (await post('/enquire', { email: 'a@example.com' }, { env: { DB, ...RESEND } })).json(), { ok: true });
+  });
+});
+
 test('a note that was not saved is not emailed, and a flood stops at the hourly cap', async () => {
   const NOTIFY = mailbox();
   assert.equal((await post('/enquire', { email: 'a@example.com' }, { env: { DB: sqliteDb({ fail: true }), NOTIFY, NOTIFY_TO: TO } })).status, 503);
@@ -1533,4 +1571,75 @@ test('kit: the numbers on the unlocked page are the ones the worker keeps to', (
   assert.equal(LIMITS.linkMinutes, 60);
   const script = readFileSync(new URL('../kit/unlocked/unlocked.js', import.meta.url), 'utf8');
   assert.ok(script.includes(`${LIMITS.codeMinutes} minutes`));
+});
+
+// Unfinished Work with me notes (2026-12-31, Rich: "can we just in future record whatever is fillled in so far?").
+const DRAFT = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
+const drafts = (DB) => DB.rows('SELECT id, email, business, ideas, pressed, page, campaign_code, visitor_id FROM enquiry_drafts ORDER BY started_at, id');
+
+test('an unfinished note is kept as typed: one row per form, the newest words, and a press is remembered', async () => {
+  const DB = sqliteDb();
+  const first = await post('/draft', { id: DRAFT, business: ' run a café ', pressed: true, ctx: NOTE_CTX }, { env: { DB } });
+  assert.equal(first.status, 204);
+  await post('/draft', { id: DRAFT, business: 'run a café in Perth', email: 'owner@exam', ctx: NOTE_CTX }, { env: { DB } });
+  assert.deepEqual(drafts(DB), [{ id: DRAFT, email: 'owner@exam', business: 'run a café in Perth', ideas: null, pressed: 1,
+    page: '/', campaign_code: 'fx9k2a', visitor_id: 'vabc123' }]);
+  assert.deepEqual(enquiries(DB), []);
+  assert.deepEqual(DB.rows('SELECT email FROM subscribers'), []);
+  assert.deepEqual(DB.rows('SELECT email FROM consent_records'), []);
+  assert.deepEqual(DB.rows('SELECT email FROM visitors WHERE email IS NOT NULL'), []);
+});
+
+test('an unfinished note is never emailed to Rich', async () => {
+  const DB = sqliteDb(), NOTIFY = mailbox();
+  await post('/draft', { id: DRAFT, email: 'owner@example.com', business: 'x' }, { env: { DB, NOTIFY, NOTIFY_TO: TO } });
+  assert.equal(drafts(DB).length, 1);
+  assert.equal(NOTIFY.sent.length, 0);
+});
+
+test('nothing typed keeps nothing, and clearing the form takes the row away', async () => {
+  const DB = sqliteDb();
+  await post('/draft', { id: DRAFT, email: '  ', business: '', ideas: 7, pressed: true }, { env: { DB } });
+  assert.deepEqual(drafts(DB), []);
+  await post('/draft', { id: DRAFT, ideas: 'plan my content' }, { env: { DB } });
+  assert.equal(drafts(DB).length, 1);
+  await post('/draft', { id: DRAFT, email: '', business: '', ideas: '' }, { env: { DB } });
+  assert.deepEqual(drafts(DB), []);
+});
+
+test('sending the note settles its unfinished copy, even when the copy arrives last', async () => {
+  const note = { email: 'owner@example.com', business: 'run a café', draft: DRAFT, ctx: NOTE_CTX };
+  for (const late of [false, true]) {
+    const DB = sqliteDb();
+    if (!late) await post('/draft', { id: DRAFT, business: 'run a café' }, { env: { DB } });
+    assert.deepEqual(await (await post('/enquire', note, { env: { DB } })).json(), { ok: true });
+    await post('/draft', { id: DRAFT, business: 'run a café', email: 'owner@example.com' }, { env: { DB } });
+    await post('/draft', { id: DRAFT }, { env: { DB } });
+    assert.equal(enquiries(DB).length, 1);
+    assert.deepEqual(DB.rows('SELECT id FROM enquiry_drafts WHERE sent_at IS NULL'), []);
+    assert.deepEqual(DB.rows('SELECT email, business, ideas FROM enquiry_drafts'), [{ email: null, business: null, ideas: null }]);
+  }
+});
+
+test('a finished note is saved and answered ok when its unfinished copy cannot be settled', async () => {
+  const DB = sqliteDb();
+  DB.raw.exec('DROP TABLE enquiry_drafts');
+  assert.deepEqual(await (await post('/enquire', { email: 'a@example.com', draft: DRAFT }, { env: { DB } })).json(), { ok: true });
+  assert.equal(enquiries(DB).length, 1);
+  assert.equal((await post('/draft', { id: DRAFT, business: 'x' }, { env: { DB } })).status, 204);
+});
+
+test('unfinished notes only come from our own pages, with a real id, from people, inside the limits', async () => {
+  const DB = sqliteDb(), body = { id: DRAFT, business: 'x' };
+  await post('/draft', body, { env: { DB }, origin: 'https://evil.test' });
+  await post('/draft', body, { env: { DB }, agent: 'Googlebot/2.1' });
+  for (const id of [undefined, '', 'short', 42, DRAFT.toUpperCase(), DRAFT + '0', "' OR 1=1 --"]) await post('/draft', { ...body, id }, { env: { DB } });
+  await post('/draft', body, { env: { DB, BEACON_PER_IP: fakeLimiter(false) } });
+  await post('/draft', body, { env: { DB, D1_WRITE_BUDGET: fakeLimiter(false) } });
+  assert.deepEqual(drafts(DB), []);
+  assert.equal((await post('/draft', body, { env: {} })).status, 204);
+  assert.equal((await post('/draft', { ...body, ideas: 'x'.repeat(4200) }, { env: { DB } })).status, 204);
+  assert.deepEqual(drafts(DB), []);
+  await post('/draft', { id: DRAFT, email: 'e'.repeat(400), business: 'b'.repeat(500), ideas: 'i'.repeat(1500) }, { env: { DB } });
+  assert.deepEqual(DB.rows('SELECT length(email) AS e, length(business) AS b, length(ideas) AS i FROM enquiry_drafts'), [{ e: 254, b: 120, i: 600 }]);
 });

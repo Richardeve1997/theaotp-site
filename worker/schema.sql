@@ -75,6 +75,26 @@ CREATE TABLE IF NOT EXISTS enquiries (
 );
 CREATE INDEX IF NOT EXISTS enquiries_received ON enquiries (received_at);
 
+-- What people typed into that form and didn't send, since 2026-12-31 (Rich: "can we just in future record whatever is fillled in
+-- so far?"). One row per form, holding the newest words. A line on the form tells them. Sending the note sets sent_at and empties the
+-- row, and clearing the form deletes it. A table of its own, so a count of `enquiries` is still a count of notes sent.
+-- Who to follow up, newest first, with the address they gave for a guide when they left none here:
+--   npx wrangler d1 execute aotp-funnel --remote --command "SELECT d.updated_at, d.email, v.email AS guide_email, d.business, d.ideas, d.pressed, d.campaign_code FROM enquiry_drafts d LEFT JOIN visitors v ON v.vid = d.visitor_id WHERE d.sent_at IS NULL ORDER BY d.updated_at DESC LIMIT 20"
+CREATE TABLE IF NOT EXISTS enquiry_drafts (
+  id            TEXT PRIMARY KEY,   -- made by the page, 32 hex characters
+  started_at    TEXT NOT NULL,      -- ISO 8601 UTC
+  updated_at    TEXT NOT NULL,
+  sent_at       TEXT,               -- when the finished note came in: its words are in `enquiries`, and none are left here
+  email         TEXT,               -- as typed, so it can be half an address
+  business      TEXT,
+  ideas         TEXT,
+  pressed       INTEGER NOT NULL DEFAULT 0,   -- 1 when they pressed the button and a line was missing
+  page          TEXT,
+  campaign_code TEXT,               -- ?s= or the guide that sent them, guide-<slug>
+  visitor_id    TEXT
+);
+CREATE INDEX IF NOT EXISTS enquiry_drafts_updated ON enquiry_drafts (updated_at);
+
 -- The motion kit (kit.js), since 2026-12-22. One row per paid Stripe Checkout Session, written from what Stripe answers, never from
 -- what a page sends. Nothing in these tables opens anything by itself: secrets, codes and links are kept only as hashes.
 -- Anything else sold from these tables needs a product id of its own: kit.js only looks at rows with the kit's.
