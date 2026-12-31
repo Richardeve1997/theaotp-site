@@ -156,7 +156,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -225,31 +225,41 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       "@type": "Answer",
       "text": "No. The README says it's an independent community project, unaffiliated with and not endorsed by Lenny's Podcast or the featured guests. Frameworks and quotes are credited to the guests who shared them, and quoted passages were checked against transcripts with timestamps."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can help us choose which AI features to build?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "I can, as paid advisory work. You tell me everything you're thinking of building, I rank it by effort and value, and we set up the quick wins together. For the bigger builds I bring in an AI engineer from my network who's worked at a top tech company. It starts with a short note at theaotp.com/#work."
+     }
     }
    ]
   }
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=pm#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=pm#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">PM kit &middot; Free guide</div>
   <h1 style="margin-top:26px">25 PM skills. <span class="muted">Plus a Lenny's Podcast brain you can ask.</span></h1>
-  <p class="dek">Two free things for anyone doing product work. The open-source Awesome PM Skills repo, rebuilt in October 2026 as 25 product management skills drawn from Lenny's Podcast, with the install for Claude Code, Codex and Cursor. And a knowledge base I made so you can ask any product question and get answers from Lenny's guests, with the episode cited. No course, no upsell.</p>
+  <p class="dek">Two free things for anyone doing product work. The open-source Awesome PM Skills repo, rebuilt in October 2026 as 25 product management skills drawn from Lenny's Podcast, with the install for Claude Code, Codex and Cursor. And a knowledge base I made so you can ask any product question and get answers from Lenny's guests, with the episode cited.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">PM kit</li></ol></nav>
   <h2 id="gi-intro-h">How to install product management skills from Lenny&#x27;s Podcast</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;PM&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Awesome PM Skills 2.0: what it is and how the October rebuild changed it</li><li>The two-line install for Claude Code, plus Codex, Cursor and ChatGPT</li><li>All 25 skills in five groups, each with its three lead guests</li><li>A free knowledge base of 35 Lenny&#x27;s Podcast digests, with a skill that cites the episode</li><li>A worked example for a founder who also runs product</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Install the plugin from section 02</li><li>Hand one skill a real piece of work, like your pricing page or roadmap</li><li>Download the knowledge base and ask it to pressure-test the result</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Frameworks from hundreds of product leaders turned into workflows you can run on your own pricing, roadmap or launch today, plus a way to ask what those leaders said with the source attached.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=pm#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=pm#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -259,7 +269,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="eyebrow">Unlock the kit</div>
     <div>
       <h2>Drop your email and both unlock on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -273,7 +283,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The skills repo</div>
@@ -430,39 +440,33 @@ and risks, What to do next.</pre></div>
       <li><strong>If you have to present or persuade this week:</strong> <code>exec-comms</code> for the memo, <code>influence</code> for the room.</li>
       <li><strong>If you're launching something:</strong> <code>position</code> first, then <code>launch</code>.</li>
     </ul>
-    <aside class="gi-help">
-      <p class="gi-help-k">Building an AI product?</p>
-      <p>If you're deciding which AI features to build, how to check they work, or how to get them built, I help you rank the bets by effort and value, set up the quick wins, and bring in an AI engineer from my network who has shipped this kind of thing before.</p>
-      <a class="gi-help-a" href="/?g=pm#work-with-me">Work with me</a>
-    </aside>
   </div>
 </section>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Adding AI to your product? Bring me every feature you&#x27;re thinking about. We put them in order by effort and value, and an AI engineer from my network builds the ones you decide on.</p><a class="gi-btn" href="https://theaotp.com/?g=pm#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-pm"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-pm"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>What is Awesome PM Skills?</h3><p>It&#x27;s a free, MIT-licensed collection of product management skills for AI assistants by Udi Menkes, built from 340 episodes of Lenny&#x27;s Podcast. Version 2.0, released on 6 October 2026, has 25 skills such as price, strategy, prioritize and eval-plan. Each one diagnoses your situation, picks a framework and produces a deliverable it can also grade.</p></div><div class="gi-qa"><h3>How do I install Awesome PM Skills in Claude Code?</h3><p>Inside Claude Code, run /plugin marketplace add menkesu/awesome-pm-skills, then /plugin install awesome-pm-skills@awesome-pm-skills. Call a skill with its plugin name, for example /awesome-pm-skills:price, and paste in your work. It needs no API key or extra service.</p></div><div class="gi-qa"><h3>Can I use these PM skills in ChatGPT?</h3><p>Not as an automatic install. Open the skill&#x27;s SKILL.md on GitHub and give it to ChatGPT with your work, adding that skill&#x27;s references files for the full material. Codex and Cursor can discover the skills if you copy them into a skills folder such as ~/.agents/skills.</p></div><div class="gi-qa"><h3>Why does the guide say 28 skills when the repo has 25?</h3><p>The repo had 28 skills (plus an optional extra) when this guide was first written. On 6 October 2026 the author rebuilt it around 25 PM jobs and moved every skill into a skills folder. The repo&#x27;s migration guide maps each old skill to its replacement.</p></div><div class="gi-qa"><h3>Is Awesome PM Skills endorsed by Lenny&#x27;s Podcast?</h3><p>No. The README says it&#x27;s an independent community project, unaffiliated with and not endorsed by Lenny&#x27;s Podcast or the featured guests. Frameworks and quotes are credited to the guests who shared them, and quoted passages were checked against transcripts with timestamps.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is Awesome PM Skills?</h3><p>It&#x27;s a free, MIT-licensed collection of product management skills for AI assistants by Udi Menkes, built from 340 episodes of Lenny&#x27;s Podcast. Version 2.0, released on 6 October 2026, has 25 skills such as price, strategy, prioritize and eval-plan. Each one diagnoses your situation, picks a framework and produces a deliverable it can also grade.</p></div><div class="gi-qa"><h3>How do I install Awesome PM Skills in Claude Code?</h3><p>Inside Claude Code, run /plugin marketplace add menkesu/awesome-pm-skills, then /plugin install awesome-pm-skills@awesome-pm-skills. Call a skill with its plugin name, for example /awesome-pm-skills:price, and paste in your work. It needs no API key or extra service.</p></div><div class="gi-qa"><h3>Can I use these PM skills in ChatGPT?</h3><p>Not as an automatic install. Open the skill&#x27;s SKILL.md on GitHub and give it to ChatGPT with your work, adding that skill&#x27;s references files for the full material. Codex and Cursor can discover the skills if you copy them into a skills folder such as ~/.agents/skills.</p></div><div class="gi-qa"><h3>Why does the guide say 28 skills when the repo has 25?</h3><p>The repo had 28 skills (plus an optional extra) when this guide was first written. On 6 October 2026 the author rebuilt it around 25 PM jobs and moved every skill into a skills folder. The repo&#x27;s migration guide maps each old skill to its replacement.</p></div><div class="gi-qa"><h3>Is Awesome PM Skills endorsed by Lenny&#x27;s Podcast?</h3><p>No. The README says it&#x27;s an independent community project, unaffiliated with and not endorsed by Lenny&#x27;s Podcast or the featured guests. Frameworks and quotes are credited to the guests who shared them, and quoted passages were checked against transcripts with timestamps.</p></div><div class="gi-qa"><h3>Who can help us choose which AI features to build?</h3><p>I can, as paid advisory work. You tell me everything you&#x27;re thinking of building, I rank it by effort and value, and we set up the quick wins together. For the bigger builds I bring in an AI engineer from my network who&#x27;s worked at a top tech company. It starts with a short note at <a href="https://theaotp.com/?g=pm#work">theaotp.com/#work</a>.</p></div><!-- offer question --></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
   <ul class="gi-cards"><li><a href="/human/"><img src="/guides/covers/human.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">PM 101 kit</span><span class="gi-card-b">Product management 101: the three-step research, build and measure loop, 25 free PM skills from Lenny&#x27;s Podcast for…</span></span></a></li><li><a href="/hired/"><img src="/guides/covers/hired.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">5 PM Resources</span><span class="gi-card-b">Five product management resources for getting hired at an AI company: Inspired, AI Engineering, The Mom Test, AI evals…</span></span></a></li><li><a href="/ai-pm/"><img src="/guides/covers/ai-pm.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Product Manager Kit</span><span class="gi-card-b">Three free videos on the core product manager skills, from Teresa Torres, Gibson Biddle and Wes Kao, with timestamps…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Building an AI product or adding AI to the one you have? I help you rank the bets by effort and value, set up the quick wins, and bring in an AI engineer from my network to build the rest.</p>
-  <a class="gi-btn" href="/?g=pm#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -508,14 +512,14 @@ and risks, What to do next.</pre></div>
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the kit.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -531,4 +535,5 @@ and risks, What to do next.</pre></div>
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

@@ -147,7 +147,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -214,25 +214,27 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=fix#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=fix#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Fix Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Get to the answer. <span class="muted">Keep your place.</span></h1>
-  <p class="dek">Set up the free I Have ADHD skill so Claude leads with the next action, numbers the steps and keeps your place in a task. One setup prompt for Claude Code, a version for the Claude app, and how to check it stays on. No course, no upsell.</p>
+  <p class="dek">Set up the free I Have ADHD skill so Claude leads with the next action, numbers the steps and keeps your place in a task. One setup prompt for Claude Code, a version for the Claude app, and how to check it stays on.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Fix Kit</li></ol></nav>
   <h2 id="gi-intro-h">How to set up the I Have ADHD skill in Claude</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;Fix&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>One setup prompt that installs the skill in Claude Code and turns on its always-on mode</li><li>A short version to paste into the Claude app&#x27;s personal preferences</li><li>The install lines for Codex and Cursor from the repo&#x27;s own guide</li><li>How to check it&#x27;s really on, and how to switch it back to on-demand</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Paste the setup prompt into Claude Code, or the short version into the Claude app</li><li>Open a new session and test it on a real task you keep putting off</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Claude stops burying the answer. Every reply starts with what to do, numbers the steps and says where you&#x27;re up to, which helps anyone juggling lots of half-finished jobs.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=fix#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=fix#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -242,7 +244,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="eyebrow">Unlock the kit</div>
     <div>
       <h2>Drop your email and the Fix Kit's prompt and setup unlock on this page.</h2>
-      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>The same email opens every other guide on the site. You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -256,7 +258,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first"><div class="step-kicker">01 &middot; The setup prompt</div><div><div class="rule"></div><h2>Paste once. <span class="muted">Check that it stays on.</span></h2><p class="lede">I Have ADHD is a free, MIT-licensed skill by ayghri that changes how your AI agent answers: the next action comes first, steps are numbered, it tells you where you are in the task and it ends on one thing to do now. Paste this into Claude Code, where the agent can install the skill and set up new sessions.</p><p>Installing a skill and activating it are different steps. This prompt asks for both, then asks for proof of what changed.</p><div class="promptbox"><button class="copybtn" data-copy>Copy prompt</button><pre>Set up the I Have ADHD response skill from https://github.com/ayghri/i-have-adhd so it applies by default in my new Claude Code sessions.
 
@@ -286,19 +288,19 @@ Explain fully when I ask you to.</pre></div>
 <p>The repo's install guide covers both. In Codex: <code>codex plugin marketplace add ayghri/i-have-adhd --ref main</code>, then <code>codex plugin add i-have-adhd@i-have-adhd</code>, and type <code>$i-have-adhd</code> to use it. In Cursor: <code>npx skills add ayghri/i-have-adhd -a cursor -y</code>. For always-on in either, the guide has you paste its output-style block into <code>~/.codex/AGENTS.md</code> or Cursor's User Rules.</p></div></section>
 <section class="step pad" id="check"><div class="step-kicker">02 &middot; Verify it</div><div><h2>Open a new chat. <span class="muted">Try one real task.</span></h2><p class="lede">A successful install message is not the same as the response rules being active.</p><ol><li>Open a fresh Claude Code session after setup.</li><li>Ask it to turn a messy task into a short plan. The useful action should appear first, with a clear place to pick up again.</li><li>If it still rambles, ask it to check the installed plugin and the always-on flag against the installation guide.</li></ol><p>What good looks like: the first line is something you can do, the steps are numbered, and each reply says where you are. If the first line is still "Great question" or a paragraph of context, it isn't on.</p><p>The current guide uses a SessionStart hook and an opt-in flag for Claude Code (an empty file called <code>.i-have-adhd-always</code> in your <code>~/.claude</code> folder). Without the flag, the skill stays on-demand. You can activate it explicitly with <code>/i-have-adhd</code>.</p><p>To stop using it by default, ask Claude Code to remove only that flag using the guide's return-to-on-demand instructions. You can also say “stop adhd mode” for the current session.</p></div></section>
 <section class="step pad" id="sources"><div class="step-kicker">03 &middot; Original work</div><div><h2>The repo <span class="muted">behind the skill.</span></h2><p class="lede">The skill is by ayghri. The setup prompt above is my wrapper around its documented installation process.</p><ul class="index"><li><span class="n">01</span><a href="https://github.com/ayghri/i-have-adhd" target="_blank" rel="noopener">ayghri/i-have-adhd</a></li><li><span class="n">02</span><a href="https://github.com/ayghri/i-have-adhd/blob/main/INSTALL.md" target="_blank" rel="noopener">Installation and always-on setup</a></li><li><span class="n">03</span><a href="https://github.com/ayghri/i-have-adhd/blob/main/skills/i-have-adhd/SKILL.md" target="_blank" rel="noopener">The full response rules</a></li></ul><p>I did not write the original skill. These are direct links, with no referral payment. The repository can change, which is why the prompt reads its current instructions before installing anything.</p></div></section>
-<section class="step pad" id="next"><div class="step-kicker">04 &middot; Use it today</div><div><h2>Try it on <span class="muted">the task you keep reopening.</span></h2><p class="lede">Give Claude the current state and ask for the next action.</p><p>For example: “I'm halfway through a quote for a new client. Here is the draft and their brief. Tell me what to change first, and keep track of what we have finished.”</p><p>It works best on jobs with lots of small steps you keep dropping: a proposal, a month-end checklist, a supplier email you've put off for a week. Paste where you're up to, and let it hold your place.</p>
-<aside class="gi-help">
-  <p class="gi-help-k">Doing this for a team?</p>
-  <p>If you want everyone's AI to answer the same clear way, with your own house rules and a few skills set up for each person, that's one of the quick wins I set up. I start by ranking what's worth doing first.</p>
-  <a class="gi-help-a" href="/?g=fix#work-with-me">Work with me</a>
-</aside><p>This changes the assistant's response style. It does not install a medical treatment or guarantee a particular productivity improvement.</p></div></section>
+<section class="step pad" id="next"><div class="step-kicker">04 &middot; Use it today</div><div><h2>Try it on <span class="muted">the task you keep reopening.</span></h2><p class="lede">Give Claude the current state and ask for the next action.</p><p>For example: “I'm halfway through a quote for a new client. Here is the draft and their brief. Tell me what to change first, and keep track of what we have finished.”</p><p>It works best on jobs with lots of small steps you keep dropping: a proposal, a month-end checklist, a supplier email you've put off for a week. Paste where you're up to, and let it hold your place.</p><p>This changes the assistant's response style. It does not install a medical treatment or guarantee a particular productivity improvement.</p></div></section>
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This kit was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Want your whole team&#x27;s AI set up to answer clearly, with your house rules and the right skills for each role? I find the quick wins and set them up.</p><a class="gi-btn" href="https://theaotp.com/?g=fix#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-fix"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-fix"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What does the I Have ADHD skill do?</h3><p>It&#x27;s a free, MIT-licensed skill by ayghri that changes how an AI coding agent answers. Replies open with the next action, multi-step work is numbered, the agent restates where you are each turn, tangents wait until the end, lists stay short and there&#x27;s no preamble or recap. It changes the answer style only; it isn&#x27;t a treatment of any kind.</p></div><div class="gi-qa"><h3>How do I make the skill always on in Claude Code?</h3><p>Install the plugin, then create an empty flag file called .i-have-adhd-always in your ~/.claude folder (or your custom config folder). The plugin&#x27;s SessionStart hook reads it and applies the style to every new session. Delete the file to go back to using /i-have-adhd only when you want it.</p></div><div class="gi-qa"><h3>Does it work in the Claude app or on my phone?</h3><p>The plugin is for Claude Code, Codex and Cursor. In the Claude app you get a similar effect by pasting a short set of answer rules into your personal preferences in Settings. Those apply to every chat on that account, on the web, desktop and phone.</p></div><div class="gi-qa"><h3>How do I turn it off for one chat?</h3><p>Say &quot;stop adhd mode&quot; or &quot;normal mode&quot;. The skill&#x27;s own rules tell Claude to confirm in one line and go back to its default style for that session. To stop it starting in new sessions, remove the always-on flag file.</p></div></div>
@@ -308,15 +310,9 @@ Explain fully when I ask you to.</pre></div>
   <ul class="gi-cards"><li><a href="/settings/"><img src="/guides/covers/settings.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Claude in Four Switches</span><span class="gi-card-b">Set up Claude in ten minutes: what to type in your instructions, how to check memory is on, a skill built from three of…</span></span></a></li><li><a href="/trust/"><img src="/guides/covers/trust.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Humanizer setup guide</span><span class="gi-card-b">Install Humanizer, the free skill that removes signs of AI writing, in Claude, Claude Code or Codex, run it on…</span></span></a></li><li><a href="/monday/"><img src="/guides/covers/monday.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Monday Admin Kit</span><span class="gi-card-b">Three Claude scheduled tasks that run every Monday at 6 am: who&#x27;s waiting on a reply, last week&#x27;s sales in one line and…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want your whole team&#x27;s AI set up to answer clearly, with your house rules and the right skills for each role? I find the quick wins and set them up.</p>
-  <a class="gi-btn" href="/?g=fix#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 <script>
 (function () {
@@ -361,14 +357,14 @@ Explain fully when I ask you to.</pre></div>
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the kit.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -385,4 +381,5 @@ Explain fully when I ask you to.</pre></div>
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

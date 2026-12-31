@@ -126,7 +126,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -193,9 +193,10 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=101#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=101#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">AI Engineering 101 &middot; Free guide</div>
@@ -206,12 +207,13 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">AI Engineering 101</li></ol></nav>
   <h2 id="gi-intro-h">AI engineering 101: evaluating and running agents</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>How business users with no coding background built a working agent app in a day</li><li>Why tool descriptions and confirm-before-spending steps matter most</li><li>Evaluation as a business decision, and the offline and online loop that keeps it honest</li><li>Two public code repositories worth reading, and what to copy from each</li><li>Five questions to ask anyone building or selling you an agent</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full notes open on this page</li><li>Read the five things to act on, then the questions for buyers if someone builds agents for you</li><li>If you build agents yourself, read the two repositories after the Day 2 notes</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You learn where the real cost of an AI agent sits, after it ships, and you get the questions that show whether an agent you&#x27;re paying for will hold up with real customers.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=101#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=101#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -221,7 +223,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="eyebrow">Unlock the notes</div>
     <div>
       <h2>Drop your email and the AI Engineering 101 notes unlock on this page.</h2>
-      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>The same email opens every other guide on the site. You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -234,7 +236,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   </div>
 </section>
 
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="through-line">
   <div class="step-kicker">The through-line</div>
@@ -367,21 +369,21 @@ offline eval validates the fix
       <li><strong>How will we know when it breaks in production?</strong> Someone or something should be checking live conversations, and the bad ones should become new test cases.</li>
       <li><strong>What keeps customer data where it belongs?</strong> Authorisation checks before a tool runs, PII redaction, and memory kept separate per customer.</li>
     </ul>
-    <aside class="gi-help">
-      <p class="gi-help-k">Want a second opinion on an agent build?</p>
-      <p>If you're about to commission an agent, or one you already run keeps surprising you, I go through these questions with you, rank what to fix by effort and value, and match the build with an AI engineer from my network.</p>
-      <a class="gi-help-a" href="/?g=101#work-with-me">Work with me</a>
-    </aside>
   </div>
 </section>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. Notes like these turn up there first.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one. Notes like these turn up there first.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>About to commission an agent, or running one that keeps surprising you? I go through the build with you, rank what to fix by effort and value and match the work with an AI engineer from my network.</p><a class="gi-btn" href="https://theaotp.com/?g=101#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-101"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-101"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What does it cost to run an AI agent in a business?</h3><p>Building the agent is the cheap part. The ongoing cost is knowing whether it works and when it breaks: a test set of real questions with known good answers, monitoring of live conversations, people reviewing flagged ones, and guardrails like approval steps and data checks that have to be maintained as the product changes.</p></div><div class="gi-qa"><h3>How do you evaluate an AI agent?</h3><p>Two ways that feed each other. Offline evaluation runs the agent against known questions and good answers before a change ships. Online evaluation checks live conversations for helpfulness, policy breaches, personal data exposure and tone. Problems found online become new offline test cases, so the test set keeps up with the product.</p></div><div class="gi-qa"><h3>Should I fine-tune a model or use prompting first?</h3><p>Try in-context learning first: good instructions and examples in the prompt. If you do fine-tune, use a parameter-efficient method like LoRA that keeps the base model frozen, and compare the result against the same base model on the same held-out questions, or you can fool yourself that it helped.</p></div><div class="gi-qa"><h3>What is agent middleware?</h3><p>Code that wraps the agent&#x27;s loop to add controls without rewriting the agent: a human approval step before risky actions, summarising long conversations so they don&#x27;t overflow, removing personal data, retrying failed calls and falling back to another model. It belongs in the agent from the start, not bolted on after something goes wrong.</p></div></div>
@@ -391,15 +393,9 @@ offline eval validates the fix
   <ul class="gi-cards"><li><a href="/applied/"><img src="/guides/covers/applied.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Applied AI in Four Steps</span><span class="gi-card-b">Build an AI agent for a local business with LangGraph, test it with evals, improve it with LangSmith Engine, then sell…</span></span></a></li><li><a href="/skills/"><img src="/guides/covers/skills.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Self-improving skills</span><span class="gi-card-b">One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections…</span></span></a></li><li><a href="/anthropic-gap/"><img src="/guides/covers/anthropic-gap.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Anthropic&#x27;s own playbook</span><span class="gi-card-b">How Anthropic&#x27;s own teams use Claude Code, in plain English: five habits, what Marketing and Legal built and a prompt…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>About to commission an agent, or running one that keeps surprising you? I go through the build with you, rank what to fix by effort and value and match the work with an AI engineer from my network.</p>
-  <a class="gi-btn" href="/?g=101#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -445,17 +441,18 @@ offline eval validates the fix
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('through-line').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the notes.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

@@ -157,7 +157,7 @@ code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;backgrou
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -232,25 +232,27 @@ code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;backgrou
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=solo#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=solo#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Solo Founder Stack &middot; Free guide</div>
   <h1 style="margin-top:26px">Five repos. <span class="muted">One person running the whole business.</span></h1>
-  <p class="dek">Five free GitHub repos of AI agent skills, one for each part of a business: product, engineering, design, marketing and customer support. For each one you get the install for Claude Code and for Codex and the skills to try first, then a short setup that puts all five in one project and plans your first week. There's no course here and nothing to buy.</p>
+  <p class="dek">Five free GitHub repos of AI agent skills, one for each part of a business: product, engineering, design, marketing and customer support. For each one you get the install for Claude Code and for Codex and the skills to try first, then a short setup that puts all five in one project and plans your first week.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Solo Founder Stack</li></ol></nav>
   <h2 id="gi-intro-h">How to set up the Solo Founder Stack in Claude Code or Codex</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 30 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;SOLO&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Five GitHub skill repos, one each for product, engineering, design, marketing and customer support</li><li>The current install for each one in Claude Code and in Codex, checked against its README</li><li>The two or three skills from each repo to try first</li><li>One script per agent that puts all five in a single project</li><li>A prompt that checks the install and plans your first week, one function a day</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Pick Claude Code or Codex and run that agent&#x27;s install block</li><li>Paste the first-week prompt, or install just the one repo your business needs most</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">One agent that can help with every part of a small business, built from free playbooks other people have tested, plus the habit that makes them yours: fix a skill every time it gets your business wrong.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=solo#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=solo#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -260,7 +262,7 @@ code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;backgrou
     <div class="eyebrow">Unlock the stack</div>
     <div>
       <h2>Drop your email and the Solo Founder Stack unlocks on this page.</h2>
-      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>The same email opens every other guide on the site. You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -274,7 +276,7 @@ code{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;backgrou
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The stack</div>
@@ -531,7 +533,7 @@ curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main
     <aside class="gi-help">
       <p class="gi-help-k">Need it built for you?</p>
       <p>If you'd rather have this stack set up around your own business, with skills tuned to your customers and connected to the tools you already use, that's what I do. I rank what's worth doing first, set up the quick wins, then bring in an AI engineer from my network for the bigger builds.</p>
-      <a class="gi-help-a" href="/?g=solo#work-with-me">Work with me</a>
+      <a class="gi-help-a" href="/?g=solo#work">Work with me</a>
     </aside>
   </div>
 </section>
@@ -549,11 +551,16 @@ curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This stack was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Want an AI setup like this tuned to your own business, with skills that know your customers and connect to your tools? I rank the opportunities, set up the quick wins and get the bigger builds done.</p><a class="gi-btn" href="https://theaotp.com/?g=solo#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-solo"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-solo"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What is a Claude skill?</h3><p>A skill is a folder with a SKILL.md file in it that tells your AI agent how to do one job well, such as pricing a product or auditing a website&#x27;s SEO. Claude Code reads project skills from .claude/skills and Codex reads them from .agents/skills. The agent loads a skill when your request matches what the skill says it&#x27;s for.</p></div><div class="gi-qa"><h3>Do I need to be technical to use these skills?</h3><p>You need to be comfortable pasting commands into a terminal and running Claude Code or Codex, both of which work in plain English once installed. The skills themselves are written instructions, so you can read each SKILL.md on GitHub before you install it. Matt Pocock wrote his engineering skills for engineers. They have the agent question you before it builds and write a test before the code.</p></div><div class="gi-qa"><h3>Are these skill repos free?</h3><p>Yes. All five are free GitHub repos and none needs a paid account of its own. You still need a plan for the agent that runs them, such as a Claude plan for Claude Code or a ChatGPT plan for Codex, and some skills work with outside services if you choose to connect them.</p></div><div class="gi-qa"><h3>Should I install all five at once?</h3><p>No need. Start with the function that&#x27;s holding your business back: product if you have an idea but no product, engineering if what you build keeps breaking, design if it looks generic, marketing if nobody knows you exist, support if customers already email you. Add the others when you have a job for them.</p></div><div class="gi-qa"><h3>Are GitHub skills safe to install?</h3><p>A skill is instructions your agent may act on later, so read the SKILL.md before you install it, especially anything that runs scripts or connects to other services. The support library tags its customer-support skill risk: critical, the label it uses for skills that can change files or delete data. Stick to repos with an active maintainer and a clear README.</p></div></div>
@@ -563,15 +570,9 @@ curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main
   <ul class="gi-cards"><li><a href="/win/"><img src="/guides/covers/win.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Your marketing system</span><span class="gi-card-b">One prompt that installs Corey Haines&#x27;s free Marketing Skills in Claude Code or Codex, interviews you and writes your…</span></span></a></li><li><a href="/agentic/"><img src="/guides/covers/agentic.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Agentic engineering kit</span><span class="gi-card-b">Install Matt Pocock&#x27;s free skills for Claude Code, Codex and other agents, then run his five-step workflow: grill…</span></span></a></li><li><a href="/five/"><img src="/guides/covers/five.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">5 Foundational Claude Skills</span><span class="gi-card-b">The five free Claude skills I&#x27;d install first, for engineering, design, writing, video and marketing, each with its…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want an AI setup like this tuned to your own business, with skills that know your customers and connect to your tools? I rank the opportunities, set up the quick wins and get the bigger builds done.</p>
-  <a class="gi-btn" href="/?g=solo#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -617,14 +618,14 @@ curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the stack.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -640,4 +641,5 @@ curl -fsSL https://raw.githubusercontent.com/sickn33/agentic-awesome-skills/main
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

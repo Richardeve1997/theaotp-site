@@ -170,7 +170,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -237,25 +237,27 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=projects#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=projects#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Project Memory Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Claude forgets. <span class="muted">Your project doesn't have to.</span></h1>
-  <p class="dek">A prompt that turns a Claude Project into a small wiki Claude keeps up to date, so your clients, offers and decisions carry over from chat to chat. Plus a step-by-step setup: where to paste it, what to upload, and the three messages that keep it current. Projects work on the free plan too. There's no course here and nothing to buy.</p>
+  <p class="dek">A prompt that turns a Claude Project into a small wiki Claude keeps up to date, so your clients, offers and decisions carry over from chat to chat. Plus a step-by-step setup: where to paste it, what to upload, and the three messages that keep it current. Projects work on the free plan too.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Project Memory Kit</li></ol></nav>
   <h2 id="gi-intro-h">How to give a Claude Project a memory that stays up to date</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;PROJECTS&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>One prompt for your project instructions that keeps your files in an index and short summaries</li><li>Setting up the project, step by step, on any Claude plan</li><li>The first-chat, save-back and weekly review messages, ready to copy</li><li>Where Claude&#x27;s own project memory fits, and why checked files still matter</li><li>The idea behind it: Andrej Karpathy&#x27;s LLM wiki</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Create a project, paste the prompt into its instructions and upload your main documents</li><li>Send the first-chat message, then save back after every useful chat</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Stop explaining your business to Claude in every new chat. Your project holds a short, checked record of clients, offers and decisions that Claude reads first.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=projects#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=projects#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -265,7 +267,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
     <div class="eyebrow">Unlock the prompt</div>
     <div>
       <h2>Drop your email and the Project Memory Kit unlocks on this page: the prompt and the setup guide.</h2>
-      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>The same email opens every other guide on the site. You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -279,7 +281,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The prompt</div>
@@ -418,21 +420,21 @@ Rules
       <li><strong>If it's already running:</strong> save the section 04 and 05 messages somewhere you'll see them. The system only works if you send them.</li>
  <li><strong>If the whole team uses the project:</strong> pick one person to own the weekly review, so two people don't swap in different versions of the same file.</li>
  </ul>
- <aside class="gi-help">
- <p class="gi-help-k">Doing this for a team?</p>
- <p>If you want a shared memory like this across your business, kept up to date from your own documents and tools rather than by hand, I can help. I rank what's worth doing first, set up the quick wins and get the bigger build done with an AI engineer from my network.</p>
- <a class="gi-help-a" href="/?g=projects#work-with-me">Work with me</a>
- </aside>
   </div>
 </section>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This prompt was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Want a shared AI memory across your business, kept current from your own documents and tools instead of by hand? I rank the opportunities and get it built.</p><a class="gi-btn" href="https://theaotp.com/?g=projects#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-projects"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-projects"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>Does Claude remember previous chats in a project?</h3><p>Partly. Each Claude project has its own memory, and paid plans can search past chats within the same project. But project files are the most reliable way to carry context: Claude reads them in every chat. This guide keeps those files as a short index and topic summaries you&#x27;ve checked.</p></div><div class="gi-qa"><h3>Are Claude Projects available on the free plan?</h3><p>Yes. Anthropic&#x27;s help centre says projects are available to all users, and free users can create up to five. On paid plans, when project files get close to the context limit, Claude switches to RAG mode and searches the files instead of reading them all.</p></div><div class="gi-qa"><h3>Can Claude edit files in a Claude Project?</h3><p>In a standard project, Anthropic&#x27;s help pages don&#x27;t say Claude can edit your project files from a chat, so Claude gives you the updated file and you swap it in. The new version of projects, in beta, collects the files Claude produces alongside the ones you add.</p></div><div class="gi-qa"><h3>What is Andrej Karpathy&#x27;s LLM wiki?</h3><p>A pattern Karpathy shared in a GitHub gist: raw sources that never change, a wiki of markdown pages the model writes and maintains, and a schema that tells it how the wiki is organised. An index is read first, and a regular lint pass checks for contradictions and stale claims.</p></div></div>
@@ -442,15 +444,9 @@ Rules
   <ul class="gi-cards"><li><a href="/brain/"><img src="/guides/covers/brain.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">GBrain Setup</span><span class="gi-card-b">A prompt to set up GBrain, Garry Tan&#x27;s free open-source memory system, in Claude Code or Codex.</span></span></a></li><li><a href="/notion/"><img src="/guides/covers/notion.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Notion AI Second Brain</span><span class="gi-card-b">Notion&#x27;s official setup prompt for a second brain that Claude, ChatGPT and your other agents share, how its co-founder…</span></span></a></li><li><a href="/settings/"><img src="/guides/covers/settings.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Claude in Four Switches</span><span class="gi-card-b">Set up Claude in ten minutes: what to type in your instructions, how to check memory is on, a skill built from three of…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want a shared AI memory across your business, kept current from your own documents and tools instead of by hand? I rank the opportunities and get it built.</p>
-  <a class="gi-btn" href="/?g=projects#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -496,14 +492,14 @@ Rules
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the prompt.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -519,4 +515,5 @@ Rules
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

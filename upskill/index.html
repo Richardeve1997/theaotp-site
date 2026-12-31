@@ -132,7 +132,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -199,25 +199,27 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=upskill#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=upskill#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Upskill List &middot; Free guide</div>
   <h1 style="margin-top:26px">Ten things you've heard of <span class="muted">and never gone deep on.</span></h1>
-  <p class="dek">Ten AI names you keep hearing and have never gone deep on, from LangGraph and NVIDIA NIMs to JEPA and Latent Space. Each one explained in plain English, with a single link that actually teaches it rather than a search result. Nine are other people's work, linked to the original. The tenth is mine, and it is not ready yet. No course, no upsell.</p>
+  <p class="dek">Ten AI names you keep hearing and have never gone deep on, from LangGraph and NVIDIA NIMs to JEPA and Latent Space. Each one explained in plain English, with a single link that actually teaches it rather than a search result. Nine are other people's work, linked to the original. The tenth is mine, and it is not ready yet.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Upskill List</li></ol></nav>
   <h2 id="gi-intro-h">Ten AI concepts and sources, explained in plain English</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the list you commented &quot;upskill&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Six things you build or tune: LangGraph, NVIDIA NIMs, fine tuning, harnesses, JEPA and model adaptation</li><li>Three sources worth following: Gavin Baker, Dwarkesh Patel and Latent Space</li><li>A plain-English explanation of each, and one link that teaches it</li><li>Which two to start with, depending on whether you build, buy or just want to keep up</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full list opens on this page</li><li>Read the short explanation of each, then pick two from the last section</li><li>Go deep on those two and look for them in something you already use</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Instead of nodding along to ten names, you understand the two that matter for your work, and you know exactly where to go deep on each.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=upskill#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=upskill#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -227,7 +229,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="eyebrow">Unlock the list</div>
     <div>
       <h2>Drop your email and all ten on the Upskill List unlock on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -241,7 +243,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>00</span> &middot; How to use this</div>
@@ -309,7 +311,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <aside class="gi-help">
       <p class="gi-help-k">Weighing self-hosting against a hosted API?</p>
       <p>That call turns on your data, your clients' contracts and what you'll spend on GPUs. I can work through it with your use cases, then match the build with an engineer from my network if self-hosting wins.</p>
-      <a class="gi-help-a" href="/?g=upskill#work-with-me">Work with me</a>
+      <a class="gi-help-a" href="/?g=upskill#work">Work with me</a>
     </aside>
     <div class="chips"><span class="chip">Self-hosted inference</span><span class="chip">Standard APIs</span><span class="chip">Latency and throughput</span></div>
     <div class="read">
@@ -452,11 +454,16 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This list was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>If you&#x27;re working out which of these matter for your business, I can rank your AI opportunities by effort and value, set up the quick wins, and match the bigger builds with an engineer from my network.</p><a class="gi-btn" href="https://theaotp.com/?g=upskill#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-upskill"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-upskill"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What is LangGraph used for?</h3><p>LangGraph is LangChain&#x27;s low-level orchestration framework and runtime for long-running, stateful agents. You lay the work out as a graph of steps that share state, mixing fixed hand-written steps with model-driven ones, and it handles durable execution, streaming and human-in-the-loop. Teams use it when an agent needs reliable control flow rather than logic buried in a prompt.</p></div><div class="gi-qa"><h3>What is NVIDIA NIM?</h3><p>NVIDIA NIM is a set of containers that run AI models on your own GPUs, in the cloud, a data centre or an RTX workstation. Each exposes an industry-standard API and is tuned for its model and GPU. It suits organisations that cannot send data to a hosted model API and need to self-host.</p></div><div class="gi-qa"><h3>What is JEPA in AI?</h3><p>JEPA, the Joint Embedding Predictive Architecture, is Yann LeCun&#x27;s approach to AI that predicts abstract representations of missing information rather than pixels or tokens. Meta&#x27;s I-JEPA was the first model built on it. LeCun left Meta in November 2025 and co-founded AMI Labs to build world models on the idea.</p></div><div class="gi-qa"><h3>When should a business fine-tune an AI model?</h3><p>Usually later than people think. Fine tuning changes how a model behaves or what format it produces, not what it knows. If the model needs your facts, product details or documents, retrieval is normally the right fix, and it is cheaper to change. Try better prompts and retrieval first, and fine-tune when behaviour is still wrong.</p></div></div>
@@ -466,15 +473,9 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <ul class="gi-cards"><li><a href="/top1/"><img src="/guides/covers/top1.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Top 1% Reading List</span><span class="gi-card-b">Ten AI engineering concepts, from harnesses and evals to cost attribution, each in plain English with one article to go…</span></span></a></li><li><a href="/ai-native/"><img src="/guides/covers/ai-native.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Native Reading List</span><span class="gi-card-b">Ten things a company needs before it can call itself AI native, from skills and knowledge bases to evals and cost…</span></span></a></li><li><a href="/agents/"><img src="/guides/covers/agents.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Agents Kit</span><span class="gi-card-b">LangChain&#x27;s managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>If you&#x27;re working out which of these matter for your business, I can rank your AI opportunities by effort and value, set up the quick wins, and match the bigger builds with an engineer from my network.</p>
-  <a class="gi-btn" href="/?g=upskill#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -520,17 +521,18 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the list.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

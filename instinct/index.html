@@ -155,7 +155,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -230,25 +230,27 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=instinct#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=instinct#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Instinct Launch File &middot; Free guide</div>
   <h1 style="margin-top:26px">The whole launch. <span class="muted">Every link.</span></h1>
-  <p class="dek">Everything I read on how 23-year-old Noah Shinn raised $350 million for Instinct, an invite-only AI agent you text or call: the founder's own posts, what investors and well-known operators said, the press, the newsletters, the few videos that exist, and the threads where people took it apart. Sorted so the founder comes first, with a December update on what happened next. No course, no upsell. Just the file.</p>
+  <p class="dek">Everything I read on how 23-year-old Noah Shinn raised $350 million for Instinct, an invite-only AI agent you text or call: the founder's own posts, what investors and well-known operators said, the press, the newsletters, the few videos that exist, and the threads where people took it apart. Sorted so the founder comes first, with a December update on what happened next.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Instinct Launch File</li></ol></nav>
   <h2 id="gi-intro-h">Instinct&#x27;s launch and funding, every source in one file</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the file you commented &quot;INSTINCT&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Every funding round in one table, from about $50M to the $10B Series C</li><li>Noah Shinn&#x27;s own launch posts, which everything else reacts to</li><li>What investors and operators said, including the privacy and phishing tests</li><li>The press, the sharper newsletters, the three short videos and the Hacker News threads</li><li>What to read first if you&#x27;re building an agent or planning a launch</li></ul></div>
-    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full file opens on this page (it also signs you up to my weekly letter)</li><li>Start with section 02, the founder&#x27;s own posts</li><li>Then jump to the line in section 07 that matches why you&#x27;re here</li></ol></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full file opens on this page (it also gets you my letter, which comes every two weeks)</li><li>Start with section 02, the founder&#x27;s own posts</li><li>Then jump to the line in section 07 that matches why you&#x27;re here</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">The whole Instinct story from the original sources, in the order that makes sense, so you can see how a launch built on text and invites created that much demand, and what went wrong.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=instinct#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=instinct#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -258,7 +260,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="eyebrow">Unlock the file</div>
     <div>
       <h2>Drop your email and the whole file unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -272,7 +274,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="how">
   <div class="step-kicker"><span>00</span> &middot; How to read this</div>
@@ -375,21 +377,21 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       <li><strong>If you are planning a launch:</strong> four launch moves stand out, and each has a receipt on this page. Outcomes: Noah's launch post, where the agent does the task rather than chats about it. Simplicity: Kenan Saleh's post, and the line "text or call it". Scarcity: Gonto asking for an invite in public ten days before the round. Virality: Sheel Mohnot's "OpenClaw for normal people", and everyone posting their screenshots after it.</li>
       <li><strong>If you just wanted the links:</strong> you have them. Bookmark this page. It unlocks on this device without asking again.</li>
     </ul>
-    <aside class="gi-help">
-      <p class="gi-help-k">Building an agent that touches customer data?</p>
-      <p>The sceptics' posts in section 03 are the checklist: what it keeps, what happens when access is revoked, how it handles a phishing email. If you're giving an agent your customers' inboxes or accounts, I help you make that call and bring in an engineer from my network to build it properly.</p>
-      <a class="gi-help-a" href="/?g=instinct#work-with-me">Work with me</a>
-    </aside>
   </div>
 </section>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This file was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>If you&#x27;re building or buying an agent that handles your customers&#x27; data, I can help you make the privacy and security calls and bring in an engineer from my network to build it properly.</p><a class="gi-btn" href="https://theaotp.com/?g=instinct#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-instinct"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-instinct"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What is Instinct?</h3><p>Instinct is a personal AI agent founded by Noah Shinn, formerly of Sierra. You text or call it rather than using an app, and it was trained to use a phone and a computer the way a person does. It launched in August 2026 and was still invite only in December 2026.</p></div><div class="gi-qa"><h3>How much has Instinct raised?</h3><p>About $350 million by 26 August 2026 across seed, Series A and a $250 million Series B at a $2.5 billion valuation. On 28 September 2026 it announced a $1 billion Series C at a $10 billion valuation, with Sequoia, Benchmark and Coatue among the investors, per TechCrunch.</p></div><div class="gi-qa"><h3>How do I get access to Instinct?</h3><p>There&#x27;s a waitlist behind the login link on instinct.co, and access was still by invite at the time of writing in December 2026. Expect to wait, and read the privacy posts in this file before you connect your email or accounts.</p></div><div class="gi-qa"><h3>Why were people worried about Instinct&#x27;s privacy?</h3><p>Claire Vo reported the agent still summarised her email after she disconnected Google, and Alex Cohen emailed his own inbox with instructions that the agent then followed. TechCrunch covered the privacy and security concerns on 24 August 2026, two days before the round was announced.</p></div><div class="gi-qa"><h3>Who is Noah Shinn?</h3><p>Noah Shinn is Instinct&#x27;s 23-year-old founder. He worked on agents at Sierra until 2025 and is an author of the Reflexion and tau-bench research papers. The company is registered as Spear Street Technology.</p></div></div>
@@ -399,15 +401,9 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
   <ul class="gi-cards"><li><a href="/cfo/"><img src="/guides/covers/cfo.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Agent Launch Playbook</span><span class="gi-card-b">How cfo.ai launched its finance agent by answering questions in public, plus a step-by-step plan, a worksheet and a…</span></span></a></li><li><a href="/cal/"><img src="/guides/covers/cal.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Cal AI playbook</span><span class="gi-card-b">How Cal AI grew past $30 million a year: one narrow feature, rented models, paid creators and tested onboarding.</span></span></a></li><li><a href="/agents/"><img src="/guides/covers/agents.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Agents Kit</span><span class="gi-card-b">LangChain&#x27;s managed agent platform explained block by block, with the quickstart commands, the playbooks tutorial and…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>If you&#x27;re building or buying an agent that handles your customers&#x27; data, I can help you make the privacy and security calls and bring in an engineer from my network to build it properly.</p>
-  <a class="gi-btn" href="/?g=instinct#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 </div>
 
@@ -456,18 +452,19 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the file.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
 
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

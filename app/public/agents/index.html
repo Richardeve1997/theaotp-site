@@ -119,7 +119,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "mainEntityOfPage": "https://theaotp.com/agents/",
    "inLanguage": "en",
    "datePublished": "2026-08-15",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-31",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -148,7 +148,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -215,25 +215,27 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=agents#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=agents#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Agents Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Never build an agent <span class="muted">from scratch again.</span></h1>
-  <p class="dek">LangChain's managed agent platform, explained block by block: their own overviews and tutorials, the exact commands to ship an agent, and the instruction to paste into Claude or Codex so it builds on this instead of inventing an architecture. No course, no upsell, no affiliate links.</p>
+  <p class="dek">LangChain's managed agent platform, explained block by block: their own overviews and tutorials, the exact commands to ship an agent, and the instruction to paste into Claude or Codex so it builds on this instead of inventing an architecture. No affiliate links.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Agents Kit</li></ol></nav>
   <h2 id="gi-intro-h">How to build and deploy an agent on LangSmith Managed Agents</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 31 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the kit you commented &quot;agents&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What LangSmith Managed Agents (first called Managed Deep Agents) is, in two layers</li><li>Every project block, from instructions.md to schedules/, and what it replaces</li><li>The quickstart commands, from an empty folder to a deployed agent</li><li>LangChain&#x27;s playbooks tutorial and how a clinic, agency or shop would use it</li><li>A copy-ready instruction so Claude or Codex builds on the platform</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full kit opens on this page</li><li>Watch LangChain&#x27;s 20 minute explainer, then run the quickstart exactly as written</li><li>Paste the instruction into Claude or Codex and describe the job your agent should do</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You skip the weeks of building session storage, schedulers, sandboxes and memory yourself, and get an agent that runs on its own, from LangChain&#x27;s own docs in plain English.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=agents#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=agents#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -243,7 +245,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="eyebrow">Unlock the kit</div>
     <div>
       <h2>Drop your email and the whole kit unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -257,7 +259,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>00</span> &middot; The sources</div>
@@ -385,7 +387,7 @@ uv run mda deploy</code></div>
     <aside class="gi-help">
       <p class="gi-help-k">Doing this for a team?</p>
       <p>A shared agent that reads your own systems and messages your staff in Slack raises real choices about data and access. I help you decide what it should touch, then match the build with an AI engineer from my network of developers who've worked at top tech companies.</p>
-      <a class="gi-help-a" href="/?g=agents#work-with-me">Work with me</a>
+      <a class="gi-help-a" href="/?g=agents#work">Work with me</a>
     </aside>
     <div class="chips"><span class="chip">Shared playbook skill</span><span class="chip">Per-user memory</span><span class="chip">Weekday schedules</span><span class="chip">Slack channel</span></div>
     <div class="read">
@@ -413,7 +415,7 @@ Rules:
 1. Do not hand-roll an agent loop, a session store, a scheduler, a code
    sandbox, a memory layer, an auth layer, or a Slack integration. MDA
    provides all of these. Use them.
-2. Scaffold with `uvx --from managed-deepagents mda init <name>`.
+2. Scaffold with `uvx --from managed-deepagents mda init &lt;name&gt;`.
    Work inside that project structure.
 3. Put behaviour in instructions.md and skills/, not in Python control flow.
 4. Custom capability goes in tools/, MCP connectors in tools/mcp.py. Cross-cutting
@@ -452,11 +454,16 @@ and wait for me to confirm before you generate any code.</pre></div>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This kit was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Want an agent like this running in your business? I help you pick the job worth automating first, set up the quick wins, and match the bigger build with an AI engineer from my network.</p><a class="gi-btn" href="https://theaotp.com/?g=agents#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-agents"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-agents"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What is LangSmith Managed Agents?</h3><p>It is LangChain&#x27;s hosted platform for running AI agents, first launched as Managed Deep Agents. The Deep Agents harness runs the agent loop (planning, tools, files, subagents) and LangSmith&#x27;s Agent Server hosts it, with sessions, sandboxes, schedules, memory and channels such as Slack supplied as configuration. At the time of writing (December 2026) it is in beta.</p></div><div class="gi-qa"><h3>How do I create a managed agent project?</h3><p>With uv installed, run uvx --from managed-deepagents mda init followed by your project name. Add your model provider key and LANGSMITH_API_KEY to .env, edit instructions.md and agent.py, then run uv sync, uv run mda dev to test locally and uv run mda deploy to deploy. The deployment URL prints when it finishes.</p></div><div class="gi-qa"><h3>Which AI models can a LangSmith managed agent use?</h3><p>The quickstart defaults to OpenAI and lists Anthropic, Google and Azure OpenAI as alternatives. You set the model in agent.py and put the matching API key in the project&#x27;s .env file, so switching providers is a change to two lines.</p></div><div class="gi-qa"><h3>Can Claude Code or Codex build a managed agent for me?</h3><p>Yes. Give your coding agent an instruction that points it at LangChain&#x27;s docs, tells it to use the platform&#x27;s blocks instead of building its own loop, scheduler or memory, and asks it to list the blocks it needs before writing code. LangChain also publishes a langchain-managed-deep-agents skill you can install with npx skills add.</p></div></div>
@@ -466,15 +473,9 @@ and wait for me to confirm before you generate any code.</pre></div>
   <ul class="gi-cards"><li><a href="/team/"><img src="/guides/covers/team.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Paperclip setup guide</span><span class="gi-card-b">Install Paperclip, connect Claude Code, Codex or another model, then build an AI agent team with an org chart, skills…</span></span></a></li><li><a href="/review/"><img src="/guides/covers/review.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Cross Model Review Kit</span><span class="gi-card-b">Why AI models go easy on their own work, the one command that has Codex review Claude&#x27;s changes, and a skill that hands…</span></span></a></li><li><a href="/both/"><img src="/guides/covers/both.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Both Kit</span><span class="gi-card-b">Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want an agent like this running in your business? I help you pick the job worth automating first, set up the quick wins, and match the bigger build with an AI engineer from my network.</p>
-  <a class="gi-btn" href="/?g=agents#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -520,14 +521,14 @@ and wait for me to confirm before you generate any code.</pre></div>
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the kit.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -543,4 +544,5 @@ and wait for me to confirm before you generate any code.</pre></div>
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

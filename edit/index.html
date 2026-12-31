@@ -124,7 +124,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -193,31 +193,41 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       "@type": "Answer",
       "text": "Yes. The skills live in the .claude/skills folder and Codex finds the same files through .agents/skills, with AGENTS.md as the Codex adapter. You open the repo in either tool and paste the same onboarding prompt."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a version of this that's still kept up to date?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There are two. My Content Intelligence Kit is free and has replaced this template: theaotp.com/intelligence. My motion kit is paid. You film yourself talking and hand over the clip, and your agent cuts it, times the captions and puts graphics on your words, from a set of 199 in your brand. It runs in Claude Code, Codex, Grok Build or Antigravity: theaotp.com/kit."
+     }
     }
    ]
   }
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=edit#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=edit#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">Reel Studio &middot; Free guide</div>
   <h1 style="margin-top:26px">The system that edits my videos. <span class="muted">Now it's yours.</span></h1>
-  <p class="dek">Reel Studio is the system I built to edit my own videos: a set of Claude Code skills that takes an idea to a finished vertical video, with animated cards, karaoke captions, a music bed and a review pass before anything ships. I stripped my brand out, wrote an onboarding prompt that installs yours, and put it on GitHub as a free template. No course, no upsell.</p>
+  <p class="dek">Reel Studio is the system I built to edit my own videos: a set of Claude Code skills that takes an idea to a finished vertical video, with animated cards, karaoke captions, a music bed and a review pass before anything ships. I stripped my brand out, wrote an onboarding prompt that installs yours, and put it on GitHub as a free template.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Reel Studio</li></ol></nav>
   <h2 id="gi-intro-h">How to edit vertical videos with Claude Code skills</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;edit&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Reel Studio does, from ranked ideas to a finished MP4</li><li>The free template repo: nine skills and seven media tools</li><li>What you need installed and where people get stuck</li><li>The onboarding prompt that writes your brand files and runs a smoke test</li><li>Your first video, end to end, and what good output looks like</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Clone the repo and paste the onboarding prompt into Claude Code or Codex</li><li>Film one take on your phone and say &quot;assemble it&quot;</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You get a working video edit pipeline that cuts silences, burns word-by-word captions, adds branded cards and music, and checks its own output, all from plain English in Claude Code or Codex.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=edit#work-with-me">Work with me</a></p>
+  <p class="gi-start">Filming yourself talking? <a href="https://theaotp.com/kit/?s=guide-edit">See my paid motion kit</a> <span class="gi-or">Want help with something else?</span> <a href="https://theaotp.com/?g=edit#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -227,7 +237,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="eyebrow">Unlock the kit</div>
     <div>
       <h2>Drop your email and the Reel Studio repo plus the onboarding prompt unlock on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -241,7 +251,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; What this is</div>
@@ -413,40 +423,36 @@ Close by inviting them to start: &quot;Say: give me video ideas.&quot;</pre>
       <li>From then on, correct it like an editor: "captions higher", "cut faster", "never use that transition". It remembers.</li>
     </ol>
     <p>What good looks like on the first run: a vertical MP4 with your colours on the cards, captions that follow you word by word, no long pauses and music under your voice. If the review loop still flags problems after five rounds, fix the one it names most often by telling the agent what you want, then assemble again.</p>
-    <aside class="gi-help">
-      <p class="gi-help-k">Need it built for you?</p>
-      <p>If you want a video system like this for your business, set up around your brand, your team and where you post, that's a build I can scope and get done with an engineer from my network.</p>
-      <a class="gi-help-a" href="/?g=edit#work-with-me">Work with me</a>
-    </aside>
     <div class="note">The template is the basics of my system, not a frozen copy of it. Mine keeps evolving because I keep correcting it; yours will too. That is the point.</div>
   </div>
 </section>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This template was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Where to from here</div><h2 id="gi-end-h">Want it done for you, or done with you?</h2></div>
+  <div class="gi-two">
+    <div class="gi-way has-film" id="offer-end-kit" data-offer="kit"><span class="gi-film" data-film="/links/media/kit.mp4"><img src="/links/media/kit.webp" alt="" width="432" height="768" loading="lazy" decoding="async"></span><div class="gi-way-w"><p class="gi-label">Done for you · paid</p><h3>Motion and editing kit</h3><p>Kept up to date, with my own editing skill and 199 motion graphics that take on your brand. You film, and your agent does the edit.</p><a class="gi-btn" href="https://theaotp.com/kit/?s=guide-edit">See the motion kit</a><p class="gi-also">Want the ideas, the scripts and the posting done too? The content system has this kit in it. <a href="https://theaotp.com/system/?s=guide-edit">See the content system</a></p></div></div>
+    <div class="gi-way" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><p class="gi-label">Done with you · paid</p><h3>Work with me</h3><p>If your team posts video every week, I can set this up with you around your brand, and bring in an engineer from my network for anything custom.</p><a class="gi-btn" href="https://theaotp.com/?g=edit#work">Work with me</a></div>
+  </div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude Code edit videos?</h3><p>Yes, with tools. Claude Code doesn&#x27;t edit video on its own, but it can run ffmpeg and Python scripts on your computer. Reel Studio gives it skills and tools to transcribe a take, cut silences, burn captions, render animated cards from HTML and mix a music bed into one finished MP4.</p></div><div class="gi-qa"><h3>Do I need to know how to code to use Reel Studio?</h3><p>No, but you need to be comfortable installing a few things. The onboarding prompt checks your computer for ffmpeg, Python 3.10 or newer, three Python packages and a headless Chromium, and gives you the exact command for anything missing. After that you talk to it in plain English.</p></div><div class="gi-qa"><h3>Does Reel Studio post to Instagram for me?</h3><p>No. It ends at one finished MP4 file per video, and you upload it yourself wherever you publish. It has no posting, scheduling, analytics or scraping. My Content Intelligence Kit, its successor, adds posting.</p></div><div class="gi-qa"><h3>Is Reel Studio still maintained?</h3><p>At the time of writing (December 2026) the GitHub repo is archived, so it gets no more updates. You can still clone it and use it. Its successor is the free Content Intelligence Kit, which adds research, two video styles and posting to six platforms.</p></div><div class="gi-qa"><h3>Does it work with Codex as well as Claude Code?</h3><p>Yes. The skills live in the .claude/skills folder and Codex finds the same files through .agents/skills, with AGENTS.md as the Codex adapter. You open the repo in either tool and paste the same onboarding prompt.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>Can Claude Code edit videos?</h3><p>Yes, with tools. Claude Code doesn&#x27;t edit video on its own, but it can run ffmpeg and Python scripts on your computer. Reel Studio gives it skills and tools to transcribe a take, cut silences, burn captions, render animated cards from HTML and mix a music bed into one finished MP4.</p></div><div class="gi-qa"><h3>Do I need to know how to code to use Reel Studio?</h3><p>No, but you need to be comfortable installing a few things. The onboarding prompt checks your computer for ffmpeg, Python 3.10 or newer, three Python packages and a headless Chromium, and gives you the exact command for anything missing. After that you talk to it in plain English.</p></div><div class="gi-qa"><h3>Does Reel Studio post to Instagram for me?</h3><p>No. It ends at one finished MP4 file per video, and you upload it yourself wherever you publish. It has no posting, scheduling, analytics or scraping. My Content Intelligence Kit, its successor, adds posting.</p></div><div class="gi-qa"><h3>Is Reel Studio still maintained?</h3><p>At the time of writing (December 2026) the GitHub repo is archived, so it gets no more updates. You can still clone it and use it. Its successor is the free Content Intelligence Kit, which adds research, two video styles and posting to six platforms.</p></div><div class="gi-qa"><h3>Does it work with Codex as well as Claude Code?</h3><p>Yes. The skills live in the .claude/skills folder and Codex finds the same files through .agents/skills, with AGENTS.md as the Codex adapter. You open the repo in either tool and paste the same onboarding prompt.</p></div><div class="gi-qa"><h3>Is there a version of this that&#x27;s still kept up to date?</h3><p>There are two. My Content Intelligence Kit is free and has replaced this template: theaotp.com/intelligence. My motion kit is paid. You film yourself talking and hand over the clip, and your agent cuts it, times the captions and puts graphics on your words, from a set of 199 in your brand. It runs in Claude Code, Codex, Grok Build or Antigravity: <a href="https://theaotp.com/kit/?s=guide-edit">theaotp.com/kit</a>.</p></div><!-- offer question --></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
-  <ul class="gi-cards"><li><a href="/intelligence/"><img src="/guides/covers/intelligence.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Content Intelligence Kit</span><span class="gi-card-b">A free kit for Claude Code or Codex that researches what works for creators you watch, edits your takes into Reels and…</span></span></a></li><li><a href="/hyper/"><img src="/guides/covers/hyper.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The HyperFrames Studio Kit</span><span class="gi-card-b">How to use HyperFrames Studio to edit AI-made videos by hand, eight templates with their install commands, and the…</span></span></a></li><li><a href="/effects/"><img src="/guides/covers/effects.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">20 Video Effects Built by Claude</span><span class="gi-card-b">Twenty talking-head video effects built in Claude Code without an editing app, each with a looping preview, the prompt…</span></span></a></li></ul>
+  <ul class="gi-cards"><li><a href="/intelligence/"><img src="/guides/covers/intelligence.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Content Intelligence Kit</span><span class="gi-card-b">A free kit for Claude Code or Codex that researches what works for creators you watch, edits your takes into Reels and…</span></span></a></li><li><a href="/hype/"><img src="/guides/covers/hype.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Launch Video Kit</span><span class="gi-card-b">Six steps to make a product launch video with Claude Opus 5.5 and HyperFrames or Remotion, with real examples, the…</span></span></a></li><li><a href="/effects/"><img src="/guides/covers/effects.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">20 Video Effects Built by Claude</span><span class="gi-card-b">Twenty talking-head video effects built in Claude Code without an editing app, each with a looping preview, the prompt…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>If you want a video system like this for your business, set up around your brand, your team and where you post, I can scope it and get it built with an engineer from my network.</p>
-  <a class="gi-btn" href="/?g=edit#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -492,14 +498,14 @@ Close by inviting them to start: &quot;Say: give me video ideas.&quot;</pre>
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the link.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -517,4 +523,5 @@ Close by inviting them to start: &quot;Say: give me video ideas.&quot;</pre>
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

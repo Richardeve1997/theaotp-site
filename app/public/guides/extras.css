@@ -127,3 +127,79 @@
 /* A table of four or more columns tightens its cells on the narrowest phones so its last column stays on screen
    (/instinct/'s funding table ran 16 px off a 360 px phone). */
 @media(max-width:400px){#kit table:has(tr>:nth-child(4)) td{padding-right:8px;font-size:13.5px}#kit table:has(tr>:nth-child(4)) th{padding-right:8px}}
+
+/* offers: start */
+/* What Rich sells, on a guide: one offer inside it (.gi-offer) and the end of the guide (.gi-next). Written by bin/guide_offer.py from
+   products/in-guides/site/offers.css in content-intelligence, so change it there. Clear Sky: glacier cards on sand, the sky action on buttons. */
+.gi-offer, .gi-way { --gi-ink: var(--ink, #08070B); --gi-body: var(--graphite, #39383D); --gi-line: var(--ice, #BEC4D2); --gi-card: var(--glacier-2, #F3F4F6); --gi-link: var(--deep-ocean, #034C7C);
+  --gi-display: var(--display, 'Inter Tight', 'Helvetica Neue', Arial, sans-serif); --gi-ui: var(--ui, Inter, 'Helvetica Neue', Arial, sans-serif); --gi-mono: var(--mono, 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace); }
+.gi-offer, .gi-offer *, .gi-next * { box-sizing: border-box; }
+.gi-film { position: relative; display: block; overflow: hidden; aspect-ratio: 9 / 16; border-radius: 9px; background: #043761; }
+.gi-film img, .gi-film video, .gi-film canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; border: 0; border-radius: 0; object-fit: cover; }
+.gi-film video, .gi-film canvas { transition: opacity .3s ease; }
+
+/* Inside a guide: a small card in the run of the text. The whole card takes the press, and only the link is a link. */
+.gi-offer { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 18px; align-items: center; max-width: 64ch; margin: 30px 0; padding: 14px; border: 1px solid var(--gi-line); border-radius: 14px; background: var(--gi-card); color: var(--gi-ink); font-family: var(--gi-ui); transition: border-color .2s ease; }
+.gi-offer:hover { border-color: var(--gi-link); }
+.gi-offer p { max-width: none; margin: 0; }
+.gi-offer .gi-offer-k { font: 400 11px/1.5 var(--gi-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--gi-body); }
+.gi-offer .gi-offer-k::before { content: "\2726"; margin-right: 8px; letter-spacing: 0; }
+.gi-offer .gi-offer-t { margin: 7px 0 7px; font: 400 clamp(20px, 1.9vw, 23px)/1.16 var(--gi-display); letter-spacing: -.02em; color: var(--gi-ink); text-wrap: balance; }
+.gi-offer .gi-offer-b { font: 400 15.5px/1.5 var(--gi-ui); color: var(--gi-body); }
+.gi-offer .gi-offer-a { display: inline-block; margin-top: 11px; font: 500 15.5px/1.3 var(--gi-ui); color: var(--gi-link); text-decoration: underline; text-underline-offset: .18em; }
+.gi-offer .gi-offer-a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+.gi-offer .gi-offer-a::before { content: "\2192"; float: right; margin-left: 7px; text-decoration: none; }
+.gi-offer .gi-offer-a:focus-visible { outline: none; }
+.gi-offer .gi-offer-a:focus-visible::after { outline: 2px solid var(--gi-link); outline-offset: 3px; }
+.gi-offer .gi-face { width: 104px; height: 104px; }
+.gi-face { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+
+/* The end of a guide: done for you, or done with you. */
+.gi-next { padding-top: clamp(44px, 5vw, 76px); padding-bottom: clamp(16px, 2vw, 28px); }
+.gi-next h2 { max-width: 20ch; }
+.gi-two { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: clamp(14px, 1.8vw, 24px); }
+.gi-way { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(18px, 2vw, 28px); border-radius: 14px; background: var(--gi-card); color: var(--gi-ink); font-family: var(--gi-ui); }
+.gi-way.has-film { display: grid; grid-template-columns: clamp(128px, 13vw, 188px) minmax(0, 1fr); gap: clamp(18px, 2vw, 30px); align-items: center; }
+.gi-way .gi-film { width: 100%; }
+.gi-way-w { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+.gi-way h3 { margin: 12px 0 10px; font: 400 clamp(24px, 2.1vw, 31px)/1.1 var(--gi-display); letter-spacing: -.025em; color: var(--gi-ink); }
+.gi-way p { max-width: 46ch; font-size: 16.5px; line-height: 1.55; color: var(--gi-body); }
+.gi-way .gi-label { font-size: 11px; line-height: 1.5; }
+.gi-way .gi-btn { min-height: 50px; margin-top: 20px; padding: 13px 28px; }
+.gi-way .gi-also { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--gi-line); width: 100%; max-width: none; font-size: 15px; }
+.gi-way .gi-also a { font-weight: 500; }
+.gi-way .gi-face { margin-bottom: 18px; }
+.gi-way.is-wide { flex-direction: row; align-items: center; gap: clamp(20px, 3vw, 40px); }
+.gi-way.is-wide .gi-face { width: clamp(84px, 9vw, 124px); height: clamp(84px, 9vw, 124px); margin: 0; flex: none; }
+.gi-way.is-wide p { max-width: 62ch; }
+.gi-mine { margin-top: 26px; }
+.gi-mine > .gi-label { margin-bottom: 12px; }
+.gi-mine .gi-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gi-mine .gi-cards img { height: 118px; object-position: 50% 18%; }
+.gi-mine .gi-go { display: inline-block; margin-top: 9px; font-weight: 500; font-size: 15px; color: var(--gi-link); }
+.gi-mine .gi-go::after { content: " \2192"; }
+.gi-start .gi-or { margin-left: 14px; }
+.gi-qa p a { font-weight: 500; }
+.gi-by { margin: 0 0 16px !important; font-size: 15px; line-height: 1.5; color: var(--gi-body); }
+.gi-by a { color: var(--gi-body); }
+
+@media (max-width: 900px) {
+  .gi-two, .gi-mine .gi-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .gi-offer { grid-template-columns: 88px minmax(0, 1fr); gap: 15px; padding: 12px; }
+  .gi-offer .gi-offer-b { font-size: 15px; }
+  .gi-offer .gi-face { width: 72px; height: 72px; }
+  .gi-offer:has(> .gi-face) { grid-template-columns: 72px minmax(0, 1fr); align-items: start; padding: 16px; }
+  .gi-way.has-film { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 16px; align-items: start; }
+  .gi-way.has-film .gi-btn { padding: 12px 14px; font-size: 15px; }
+  .gi-way h3 { margin: 8px 0; }
+  .gi-way p { font-size: 16px; }
+  .gi-way.is-wide { flex-direction: column; align-items: flex-start; }
+  .gi-way.is-wide .gi-face { width: 72px; height: 72px; }
+  .gi-start .gi-or { display: block; margin: 8px 0 0; }
+}
+[data-template="paper"] .gi-offer, [data-template="paper"] .gi-way { --gi-ink: var(--ink, #121210); --gi-body: var(--soft, #52524d); --gi-line: var(--rule, #e4e4e0); --gi-card: #F3F3F0; --gi-link: #034C7C; }
+[data-template="paper"] .gi-next { border-top: 1px solid var(--ink, #121210); }
+@media print, (forced-colors: active) { .gi-offer, .gi-way { border: 1px solid #08070B; } }
+/* offers: end */

@@ -162,7 +162,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -223,31 +223,41 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       "@type": "Answer",
       "text": "Yes. Codex has its own plugin install (codex plugin marketplace add mattpocock/skills, then codex plugin add mattpocock-skills@mattpocock). GitHub Copilot, Gemini CLI, Cursor, OpenCode, Windsurf and other agents can use npx skills@latest add mattpocock/skills. Pick one install method per agent, or you get every skill twice."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I pay someone to set this up, or build the app for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes to both, as paid advisory work. I work out with you where AI fits in how your team builds and set up the quick wins, and an AI engineer from my network takes on a bigger build, such as an app for your business. Try Matt's five steps on something small first. They're free, and you'll know better what you need. Then send a short note at theaotp.com/#work."
+     }
     }
    ]
   }
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=agentic#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=agentic#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">Agentic engineering kit &middot; Free guide</div>
   <h1 style="margin-top:26px">The repo that replaces <span class="muted">vibe coding.</span></h1>
-  <p class="dek">Matt Pocock's free skills repo turns vibe coding into a process: grill, spec, tickets, build, review. Here's the repo, the install for Claude Code, Codex and other agents, the five steps mapped to the skill that runs each one, and Matt's own tutorials in the order to watch and read them. I didn't write the repo and I earn nothing from it. No course, no upsell.</p>
+  <p class="dek">Matt Pocock's free skills repo turns vibe coding into a process: grill, spec, tickets, build, review. Here's the repo, the install for Claude Code, Codex and other agents, the five steps mapped to the skill that runs each one, and Matt's own tutorials in the order to watch and read them. I didn't write the repo and I earn nothing from it.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Agentic engineering kit</li></ol></nav>
   <h2 id="gi-intro-h">How to set up Matt Pocock&#x27;s skills for agentic engineering</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 30 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;AGENTIC&quot; or &quot;REPO&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What the mattpocock/skills repo is and why it beats prompting and hoping</li><li>The install for Claude Code, Codex and other agents, plus the one-time setup run</li><li>The five steps (grill, spec, tickets, implement, review) mapped to the skill for each</li><li>Matt&#x27;s own walkthrough video and two articles, in the order to use them</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Install the skills for your agent and run the setup once in your project</li><li>Watch Matt&#x27;s video, then run the five steps on one small feature</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Your coding agent stops building the wrong thing. It interviews you, writes the plan down, builds in small tested pieces and reviews its own work against your standards.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=agentic#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=agentic#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -257,7 +267,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="eyebrow">Unlock the kit</div>
     <div>
       <h2>Drop your email and the repo, the install and the tutorials unlock on this page.</h2>
-      <p>The same email opens every other guide on the site. You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>The same email opens every other guide on the site. You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -271,7 +281,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The repo</div>
@@ -370,7 +380,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <aside class="gi-help">
       <p class="gi-help-k">Doing this for a team?</p>
       <p>Getting a whole team on one process, one tracker and one review step takes more than an install. I map out where AI fits in how your team builds, set up the quick wins and match bigger builds with an AI engineer from my network.</p>
-      <a class="gi-help-a" href="/?g=agentic#work-with-me">Work with me</a>
+      <a class="gi-help-a" href="/?g=agentic#work">Work with me</a>
     </aside>
   </div>
 </section>
@@ -410,29 +420,28 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This kit was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>If you&#x27;d rather have the app built than learn the five steps, tell me what it has to do. We agree what&#x27;s worth building first, and an engineer who&#x27;s worked at a top tech company builds it.</p><a class="gi-btn" href="https://theaotp.com/?g=agentic#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-agentic"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-agentic"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>How do I install Matt Pocock&#x27;s skills in Claude Code?</h3><p>Run claude plugin install mattpocock-skills@claude-plugins-official in your terminal. The plugin updates itself. Then open your project in Claude Code and run /setup-matt-pocock-skills once, which asks where you track work, which labels you use and where to save docs.</p></div><div class="gi-qa"><h3>What does the grill-me skill do?</h3><p>It has the agent interview you in rounds of numbered questions until every open question in your plan has an answer. Matt&#x27;s README says /grill-me is for non-code uses too. /grill-with-docs does the same for code and also writes your project&#x27;s terms and decisions into the repo as it goes.</p></div><div class="gi-qa"><h3>What is agentic engineering?</h3><p>It&#x27;s building software with AI coding agents inside a process rather than prompting and hoping. In Matt Pocock&#x27;s version the agent interviews you, writes a spec, splits it into small tickets, has a new agent build each one test-first and then reviews the result against your standards and the spec.</p></div><div class="gi-qa"><h3>Do Matt Pocock&#x27;s skills work with Codex and Cursor?</h3><p>Yes. Codex has its own plugin install (codex plugin marketplace add mattpocock/skills, then codex plugin add mattpocock-skills@mattpocock). GitHub Copilot, Gemini CLI, Cursor, OpenCode, Windsurf and other agents can use npx skills@latest add mattpocock/skills. Pick one install method per agent, or you get every skill twice.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>How do I install Matt Pocock&#x27;s skills in Claude Code?</h3><p>Run claude plugin install mattpocock-skills@claude-plugins-official in your terminal. The plugin updates itself. Then open your project in Claude Code and run /setup-matt-pocock-skills once, which asks where you track work, which labels you use and where to save docs.</p></div><div class="gi-qa"><h3>What does the grill-me skill do?</h3><p>It has the agent interview you in rounds of numbered questions until every open question in your plan has an answer. Matt&#x27;s README says /grill-me is for non-code uses too. /grill-with-docs does the same for code and also writes your project&#x27;s terms and decisions into the repo as it goes.</p></div><div class="gi-qa"><h3>What is agentic engineering?</h3><p>It&#x27;s building software with AI coding agents inside a process rather than prompting and hoping. In Matt Pocock&#x27;s version the agent interviews you, writes a spec, splits it into small tickets, has a new agent build each one test-first and then reviews the result against your standards and the spec.</p></div><div class="gi-qa"><h3>Do Matt Pocock&#x27;s skills work with Codex and Cursor?</h3><p>Yes. Codex has its own plugin install (codex plugin marketplace add mattpocock/skills, then codex plugin add mattpocock-skills@mattpocock). GitHub Copilot, Gemini CLI, Cursor, OpenCode, Windsurf and other agents can use npx skills@latest add mattpocock/skills. Pick one install method per agent, or you get every skill twice.</p></div><div class="gi-qa"><h3>Can I pay someone to set this up, or build the app for me?</h3><p>Yes to both, as paid advisory work. I work out with you where AI fits in how your team builds and set up the quick wins, and an AI engineer from my network takes on a bigger build, such as an app for your business. Try Matt&#x27;s five steps on something small first. They&#x27;re free, and you&#x27;ll know better what you need. Then send a short note at <a href="https://theaotp.com/?g=agentic#work">theaotp.com/#work</a>.</p></div><!-- offer question --></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
-  <ul class="gi-cards"><li><a href="/plugins/"><img src="/guides/covers/plugins.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Agentic coding plugins setup guide</span><span class="gi-card-b">Set up four free plugins for Claude Code and Codex: Matt Pocock&#x27;s skills, Archify, Ponytail and Claude Mem…</span></span></a></li><li><a href="/eng/"><img src="/guides/covers/eng.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Matt and Lauren Kit</span><span class="gi-card-b">Install Matt Pocock&#x27;s agent skills and Lauren Tan&#x27;s pstack in Claude Code, Codex or Cursor, where to start, and two…</span></span></a></li><li><a href="/review/"><img src="/guides/covers/review.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Cross Model Review Kit</span><span class="gi-card-b">Why AI models go easy on their own work, the one command that has Codex review Claude&#x27;s changes, and a skill that hands…</span></span></a></li></ul>
+  <ul class="gi-cards"><li><a href="/plugins/"><img src="/guides/covers/plugins.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Agentic coding plugins setup guide</span><span class="gi-card-b">Set up four free plugins for Claude Code and Codex: Matt Pocock&#x27;s skills, Archify, Ponytail and Claude Mem, with…</span></span></a></li><li><a href="/eng/"><img src="/guides/covers/eng.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Matt and Lauren Kit</span><span class="gi-card-b">Install Matt Pocock&#x27;s agent skills and Lauren Tan&#x27;s pstack in Claude Code, Codex or Cursor, where to start, and two…</span></span></a></li><li><a href="/matt-pocock/"><img src="/guides/covers/matt-pocock.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Matt Pocock Guide</span><span class="gi-card-b">A plain summary of Matt Pocock&#x27;s two-hour NetworkChuck interview on building software with AI, with all 27 of his…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want your team building with a real process, or an app built properly for your business? I map out where AI fits, set up the quick wins and match bigger builds with an AI engineer from my network.</p>
-  <a class="gi-btn" href="/?g=agentic#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 <script>
 (function () {
@@ -477,18 +486,19 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the kit.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
 
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

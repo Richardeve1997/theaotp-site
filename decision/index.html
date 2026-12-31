@@ -130,7 +130,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -205,25 +205,27 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=decision#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=decision#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">Decision model kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Six builds on Jev. <span class="muted">One prompt to find yours.</span></h1>
-  <p class="dek">Decision models like Jev pick one answer from a list you set, with a confidence score, far faster and cheaper than a chatbot. Here are six real builds from Jev's first week, linked to the people who made them, plus a prompt for Claude or ChatGPT that finds where a decision model would save you money, time and mistakes in your own work. No course, no upsell.</p>
+  <p class="dek">Decision models like Jev pick one answer from a list you set, with a confidence score, far faster and cheaper than a chatbot. Here are six real builds from Jev's first week, linked to the people who made them, plus a prompt for Claude or ChatGPT that finds where a decision model would save you money, time and mistakes in your own work.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Decision model kit</li></ol></nav>
   <h2 id="gi-intro-h">How to find where a decision model fits in your business</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;DECISION&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Jev is, how it differs from a chatbot, and TypeSafe&#x27;s price and speed figures</li><li>Six builds from Jev&#x27;s first week, each linked to the person who made it</li><li>A copy-ready prompt that audits your work and ranks the decisions worth automating</li><li>A worked example for a clinic inbox, and what good output from the prompt looks like</li><li>How to try Jev on your top pick, with or without a developer</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Skim the use cases in 02 to see the kind of job a decision model does</li><li>Paste the prompt from 03 into Claude or ChatGPT and answer its questions</li><li>Test its number one pick on 10 real examples this week</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Most businesses pay chatbot prices for jobs that only need a label: sort this, approve that, score this lead. This shows you which of your jobs those are and how to test a cheaper, faster way.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=decision#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=decision#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -233,7 +235,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="eyebrow">Unlock the kit</div>
     <div>
       <h2>Drop your email and the whole kit unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -247,7 +249,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; What Jev is</div>
@@ -398,7 +400,7 @@ Rules:
     <aside class="gi-help">
       <p class="gi-help-k">Need it built for you?</p>
       <p>Wiring a decision model into your inbox, forms or CRM, with a sensible fallback to a person, is a small build but it has to be right. I help you pick the step worth automating first, and an AI engineer from my network builds it.</p>
-      <a class="gi-help-a" href="/?g=decision#work-with-me">Work with me</a>
+      <a class="gi-help-a" href="/?g=decision#work">Work with me</a>
     </aside>
   </div>
 </section>
@@ -421,11 +423,16 @@ Rules:
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Want decisions in your business sorted automatically, with a person still in the loop where it matters? I help you rank where AI fits, set up the quick wins, and bring in an AI engineer from my network for the build.</p><a class="gi-btn" href="https://theaotp.com/?g=decision#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-decision"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-decision"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What is a decision model?</h3><p>A decision model takes a situation and a fixed set of possible answers, and returns one of them with a confidence score. It doesn&#x27;t write text. TypeSafe calls Jev a System One model, after the fast, automatic kind of human thinking. It suits jobs like sorting enquiries, qualifying leads or flagging spam, where the answer is one of a few known options.</p></div><div class="gi-qa"><h3>How much does Jev cost?</h3><p>TypeSafe lists Jev at $42 per billion input tokens, which is $0.042 per million. Its launch post says output tokens are free. Those are TypeSafe&#x27;s own figures; if you call Jev through Vercel AI Gateway, it&#x27;s billed there with your other model calls, so check the rate on your account before you budget.</p></div><div class="gi-qa"><h3>When should I use a decision model instead of ChatGPT or Claude?</h3><p>Use a decision model when the answer is one of a small, known set: a category, a yes or no, or a score. Use an LLM like ChatGPT or Claude when the answer is open ended, such as writing a reply, planning or reasoning across steps. Many workflows use both: the decision model sorts, and the LLM or a person handles what&#x27;s left.</p></div><div class="gi-qa"><h3>How do I get access to Jev?</h3><p>Jev is in early access through TypeSafe&#x27;s API console and docs. It&#x27;s also available on Vercel AI Gateway under the model ID typesafe-ai/jev, called through the AI SDK, a TypeSafe client or an HTTP API. Either way you&#x27;ll need some code or a developer to connect it to your own systems.</p></div><div class="gi-qa"><h3>What does a confidence threshold do?</h3><p>It sets how sure the model must be before its answer is acted on automatically. Answers above the threshold go straight through; answers below it go to a person or a slower model with more context. A higher threshold means fewer mistakes but more items for people to check.</p></div></div>
@@ -435,15 +442,9 @@ Rules:
   <ul class="gi-cards"><li><a href="/usage/"><img src="/guides/covers/usage.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Make Your Claude Limit Last</span><span class="gi-card-b">What counts against your Claude usage limit and the habits that make it last longer, each in Anthropic&#x27;s own words with…</span></span></a></li><li><a href="/five-jobs/"><img src="/guides/covers/five-jobs.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Five Jobs for Claude</span><span class="gi-card-b">Five copy-paste Claude prompts for small business admin: email replies, quotes from call notes, meeting actions, Google…</span></span></a></li><li><a href="/sales/"><img src="/guides/covers/sales.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Sales Team</span><span class="gi-card-b">Three free n8n templates that score leads, call them with an AI voice and follow up on WhatsApp, how to run them off…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want decisions in your business sorted automatically, with a person still in the loop where it matters? I help you rank where AI fits, set up the quick wins, and bring in an AI engineer from my network for the build.</p>
-  <a class="gi-btn" href="/?g=decision#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -489,14 +490,14 @@ Rules:
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the kit.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -512,4 +513,5 @@ Rules:
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

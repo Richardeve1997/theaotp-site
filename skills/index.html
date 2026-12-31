@@ -134,7 +134,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -203,31 +203,41 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
       "@type": "Answer",
       "text": "WikiSkill is a Google Research paper from August 2026. One agent runs a skill, another writes lessons from the run into a wiki that never resets, a third proposes an edit to the skill, and a fourth tests the edit and keeps it only if the score improves. It is a paper, not a Google product."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Can my whole team share skills that learn like this?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The files are plain Markdown in your repo, so a team can share one set, as long as somebody decides which corrections stick. I can set that up with you as paid advisory work: I rank the jobs you want AI to do by effort and value, and we set up the first skills together. An AI engineer from my network does the bigger builds. It starts with a short note at theaotp.com/#work."
+     }
     }
    ]
   }
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=skills#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=skills#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">Self-improving skills &middot; Free guide</div>
   <h1 style="margin-top:26px">Skills that get better <span class="muted">every time you run them.</span></h1>
-  <p class="dek">One prompt that sets up a self-improving loop for the skills in your Claude Code or Codex repo: a criteria file for every skill, a self-check on every run, and your corrections written back into the skill so you stop repeating them. Plus screenshots of it running on my machine and the Google paper it borrows from. No course, no upsell.</p>
+  <p class="dek">One prompt that sets up a self-improving loop for the skills in your Claude Code or Codex repo: a criteria file for every skill, a self-check on every run, and your corrections written back into the skill so you stop repeating them. Plus screenshots of it running on my machine and the Google paper it borrows from.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Self-improving skills</li></ol></nav>
   <h2 id="gi-intro-h">How to set up self-improving skills in Claude Code</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the setup you commented &quot;SKILLS&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>The idea behind Google Research&#x27;s WikiSkill paper, redrawn as one diagram</li><li>My version: a skill file, a criteria file and your chat corrections written back in</li><li>The full setup prompt for Claude Code or Codex, step by step</li><li>Six screenshots of the loop running in a real repo, plus the paper&#x27;s own numbers</li></ul></div>
-    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up to my weekly letter)</li><li>Read sections 01 and 02 to see how the loop works</li><li>Open Claude Code or Codex in a repo that has a few skills, paste the prompt from 03 and check every diff</li><li>Give the agent one real correction and check the journal entry appears</li></ol></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also gets you my letter, which comes every two weeks)</li><li>Read sections 01 and 02 to see how the loop works</li><li>Open Claude Code or Codex in a repo that has a few skills, paste the prompt from 03 and check every diff</li><li>Give the agent one real correction and check the journal entry appears</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You stop correcting your agent for the same mistake twice. Each correction lands in the skill or its criteria file once, and every later run checks against it before you see the output.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=skills#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=skills#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -237,7 +247,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
     <div class="eyebrow">Unlock the setup</div>
     <div>
       <h2>Drop your email and the prompt, the diagrams and the screenshots unlock on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -251,7 +261,7 @@ td:first-child{color:var(--ink);font-weight:600;white-space:nowrap;padding-right
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The idea</div>
@@ -367,7 +377,7 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
     <aside class="gi-help">
       <p class="gi-help-k">Doing this for a team?</p>
       <p>When several people correct the same skills, someone has to decide which rules stick and where the shared files live. I set teams up with the skills worth having first and the loop around them, and bring in an engineer from my network when it needs a proper build.</p>
-      <a class="gi-help-a" href="/?g=skills#work-with-me">Work with me</a>
+      <a class="gi-help-a" href="/?g=skills#work">Work with me</a>
     </aside>
   </div>
 </section>
@@ -443,29 +453,28 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This setup was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Which job do you correct your agent on most? That&#x27;s the first skill I&#x27;d set up with you. Then we list what else your team repeats, and I rank it by effort and value.</p><a class="gi-btn" href="https://theaotp.com/?g=skills#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-skills"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-skills"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>What is a Claude skill?</h3><p>A skill is a folder with a SKILL.md file that tells the agent how to do one job, plus any scripts or reference files it needs. Claude loads it when the task matches. Skills work in Claude Code, in the Claude apps and in Codex, which reads the same format from its own skills folder.</p></div><div class="gi-qa"><h3>What does a self-improving skill actually change?</h3><p>Two plain Markdown files. When you correct how the job is done, the SKILL.md rule changes. When you describe what a good result looks like, a line goes into that skill&#x27;s criteria file. The skill scores its output against the criteria before handing it back, so the correction holds on every later run.</p></div><div class="gi-qa"><h3>Do I need to know how to code to set this up?</h3><p>No. You paste one prompt into Claude Code or Codex and approve the changes it proposes. You do need to be comfortable opening a project folder in one of those tools and reading a short diff before saying yes.</p></div><div class="gi-qa"><h3>Does this work in Codex as well as Claude Code?</h3><p>Yes. The skill files, criteria files and lessons journal are the same. Codex has no hook runner, so the prompt adds a note to AGENTS.md telling it to print the lessons digest itself at the start of each session and follow the same two rules.</p></div><div class="gi-qa"><h3>What is WikiSkill?</h3><p>WikiSkill is a Google Research paper from August 2026. One agent runs a skill, another writes lessons from the run into a wiki that never resets, a third proposes an edit to the skill, and a fourth tests the edit and keeps it only if the score improves. It is a paper, not a Google product.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is a Claude skill?</h3><p>A skill is a folder with a SKILL.md file that tells the agent how to do one job, plus any scripts or reference files it needs. Claude loads it when the task matches. Skills work in Claude Code, in the Claude apps and in Codex, which reads the same format from its own skills folder.</p></div><div class="gi-qa"><h3>What does a self-improving skill actually change?</h3><p>Two plain Markdown files. When you correct how the job is done, the SKILL.md rule changes. When you describe what a good result looks like, a line goes into that skill&#x27;s criteria file. The skill scores its output against the criteria before handing it back, so the correction holds on every later run.</p></div><div class="gi-qa"><h3>Do I need to know how to code to set this up?</h3><p>No. You paste one prompt into Claude Code or Codex and approve the changes it proposes. You do need to be comfortable opening a project folder in one of those tools and reading a short diff before saying yes.</p></div><div class="gi-qa"><h3>Does this work in Codex as well as Claude Code?</h3><p>Yes. The skill files, criteria files and lessons journal are the same. Codex has no hook runner, so the prompt adds a note to AGENTS.md telling it to print the lessons digest itself at the start of each session and follow the same two rules.</p></div><div class="gi-qa"><h3>What is WikiSkill?</h3><p>WikiSkill is a Google Research paper from August 2026. One agent runs a skill, another writes lessons from the run into a wiki that never resets, a third proposes an edit to the skill, and a fourth tests the edit and keeps it only if the score improves. It is a paper, not a Google product.</p></div><div class="gi-qa"><h3>Can my whole team share skills that learn like this?</h3><p>Yes. The files are plain Markdown in your repo, so a team can share one set, as long as somebody decides which corrections stick. I can set that up with you as paid advisory work: I rank the jobs you want AI to do by effort and value, and we set up the first skills together. An AI engineer from my network does the bigger builds. It starts with a short note at <a href="https://theaotp.com/?g=skills#work">theaotp.com/#work</a>.</p></div><!-- offer question --></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
   <ul class="gi-cards"><li><a href="/learn/"><img src="/guides/covers/learn.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Learn From Any Creator Skill</span><span class="gi-card-b">A free Claude Code and Codex skill that reads a creator&#x27;s Instagram Reels and free guides, then writes the useful…</span></span></a></li><li><a href="/levelup/"><img src="/guides/covers/levelup.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Level Up Kit</span><span class="gi-card-b">One prompt that reads your Claude, ChatGPT or Codex history, finds the work you repeat and builds it into skills and…</span></span></a></li><li><a href="/skill-scan/"><img src="/guides/covers/skill-scan.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Skill Scan</span><span class="gi-card-b">Three free Claude skills that check GitHub for new skills, keep the ones that fit your work and customise them before…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>If you want skills that learn from your team&#x27;s corrections across real work, I can rank where they&#x27;d pay off, set up the first ones with you and bring in an engineer for the bigger builds.</p>
-  <a class="gi-btn" href="/?g=skills#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -511,14 +520,14 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the setup.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -534,4 +543,5 @@ Rules: plain Markdown only. Never invent a rule I did not give or that is not al
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

@@ -129,7 +129,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -204,25 +204,27 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=top1#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=top1#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Top 1% Reading List &middot; Free guide</div>
   <h1 style="margin-top:26px">Ten concepts. <span class="muted">Ten articles.</span></h1>
-  <p class="dek">The ten disciplines that separate people who use AI from people who ship AI systems that hold up with real users. Each one explained in plain English, handed off to the single best article I found on it, plus ten questions to ask whoever builds AI for your business. No course, no upsell.</p>
+  <p class="dek">The ten disciplines that separate people who use AI from people who ship AI systems that hold up with real users. Each one explained in plain English, handed off to the single best article I found on it, plus ten questions to ask whoever builds AI for your business.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Top 1% Reading List</li></ol></nav>
   <h2 id="gi-intro-h">Ten AI engineering concepts, in the order to learn them</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the list you commented &quot;top 1%&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Ten disciplines, from harness engineering and evals to cost attribution and fine-tuning</li><li>A plain-English explanation of each, with the terms you&#x27;ll hear in meetings</li><li>One article per concept, the clearest I found, linked to the original</li><li>Which two or three to start with, depending on where you are</li><li>Ten questions to ask whoever builds AI for your business</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full list opens on this page</li><li>Pick the starting point that matches you in the last section</li><li>Read one article, then find that concept in something you&#x27;ve already built or bought</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">You get the vocabulary that separates using AI from shipping it, in an order that builds, and a way to check the work of anyone building AI for you without becoming an engineer.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=top1#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=top1#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -232,7 +234,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="eyebrow">Unlock the list</div>
     <div>
       <h2>Drop your email and the Top 1% Reading List unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -245,7 +247,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   </div>
 </section>
 
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="how">
   <div class="step-kicker"><span>00</span> &middot; How to use this</div>
@@ -459,21 +461,21 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       <li><strong>Trade-offs:</strong> Where did you trade speed, quality or cost against each other, and why that way for us?</li>
       <li><strong>Adaptation:</strong> Are you fine-tuning, and if so, why not prompting or retrieval first?</li>
     </ol>
-    <aside class="gi-help">
-      <p class="gi-help-k">Want a second pair of eyes?</p>
-      <p>If you're about to pay for an AI build, or you have one live and can't answer these yet, I can go through it with you, rank what to fix by effort and value, and match the bigger work with an engineer from my network.</p>
-      <a class="gi-help-a" href="/?g=top1#work-with-me">Work with me</a>
-    </aside>
   </div>
 </section>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This list was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>If you&#x27;re about to pay for an AI build, or you have one live and want to know it will hold up, I can review it with you, rank the fixes by effort and value, and bring in an engineer from my network for the bigger work.</p><a class="gi-btn" href="https://theaotp.com/?g=top1#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-top1"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-top1"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What is an agent harness in AI?</h3><p>The harness is everything around the model: what context it sees on each step, which tools it can call, the guardrails, how many loops or tool calls it is allowed and what tells it the job is done. Two teams on the same model can get very different results because their harnesses differ.</p></div><div class="gi-qa"><h3>What are evals and why do AI systems need them?</h3><p>An eval is a repeatable test of your AI system against real inputs with known-good answers. Because the same input can come back different each time, evals are how you know a change made things better rather than guessing. They include golden sets, regression tests, hostile inputs and, when a model grades a model, checking that grader against human judgement.</p></div><div class="gi-qa"><h3>Should I fine-tune a model or use RAG?</h3><p>Start with examples in the prompt, which is free and instant. Use retrieval (RAG) when the model needs knowledge it doesn&#x27;t have or facts that change. Fine-tuning teaches a behaviour or a format rather than facts, so reach for it later. A common mistake is fine-tuning to fix a knowledge gap that retrieval would close.</p></div><div class="gi-qa"><h3>How do I know if an AI agency built my system properly?</h3><p>Ask them to show you their evals, how they replay a bad answer, what one run of each workflow costs and what stops the agent acting on instructions hidden in an email or web page. A good builder answers each in a sentence and can show you the evidence. The guide lists ten of these questions.</p></div><div class="gi-qa"><h3>What is prompt injection?</h3><p>Prompt injection is when text your AI reads, such as a web page, PDF, support ticket or email, contains instructions it then follows. The defence is architectural: treat retrieved content as data rather than commands, keep users&#x27; data apart, and limit what the agent can reach so it cannot do the damage even if it is fooled.</p></div></div>
@@ -483,15 +485,9 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   <ul class="gi-cards"><li><a href="/upskill/"><img src="/guides/covers/upskill.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Upskill List</span><span class="gi-card-b">Ten AI names you keep hearing, from LangGraph and NVIDIA NIMs to JEPA and fine tuning, each explained in plain English…</span></span></a></li><li><a href="/ai-native/"><img src="/guides/covers/ai-native.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The AI Native Reading List</span><span class="gi-card-b">Ten things a company needs before it can call itself AI native, from skills and knowledge bases to evals and cost…</span></span></a></li><li><a href="/101/"><img src="/guides/covers/101.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">AI Engineering 101</span><span class="gi-card-b">Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>If you&#x27;re about to pay for an AI build, or you have one live and want to know it will hold up, I can review it with you, rank the fixes by effort and value, and bring in an engineer from my network for the bigger work.</p>
-  <a class="gi-btn" href="/?g=top1#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -537,17 +533,18 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('how').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the list.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

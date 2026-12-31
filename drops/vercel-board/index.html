@@ -79,7 +79,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-h
 /* ---- The gate: a glacier card on sand, led by THIS guide (Rich, 2026-10-02: "make each page that asks for the
    persons email address to unlock the guide more compelling ... emphasising current guide"). The featured shelf from
    /guides/ (DESIGN.md 10.7) shows this guide's cover large under a "This guide" tag, the other guides beside it.
-   The copy names this guide first, then every other guide, then the weekly letter. Desktop: shelf left; copy, the
+   The copy names this guide first, then every other guide, then the letter. Desktop: shelf left; copy, the
    three unlocks and the form right. Under 920px: shelf, copy, form, then the unlocks. If /guides/shelf.js cannot load
    (file://, another host: the script's onerror adds .no-shelf) or the shelf fails, the column goes and the card is
    copy | form. ---- */
@@ -93,7 +93,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-h
 .gate h2{margin-top:18px;font-size:clamp(30px,3vw,42px);line-height:1.04;letter-spacing:-.03em;max-width:17ch}
 .gate-intro p{max-width:48ch;margin:16px 0 0;color:var(--graphite)}
 /* What the one email opens, in this order: this guide (named in display type, "Opens now", its sections), every
-   other guide, the weekly letter. The 01 02 03 are small mono counters, not sky numerals. */
+   other guide, the letter. The 01 02 03 are small mono counters, not sky numerals. */
 .unlocks{list-style:none;margin:26px 0 28px;padding:0;max-width:52ch}
 .unlocks>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;margin:0;border-top:1px solid var(--ice);padding:13px 0;font-size:14.5px;line-height:1.5;color:var(--graphite)}
 .unlocks>li:last-child{border-bottom:1px solid var(--ice)}
@@ -278,7 +278,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
       <h1>Your AI agents can work as a team now.<br> Here's how to set it up. </h1>
     </div>
-    <p class="dek">You commented "VERCEL". Here it is. One page on Vercel Board: what it is, what it costs, how to set it up, and three ways a business can use it. No course, no upsell.</p>
+    <p class="dek">You commented "VERCEL". Here it is. One page on Vercel Board: what it is, what it costs, how to set it up, and three ways a business can use it.</p>
   </div>
 </header>
 
@@ -293,17 +293,17 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <div data-aotp-shelf="featured" data-featured="drops/vercel-board" data-title="Vercel Board in one page"></div>
       <script src="/guides/shelf.js" defer onerror="this.closest('.gate-grid').classList.add('no-shelf')"></script>
     </div>
-    <!-- Copy order: THIS guide by name, then every other guide, then the weekly letter (Rich, 2026-10-02). -->
+    <!-- Copy order: THIS guide by name, then every other guide, then the letter (Rich, 2026-10-02). -->
     <div class="gate-intro">
       <div class="eyebrow">Free guide &middot; one email</div>
       <h2>Unlock Vercel Board in one page.</h2>
-      <p>Leave your email and this guide opens right here. The same email opens every other guide on the shelf and signs you up for the weekly letter.</p>
+      <p>Leave your email and this guide opens right here. The same email opens every other guide on the shelf and gets you my letter, which comes every two weeks.</p>
     </div>
     <ol class="unlocks">
       <!-- Item 01 names this guide and two to four of its sections in plain words, never the payload itself. -->
       <li class="this"><span class="n">01</span><div><b>Vercel Board in one page <span class="now">Opens now</span></b><ul><li>What it is and what it costs</li><li>How to set it up</li><li>Three ways to use it in a business</li></ul></div></li>
       <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists from my other Reels. The same email opens them all.</div></li>
-      <li><span class="n">03</span><div><b>The weekly letter</b>Five useful things I made with AI each week, with the prompts and workflows inside. Unsubscribe any time.</div></li>
+      <li><span class="n">03</span><div><b>A letter every two weeks</b>My posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</div></li>
     </ol>
     <div class="gate-act">
       <form id="gate-form" novalidate>
@@ -399,7 +399,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <div class="close-top">
     <div>
       <h2>See what's possible. Then build it.</h2>
-      <p class="close-kit">You're on the list now: five useful things I made with AI each week, and how I made them.</p>
+      <p class="close-kit">You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
     </div>
     <a class="close-btn" href="/">Back to the site</a>
   </div>
@@ -497,14 +497,14 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       U.remember(KEY, data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: subbed.offsetTop - 24, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the guide.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });

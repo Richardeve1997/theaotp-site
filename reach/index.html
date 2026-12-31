@@ -177,7 +177,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -252,25 +252,27 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=reach#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>&reg;</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=reach#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Agent Reach Kit &middot; Free guide</div>
   <h1 style="margin-top:26px">Your agent gets blocked. <span class="muted">This gets it back in.</span></h1>
-  <p class="dek">Agent Reach is a free, open-source tool that lets an AI agent like Claude Code or Codex read Reddit, YouTube, LinkedIn jobs, X and Instagram. This guide covers the install, the setup for each platform, and five prompts that put it to work on research, leads and customer insight. There's no course here and nothing to buy.</p>
+  <p class="dek">Agent Reach is a free, open-source tool that lets an AI agent like Claude Code or Codex read Reddit, YouTube, LinkedIn jobs, X and Instagram. This guide covers the install, the setup for each platform, and five prompts that put it to work on research, leads and customer insight.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Agent Reach Kit</li></ol></nav>
   <h2 id="gi-intro-h">How to set up Agent Reach for your AI agent</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 9 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;REACH&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Agent Reach is and which platforms your agent can read with it</li><li>The one-line install for Claude Code or Codex, and the manual route</li><li>How logins work for Reddit, LinkedIn, X, Instagram and Facebook</li><li>Five prompts for research, leads from job ads and Reddit, and customer insight</li><li>How to use it without putting your main accounts at risk</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Paste the install line from section 02 into your agent</li><li>Add only the channels you need in section 03, then run one prompt from section 04</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Your agent stops getting blocked on the places your customers actually talk. You get research, leads and customer quotes from Reddit, YouTube and LinkedIn without paying for an API.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=reach#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=reach#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -280,7 +282,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
     <div class="eyebrow">Unlock the setup</div>
     <div>
       <h2>Drop your email and the repo and setup guide unlock on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -294,7 +296,7 @@ td a{text-decoration:none;border-bottom:2px solid var(--azure)}
 </section>
 
 <!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="first">
   <div class="step-kicker"><span>01</span> &middot; The repo</div>
@@ -413,7 +415,7 @@ agent-reach read "[YouTube link]"</pre></div>
     <aside class="gi-help">
       <p class="gi-help-k">Want this running every week?</p>
       <p>If you'd rather get a lead list or a customer insight report every Monday than run prompts by hand, I can set it up as a scheduled task, and connect it to your CRM or shared drive if that's where your team works.</p>
-      <a class="gi-help-a" href="/?g=reach#work-with-me">Work with me</a>
+      <a class="gi-help-a" href="/?g=reach#work">Work with me</a>
     </aside>
   </div>
 </section>
@@ -450,11 +452,16 @@ agent-reach read "[YouTube link]"</pre></div>
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one. This setup was one of them.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Want research or a lead list landing every week without running prompts by hand? I set it up as a scheduled task, connect it to the tools your team uses, and bring in an engineer for anything bigger.</p><a class="gi-btn" href="https://theaotp.com/?g=reach#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-reach"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-reach"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>Can Claude Code read Reddit?</h3><p>Not reliably on its own, because Reddit blocks most anonymous automated requests. With Agent Reach installed and its Reddit channel added, Claude Code can search Reddit, read posts with their comments and browse a subreddit, using a copy of your Reddit login in Agent Reach&#x27;s own background browser. A spare account is the safer choice.</p></div><div class="gi-qa"><h3>Is Agent Reach free?</h3><p>Yes. Agent Reach is open source under the MIT licence and uses free tools underneath, so there are no paid APIs. You still pay for the agent you run it in, such as Claude Code or Codex, and turning YouTube audio into text needs a Groq or OpenAI key.</p></div><div class="gi-qa"><h3>Can Agent Reach pull LinkedIn profiles?</h3><p>Not in version 1.6. Its LinkedIn channel searches jobs and reads job details. Public job ads need no login, and search inside LinkedIn needs one. For leads, that still helps: a company advertising a role is telling you it has that problem now.</p></div><div class="gi-qa"><h3>Will using Agent Reach get my account banned?</h3><p>It can. Platforms may restrict accounts they see being used automatically, which is why the README recommends a secondary account for any platform that needs a login. Keep it read-only, go slowly, and stop when a platform asks for a captcha or starts limiting requests.</p></div><div class="gi-qa"><h3>How do I install Agent Reach?</h3><p>Paste one line into Claude Code or Codex: Install Agent Reach, followed by the link to docs/install.md in the Panniantong/Agent-Reach repo. Your agent installs uv, installs Agent Reach and runs setup. Don&#x27;t install the agent-reach package from PyPI: the README says it is a different project.</p></div></div>
@@ -464,15 +471,9 @@ agent-reach read "[YouTube link]"</pre></div>
   <ul class="gi-cards"><li><a href="/last30days/"><img src="/guides/covers/last30days.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Intelligence Pipeline</span><span class="gi-card-b">Set up the free last30days skill so Claude writes you a weekly brief on your industry from Reddit, X, YouTube, Hacker…</span></span></a></li><li><a href="/brain/"><img src="/guides/covers/brain.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">GBrain Setup</span><span class="gi-card-b">A prompt to set up GBrain, Garry Tan&#x27;s free open-source memory system, in Claude Code or Codex.</span></span></a></li><li><a href="/mcp/"><img src="/guides/covers/mcp.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Five MCP Servers</span><span class="gi-card-b">Five MCP servers to add to Claude Code first: Playwright, Firecrawl, Perplexity, Chrome DevTools and Higgsfield, with…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want research or a lead list landing every week without running prompts by hand? I set it up as a scheduled task, connect it to the tools your team uses, and bring in an engineer for anything bigger.</p>
-  <a class="gi-btn" href="/?g=reach#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible&reg;</span><span>New things are possible every day. &middot; 2026</span></footer>
+<footer class="pad"><span>Art of the Possible&reg;</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. &middot; 2026</span></footer>
 </div>
 
 <script>
@@ -518,14 +519,14 @@ agent-reach read "[YouTube link]"</pre></div>
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('first').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the guide.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -541,4 +542,5 @@ agent-reach read "[YouTube link]"</pre></div>
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

@@ -116,7 +116,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
    "hasPart": {
     "@type": "WebPageElement",
     "isAccessibleForFree": false,
-    "cssSelector": "#kit"
+    "cssSelector": ".gated"
    }
   },
   {
@@ -191,25 +191,27 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
  ]
 }
 </script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:800px){.navlinks{display:flex}}@media(max-width:620px){.navlinks a:not(.sys){display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}</style>
 </head><body>
 <div class="page">
-<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>®</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a href="/?g=review#work-with-me">Work with me</a></div></nav>
+<nav class="pad"><a class="lockup" href="/"><img src="/qualia-symbol.png" alt=""><span class="wordmark">Art of the Possible<sup>®</sup></span></a><div class="navlinks"><a href="/">Home</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=review#work">Work with me</a></div></nav>
 
 <header class="kit-head pad">
   <div class="eyebrow">The Cross Model Review Kit · Free guide</div>
   <h1 style="margin-top:26px">Stop getting Claude <span class="muted">to review Claude's work.</span></h1>
-  <p class="dek">AI models go easy on their own work, so have a different model check it. You get the research behind that, a one-command review, the setup for Claude Code and OpenAI's Codex in one folder, a review handover skill and a review prompt. No course, no upsell.</p>
+  <p class="dek">AI models go easy on their own work, so have a different model check it. You get the research behind that, a one-command review, the setup for Claude Code and OpenAI's Codex in one folder, a review handover skill and a review prompt.</p>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
   <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">The Cross Model Review Kit</li></ol></nav>
   <h2 id="gi-intro-h">How to set up cross-model review with Claude Code and Codex</h2>
+  <p class="gi-by">By <a href="https://theaotp.com/#about">Rich Eve</a>. Updated 10 December 2026.</p>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;review&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
     <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>Why a model reviewing its own work goes easy on itself, and the two studies behind it</li><li>The one command that has Codex review Claude&#x27;s uncommitted changes, and the reverse</li><li>The install lines and a prompt that builds one folder both models read</li><li>A review handover skill that briefs the other model and brings back findings only</li><li>A review prompt, how to sort the findings, and which direction to run it</li></ul></div>
-    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also signs you up for my weekly letter)</li><li>Already use Claude Code? Run the one-command review on your next change</li><li>For the full setup, install both tools, paste the two prompts, then use the review prompt</li></ol></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page (it also gets you my letter, which comes every two weeks)</li><li>Already use Claude Code? Run the one-command review on your next change</li><li>For the full setup, install both tools, paste the two prompts, then use the review prompt</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">A second model catches mistakes the first one waves through. You get a review you can run with one command today, and a skill that makes it part of every job.</p></div>
   </div>
-  <p class="gi-start">Want this working in your business? <a href="/?g=review#work-with-me">Work with me</a></p>
+  <p class="gi-start">Want this working in your business? <a href="https://theaotp.com/?g=review#work">Work with me</a></p>
 </section>
 <div id="the-guide"></div>
 
@@ -219,7 +221,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
     <div class="eyebrow">Unlock the kit</div>
     <div>
       <h2>Drop your email and everything unlocks on this page.</h2>
-      <p>You'll also get the weekly letter: five useful things I made with AI, with the prompts and workflows inside. Unsubscribe any time.</p>
+      <p>You'll also get my letter every two weeks: the posts that took off, the guide behind each one, and what I have for sale. Now and then, a short email about this guide. Unsubscribe any time.</p>
       <form id="gate-form" novalidate>
         <label for="gate-email" style="position:absolute;left:-9999px">Email address</label>
         <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
@@ -232,7 +234,7 @@ footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid 
   </div>
 </section>
 
-<div id="kit" hidden data-nosnippet>
+<div id="kit" hidden data-nosnippet class="gated">
 
 <section class="step pad" id="why">
   <div class="step-kicker"><span>01</span> · The problem</div>
@@ -442,7 +444,7 @@ Do not edit any files and do not rewrite working code. Report findings only.</pr
     <aside class="gi-help">
       <p class="gi-help-k">Reviewing changes to real systems?</p>
       <p>A second opinion on a test folder is easy. On your booking system, payments or anything holding customer data, you have to decide what each model can see and what counts as safe to ship. I help you set up those rules and the quick wins, then match the bigger builds with an AI engineer from my network.</p>
-      <a class="gi-help-a" href="/?g=review#work-with-me">Work with me</a>
+      <a class="gi-help-a" href="/?g=review#work">Work with me</a>
     </aside>
   </div>
 </section>
@@ -460,10 +462,15 @@ Do not edit any files and do not rewrite working code. Report findings only.</pr
 
 <section class="closeblock pad">
   <h2>See what's possible. <span class="muted">Then build it.</span></h2>
-  <p>You're on the list now. Every week you'll get five useful things I made with AI, with the prompt or workflow behind each one.</p>
+  <p>You're on the list now: every two weeks, the posts that took off and the guide behind each one.</p>
   <a href="/">Back to the site</a>
 </section>
 </div>
+<section class="gi gi-end gi-next pad" id="next-step" aria-labelledby="gi-end-h">
+  <div class="gi-sec-head"><div class="gi-label">Done with you · paid</div><h2 id="gi-end-h">Want help putting this to work in your business?</h2></div>
+  <div class="gi-way is-wide" id="offer-end-advisory" data-offer="advisory"><img class="gi-face" src="/links/rich.jpg" alt="Rich Eve" width="152" height="152" loading="lazy" decoding="async"><div class="gi-way-w"><p>Want cross-model review on your real website, booking system or internal tools? I help you decide what each model can see, set up the quick wins and match bigger builds with an AI engineer from my network.</p><a class="gi-btn" href="https://theaotp.com/?g=review#work">Work with me</a></div></div>
+  <div class="gi-mine"><div class="gi-label">Making Reels? My two paid systems</div><ul class="gi-cards"><li id="offer-end-system" data-offer="system"><a href="https://theaotp.com/system/?s=guide-review"><img src="/guides/offers/system.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Full content system</span> <span class="gi-card-b">Finds what&#x27;s working in your niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included.</span> <span class="gi-go">See the content system</span></span></a></li><li id="offer-end-kit" data-offer="kit"><a href="https://theaotp.com/kit/?s=guide-review"><img src="/links/media/kit.webp" alt="" width="88" height="118" loading="lazy" decoding="async"><span><span class="gi-card-t">Motion and editing kit</span> <span class="gi-card-b">199 motion graphics and the editing skill I use on my own Reels, in your brand.</span> <span class="gi-go">See the motion kit</span></span></a></li></ul></div>
+</section>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
   <div class="gi-qas"><div class="gi-qa"><h3>What is self-preference bias in AI models?</h3><p>It&#x27;s the habit AI models have of rating their own output higher than other text of the same quality. A 2024 paper by Panickssery, Bowman and Feng found that models such as GPT-4 and Llama 2 can recognise their own writing, and the better they recognise it, the more they favour it when grading. That&#x27;s why asking a model to check its own work often gets you a pass.</p></div><div class="gi-qa"><h3>Does having a different AI model review the work help?</h3><p>In a July 2026 study on 116 coding problems, Claude reviewing Codex&#x27;s code raised the pass rate from 71.6% to 89.7%, while Claude reviewing its own code left it unchanged at 91.4%. Direction mattered: Codex rewriting Claude&#x27;s code lowered it to 82.8%. So use a different model, and have the reviewer report findings rather than rewrite.</p></div><div class="gi-qa"><h3>How do I get Codex to review my uncommitted changes?</h3><p>In the project folder, run codex review --uncommitted. Codex checks your staged, unstaged and new files and lists what it finds, most serious first, without changing anything. Inside a Codex session, type /review and pick Review uncommitted changes. The project needs to be in git for Codex to see what changed.</p></div><div class="gi-qa"><h3>Should Claude review Codex&#x27;s work, or Codex review Claude&#x27;s?</h3><p>The July 2026 study backs Claude reviewing Codex. When Codex reviewed and rewrote Claude&#x27;s code, results got worse. You can still ask Codex for a list of findings on Claude&#x27;s work, then let Claude decide what to fix. Newer models have shipped since that study, so check which direction catches real problems in your own work.</p></div><div class="gi-qa"><h3>Is a second AI review worth the extra tokens?</h3><p>For changes that touch money, customer data, logins or messages to customers, or that are about to go live, usually yes. In the study&#x27;s estimates, a Claude review took Codex&#x27;s cost per problem from about 19 to 44 US cents and nearly tripled the time. Skip it for drafts you can check by eye in a minute.</p></div></div>
@@ -473,15 +480,9 @@ Do not edit any files and do not rewrite working code. Report findings only.</pr
   <ul class="gi-cards"><li><a href="/switch/"><img src="/guides/covers/switch.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Switch Kit</span><span class="gi-card-b">Set up Claude Code and OpenAI&#x27;s Codex in one VS Code folder, with shared instructions, one skills folder and a handover…</span></span></a></li><li><a href="/both/"><img src="/guides/covers/both.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">The Both Kit</span><span class="gi-card-b">Install Claude Code and Codex in VS Code, run both in one folder, then three prompts build shared instruction files…</span></span></a></li><li><a href="/agentic/"><img src="/guides/covers/agentic.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Agentic engineering kit</span><span class="gi-card-b">Install Matt Pocock&#x27;s free skills for Claude Code, Codex and other agents, then run his five-step workflow: grill…</span></span></a></li></ul>
   <a class="gi-more" href="/guides/">See all the guides</a>
 </section>
-<section class="gi gi-end pad" aria-labelledby="gi-end-h">
-  <div class="gi-endcard"><div class="gi-label">Work with me</div>
-  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
-  <p>Want cross-model review on your real website, booking system or internal tools? I help you decide what each model can see, set up the quick wins and match bigger builds with an AI engineer from my network.</p>
-  <a class="gi-btn" href="/?g=review#work-with-me">Work with me</a></div>
-</section>
 
 
-<footer class="pad"><span>Art of the Possible®</span><span>New things are possible every day. · 2026</span></footer>
+<footer class="pad"><span>Art of the Possible®</span><a class="foot-sys" href="/links/#systems">AI content systems</a><span>New things are possible every day. · 2026</span></footer>
 </div>
 
 <script>
@@ -527,14 +528,14 @@ Do not edit any files and do not rewrite working code. Report findings only.</pr
       if (window.aotpSubscribed) window.aotpSubscribed(data);
       status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
         : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
-        : 'Unlocked. You\'re on the list for the weekly letter.';
+        : 'Unlocked. You\'re on the list for my letter, which comes every two weeks.';
       unlock();
       window.scrollTo({ top: document.getElementById('install').offsetTop - 40, behavior: 'smooth' });
     }).catch(function (err) {
       if (err && err.status === 400) {
         status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
       } else {
-        status.textContent = 'Something broke on our end. Try again in a minute, or subscribe on the homepage and DM me on Instagram for the kit.';
+        status.textContent = 'Something broke on our end. Try again in a minute.';
       }
     });
   });
@@ -550,4 +551,5 @@ Do not edit any files and do not rewrite working code. Report findings only.</pr
   });
 })();
 </script>
+<script src="/guides/offers.js" defer></script>
 </body></html>

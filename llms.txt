@@ -6,9 +6,10 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 
 ## Work with Rich
 
-- [Work with me](https://theaotp.com/#work-with-me): tell Rich about your business and what you want AI to do for it
+- [Motion and editing kit](https://theaotp.com/kit/): Paid, one download. 199 motion graphics and the editing skill Rich uses on his own Reels, in the buyer's brand. For people who talk to camera and want their agent to do the edit. Works with Claude Code, Codex, Grok Build and Antigravity
+- [Full content system](https://theaotp.com/system/): Paid, one download. Finds what's working in a niche, writes with you, then edits and posts your Reels once you say yes, in your own ChatGPT or Claude. The motion kit is included. Needs a paid ChatGPT or Claude plan and a Mac with an Apple chip
+- [Work with me](https://theaotp.com/#work): Paid. For a business or a team. You tell Rich all the ways you want to use AI, he ranks them by effort and value, sets up the quick wins with you, and brings in an AI engineer for the bigger builds. It starts with a short note
 - [Tools](https://theaotp.com/partners/): the AI tools Rich uses and partners with, each free to start or discounted through his link
-- [Motion Kit](https://theaotp.com/kit/): 199 motion graphics for AI video editing, plus the editing skill Rich uses on his own Reels. Works with Claude Code, Codex, Grok Build and Antigravity
 - [All guides](https://theaotp.com/guides/): every guide on one page
 
 ## Guides
@@ -82,7 +83,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Product Builder: 10 Resources](https://theaotp.com/builder/): Ten books and courses to become an AI product builder, in order: what each teaches, why it sits where it does, and what it costs. Free options marked.
 - [Prompting Claude Fable 5.2](https://theaotp.com/fable/): Anthropic's guide to prompting Claude Fable 5.2 in plain English: nine rules, six prompts to paste, what Anthropic measured, and a clean-up prompt.
 - [Reel Studio](https://theaotp.com/edit/): Free template repo of Claude Code skills that turns an idea and a phone take into a finished vertical video, plus an onboarding prompt that adds your brand.
-- [Rent the Compute](https://theaotp.com/rent/): Have Claude Code rent a RunPod graphics card by the second for a heavy job, then delete it. Setup, the exact prompt, real costs and a shutdown check.
+- [Rent the Compute](https://theaotp.com/rent/): Claude can rent a RunPod graphics card by the second, run your heavy job and delete it. Get the setup, the exact prompt and my real bill: $0.0114.
 - [Security Audit Setup](https://theaotp.com/audit/): Install Cloudflare's free security audit skill in Claude Code, run it with three prompts, read the report in plain English and fix what it confirms.
 - [Self-improving skills](https://theaotp.com/skills/): One prompt that gives every Claude Code or Codex skill a criteria file, a self-check on each run and your corrections written back in. Free setup guide.
 - [Sellbird setup guide](https://theaotp.com/sell/): Get the Sellbird GitHub repo and set it up with Claude Code. Check which businesses it would look for and what the search would cost.
@@ -125,7 +126,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Cross Model Review Kit](https://theaotp.com/review/): Why AI models go easy on their own work, the one command that has Codex review Claude's changes, and a skill that hands work to the other model for review.
 - [The ECC Setup](https://theaotp.com/ecc/): How to install ECC, Affaan Mustafa's free Claude Code setup with 72 agents and 328 skills: the one command, the installer, a lighter install and removal.
 - [The Fix Kit](https://theaotp.com/fix/): Set up the free I Have ADHD skill so Claude leads with the next action and keeps your place. Prompts for Claude Code, the Claude app, Codex and Cursor.
-- [The Four Animation Prompts](https://theaotp.com/animation/): Four copyable prompts that get Claude to write animation code, the free tools they run on (GSAP, Three.js, HyperFrames) and how to render an MP4.
+- [The Four Animation Prompts](https://theaotp.com/animation/): Make motion graphics with Claude on any paid plan: four prompts to copy for text, a logo, a chart and 3D, the free tools they run on, and how to get an MP4.
 - [The Four Calm Prompts](https://theaotp.com/calm/): Four one-line Claude prompts for a bad review, a price rise, a job ad and a discount you have to refuse, each with the real reply from Claude Opus 5.5.
 - [The Four-Part Claude Brief](https://theaotp.com/brief/): The four practices from Anthropic's Best practices for Claude Code, each with Anthropic's own line and a prompt to copy, plus seven old habits to drop.
 - [The Future of Jobs Kit](https://theaotp.com/future/): Anthropic's three AI economic scenarios for 2030 on one page: GDP, jobs, wages and who keeps the gains, with the exact figures and what to do about it.
@@ -153,7 +154,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [The Reviewer Agent File](https://theaotp.com/reviewer/): A ready-to-copy Claude Code reviewer subagent with read-only tools, where the file goes, and how to have it check quotes against your price list.
 - [The Revit MCP Setup Guide](https://theaotp.com/revit/): How to set up Autodesk's Revit MCP server with Claude Desktop: what you need, which version to install first, prompts to try and the limits.
 - [The Sam Altman Breakdown](https://theaotp.com/sam/): The link to the full a16z interview with Sam Altman, plus my breakdown: think bigger than email, study tiny teams, and double down on your taste.
-- [The Sans AI Setup Guide](https://theaotp.com/font/): Sans AI is RMIT's font that reads normally to people and as nonsense to AI scrapers. How to install it, use it on PDFs, and what it can't stop.
+- [The Sans AI Setup Guide](https://theaotp.com/font/): There's no Sans AI font file. The download is RMIT's Chrome extension, which scrambles your text for AI scrapers. How to use it on a PDF, a site or a post.
 - [The Seven-Skill Playbook](https://theaotp.com/seven-skills/): Seven free Claude skills for security, research, documents, video and coding: the links, install lines, a first prompt for each, and the catch.
 - [The Simplify Kit](https://theaotp.com/simplify/): Ponytail, the free skill that makes Claude Code and Codex write less code: the seven-rung ladder, the author's benchmark numbers and the install for both.
 - [The Solo Founder Stack](https://theaotp.com/solo/): Five free skill repos for Claude Code and Codex, one each for product, engineering, design, marketing and support, with installs and a first-week plan.
