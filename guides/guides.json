@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "ai-apps",
+      "title": "Seven AI apps you can download free",
+      "blurb": "Seven of 2026’s fastest growing AI apps on GitHub: what each one does, which computers it runs on, what stays free and how to start.",
+      "url": "/ai-apps/",
+      "cover": "/guides/covers/ai-apps.svg",
+      "topic": "AI tools",
+      "date": "2026-12-30"
+    },
+    {
       "slug": "million",
       "title": "The most installed Claude skills",
       "blurb": "Five of the most installed Claude skills of 2026, each installed more than a million times: what it does, the line that installs it and a first prompt.",
