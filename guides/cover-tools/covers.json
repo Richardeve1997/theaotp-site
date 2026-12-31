@@ -1,4 +1,8 @@
 {
+  "sky": {
+    "diagram": "orbit",
+    "kicker": "Free guide · SKY"
+  },
   "rulebook": {
     "diagram": "ladder",
     "kicker": "Free guide · RULEBOOK"

@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "sky",
+      "title": "Set up Opensky, the free Skydive",
+      "blurb": "A free, open source app that sees your screen and clicks for you: how to install it, which AI to pick, and the safest settings to use.",
+      "url": "/sky/",
+      "cover": "/guides/covers/sky.svg",
+      "topic": "Open source",
+      "date": "2026-12-30"
+    },
+    {
       "slug": "rulebook",
       "title": "Anthropic’s 11 steps for Claude Code",
       "blurb": "Anthropic’s new Claude Code best practices in 11 plain steps: what to change in your setup, the 14% against 89% test and its copy-paste prompts.",
