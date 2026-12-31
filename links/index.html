@@ -359,6 +359,11 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
   <div class="wrap col">
     <ul class="rows" id="pin-list">
 <!-- PINS -->
+      <li><a class="row" href="/five/">
+        <img class="cv" src="/guides/covers/five.svg" alt="" width="52" height="65" decoding="async">
+        <span class="tx"><span class="t">5 Foundational Claude Skills</span><span class="d">The five I'd install first</span></span>
+        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </a></li>
       <li><a class="row" href="/ui-libraries/">
         <img class="cv" src="/guides/covers/ui-libraries.svg" alt="" width="52" height="65" decoding="async">
         <span class="tx"><span class="t">Ten UI Libraries to Kill AI Slop</span><span class="d">What each one is best for, and what's free</span></span>
@@ -367,11 +372,6 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
       <li><a class="row" href="/eng/">
         <img class="cv" src="/guides/covers/eng.svg" alt="" width="52" height="65" decoding="async">
         <span class="tx"><span class="t">The Matt and Lauren Kit</span><span class="d">Matt Pocock's skills and Lauren Tan's pstack</span></span>
-        <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-      </a></li>
-      <li><a class="row" href="/five/">
-        <img class="cv" src="/guides/covers/five.svg" alt="" width="52" height="65" decoding="async">
-        <span class="tx"><span class="t">5 Foundational Claude Skills</span><span class="d">The five I'd install first</span></span>
         <svg class="to" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
       </a></li>
       <li><a class="row" href="/courses/">
@@ -426,7 +426,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
         <img class="logo logo-pad" src="/links/zernio.svg" alt="" width="56" height="56" decoding="async">
         <span class="body">
           <span class="top"><span class="name">Zernio</span><span class="tag">First 2 accounts free</span></span>
-          <span class="text">Posts to every platform and sends the DM when someone comments your keyword. I use it every day, and it sends every comment DM on my Reels.</span>
+          <span class="text">Posts to every platform and can send a DM when someone comments your keyword. I use it every day to post my Reels.</span>
         </span>
         <span class="btn go">Start free on Zernio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only"> (opens in a new tab)</span></span>
       </a></li>
@@ -552,7 +552,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
   }
 
   /* ---- What the search looks through -------------------------------------------------------- */
-  var guides = [], words = {}, extra = [];
+  var guides = [], words = {}, also = {}, extra = [];
   // Until the list arrives (or if it never does), the five pinned guides.
   [].forEach.call(document.querySelectorAll('#pin-list .row'), function (a, i) {
     var img = a.querySelector('img'), h = a.querySelector('.t'), p = a.querySelector('.d');
@@ -598,9 +598,10 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
     var typed = norm(q).trim().split(' ').filter(Boolean);
     if (!typed.length) return null;
     var out = [], word = typed.join(' '), asked = Object.prototype.hasOwnProperty.call(words, word) ? words[word] : '';
+    var others = Object.prototype.hasOwnProperty.call(also, word) ? also[word] : [];  // guides from other videos that use the same word
     function look(words, some) {
       if (!out.length) shops.forEach(function (s, i) { var n = s.li.hidden ? 0 : s.url === asked || s.url === '/' + word + '/' ? 1000 : score(s.k, words, some); if (n) out.push({ kind: 'shop', n: n, item: s, i: i }); });
-      guides.concat(extra).forEach(function (g) { var n = g.url === asked ? 1000 : g.only ? 0 : score(g.k, words, some); if (n) out.push({ kind: 'guide', n: n, item: g }); });
+      guides.concat(extra).forEach(function (g) { var at = others.indexOf(g.url), n = g.url === asked ? 1000 : at >= 0 ? 900 - at : g.only ? 0 : score(g.k, words, some); if (n) out.push({ kind: 'guide', n: n, item: g }); });
       partners.forEach(function (p, i) { var n = score(p.k, words, some); if (n) out.push({ kind: 'tool', n: n, item: p, i: i }); });
     }
     look(typed, false);
@@ -721,7 +722,7 @@ a.btn:hover,a:hover > .btn{background:var(--sky-action-hover) border-box}
   });
   fetch('/links/words.json', { credentials: 'omit' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
     if (!json || !json.words) return;
-    words = json.words;
+    words = json.words; also = json.also || {};
     extra = (Array.isArray(json.extra) ? json.extra : []).map(function (g) {
       return { title: String(g.title || ''), blurb: String(g.blurb || ''), topic: '', date: '', i: 0, url: safe(g.url), cover: '', only: true };
     }).filter(function (g) { return g.url && g.title && !shops.some(function (s) { return s.url === g.url; }); });
