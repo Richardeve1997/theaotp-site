@@ -1,4 +1,20 @@
 {
+  "tidy": {
+    "diagram": "checklist",
+    "kicker": "Free guide · TIDY",
+    "params": {
+      "ticked": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10
+      ]
+    }
+  },
   "ai-apps": {
     "diagram": "bars",
     "kicker": "Free guide · AI-APPS"

@@ -38,6 +38,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Cal AI playbook](https://theaotp.com/cal/): How Cal AI grew past $30 million a year: one narrow feature, rented models, paid creators and tested onboarding. Sourced, with steps for your business.
 - [ChatGPT Money Dashboard](https://theaotp.com/dashboard/): Five ChatGPT prompts that turn your bank statements into a budget report, find costs to cut and build a private dashboard you refresh every month.
 - [ChatGPT Work Setups](https://theaotp.com/setup/): Five example ChatGPT Work setups for finance, ops, marketing, sales and engineering, using Space, Sites, dots and shared pages, with prompts to paste.
+- [Check your Claude setup for old rules](https://theaotp.com/tidy/): Claude Code has a free check that finds out-of-date and clashing rules in your CLAUDE.md. How to run it, read its report and do the same in the Claude app.
 - [Cinematic Sites with Opus 5.5](https://theaotp.com/sites/): A four-step workflow to build a cinematic, on-brand website with Claude Opus 5.5: brand template, foundations prompt, AI hero video and scroll prompt.
 - [Claude Connectors Setup](https://theaotp.com/plug/): Switch on the Gmail, Google Calendar, Google Drive and Stripe connectors in Claude in about five minutes, then test all four with one setup prompt.
 - [Claude Corps and the free courses](https://theaotp.com/salary/): Who can apply for Claude Corps, the $85,000 US nonprofit job, the two free courses you finish first, and every step of the application in order.

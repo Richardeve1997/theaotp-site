@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "tidy",
+      "title": "Check your Claude setup for old rules",
+      "blurb": "A free check inside Claude Code that finds out-of-date and clashing instructions in your setup, how to read its report, and a prompt for the normal app.",
+      "url": "/tidy/",
+      "cover": "/guides/covers/tidy.svg",
+      "topic": "Claude Code",
+      "date": "2026-12-30"
+    },
+    {
       "slug": "ai-apps",
       "title": "Seven AI apps you can download free",
       "blurb": "Seven of 2026’s fastest growing AI apps on GitHub: what each one does, which computers it runs on, what stays free and how to start.",
