@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "salary",
+      "title": "Claude Corps and the free courses",
+      "blurb": "Anthropic funds 12-month jobs at US nonprofits that pay $85,000. The two free courses you need first, who can apply, and one more worth doing.",
+      "url": "/salary/",
+      "cover": "/guides/covers/salary.svg",
+      "topic": "Courses",
+      "date": "2026-12-30"
+    },
+    {
       "slug": "sky",
       "title": "Set up Opensky, the free Skydive",
       "blurb": "A free, open source app that sees your screen and clicks for you: how to install it, which AI to pick, and the safest settings to use.",
