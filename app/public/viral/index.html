@@ -1,7 +1,7 @@
 <!doctype html><html lang="en" data-template="clear"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Claude Launch Video Prompts: The Prompt Motion Library</title>
-<meta name="description" content="How to use Prompt Motion to find launch videos made with Claude Opus 5.5, copy the prompt behind each one and adapt it to your own business.">
+<meta name="description" content="How to use Prompt Motion to find launch videos made with Claude Opus, copy the prompt behind each one and adapt it to your own business.">
 <link rel="icon" href="/qualia-symbol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
@@ -22,6 +22,8 @@
     /customize/steventey-0d20e4, /templates and /blog/ai-launch-video-prompts (the library is p4n's: https://x.com/p4nthera_)
   X's public embed endpoint (cdn.syndication.twimg.com) for every like count and to confirm each linked X post exists
   READMEs of https://github.com/Rieranthony/product-film-skill and https://github.com/Leonxlnx/cinetic, and the GitHub API
+  Read again 2026-12-30: the home page data, all 250 entry pages, /about, /customize, /templates, the blog post, both READMEs,
+    Cinetic's docs/setup.md and the GitHub API. Likes through api.fxtwitter.com, because the embed endpoint now answers 403.
 -->
 <style>
 :root{
@@ -278,7 +280,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Art of the Possible">
 <meta property="og:title" content="Claude Launch Video Prompts: The Prompt Motion Library">
-<meta property="og:description" content="How to use Prompt Motion to find launch videos made with Claude Opus 5.5, copy the prompt behind each one and adapt it to your own business.">
+<meta property="og:description" content="How to use Prompt Motion to find launch videos made with Claude Opus, copy the prompt behind each one and adapt it to your own business.">
 <meta property="og:url" content="https://theaotp.com/viral/">
 <meta property="og:image" content="https://theaotp.com/guides/og/viral.jpg">
 <meta property="og:image:width" content="1200">
@@ -288,7 +290,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
 <meta name="twitter:image" content="https://theaotp.com/guides/og/viral.jpg">
 <meta name="twitter:image:alt" content="How to use Prompt Motion for launch video prompts. The cover of Viral launch video kit, a free guide from Art of the Possible.">
 <meta name="twitter:title" content="Claude Launch Video Prompts: The Prompt Motion Library">
-<meta name="twitter:description" content="How to use Prompt Motion to find launch videos made with Claude Opus 5.5, copy the prompt behind each one and adapt it to your own business.">
+<meta name="twitter:description" content="How to use Prompt Motion to find launch videos made with Claude Opus, copy the prompt behind each one and adapt it to your own business.">
 <link rel="stylesheet" href="/guides/extras.css">
 <script type="application/ld+json">
 {
@@ -298,12 +300,12 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
    "@type": "Article",
    "@id": "https://theaotp.com/viral/#article",
    "headline": "Viral launch videos. Prompts included.",
-   "description": "How to use Prompt Motion to find launch videos made with Claude Opus 5.5, copy the prompt behind each one and adapt it to your own business.",
+   "description": "How to use Prompt Motion to find launch videos made with Claude Opus, copy the prompt behind each one and adapt it to your own business.",
    "url": "https://theaotp.com/viral/",
    "mainEntityOfPage": "https://theaotp.com/viral/",
    "inLanguage": "en",
    "datePublished": "2026-10-12",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-30",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -367,7 +369,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "What is Prompt Motion?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Prompt Motion (prompt-motion.com) is a library of videos made with Claude Opus 5.5, curated by p4n. Each entry plays the video next to the prompt or skill that made it, with a link to the creator's original post on X. It held 244 videos on 9 December 2026."
+      "text": "Prompt Motion (prompt-motion.com) is a library of videos made with AI, curated by p4n. Each entry plays the video next to the prompt or skill that made it, with a link to the creator's original post on X. It held 250 videos on 30 December 2026: 246 made with Claude and four with ChatGPT."
      }
     },
     {
@@ -391,7 +393,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "Can I use Remotion-based skills in my business for free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Product Film and Cinetic both use Remotion by default. Remotion is free for individuals and companies of up to three people. A company of four or more needs a Remotion company licence, even if only one person uses it."
+      "text": "Product Film uses Remotion. Cinetic did too, but version 3 doesn't need it. Remotion is free for individuals and companies of up to three people. A company of four or more needs a Remotion company licence, even if only one person uses it."
      }
     }
    ]
@@ -410,7 +412,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
       <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
       <h1>Viral launch videos.<br> Prompts included.</h1>
     </div>
-    <p class="dek">Prompt Motion is a library of videos made with Claude Opus 5.5, each shown next to the prompt that made it. This guide shows how to use it for your own business, with a filled-in launch prompt, two skills worth installing and the most-liked videos with the prompt behind each. The library is p4n's, not mine. No course, no upsell.</p>
+    <p class="dek">Prompt Motion is a library of videos made with AI, nearly all of them with Claude, each shown next to the prompt or skill that made it. This guide shows how to use it for your own business, with a filled-in launch prompt, two skills worth installing and the most-liked videos with the prompt or skill behind each. The library is p4n's, not mine. No course, no upsell.</p>
   </div>
 </header>
 <section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
@@ -418,7 +420,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <h2 id="gi-intro-h">How to use Prompt Motion for launch video prompts</h2>
   <p class="gi-from">Came from my Reel? This is the guide you commented &quot;viral&quot; for. <a href="#the-guide">Go to the guide</a></p>
   <div class="gi-cols">
-    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Prompt Motion is and how its filters find business-ready videos</li><li>How to copy a prompt, customise it and run it in Claude</li><li>A launch prompt filled in for a local clinic, ready to adapt</li><li>Two launch video skills, Product Film and Cinetic, with install lines</li><li>The 16 most-liked videos in the library, with the prompt behind each</li></ul></div>
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>What Prompt Motion is and how its filters find business-ready videos</li><li>How to copy a prompt, customise it and run it in Claude</li><li>A launch prompt filled in for a local clinic, ready to adapt</li><li>Two launch video skills, Product Film and Cinetic, with install lines</li><li>The 16 most-liked videos in the library, with the prompt or skill behind each</li></ul></div>
     <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the full guide opens on this page</li><li>Filter the library for Product UI, Phone or Diagrams and open one video</li><li>Copy its prompt, swap in your product and paste it into Claude</li></ol></div>
     <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">Instead of guessing at a prompt, you start from one that already made a video people liked, and the guide shows you exactly what to change for your business.</p></div>
   </div>
@@ -446,7 +448,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     </div>
     <ol class="unlocks">
       <!-- Item 01 names this guide and two to four of its sections in plain words, never the payload itself. -->
-      <li class="this"><span class="n">01</span><div><b>Viral launch video kit <span class="now">Opens now</span></b><ul><li>The library, and how to use it for your business</li><li>The most-liked videos, with the prompt behind each</li><li>Two skills you can install</li></ul></div></li>
+      <li class="this"><span class="n">01</span><div><b>Viral launch video kit <span class="now">Opens now</span></b><ul><li>The library, and how to use it for your business</li><li>The most-liked videos, with the prompt or skill behind each</li><li>Two skills you can install</li></ul></div></li>
       <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists, all on this site. The same email opens them all.</div></li>
       <li><span class="n">03</span><div><b>The weekly letter</b>Five useful things I made with AI each week, with the prompts and workflows inside. Unsubscribe any time.</div></li>
     </ol>
@@ -473,14 +475,14 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <div class="step-kicker"><span>01</span>The site</div>
   <div>
     <h2>The library.</h2>
-    <p class="lede">Prompt Motion collects videos made with Claude Opus 5.5 and shows each one next to the prompt or skill that made it.</p>
+    <p class="lede">Prompt Motion collects videos made with AI, nearly all of them with Claude, and shows each one next to the prompt or skill that made it.</p>
     <div class="read">
       <div class="src">Website &middot; prompt-motion.com</div>
       <h3>Prompt Motion, curated by p4n</h3>
       <a href="https://prompt-motion.com/" target="_blank" rel="noopener">Open the library &rarr;</a>
     </div>
-    <div class="note">I didn't make Prompt Motion and I earn nothing from it. p4n (<a href="https://x.com/p4nthera_" target="_blank" rel="noopener">@p4nthera_</a>) built it and curates it, and <a href="https://x.com/p4nthera_/status/2107175720086589633" target="_blank" rel="noopener">announced it on X on 5 October</a>. The videos and prompts belong to their creators, and every entry links to the creator's original post.</div>
-    <p>On 12 October it held 233 videos from 216 creators, posted between 23 September and 8 October. By 9 December it had grown to 244 videos. Most entries show a prompt and a few show a skill. A skill is a set of instructions you install once and reuse. The site says it reviews every submission by hand.</p>
+    <div class="note">I didn't make Prompt Motion and I earn nothing from it. p4n (<a href="https://x.com/p4nthera_" target="_blank" rel="noopener">@p4nthera_</a>) built it and curates it, and <a href="https://prompt-motion.com/about" target="_blank" rel="noopener">the first videos went up on 5 October</a>. The videos and prompts belong to their creators, and every entry links to the creator's original post.</div>
+    <p>On 12 October it held 233 videos from 216 creators, posted between 23 September and 8 October. By 30 December it had grown to 250: 244 made with Claude Opus 5.5, two with Opus 5.6 and four with ChatGPT. Most entries show a prompt, and six carry a skill. A skill is a set of instructions you install once and reuse. The site says it reviews every submission by hand.</p>
     <p>Not every video is a launch film. The top of the library has plenty of showreels, so use the filters in the next section. If you only want the list, jump to <a href="#list">section 03</a>.</p>
   </div>
 </section>
@@ -492,13 +494,13 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <p class="lede">Filter for the video you need, open one, copy its prompt, change it to fit your business, then paste it into Claude.</p>
 
     <p class="inst">1. Filter for the video you need</p>
-    <p>The chips under the title narrow the library by what is in the video. These three matter most for a business. Counts are from 9 December 2026.</p>
+    <p>The chips under the title narrow the library by what is in the video. These three matter most for a business. Counts are from 30 December 2026.</p>
     <ul class="try">
-      <li><strong><a href="https://prompt-motion.com/tags/product-ui" target="_blank" rel="noopener">Product UI</a></strong>111 videos of product screens and interfaces in motion.</li>
+      <li><strong><a href="https://prompt-motion.com/tags/product-ui" target="_blank" rel="noopener">Product UI</a></strong>113 videos of product screens and interfaces in motion.</li>
       <li><strong><a href="https://prompt-motion.com/tags/phone" target="_blank" rel="noopener">Phone</a></strong>23 videos of phone mockups, such as app promos.</li>
       <li><strong><a href="https://prompt-motion.com/tags/diagrams" target="_blank" rel="noopener">Diagrams</a></strong>31 videos of animated diagrams and explainers.</li>
     </ul>
-    <p>The other chips are Charts, Kinetic type, Shapes, Particles, Characters, Photos, Music and Code. The Prompt and Skill filter switches between entry types, and Popular sorts by likes.</p>
+    <p>The other chips are Charts, Kinetic type, Shapes, Particles, Characters, Photos, Music and Code. The Prompt and Skill filter switches between entry types, the Claude and ChatGPT filter picks which AI made the video, and Popular sorts by likes.</p>
 
     <p class="inst">2. Open one and copy the prompt</p>
     <p>Click a video. Its page plays the whole film next to its prompt, with the creator, a link to their original post on X, and rows for the model, effort, stack and number of tries when they gave them. Press Copy above the prompt to take it as written. Long prompts are cut off after a few lines until you press Show all.</p>
@@ -530,13 +532,13 @@ End on our logo and [the booking link] for 2 seconds.</pre></div>
 
     <p class="inst">4. Paste it into Claude</p>
     <p>Use the setup the entry lists. The Model, Effort and Stack rows say how the creator ran it, and their original post may add detail. Dub's promo, for example, used Opus 5.5 on High effort through Cursor.</p>
-    <p>Some prompts open with an inputs block that tells Claude to ask you for your product name, brand colors, photos and similar details before it starts. Paste the whole thing, then answer what it asks.</p>
+    <p>Some prompts open with an inputs block that tells Claude to ask you for your product name, brand colours, photos and similar details before it starts. Paste the whole thing, then answer what it asks.</p>
 
     <p class="inst">5. Or install a skill</p>
-    <p>Four entries carry a skill. You install a skill once, and your coding agent uses it whenever you ask for a video, so each new one starts from the same instructions. The Skill filter on the site lists all four. These are the two I'd try for a business.</p>
+    <p>Six entries carry a skill. You install a skill once, and your coding agent uses it whenever you ask for a video, so each new one starts from the same instructions. The Skill filter on the site lists them. These are the two I'd try for a business.</p>
 
     <div class="read">
-      <div class="src">Skill &middot; 430 stars on GitHub (9 December 2026) &middot; MIT licence</div>
+      <div class="src">Skill &middot; 437 stars on GitHub (30 December 2026) &middot; MIT licence</div>
       <h3>Product Film, by Anthony Riera</h3>
       <a href="https://github.com/Rieranthony/product-film-skill" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
@@ -546,15 +548,15 @@ End on our logo and [the booking link] for 2 seconds.</pre></div>
     <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>/plugin install product-film@product-film-skill</pre></div>
 
     <div class="read">
-      <div class="src">Skill &middot; 1,743 stars on GitHub (9 December 2026) &middot; MIT licence</div>
+      <div class="src">Skill &middot; 15,914 stars on GitHub (30 December 2026) &middot; MIT licence</div>
       <h3>Cinetic, by Leon Lin</h3>
       <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Open the repo &rarr;</a>
     </div>
-    <p>It has your coding agent plan the concept, brand and music, then render a short cinematic launch film from code. Its <a href="https://prompt-motion.com/lexnlin-6161a6" target="_blank" rel="noopener">entry on Prompt Motion</a> shows the install on screen.</p>
-    <p>Run this in a terminal. The README asks for macOS or Linux, Node 22 or newer, ffmpeg 6 or newer and Python 3.11 or newer, and lists the Python packages.</p>
-    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>npx skills add Leonxlnx/cinetic</pre></div>
+    <p>You give your coding agent a brief for a launch, a feature demo or an explainer. It writes the script, animates the artwork, cuts it to music and checks the export, and you get the film and the code behind it. Its <a href="https://prompt-motion.com/lexnlin-6161a6" target="_blank" rel="noopener">entry on Prompt Motion</a> shows version 1 from October, so use the install line below and not the one on screen there.</p>
+    <p>Run this in a terminal. It gets you version 3, called Cinetic Studio. The command needs Node.js. For the skill's own tools, the README asks for Python 3.10 or newer and ffmpeg, and lists the Python packages.</p>
+    <div class="promptbox code"><button class="copybtn" data-copy>Copy</button><pre>npx skills add Leonxlnx/cinetic --skill cinetic-studio</pre></div>
 
-    <div class="note">Both use Remotion by default, and Remotion has its own license. Cinetic's README says it's free for individuals and companies of up to three people, with a company license from four. A skill is code that runs on your computer, so read the repo before you install it.</div>
+    <div class="note">Product Film uses Remotion, and Remotion has its own licence. It's free for individuals and companies of up to three people, with a company licence from four. Cinetic used Remotion too before version 3. The new one doesn't need it. A skill is code that runs on your computer, so read the repo before you install it.</div>
     <aside class="gi-help">
       <p class="gi-help-k">Want one look for every video?</p>
       <p>If you'd like a skill like these set up around your own brand and product, so your team gets the same style every time, I can scope it and get it built with an engineer from my network.</p>
@@ -569,72 +571,73 @@ End on our logo and [the booking link] for 2 seconds.</pre></div>
     <h2>The most-liked videos.</h2>
     <p class="lede">These are the 16 videos in the library with the most likes on their creators' X posts.</p>
     <p>I couldn't verify view counts on X, so I ranked this list by likes on each creator's post instead.</p>
-    <p>Six of the top eleven use the one-sentence prompt from section 02. It's a prompt, not a skill, and each of the six is a different film. Five others open with a block that tells Claude to ask for your details first. All 16 carry a prompt, and the two skills in section 02 rank lower.</p>
-    <div class="note">Likes are from 12 October 2026 and keep moving. The order can differ a little from the site's own Popular order, and a video whose X post has been deleted isn't listed.</div>
+    <p>Five of the top eleven use the one-sentence prompt from section 02. It's a prompt, not a skill, and each of the five is a different film. Four others open with a block that tells Claude to ask for your details first. Number 10 carries a skill and the other 15 carry a prompt. The two skills in section 02 rank lower.</p>
+    <p>Numbers 5, 8 and 16 were made with ChatGPT's GPT-6.3 Astra, number 13 with Claude Opus 5.6 and the rest with Opus 5.5.</p>
+    <div class="note">Likes are from 30 December 2026 and keep moving. The order differs in places from the site's own Popular order, and a video whose X post has been deleted isn't listed.</div>
     <ul class="lessons">
-      <li><strong><span class="k">1</span><a href="https://prompt-motion.com/stephanlivera-df17a2" target="_blank" rel="noopener">Claude motion designer showreel</a><span class="where">17,140 likes</span></strong>
+      <li><strong><span class="k">1</span><a href="https://prompt-motion.com/stephanlivera-df17a2" target="_blank" rel="noopener">Claude motion designer showreel</a><span class="where">17,244 likes</span></strong>
         <p>A 15-second showreel of bold type, shapes and an easing chart.</p>
         <p>By @stephanlivera &middot; Prompt: the one-sentence prompt &middot; <a href="https://x.com/stephanlivera/status/2103315922098470926" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">2</span><a href="https://prompt-motion.com/twoclipping-5cba86" target="_blank" rel="noopener">Shape morphing through UI states</a><span class="where">12,641 likes</span></strong>
+      <li><strong><span class="k">2</span><a href="https://prompt-motion.com/twoclipping-5cba86" target="_blank" rel="noopener">Shape morphing through UI states</a><span class="where">12,873 likes</span></strong>
         <p>One shape morphs through app screens: a day, week and month toggle, an analytics card and a command palette. His post says the whole video is code.</p>
         <p>By @twoclipping &middot; Prompt: long, and asks for your details first &middot; <a href="https://x.com/twoclipping/status/2103273003555402193" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">3</span><a href="https://prompt-motion.com/shneural-2abdfa" target="_blank" rel="noopener">Bold kinetic type showreel</a><span class="where">6,808 likes</span></strong>
+      <li><strong><span class="k">3</span><a href="https://prompt-motion.com/shneural-2abdfa" target="_blank" rel="noopener">Bold kinetic type showreel</a><span class="where">6,839 likes</span></strong>
         <p>A showreel of bold animated type: EVERY, a glitching CODE and a dot grid that turns into squares.</p>
         <p>By @shneural &middot; Prompt: the one-sentence prompt &middot; <a href="https://x.com/shneural/status/2103151003272962130" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">4</span><a href="https://prompt-motion.com/ajith-io-b5626e" target="_blank" rel="noopener">Abstract motion design reel</a><span class="where">4,099 likes</span></strong>
+      <li><strong><span class="k">4</span><a href="https://prompt-motion.com/ajith-io-b5626e" target="_blank" rel="noopener">Abstract motion design reel</a><span class="where">4,291 likes</span></strong>
         <p>An abstract motion-design reel.</p>
         <p>By @ajith_io &middot; Prompt: the one-sentence prompt &middot; <a href="https://x.com/ajith_io/status/2103449416325890146" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">5</span><a href="https://prompt-motion.com/twoclipping-221cab" target="_blank" rel="noopener">Photo print app launch film</a><span class="where">2,156 likes</span></strong>
+      <li><strong><span class="k">5</span><a href="https://prompt-motion.com/adonis-singh-f2a4fa" target="_blank" rel="noopener">Marble statue music edit</a><span class="where">2,469 likes</span></strong>
+        <p>An edit to a song, with a marble statue whose eyes glow red. The post says it took about an hour and a half.</p>
+        <p>By @adonis_singh &middot; Prompt: a short brief for the song, then a second message asking for a better version &middot; <a href="https://x.com/adonis_singh/status/2131578534569152544" target="_blank" rel="noopener">X post</a></p>
+      </li>
+      <li><strong><span class="k">6</span><a href="https://prompt-motion.com/twoclipping-221cab" target="_blank" rel="noopener">Photo print app launch film</a><span class="where">2,212 likes</span></strong>
         <p>A launch film for a photo-print app.</p>
         <p>By @twoclipping &middot; Prompt: long, and asks for your details first &middot; <a href="https://x.com/twoclipping/status/2103835273813496100" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">6</span><a href="https://prompt-motion.com/himanshutwtxs-5f4b43" target="_blank" rel="noopener">Motion designer showreel</a><span class="where">1,505 likes</span></strong>
+      <li><strong><span class="k">7</span><a href="https://prompt-motion.com/twoclipping-d89be5" target="_blank" rel="noopener">Landing page 3D scroll</a><span class="where">2,195 likes</span></strong>
+        <p>A flight over a landing page laid flat in 3D. The photos and cards stand up as the camera passes.</p>
+        <p>By @twoclipping &middot; Prompt: long, and asks for your details first &middot; <a href="https://x.com/twoclipping/status/2110329502676951367" target="_blank" rel="noopener">X post</a></p>
+      </li>
+      <li><strong><span class="k">8</span><a href="https://prompt-motion.com/baran-robin-12a52b" target="_blank" rel="noopener">Higgsfield launch film</a><span class="where">1,744 likes</span></strong>
+        <p>A launch film for Higgsfield. The post says it took 26 minutes.</p>
+        <p>By @baran__robin &middot; Prompt: a second-by-second brief with blanks for your brand, link and slogan, posted in the first reply &middot; <a href="https://x.com/baran__robin/status/2131546810984603878" target="_blank" rel="noopener">X post</a></p>
+      </li>
+      <li><strong><span class="k">9</span><a href="https://prompt-motion.com/himanshutwtxs-5f4b43" target="_blank" rel="noopener">Motion designer showreel</a><span class="where">1,533 likes</span></strong>
         <p>A showreel that says "I make things move", then bounces and spins its type.</p>
         <p>By @himanshutwtxs &middot; Prompt: the one-sentence prompt without its final full stop &middot; <a href="https://x.com/himanshutwtxs/status/2103495232637882858" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">7</span><a href="https://prompt-motion.com/gabrielbuzziv-4ff0c6" target="_blank" rel="noopener">Enxovaly baby app promo</a><span class="where">1,417 likes</span></strong>
+      <li><strong><span class="k">10</span><a href="https://prompt-motion.com/lexnlin-f9b3bd8" target="_blank" rel="noopener">TasteSkill dashboard showcase</a><span class="where">1,511 likes</span></strong>
+        <p>The release film for TasteSkill 2.1, which the post says went all in on dashboards.</p>
+        <p>By @LexnLin &middot; Skill, with no prompt: <a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">TasteSkill</a>, for designing websites and dashboards &middot; <a href="https://x.com/LexnLin/status/2112674349132194185" target="_blank" rel="noopener">X post</a></p>
+      </li>
+      <li><strong><span class="k">11</span><a href="https://prompt-motion.com/gabrielbuzziv-4ff0c6" target="_blank" rel="noopener">Enxovaly baby app promo</a><span class="where">1,414 likes</span></strong>
         <p>A phone-app promo for Enxovaly, a baby-clothes list app. The entry lists HyperFrames as the stack.</p>
         <p>By @gabrielbuzziv &middot; Prompt: the one-sentence prompt &middot; <a href="https://x.com/gabrielbuzziv/status/2103590703289057430" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">8</span><a href="https://prompt-motion.com/lexnlin-038035" target="_blank" rel="noopener">Engraving-style Claude ad</a><span class="where">1,372 likes</span></strong>
+      <li><strong><span class="k">12</span><a href="https://prompt-motion.com/lexnlin-038035" target="_blank" rel="noopener">Engraving-style Claude ad</a><span class="where">1,395 likes</span></strong>
         <p>An engraving-style ad for Claude, made by Claude.</p>
         <p>By @LexnLin &middot; Prompt: a long brief that expects a reference video &middot; <a href="https://x.com/LexnLin/status/2106101651010449796" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">9</span><a href="https://prompt-motion.com/ror-fly-9950f1" target="_blank" rel="noopener">Negroni recipe animation</a><span class="where">1,035 likes</span></strong>
+      <li><strong><span class="k">13</span><a href="https://prompt-motion.com/matthewabides-44eadb" target="_blank" rel="noopener">Rally car drive in Blender</a><span class="where">1,112 likes</span></strong>
+        <p>A rally drive on a wet forest road, seen from inside the car. The post says Claude built every 3D model itself and the whole thing took five hours.</p>
+        <p>By @matthewabides &middot; Prompt: a short request that starts from a video OpenAI posted &middot; <a href="https://x.com/matthewabides/status/2135180140103790744" target="_blank" rel="noopener">X post</a></p>
+      </li>
+      <li><strong><span class="k">14</span><a href="https://prompt-motion.com/ror-fly-9950f1" target="_blank" rel="noopener">Negroni recipe animation</a><span class="where">1,050 likes</span></strong>
         <p>A Negroni recipe animated from an empty glass to the finished cocktail.</p>
         <p>By @Ror_Fly &middot; Prompt: a short request for an explainer-style recipe video &middot; <a href="https://x.com/Ror_Fly/status/2102853258582880547" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">10</span><a href="https://prompt-motion.com/notdwd-c2037d" target="_blank" rel="noopener">Launch video remake comparison</a><span class="where">967 likes</span></strong>
+      <li><strong><span class="k">15</span><a href="https://prompt-motion.com/notdwd-c2037d" target="_blank" rel="noopener">Launch video remake comparison</a><span class="where">982 likes</span></strong>
         <p>An original launch video next to a version Opus rebuilt.</p>
         <p>By @notdwd &middot; Prompt: long, and asks for your details first &middot; <a href="https://x.com/notdwd/status/2104401208958230764" target="_blank" rel="noopener">X post</a></p>
       </li>
-      <li><strong><span class="k">11</span><a href="https://prompt-motion.com/thismacapital-dfba20" target="_blank" rel="noopener">Travel visa service promo</a><span class="where">817 likes</span></strong>
-        <p>A promo for BlueVisa, a travel-visa service, in French. The post says it took 15 minutes and two or three edits.</p>
-        <p>By @thismacapital &middot; Prompt: the one-sentence prompt &middot; <a href="https://x.com/thismacapital/status/2103773635714375808" target="_blank" rel="noopener">X post</a></p>
-      </li>
-      <li><strong><span class="k">12</span><a href="https://prompt-motion.com/ajith-io-c52e09" target="_blank" rel="noopener">Distilbook product video</a><span class="where">641 likes</span></strong>
-        <p>A product video for Distilbook.</p>
-        <p>By @ajith_io &middot; Prompt: the one-sentence prompt reworked to name the product, starting "Research Distilbook" &middot; <a href="https://x.com/ajith_io/status/2103469807375208546" target="_blank" rel="noopener">X post</a></p>
-      </li>
-      <li><strong><span class="k">13</span><a href="https://prompt-motion.com/twoclipping-6dd14e" target="_blank" rel="noopener">UGC ad generator promo</a><span class="where">611 likes</span></strong>
-        <p>A promo for a UGC ad generator. His post says Opus chose the music, downloaded the sound effects and synced it all to the beat.</p>
-        <p>By @twoclipping &middot; Prompt: long, and asks for your details first &middot; <a href="https://x.com/twoclipping/status/2102554209166000267" target="_blank" rel="noopener">X post</a></p>
-      </li>
-      <li><strong><span class="k">14</span><a href="https://prompt-motion.com/samuel-yostt-891f87" target="_blank" rel="noopener">ViralGrow product promo</a><span class="where">604 likes</span></strong>
-        <p>A product promo for ViralGrow.</p>
-        <p>By @samuel_yostt &middot; Prompt: the one-sentence prompt plus a line asking for the same styling as the landing page &middot; <a href="https://x.com/samuel_yostt/status/2105746669035733275" target="_blank" rel="noopener">X post</a></p>
-      </li>
-      <li><strong><span class="k">15</span><a href="https://prompt-motion.com/ultimaxbt-2ddf1e" target="_blank" rel="noopener">Food craving launch film</a><span class="where">581 likes</span></strong>
-        <p>A launch film that starts from a food craving, in one continuous take.</p>
-        <p>By @ultimaxbt &middot; Prompt: long, and asks for your details first &middot; <a href="https://x.com/ultimaxbt/status/2108210884799549714" target="_blank" rel="noopener">X post</a></p>
-      </li>
-      <li><strong><span class="k">16</span><a href="https://prompt-motion.com/emollick-8661a8" target="_blank" rel="noopener">Recursion explained in genres</a><span class="where">562 likes</span></strong>
-        <p>An explainer on recursion where every explanation has a different video style.</p>
-        <p>By @emollick &middot; Prompt: one short request &middot; <a href="https://x.com/emollick/status/2103688362960019567" target="_blank" rel="noopener">X post</a></p>
+      <li><strong><span class="k">16</span><a href="https://prompt-motion.com/gabrielchua-484521" target="_blank" rel="noopener">Butterfly flight in one shot</a><span class="where">937 likes</span></strong>
+        <p>GPT-6.3 Astra introduces itself with a butterfly's flight, in one unbroken shot.</p>
+        <p>By @gabrielchua &middot; Prompt: one short request &middot; <a href="https://x.com/gabrielchua/status/2131510090822029437" target="_blank" rel="noopener">X post</a></p>
       </li>
     </ul>
   </div>
@@ -648,8 +651,8 @@ End on our logo and [the booking link] for 2 seconds.</pre></div>
     <ul>
       <li><strong>If you want the quickest first try:</strong> open any Product UI entry, press Customize, fill in your product and run the result.</li>
       <li><strong>If you sell an app:</strong> use the Phone filter and start from a promo you'd be happy to have made.</li>
-      <li><strong>If you want your own logo, colors and photos in it:</strong> start from a long prompt that asks for them. Entries 2, 5, 10, 13 and 15 in the list do.</li>
-      <li><strong>If you want the same look every time:</strong> install Product Film or Cinetic from section 02. Read the repo first, and check the Remotion license.</li>
+      <li><strong>If you want your own brand in it:</strong> start from a long prompt that asks for your details. Entry 15 in the list asks for your logo and colours, entry 7 for your logo and landing page, and entry 6 for your photos.</li>
+      <li><strong>If you want the same look every time:</strong> install Product Film or Cinetic from section 02. Read the repo first, and check the Remotion licence if you pick Product Film.</li>
     </ul>
   </div>
 </section>
@@ -657,7 +660,7 @@ End on our logo and [the booking link] for 2 seconds.</pre></div>
 </div>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>What is Prompt Motion?</h3><p>Prompt Motion (prompt-motion.com) is a library of videos made with Claude Opus 5.5, curated by p4n. Each entry plays the video next to the prompt or skill that made it, with a link to the creator&#x27;s original post on X. It held 244 videos on 9 December 2026.</p></div><div class="gi-qa"><h3>What makes a good launch video prompt for Claude?</h3><p>Say what the product is and what it promises, list three to five moments to show, describe the look, set the timing, say what to avoid, and say how it ends. Short prompts that only ask for something impressive tend to produce a showreel rather than a video about your product.</p></div><div class="gi-qa"><h3>Do I need coding skills to make a launch video with Claude?</h3><p>Not to start. You can paste a prompt into Claude and iterate on what it makes. The launch video skills, such as Product Film and Cinetic, run in Claude Code or another coding agent and need tools like Node.js installed, so they suit someone comfortable with a terminal.</p></div><div class="gi-qa"><h3>Can I use Remotion-based skills in my business for free?</h3><p>Product Film and Cinetic both use Remotion by default. Remotion is free for individuals and companies of up to three people. A company of four or more needs a Remotion company licence, even if only one person uses it.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is Prompt Motion?</h3><p>Prompt Motion (prompt-motion.com) is a library of videos made with AI, curated by p4n. Each entry plays the video next to the prompt or skill that made it, with a link to the creator&#x27;s original post on X. It held 250 videos on 30 December 2026: 246 made with Claude and four with ChatGPT.</p></div><div class="gi-qa"><h3>What makes a good launch video prompt for Claude?</h3><p>Say what the product is and what it promises, list three to five moments to show, describe the look, set the timing, say what to avoid, and say how it ends. Short prompts that only ask for something impressive tend to produce a showreel rather than a video about your product.</p></div><div class="gi-qa"><h3>Do I need coding skills to make a launch video with Claude?</h3><p>Not to start. You can paste a prompt into Claude and iterate on what it makes. The launch video skills, such as Product Film and Cinetic, run in Claude Code or another coding agent and need tools like Node.js installed, so they suit someone comfortable with a terminal.</p></div><div class="gi-qa"><h3>Can I use Remotion-based skills in my business for free?</h3><p>Product Film uses Remotion. Cinetic did too, but version 3 doesn&#x27;t need it. Remotion is free for individuals and companies of up to three people. A company of four or more needs a Remotion company licence, even if only one person uses it.</p></div></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>

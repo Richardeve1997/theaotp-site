@@ -22,7 +22,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [50 commands](https://theaotp.com/commands/): Fifty commands, keys and shortcuts for Claude Code, the Claude app, ChatGPT and Codex, checked against the official docs in December 2026.
 - [66 Film Styles](https://theaotp.com/film/): Lemo-Opuscar is a free Claude skill that makes films in code. See 66 of its styles with stills, install it in two commands and make a style your own.
 - [AgentCraft setup guide](https://theaotp.com/agentcraft/): Set up AgentCraft, the free open-source Minecraft studio where a team of Claude agents codes on your project. What you need, what it costs, every command.
-- [Agentic coding plugins setup guide](https://theaotp.com/plugins/): Set up five free plugins for Claude Code and Codex: Matt Pocock's skills, Archify, Ponytail, OmniRoute and Claude Mem, with install steps and a daily plan.
+- [Agentic coding plugins setup guide](https://theaotp.com/plugins/): Set up four free plugins for Claude Code and Codex: Matt Pocock's skills, Archify, Ponytail and Claude Mem, with install steps and a daily plan.
 - [Agentic engineering kit](https://theaotp.com/agentic/): Install Matt Pocock's free skills for Claude Code, Codex and other agents, then run his five-step workflow: grill, spec, tickets, implement and code review.
 - [AI Engineering 101](https://theaotp.com/101/): Field notes from two days of AI training in Sydney: why building an agent is the cheap part, and how evaluation, monitoring and guardrails set the cost.
 - [Anthropic's December Risk Report](https://theaotp.com/risk-report/): Anthropic's December 2026 AI R&D risk report as a PDF, plus Model 7, the four benchmarks left, the 2.17x speedup and the delayed training run.
@@ -170,7 +170,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Three Focus Skills](https://theaotp.com/focus/): Three free skills for Claude Code, Codex or the Claude app that nudge you to practise unlearning, systems and relationships, with a weekly habit each.
 - [Three free AI courses for your team](https://theaotp.com/free-courses/): Three free AI courses from Anthropic, OpenAI Academy and Elements of AI, who on your team should take each, and a one-a-month plan to train a small team.
 - [Twenty CRM setup guide](https://theaotp.com/twenty/): Set up Twenty, the free open-source CRM: cloud or Docker, importing contacts from a CSV or Salesforce, a deal pipeline, workflows, AI and the real cost.
-- [Viral launch video kit](https://theaotp.com/viral/): How to use Prompt Motion to find launch videos made with Claude Opus 5.5, copy the prompt behind each one and adapt it to your own business.
+- [Viral launch video kit](https://theaotp.com/viral/): How to use Prompt Motion to find launch videos made with Claude Opus, copy the prompt behind each one and adapt it to your own business.
 - [Website workflow](https://theaotp.com/websites/): Start from a template, make it yours with Pinterest references, AI images and motion, then give Claude the prompt that has it interview you before it builds.
 - [Weekend guide](https://theaotp.com/weekend/): Five Claude projects for business owners: a content engine, a website, a second brain, an admin dashboard and a weekly review agent, step by step.
 - [Wispr Flow's UGC Playbook](https://theaotp.com/ugc/): How Wispr Flow runs 500 to 600 creator ads a month: paying a percent of ad spend, finding creators by hand, no scripts and the exact DM, with clips.

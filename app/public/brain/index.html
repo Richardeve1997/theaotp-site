@@ -273,7 +273,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
    "mainEntityOfPage": "https://theaotp.com/brain/",
    "inLanguage": "en",
    "datePublished": "2026-10-04",
-   "dateModified": "2026-12-09",
+   "dateModified": "2026-12-30",
    "author": {
     "@type": "Person",
     "name": "Rich Eve",
@@ -337,7 +337,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "What is GBrain?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "GBrain is Garry Tan's open-source memory system for AI agents. It indexes your markdown notes into a local database, links people and companies across pages, and lets an agent like Claude Code or Codex search it first and answer with sources. It's MIT licensed and free to self-host, with a hosted option at gbrain.io."
+      "text": "GBrain is Garry Tan's open-source memory system for AI agents. It indexes your markdown notes into a local database, links people and companies across pages, and lets an agent like Claude Code or Codex search it first and answer with sources. It's MIT licensed and free to self-host. There's also a hosted version at gbrain.io, which is US$49 a month for one person."
      }
     },
     {
@@ -345,7 +345,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "Is GBrain free to use?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. The code is MIT licensed and the default self-hosted setup is keyless: a local PGLite brain with keyword search and a typed graph, no API key needed. Costs only come in if you add an embedding key for meaning search, a chat key for standalone answers, or use the hosted version."
+      "text": "Yes, if you run it yourself. The code is MIT licensed and the default self-hosted setup is keyless: a local PGLite brain with keyword search and a typed graph, no API key needed. Meaning search can run on a free model on your own computer. Costs only come in if you use a paid embedding key for it instead, add a chat key for standalone answers, or use the hosted version, which is US$49 a month for one person."
      }
     },
     {
@@ -361,7 +361,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
      "name": "Does GBrain need an OpenAI or Voyage API key?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No, not to start. Keyword search and the typed graph work with no keys. An embedding key, with Voyage as the default and OpenAI also supported, turns on hybrid keyword plus vector search. The text you index and your questions then go to that provider, so decide what goes in first."
+      "text": "No. Keyword search and the typed graph work with no keys. An embedding key, with Voyage as the default and OpenAI also supported, turns on hybrid keyword plus vector search. A free model on your own computer, through Ollama for example, can turn it on too, with no key. If you use a key, the text you index and your questions go to that provider, so decide what goes in first."
      }
     }
    ]
@@ -441,11 +441,11 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
     <h2>Garry built it to run his own agents.</h2>
     <p class="lede">GBrain is Garry Tan's memory system for AI agents. He's the President and CEO of Y Combinator, and he built it for himself first.</p>
     <p>In his Startup School talk he put the problem like this: the question that decides whether your agent is a genius or a goldfish is who, or what, decides which three books are open on its desk. GBrain is his answer. He calls it the library plus the librarian.</p>
-    <p>His own brain holds 155,795 pages, 24,589 people and 5,340 companies. The code is MIT licensed and free to run yourself, and the repo had about 34,100 stars on GitHub on 9 December 2026. There is now also a hosted version at gbrain.io, if you'd rather not run it on your own machine.</p>
+    <p>His own brain holds about 220,000 pages, covering 25 years of his life. That's the figure he gives in the talk, which went up on 6 August 2026. The code is MIT licensed and free to run yourself, and the repo had about 35,000 stars on GitHub on 30 December 2026. There is now also a hosted version at <a href="https://gbrain.io/pricing" target="_blank" rel="noopener">gbrain.io</a>, if you'd rather not run it on your own machine. It costs US$49 a month for one person.</p>
     <div class="read"><div class="src">YouTube &middot; Y Combinator &middot; 6 Aug 2026</div><h3>Garry Tan: Own Your Intelligence</h3><a href="https://www.youtube.com/watch?v=eRrc1pUY5oU" target="_blank" rel="noopener">Watch the talk &rarr;</a></div>
     <div class="read"><div class="src">Root Access &middot; Y Combinator &middot; 6 Aug 2026</div><h3>The official transcript of the talk</h3><a href="https://www.ycrootaccess.com/p/garry-tan-own-your-intelligence" target="_blank" rel="noopener">Read the transcript &rarr;</a></div>
     <div class="read"><div class="src">GitHub &middot; garrytan/gbrain &middot; MIT</div><h3>GBrain: the repo and README</h3><a href="https://github.com/garrytan/gbrain" target="_blank" rel="noopener">Open the repo &rarr;</a></div>
-    <div class="note">I didn't write GBrain and I earn nothing from it. Everything below comes from Garry's README and talk, and the links are here so you can check me.</div>
+    <div class="note">I didn't write GBrain and I earn nothing from it. Everything below comes from Garry's repo, his talk, gbrain.io and Voyage's price page, and the links are here so you can check me.</div>
   </div>
 </section>
 
@@ -454,7 +454,7 @@ td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td 
   <div>
     <h2>Too little context, or too much.</h2>
     <p class="lede">An agent with no context gives generic answers. An agent with all of it gets overwhelmed. A memory system picks the right few pages each time.</p>
-    <p>That job is context engineering: building the system that decides what your agent sees at any moment. Most second brains are a folder of linked markdown files that the agent searches through. They work at first and start to break somewhere past 500 to 1,000 files, which you will if you pull in data from more than one place.</p>
+    <p>That job is context engineering: building the system that decides what your agent sees at any moment. Most second brains are a folder of linked markdown files that the agent searches through.</p>
     <p>GBrain hands back an answer with sources instead of a list of pages to read. Garry's example is asking what you need to know before a meeting with Alice tomorrow. It replies with what she works on, when you last spoke, what's still open between you, and a note on what the brain doesn't know yet.</p>
   </div>
 </section>
@@ -474,7 +474,7 @@ Rules:
 1. Keep my current identity and instructions. Use the default keyless, self-hosted memory setup. Do not create a personal-agent identity or a private repository.
 2. Install only from GitHub (bun install -g github:garrytan/gbrain#stable). Never use the npm package called gbrain. It is unrelated.
 3. Start keyless, with keyword search only. Preserve unrelated configuration. Run any setup command as a dry run first and show me what it will change. Ask me before anything destructive, and before adding any API key or anything that costs money.
-4. Tell me which search mode is in effect. Explain the difference between keyword search and semantic (vector) search, and what I would need to turn semantic search on later.
+4. Tell me which search mode is in effect. Explain the difference between keyword search and semantic (vector) search, and what I would need to turn semantic search on later, including the free option of a model that runs on this computer.
 5. Tell me whether the conversation archive is on, what it stores, and how to turn it off.
 6. Ask me which folder of notes, docs or exported chats should go into my brain first, then import it.
 7. Verify a unique remember, recall and forget round trip using GBrain calls I can see. Then tell me how to check recall in a new conversation.
@@ -484,6 +484,7 @@ When you are done, give me:
 - five things I can say to you to use it day to day
 - the next upgrade worth making, and what it would cost</pre></div>
     <div class="note">The rules follow Garry's install instructions for agents where they can. The teaching parts are mine. Those instructions change often, which is why the prompt has the agent read the current version rather than trusting a copy.</div>
+    <div class="note">A new install sends Garry's team anonymous usage counts once it has shown you a notice. In Europe it asks first. To stop them, run <code>gbrain telemetry off</code>.</div>
   </div>
 </section>
 
@@ -514,7 +515,7 @@ gbrain search "a phrase from a note"</pre></div>
   <div>
     <h2>Keyword first. Meaning when you need it.</h2>
     <p class="lede">The big idea is hybrid retrieval: one search for exact words, one for meaning, blended into one ranked list.</p>
-    <p>Out of the box, GBrain runs keyword search and a typed graph of people, companies and links between pages, with no keys at all. The README says adding an embedding key turns on hybrid keyword plus vector ranking, the meaning half. Its default embedding provider is Voyage, and OpenAI works too. With a key, the text you index and the questions you ask go to that provider, so decide what goes in before you switch it on. That's why the prompt starts keyless and asks first.</p>
+    <p>Out of the box, GBrain runs keyword search and a typed graph of people, companies and links between pages, with no keys at all. The README says adding an embedding key turns on hybrid keyword plus vector ranking, the meaning half. Its default embedding provider is Voyage, and OpenAI works too. On <a href="https://docs.voyageai.com/docs/pricing" target="_blank" rel="noopener">Voyage's price page</a>, the model GBrain uses is free for an account's first 200 million tokens, then US$0.06 per million (read on 30 December 2026). You can also skip the key and run a free model on your own computer, through Ollama for example. With a key, the text you index and the questions you ask go to that provider, so decide what goes in before you switch it on. That's why the prompt starts keyless and asks first.</p>
     <p>There are two ways to ask the brain. <code>gbrain search</code> returns the top pages with their sources. A cited answer that also says what the brain doesn't know yet needs a model: your connected agent can write it, or <code>gbrain think</code> can on its own once you add an Anthropic or OpenAI key. That gap note is the part Garry says changes how you use it.</p>
   </div>
 </section>
@@ -533,7 +534,7 @@ gbrain search "a phrase from a note"</pre></div>
       <li>"Check my brain's health and show me the fix before changing anything."</li>
     </ul>
     <p>A worked example: a consultant imports a folder of meeting notes and proposals. Before a client call, they ask what's still open with that client. A good answer lists the open items with the note each one came from, and says plainly when the brain has nothing on a topic. If it answers without sources, ask it to show the GBrain call it made.</p>
-    <p>When you want more, the next options are semantic search (an embedding key), moving to Postgres for a bigger brain or one several people use at once (local PGLite takes one writer at a time), and the hosted version at gbrain.io. Garry runs his always-on with OpenClaw and Hermes on a server. That is the most expensive path, so feel it on your laptop first.</p>
+    <p>When you want more, the next options are semantic search (an embedding key, or a free model on your own computer), moving to Postgres for a bigger brain or one several people use at once (local PGLite takes one writer at a time), and the hosted version at gbrain.io (US$49 a month for one person). Garry runs his always-on with OpenClaw and Hermes on a server. That is the most expensive path, so feel it on your laptop first.</p>
     <aside class="gi-help">
       <p class="gi-help-k">Doing this for a team?</p>
       <p>A shared brain for a business raises real calls: what goes in, who can see which pages, and whether any of it leaves your machines. I help you make those calls, set up the quick wins and get the bigger build done with an AI engineer from my network.</p>
@@ -546,12 +547,12 @@ gbrain search "a phrase from a note"</pre></div>
   <div class="step-kicker"><span>07</span> What to do now</div>
   <div>
     <h2>Pick one. Do it today.</h2>
-    <p class="lede">Reading about memory won't give your agent one. Half an hour of setup will. Garry puts the install at 30 minutes.</p>
+    <p class="lede">Reading about memory won't give your agent one. Setting it up will.</p>
     <ul>
       <li><strong>If you use Claude Code or Codex:</strong> paste the prompt in section 03 and let it walk you through.</li>
       <li><strong>If you'd rather see every command:</strong> run the lines at the end of section 04 yourself, starting with the sample brain.</li>
       <li><strong>If your notes already live in Obsidian or a markdown folder:</strong> import that folder first and ask your agent a question you know the answer to.</li>
-      <li><strong>If keyword search starts missing things:</strong> that's the moment to add an embedding key and switch on the meaning half.</li>
+      <li><strong>If keyword search starts missing things:</strong> that's the moment to switch on the meaning half, with an embedding key or a free model on your own computer.</li>
     </ul>
   </div>
 </section>
@@ -559,7 +560,7 @@ gbrain search "a phrase from a note"</pre></div>
 </div>
 <section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
   <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
-  <div class="gi-qas"><div class="gi-qa"><h3>What is GBrain?</h3><p>GBrain is Garry Tan&#x27;s open-source memory system for AI agents. It indexes your markdown notes into a local database, links people and companies across pages, and lets an agent like Claude Code or Codex search it first and answer with sources. It&#x27;s MIT licensed and free to self-host, with a hosted option at gbrain.io.</p></div><div class="gi-qa"><h3>Is GBrain free to use?</h3><p>Yes. The code is MIT licensed and the default self-hosted setup is keyless: a local PGLite brain with keyword search and a typed graph, no API key needed. Costs only come in if you add an embedding key for meaning search, a chat key for standalone answers, or use the hosted version.</p></div><div class="gi-qa"><h3>How do I install GBrain in Claude Code?</h3><p>Install it from GitHub, never npm: bun install -g github:garrytan/gbrain#stable, which needs Bun 1.4.4 or newer on macOS or Linux. Then run gbrain setup claude-code, which creates a keyless local brain, connects it to Claude Code and adds hooks. Swap in codex for Codex.</p></div><div class="gi-qa"><h3>Does GBrain need an OpenAI or Voyage API key?</h3><p>No, not to start. Keyword search and the typed graph work with no keys. An embedding key, with Voyage as the default and OpenAI also supported, turns on hybrid keyword plus vector search. The text you index and your questions then go to that provider, so decide what goes in first.</p></div></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What is GBrain?</h3><p>GBrain is Garry Tan&#x27;s open-source memory system for AI agents. It indexes your markdown notes into a local database, links people and companies across pages, and lets an agent like Claude Code or Codex search it first and answer with sources. It&#x27;s MIT licensed and free to self-host. There&#x27;s also a hosted version at gbrain.io, which is US$49 a month for one person.</p></div><div class="gi-qa"><h3>Is GBrain free to use?</h3><p>Yes, if you run it yourself. The code is MIT licensed and the default self-hosted setup is keyless: a local PGLite brain with keyword search and a typed graph, no API key needed. Meaning search can run on a free model on your own computer. Costs only come in if you use a paid embedding key for it instead, add a chat key for standalone answers, or use the hosted version, which is US$49 a month for one person.</p></div><div class="gi-qa"><h3>How do I install GBrain in Claude Code?</h3><p>Install it from GitHub, never npm: bun install -g github:garrytan/gbrain#stable, which needs Bun 1.4.4 or newer on macOS or Linux. Then run gbrain setup claude-code, which creates a keyless local brain, connects it to Claude Code and adds hooks. Swap in codex for Codex.</p></div><div class="gi-qa"><h3>Does GBrain need an OpenAI or Voyage API key?</h3><p>No. Keyword search and the typed graph work with no keys. An embedding key, with Voyage as the default and OpenAI also supported, turns on hybrid keyword plus vector search. A free model on your own computer, through Ollama for example, can turn it on too, with no key. If you use a key, the text you index and your questions go to that provider, so decide what goes in first.</p></div></div>
 </section>
 <section class="gi gi-related pad" aria-labelledby="gi-rel-h">
   <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>

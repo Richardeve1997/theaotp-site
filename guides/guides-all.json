@@ -1011,7 +1011,7 @@
     {
       "slug": "plugins",
       "title": "Agentic coding plugins setup guide",
-      "blurb": "Five plugins that give your coding agent a real process, from Matt Pocock's skills to Claude Mem, with install steps and a daily workflow.",
+      "blurb": "Four plugins that give your coding agent a real process, from Matt Pocock's skills to Claude Mem, with install steps and a daily workflow.",
       "url": "/plugins/",
       "cover": "/guides/covers/plugins.svg",
       "topic": "Coding",
@@ -1101,7 +1101,7 @@
     {
       "slug": "viral",
       "title": "Viral launch video kit",
-      "blurb": "The Prompt Motion library, a plain walkthrough for using it on your own business, and its most-liked videos with the prompt behind each.",
+      "blurb": "The Prompt Motion library, a plain walkthrough for using it on your own business, and its most-liked videos with the prompt or skill behind each.",
       "url": "/viral/",
       "cover": "/guides/covers/viral.svg",
       "topic": "Video",

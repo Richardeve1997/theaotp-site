@@ -1,0 +1,988 @@
+<!doctype html><html lang="en" data-template="clear"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free open source AI apps: 7 of 2026’s fastest growing</title>
+<meta name="description" content="Seven free AI apps for Mac and Windows: the download links, which file to pick, which ones need an AI account and what that costs.">
+<link rel="icon" href="/qualia-symbol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&amp;family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&amp;family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<!--
+  Clear Sky kit template (AOTP design system approved by Rich 2026-09-30).
+  Source of truth: content-intelligence assets/brand/clear-sky/{DESIGN.md,tokens.css,board.html}.
+  Filled example: assets/brand/clear-sky/sample-guide.html.
+  White on blue, ink on sand (Rich, 2026-10-03: "black never over the blue, if we use black its over white").
+  Every button wears the sky action and the big numerals the sky numeral fill. Never retune the sky's stops.
+  No old accent blue, no two-tone headlines, no bold display, no shadows, no em dashes.
+-->
+<style>
+:root{
+  --sand:#EFEBE7;--ink:#08070B;--graphite:#39383D;--ash:#909092;--ice:#BEC4D2;--ice-3:#E2E4EC;--glacier-2:#F3F4F6;--deep-ocean:#034C7C;--light-blue:#A5D4F2;--white:#FFFFFF;
+  /* Sky action: every button and button-like link, now an obvious two-tone (Rich, 2026-10-03: "Not enough gradient in
+     the buttons"). Same values as tokens.css: deep blue at the left into bright cerulean at the right end, 100deg.
+     Everything from 0 to 95% is #027DBA or darker, so white clears 4.5:1 there; only the last 5%, the cap, brightens to
+     #0A8FCF (3.5:1). Keep every label out of the cap: the template's paddings do (gate submit 22px, 12px on phones;
+     small pills 18px), and the worst glyph pixel measures 4.59:1 on the phone gate. Hover deepens every point of the
+     ramp. On sand and glacier the fill is its own edge; on the dark close it adds a 1px white ring. */
+  --g-sky-action:linear-gradient(100deg,#034A7A 0%,#026AA1 50%,#027DBA 95%,#0A8FCF 100%);
+  --g-sky-action-hover:linear-gradient(100deg,#043761 0%,#025F92 50%,#0274AD 95%,#0282C0 100%);
+  /* Sky numeral, FINAL (DESIGN.md 10.5): the deep end of the sky run top to bottom at 180deg, dark at the top like
+     the sky, as the text fill of the big display numerals ("and the big numbers too"). Same value and name as
+     tokens.css, so kit pages match the homepage. Display sizes only (32px and up): the lightest stop, #0282C0, is
+     3.5:1 on sand; #026AA1 is 4.9:1. */
+  --g-sky-numeral:linear-gradient(180deg,#043761 0%,#024F80 35%,#026AA1 70%,#0282C0 100%);
+  --display:'Inter Tight','Helvetica Neue',Arial,sans-serif;--ui:'Inter','Helvetica Neue',Arial,sans-serif;--mono:'Geist Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --gutter:clamp(16px,4.5vw,64px);
+  --spark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.8 7.2 16.8 11.2 24 12C16.8 12.8 12.8 16.8 12 24C11.2 16.8 7.2 12.8 0 12C7.2 11.2 11.2 7.2 12 0Z'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--sand);color:var(--ink);font:400 16px/1.6 var(--ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--deep-ocean);text-underline-offset:3px;text-decoration-thickness:1px}
+button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}
+strong,b{font-weight:600;color:var(--ink)}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.page{min-height:100vh;overflow-x:clip;display:flex;flex-direction:column}
+.page>footer{margin-top:auto}
+/* Full-bleed backgrounds, content held to 1440 with 64px gutters (16px on phones). */
+.pad{padding-left:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));padding-right:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)))}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;overflow-wrap:break-word}
+p,li{text-wrap:pretty}
+
+/* Sparkle label: four-point sparkle + Geist Mono caps. */
+.eyebrow,.inst{display:block;font:400 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.eyebrow::before,.inst::before,.unlocks ul li::before{content:"";display:inline-block;width:.82em;height:.82em;margin-right:.75em;vertical-align:-.04em;background:currentColor;-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+
+/* ---- The head: white on the deep sky (Rich, 2026-10-03: "black never over the blue"; on /team/: "too much space under
+   the heading, and also make the sub text white and move to RHS"). Everything in it is white: the lockup, the nav, the
+   label line, the h1 and the dek. It all sits in the deep stretch, #043761 to #026AA1, where white measures 5.8:1 or
+   better. From 900px the heading is on the left and the dek on the right, bottoms aligned; below 900px they stack.
+   Under the content the sky runs through the rest of its measured stops, in order and evenly, to sand inside --fade,
+   an empty strip, so no type ever sits on the pale tail. Pad inside .kit-hero, never in the fade. ---- */
+.kit-head{--fade:clamp(96px,9vw,136px);padding-bottom:var(--fade);color:var(--white);background:linear-gradient(180deg,#043761 0%,#024F80 calc((100% - var(--fade))*.5),#026AA1 calc(100% - var(--fade)),#0282C0 calc(100% - var(--fade)*6/7),#1199D7 calc(100% - var(--fade)*5/7),#3EA9DA calc(100% - var(--fade)*4/7),#6DB9DC calc(100% - var(--fade)*3/7),#9DCBDD calc(100% - var(--fade)*2/7),#CBDBDF calc(100% - var(--fade)/7),#EFEBE7 100%)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.lockup{display:flex;align-items:center;color:var(--white);text-decoration:none}.lockup svg{display:block;height:22px;width:auto}
+.navlinks{display:flex;gap:28px;font:400 14px/1 var(--ui)}.navlinks a{color:var(--white);text-decoration:none}.navlinks a:hover{text-decoration:underline}
+.kit-head a:focus-visible{outline-color:var(--white)}
+.kit-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);column-gap:clamp(40px,5.5vw,96px);align-items:end;padding-top:clamp(32px,4vw,60px);padding-bottom:clamp(32px,3.4vw,48px)}
+.kit-head .eyebrow{margin-bottom:18px;color:var(--white)}
+.kit-head h1{font-size:clamp(42px,4.8vw,70px);line-height:.98;letter-spacing:-.045em;text-wrap:pretty}
+.dek{max-width:46ch;margin:0;font:400 clamp(16px,1.3vw,19px)/1.55 var(--ui);letter-spacing:-.005em;color:var(--white)}
+/* The line an unlocked page shows (the shared unlock, /guides/unlock.js): ink on sand, under the head. */
+.subbed{margin:0;padding-top:clamp(18px,2vw,28px);padding-bottom:16px;font:400 14px/1.5 var(--ui);color:var(--graphite)}
+.subbed::before{content:"";display:inline-block;width:.82em;height:.82em;margin-right:.6em;vertical-align:-.04em;background:currentColor;-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.subbed a{margin-left:.35em;color:var(--deep-ocean);white-space:nowrap}
+
+/* ---- The gate: a glacier card on sand, led by THIS guide (Rich, 2026-10-02: "make each page that asks for the
+   persons email address to unlock the guide more compelling ... emphasising current guide"). The featured shelf from
+   /guides/ (DESIGN.md 10.7) shows this guide's cover large under a "This guide" tag, the other guides beside it.
+   The copy names this guide first, then every other guide, then the weekly letter. Desktop: shelf left; copy, the
+   three unlocks and the form right. Under 920px: shelf, copy, form, then the unlocks. If /guides/shelf.js cannot load
+   (file://, another host: the script's onerror adds .no-shelf) or the shelf fails, the column goes and the card is
+   copy | form. ---- */
+.gate{padding-top:8px;padding-bottom:clamp(56px,7vw,96px)}
+.gate-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"shelf intro" "shelf list" "shelf act" "shelf .";column-gap:clamp(28px,4.5vw,72px);align-items:start;background:var(--glacier-2);border-radius:12px;padding:clamp(22px,3.4vw,48px)}
+.gate-grid>*,.step>*,.concept>*{min-width:0}
+.gate-shelf{grid-area:shelf;align-self:center}.gate-intro{grid-area:intro}.unlocks{grid-area:list}.gate-act{grid-area:act}
+.gate-grid.no-shelf,.gate-grid:has([data-aotp-shelf-state="failed"]){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"intro act" "list act"}
+.gate-grid.no-shelf>.gate-shelf,.gate-grid:has([data-aotp-shelf-state="failed"])>.gate-shelf{display:none}
+.gate .eyebrow{color:var(--graphite)}
+.gate h2{margin-top:18px;font-size:clamp(30px,3vw,42px);line-height:1.04;letter-spacing:-.03em;max-width:17ch}
+.gate-intro p{max-width:48ch;margin:16px 0 0;color:var(--graphite)}
+/* What the one email opens, in this order: this guide (named in display type, "Opens now", its sections), every
+   other guide, the weekly letter. The 01 02 03 are small mono counters, not sky numerals. */
+.unlocks{list-style:none;margin:26px 0 28px;padding:0;max-width:52ch}
+.unlocks>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 12px;margin:0;border-top:1px solid var(--ice);padding:13px 0;font-size:14.5px;line-height:1.5;color:var(--graphite)}
+.unlocks>li:last-child{border-bottom:1px solid var(--ice)}
+.unlocks .n{padding-top:3px;font:400 11px/1.4 var(--mono);letter-spacing:.1em;color:var(--graphite)}
+.unlocks b{display:block;margin-bottom:2px;font:500 16px/1.35 var(--ui);color:var(--ink)}
+.unlocks .this .n{padding-top:7px}
+.unlocks .this b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px;font:400 clamp(22px,2vw,26px)/1.1 var(--display);letter-spacing:-.025em}
+.unlocks .now{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:5px;background:var(--ice-3);font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.unlocks ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.unlocks ul li{padding-left:1.6em;text-indent:-1.6em;color:var(--ink)}
+.gate form{display:grid;gap:10px}
+.gate input{width:100%;min-width:0;height:52px;border:1px solid var(--ink);border-radius:999px;background:transparent;padding:0 22px;color:var(--ink);font-size:16px}
+.gate input::placeholder{color:var(--graphite);opacity:1}
+.gate input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gate button{width:100%;min-height:52px;border:0;border-radius:999px;background:var(--g-sky-action);color:var(--white);cursor:pointer;padding:14px 22px;font:500 16px/1.25 var(--ui);letter-spacing:-.005em;text-align:center;text-wrap:balance}
+.gate button:hover{background:var(--g-sky-action-hover)}
+/* Buttons on sand and glacier: hover deepens the sky action, focus is a 2px ink ring (the white label would vanish as a ring on sand). */
+.gate button:focus-visible,.copybtn:focus-visible,.read a:focus-visible,.go:focus-visible,.dl-btn:focus-visible,.kc:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gate-status{margin:12px 0 0;font-size:14px;color:var(--ink)}.gate-status:empty{margin:0}
+.gate-small{margin:14px 0 0;font-size:13.5px;line-height:1.55;color:var(--graphite)}
+.unlocks ul li::before{width:10px;height:10px;margin-right:calc(1.6em - 10px);vertical-align:0}
+
+/* ---- Sections: a mono-and-numeral rail, one reading column, 1px ice hairlines. ---- */
+.step,.concept{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;padding-top:52px;padding-bottom:72px;scroll-margin-top:24px}
+.step::before,.concept::before{content:"";position:absolute;top:0;left:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));right:max(var(--gutter),calc((100% - 1440px)/2 + var(--gutter)));height:1px;background:var(--ice)}
+.step-kicker,.concept-num{font:400 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.step-kicker span,.concept-num span{display:table;padding:.1em .1em .1em 0;margin:-.1em -.1em calc(14px - .1em) 0;font:400 64px/.8 var(--display);letter-spacing:-.06em;color:var(--deep-ocean)}
+.step h2,.concept h2{font-size:clamp(34px,3.6vw,50px);line-height:1.02;letter-spacing:-.03em;max-width:20ch}
+.step .lede,.concept .lede{max-width:54ch;margin:20px 0 24px;font:400 20px/1.5 var(--ui);letter-spacing:-.01em;color:var(--ink)}
+.step p,.concept p{max-width:64ch;color:var(--graphite)}
+.step ul,.step ol,.concept ul{max-width:64ch;padding-left:20px;color:var(--graphite)}
+.step li,.concept li{margin-bottom:10px}
+.step li::marker,.concept li::marker{color:var(--ash)}
+.note{max-width:62ch;margin:30px 0;border-top:1px solid var(--ice);padding-top:14px;font-size:14.5px;line-height:1.6;color:var(--graphite)}
+table+.note{margin-top:18px;border-top:0;padding-top:0}
+.step .inst{margin:44px 0 0;color:var(--ink)}
+
+/* Reading-list payload */
+.index{list-style:none;padding:0!important;margin:26px 0 0;max-width:66ch}
+.index li{border-top:1px solid var(--ice);padding:16px 0;margin:0;display:flex;gap:18px;align-items:baseline;font-size:15px;color:var(--graphite)}
+.index .n{min-width:26px;font:400 11px var(--mono);letter-spacing:.1em;color:var(--graphite)}
+.index a{font:400 21px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}.index a:hover{text-decoration:underline}
+.index .st{margin-left:auto;font:400 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:5px;background:var(--ice-3);font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.read{max-width:760px;margin:26px 0 0;background:var(--glacier-2);border-radius:12px;padding:20px 22px 22px}
+.read .src{font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.read h3{max-width:40ch;margin:10px 0 16px;font-size:24px;line-height:1.12;letter-spacing:-.025em}
+.read a{display:inline-flex;align-items:center;height:28px;padding:0 18px;border-radius:999px;background:var(--g-sky-action);font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--white);text-decoration:none}
+.read a:hover{background:var(--g-sky-action-hover)}
+
+/* ---- The close IS the footer: one short block on the reversed sky, sand at the top and #043761 at the bottom (Rich,
+   2026-10-02: "make the footer smaller and reverse the gradient so dark blue at the bottom"), with everything in it
+   white on the dark stretch (Rich, 2026-10-03: "black never over the blue"). The run from sand to #026AA1 (the
+   measured stops, in order and evenly) happens inside --fade, an empty strip at the top. The headline, the "on the
+   list" line, the white-ringed pill, the lockup and the mono line all sit below it, on #026AA1 to #043761, where white
+   measures 5.8:1 or better. It sits outside #kit so gated visitors get it too; .close-kit only shows once #kit is
+   unlocked. Keep it short: no second headline, button or form. ---- */
+.closeblock{--fade:clamp(64px,6vw,88px);padding-top:calc(var(--fade) + clamp(22px,2.4vw,32px));padding-bottom:clamp(20px,1.8vw,26px);color:var(--white);background:linear-gradient(180deg,#EFEBE7 0%,#CBDBDF calc(var(--fade)/7),#9DCBDD calc(var(--fade)*2/7),#6DB9DC calc(var(--fade)*3/7),#3EA9DA calc(var(--fade)*4/7),#1199D7 calc(var(--fade)*5/7),#0282C0 calc(var(--fade)*6/7),#026AA1 var(--fade),#024F80 calc(var(--fade) + (100% - var(--fade))*.5),#043761 100%)}
+.close-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px}
+.closeblock h2{font-size:clamp(28px,3vw,44px);line-height:1.02;letter-spacing:-.035em;color:var(--white)}
+.close-kit{max-width:64ch;margin:10px 0 0;font:400 clamp(15px,1.2vw,17px)/1.5 var(--ui);color:var(--white)}
+#kit[hidden]~.closeblock .close-kit{display:none}
+/* The pill is the sky action ringed in 1px white: on the dark sky the fill alone has no edge (it is cut from the same
+   blues), the white ring measures 5.8:1 or better there. */
+.close-btn{display:inline-flex;align-items:center;flex:none;height:40px;padding:0 20px;border:1px solid var(--white);border-radius:999px;background:var(--g-sky-action);color:var(--white);font:500 15px/1 var(--ui);text-decoration:none;white-space:nowrap}
+.close-btn:hover{background:var(--g-sky-action-hover);text-decoration:underline}
+.closeblock a:focus-visible{outline:2px solid var(--white);outline-offset:3px}
+.close-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:clamp(22px,2.4vw,32px)}
+.close-row svg{display:block;height:22px;width:auto;flex:none}
+.close-foot{margin:0;font:400 10.5px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--white)}
+.close-foot .nw{white-space:nowrap}
+[hidden]{display:none!important}
+/* A subscriber's page opens before first paint: the head script below sets .aotp-subscribed on <html> from the same
+   storage the gate script reads, so the gate never flashes while /guides/unlock.js loads. */
+.aotp-subscribed #gate{display:none!important}
+.aotp-subscribed #kit[hidden],.aotp-subscribed #subbed[hidden]{display:block!important}
+
+/* --- prompt-kit / field-notes / how-to payloads: keep these, delete what you don't use --- */
+.promptbox{max-width:760px;margin-top:26px;background:var(--glacier-2);border-radius:12px;padding-top:12px}
+.copybtn{display:block;margin:0 12px 0 auto;min-height:32px;padding:0 18px;border:0;border-radius:999px;background:var(--g-sky-action);color:var(--white);cursor:pointer;font:400 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.copybtn:hover{background:var(--g-sky-action-hover)}
+.promptbox pre{margin:12px 0 0;border-top:1px solid var(--ice);padding:20px 26px 26px;overflow-x:auto;font:400 13px/1.8 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.promptbox.code pre{white-space:pre;overflow-wrap:normal}
+.promptbox.tall pre{max-height:560px;overflow-y:auto}
+.cmd,.termshot{max-width:760px;margin:24px 0;border-radius:12px;padding:20px 24px;overflow-x:auto}
+.cmd{background:var(--glacier-2)}.cmd code{display:block;padding:0;background:none;font:400 13px/1.8 var(--mono);white-space:pre}
+.termshot{background:var(--ink);color:var(--sand);font:400 13px/1.9 var(--mono);white-space:pre}
+.termshot .g{color:var(--light-blue)}.termshot .y,.termshot .r{color:var(--white)}.termshot .d{color:var(--ash)}
+code{font-family:var(--mono);font-size:.86em;background:var(--ice-3);padding:1px 5px;border-radius:4px;white-space:nowrap;color:var(--ink)}
+.lessons{list-style:none;padding:0!important;margin:26px 0 0;max-width:66ch}
+.lessons li{position:relative;border-top:1px solid var(--ice);padding:22px 0 22px 72px;margin:0;color:var(--graphite)}
+.lessons strong{display:block;margin-bottom:8px;font:400 23px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.lessons .k{position:absolute;left:0;top:22px;padding:.1em .1em .1em 0;margin:-.1em -.1em -.1em 0;font:400 40px/.84 var(--display);letter-spacing:-.05em;color:var(--deep-ocean)}
+.sky-num{display:inline-block;padding:.1em .1em .1em 0;margin:-.1em -.1em -.1em 0;font-family:var(--display);font-weight:400;color:var(--deep-ocean)}
+/* Sky numerals (Rich, 2026-10-02: "and the big numbers too"): every big display numeral (the rail numerals above,
+   .lessons .k, any stat figure you add as .sky-num) takes --g-sky-numeral as its text fill, painted on its own glyph box
+   (display:table shrinks the rail numeral to its digits). The box is padded .1em right, top and bottom with matching
+   negative margins (DESIGN.md 10.5): background-clip:text paints only inside the box, and the tight tracking and line
+   height would otherwise clip the last digit, or the top and tail of a "$". Without background-clip:text, in print and
+   under forced colors it is solid deep ocean. Small numbers (.cmdlist .n, .index .n, mono labels) stay as they are. */
+@supports (-webkit-background-clip:text) or (background-clip:text){
+  .step-kicker span,.concept-num span,.lessons .k,.sky-num{background:var(--g-sky-numeral);background-size:100% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
+table{border-collapse:collapse;width:100%;max-width:760px;margin:20px 0;font-size:14.5px}
+th,td{text-align:left;padding:14px 16px 14px 0;border-bottom:1px solid var(--ice);vertical-align:top;color:var(--graphite)}
+th{border-bottom-color:var(--ink);font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+td:first-child{width:26%;padding-right:24px;color:var(--ink);font-weight:500}td code{white-space:normal;overflow-wrap:anywhere}
+.shot{max-width:760px;margin:26px 0}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--ice);border-radius:6px;background:var(--white)}
+.cap{max-width:64ch;margin:10px 0 0;font-size:13.5px;line-height:1.5;color:var(--graphite)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;max-width:760px;margin:28px 0 0;background:var(--glacier-2);border-radius:12px;padding:22px 24px}
+.dl-meta{font-size:14px;line-height:1.5;color:var(--graphite)}.dl-meta strong{display:block;font:400 21px/1.2 var(--display);letter-spacing:-.02em}
+.dl-btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:999px;background:var(--g-sky-action);color:var(--white);font:500 16px/1 var(--ui);text-decoration:none}.dl-btn:hover{background:var(--g-sky-action-hover)}
+.cmdlist{list-style:none;padding:0!important;margin:28px 0 0;max-width:760px}
+.cmdlist li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;border-top:1px solid var(--ice);padding:20px 0;margin:0}
+.cmdlist li>*{min-width:0}.cmdlist .n{padding-top:9px;font:400 11px/1 var(--mono);letter-spacing:.1em;color:var(--graphite)}
+.cmdlist p{margin:10px 0 0}
+/* .kc is 16px round, not a 999px pill: one line is still a full pill (32px tall), but a command that wraps onto three
+   lines keeps its corners square enough that no white glyph falls off the fill onto sand. */
+.kc{display:inline-flex;align-items:center;gap:12px;max-width:100%;min-height:32px;padding:5px 12px 5px 13px;border:0;border-radius:16px;background:var(--g-sky-action);color:var(--white);cursor:pointer;text-align:left}
+.kc code{padding:0;background:none;font-size:14px;white-space:normal;overflow-wrap:anywhere;color:var(--white)}
+.kc .cp{flex:none;padding:3px 8px;border:1px solid var(--white);border-radius:999px;font:400 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.kc:hover,.kc.done{background:var(--g-sky-action-hover)}
+.kc:hover .cp,.kc.done .cp{background:var(--white);color:var(--ink)}
+/* A long command makes a wide chip, and its "Copy" pill sits at the far right, inside the bright cap of the ramp. The
+   chip paints the same --g-sky-action 10% wider than itself, so the cap always falls outside it and the pill's label
+   stays on #027BB8 or darker. */
+.kc,.kc:hover,.kc.done{background-size:110% 100%;background-repeat:no-repeat}
+.where{display:inline-block;margin-left:12px;font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.try{list-style:none;padding:0!important;margin:14px 0 0;max-width:66ch}
+.try li{border-top:1px solid var(--ice);padding:14px 0;margin:0;color:var(--graphite)}
+.try strong{margin-right:6px;font:400 14px var(--mono)}
+
+/* ---- Diagram grammar (.viz: hand-built inline SVG, viewBox 480 wide, white and deep-ocean boxes on a glacier
+   card), mono field labels (.lab) and the sky-action pill link (.go). Every diagram sits inside the part it explains. ---- */
+.viz{max-width:620px;margin:30px 0 10px;background:var(--glacier-2);border-radius:12px;padding:22px 22px 16px}
+.viz svg{display:block;width:100%;height:auto}
+.viz svg text{font-family:var(--ui)}
+.viz figcaption{margin:12px 0 0;font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.viz .t{font:400 21px var(--display);letter-spacing:-.02em;fill:var(--ink)}
+.viz .t.w,.viz .s.w{fill:var(--white)}
+.viz .s{font:400 15px var(--ui);fill:var(--graphite)}
+.viz .m{font:400 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;fill:var(--graphite)}
+.viz .m.b{fill:var(--deep-ocean)}
+.viz .bx{fill:var(--white);stroke:var(--ice);stroke-width:1.5}
+.viz .bx.ac{stroke:var(--deep-ocean);stroke-width:2}
+.viz .bx.dk{fill:var(--deep-ocean);stroke:var(--deep-ocean)}
+.viz .bx.ds{fill:none;stroke:var(--ash);stroke-dasharray:5 5}
+.viz .e{fill:none;stroke:var(--graphite);stroke-width:1.75}
+.viz .e.b{stroke:var(--deep-ocean);stroke-width:2.25}
+.viz .ln{fill:none;stroke:var(--ash);stroke-width:3;stroke-linecap:round}
+.viz .ln.b{stroke:var(--deep-ocean)}
+.lessons li>p{margin:0 0 12px}
+.lessons li>.viz{margin:8px 0 18px}
+.lab{display:block;margin-bottom:3px;font:400 10.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--graphite)}
+.go{display:inline-flex;align-items:center;height:28px;margin-top:4px;padding:0 18px;border-radius:999px;background:var(--g-sky-action);font:400 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--white);text-decoration:none;white-space:nowrap}
+.go:hover{background:var(--g-sky-action-hover)}
+.read p{margin:0 0 12px}
+.read p:last-of-type{margin-bottom:18px}
+.read+.read{margin-top:14px}
+.lessons+.note{margin-top:0}
+.after-cards{margin-top:26px}
+
+@media(max-width:900px){
+  .kit-hero{grid-template-columns:minmax(0,1fr);row-gap:22px}
+}
+@media(max-width:920px){
+  .gate-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"shelf" "intro" "act" "list";row-gap:22px}
+  .gate-grid.no-shelf,.gate-grid:has([data-aotp-shelf-state="failed"]){grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"intro" "act" "list"}
+  .unlocks{margin:4px 0 0}
+}
+@media(max-width:800px){
+  nav{min-height:64px}.lockup svg,.close-row svg{height:17px}.navlinks{gap:16px;font-size:13px}
+  .kit-head{--fade:88px}.closeblock{--fade:56px}
+  .close-top{flex-direction:column;align-items:flex-start}
+  .gate{padding-top:0}
+  .gate-grid,.step,.concept{grid-template-columns:1fr;gap:22px}.gate-grid>*,.step>*,.concept>*{min-width:0}
+  .step,.concept{padding-top:34px;padding-bottom:48px}
+  .step-kicker span,.concept-num span{display:inline-block;margin:-.1em calc(12px - .1em) -.1em 0;font-size:44px;vertical-align:-.02em}
+  .step .lede,.concept .lede{font-size:18px}
+  .lessons li{padding-left:54px}.lessons .k{font-size:32px;top:24px}
+  .promptbox pre{padding:18px 18px 22px}.index li{flex-wrap:wrap}.index .st{margin-left:44px;width:100%}
+  code{white-space:normal;overflow-wrap:anywhere}th,td{padding-right:12px}td:first-child{width:32%}
+}
+@media(max-width:480px){.lockup svg,.close-row svg{height:15px}.navlinks{gap:14px;font-size:12.5px}.kit-head h1 br{display:none}.gate-grid{padding:24px 16px}.gate button{padding-left:12px;padding-right:12px;font-size:14.5px}}
+@media(max-width:380px){.gate button{font-size:14px}}
+@media(max-width:800px){.lessons li>.viz{margin-left:-54px;padding:18px 14px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Print drops backgrounds, so a gradient-filled numeral would print blank and every white label on a sky or a sky
+   action would print as faint grey. Paper gets ink: deep ocean numerals, hairline ink pills, ink type where the sky
+   was. Forced colors drops gradients too: the numerals and pills take the system colours (the border gives a
+   borderless pill its edge back). Keep this last in the sheet so it beats every rule above it. */
+@media print,(forced-colors:active){
+  .step-kicker span,.concept-num span,.lessons .k,.sky-num{background:none;color:var(--deep-ocean);-webkit-text-fill-color:currentColor}
+  .gate button,.copybtn,.read a,.go,.dl-btn,.kc,.kc.done,.kc .cp,.kc.done .cp,.close-btn{background:none;color:var(--ink);border:1px solid var(--ink)}
+  .kc code{color:var(--ink)}
+}
+@media print{
+  .kit-head,.kit-head .eyebrow,.kit-head h1,.dek,.lockup,.navlinks a,.closeblock,.closeblock h2,.close-kit,.close-foot{color:var(--ink)}
+  .lockup svg g,.close-row svg g{fill:var(--ink)}
+}
+/* ---- /fastest/, /mcp/, /taste/ parts (2026-11-14): a numbered item carries a mono meta line, its install lines as
+   copyable .kc chips stacked in .cmds (or a .promptbox.code for a two-line command), and a small source line. ---- */
+.cmds{display:grid;justify-items:start;gap:8px;margin:6px 0 16px}
+.kc .nw{white-space:nowrap}
+.lessons li>.lab{margin-top:14px}.lessons li>.lab.meta{margin:0 0 12px}
+.lessons li>.promptbox{margin:6px 0 16px}
+.lessons li>.srcl,.srcl{margin:0;font-size:13.5px;line-height:21px}
+.lessons li{scroll-margin-top:24px}
+.step>div>.cmds{margin-top:14px}
+/* ---- /repos/ parts (2026-11-29): 17-unit diagram labels (readable at 375), a short command that never breaks at its hyphen. ---- */
+.viz .s.l{font-size:17px}
+code.nw{white-space:nowrap}
+/* ---- /domain/ parts (2026-12-16): a short tip list inside a numbered item (it must not take the item's own look). ---- */
+.lessons .tips{list-style:none;margin:6px 0 16px;padding:0}
+.lessons .tips li{position:relative;margin:0;border-top:0;padding:0 0 10px 22px}
+.lessons .tips li::before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;background:var(--deep-ocean);-webkit-mask:var(--spark) center/contain no-repeat;mask:var(--spark) center/contain no-repeat}
+.step ol li b{color:var(--ink)}
+
+/* ---- Away-trials parts (2026-12-21): a real model reply under its prompt (.promptbox.reply: the same card with a mono
+   label where the Copy pill sits), a line a model made up, marked inside a reply (mark), and a grid of phone
+   screenshots (.shots). ---- */
+.promptbox>.lab{margin:4px 26px 0}
+.promptbox.reply{margin-top:10px}
+.promptbox.reply pre{margin-top:10px}
+.lab+.promptbox{margin-top:8px}
+p+.lab,.promptbox+.lab,table+.lab,.viz+.lab,ul+.lab,ol+.lab{margin-top:30px}
+mark{border-radius:3px;padding:1px 2px;background:var(--ice-3);color:var(--ink);text-decoration:underline;text-decoration-color:var(--deep-ocean);text-decoration-thickness:2px;text-underline-offset:3px}
+.step .shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:980px;margin:30px 0 0;padding:0;list-style:none}
+.step .shots li{margin:0;background:var(--glacier-2);border-radius:12px;padding:12px 12px 16px;font-size:14px;line-height:1.5;color:var(--graphite)}
+.shots img{display:block;width:100%;height:auto;border-radius:6px;background:var(--white)}
+.shots strong{display:block;margin:4px 0 4px;font:400 21px/1.2 var(--display);letter-spacing:-.02em}
+.shots .lab{margin:12px 0 0}
+.shots a{display:inline-block;margin-top:6px;font-size:13.5px}
+td.sc{width:13%;white-space:nowrap;color:var(--graphite)}
+@media(max-width:1100px){.step .shots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:520px){.step .shots{grid-template-columns:1fr 1fr;gap:10px}.step .shots li{padding:8px 8px 12px}.shots strong{font-size:18px}.promptbox>.lab{margin:4px 18px 0}}
+/* Use this kit's action gradient for the shelf too. */
+#gate .aotp-shelf{--aotp-sky-action:var(--g-sky-action);--aotp-sky-action-hover:var(--g-sky-action-hover)}
+/* Match the last pixel of the footer when a fractional page height rounds up. */
+@media screen and (forced-colors:none){html{background:#043761}}
+/* /ai-apps/ only. The two choosing tables and the price table turn into stacked rows on phones. The seven apps take the
+   full 760px measure, each with a two-column table of files. */
+#kit .viz{margin:20px 0 22px;max-width:560px;padding:18px}
+#kit .viz figcaption{margin-top:14px;letter-spacing:.08em}
+#kit .note{margin-bottom:0}
+#kit .step>div>p:last-child{margin-bottom:0}
+#kit .lessons li{scroll-margin-top:24px}
+#kit .lessons li>p.src{margin:12px 0 0;font:400 12px/2.6 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+#kit .lessons li>p.src a{margin-right:18px;white-space:nowrap}
+#kit .lessons b{color:var(--ink);font-weight:600}
+#kit .lessons code,#kit td code{overflow-wrap:anywhere}
+#kit .files code{white-space:nowrap}
+#kit .nb{white-space:nowrap}
+#kit .wide{max-width:760px}
+#kit .apps>li{padding-top:34px;padding-bottom:40px}
+#kit .apps>li>strong{font-size:30px;line-height:1.1;margin-bottom:12px}
+#kit .apps>li>.k,#kit .apps>li>strong>.k{top:34px}
+#kit .apps>li>.lab{margin:24px 0 6px;color:var(--ink)}
+#kit .apps>li>p{margin:0 0 10px}
+#kit .files{margin:0 0 12px}
+#kit .files td{padding:9px 16px 9px 0}
+#kit .files td:first-child{width:30%}
+#kit .files tr:first-child td{border-top:1px solid var(--ice)}
+#kit .lessons li>table{margin:8px 0 12px}
+#kit .stack{position:relative}
+#kit .stack td:first-child{width:21%}
+#kit .pick td:first-child{width:17%}
+#kit .pick td.get{width:1%;padding-right:0;white-space:nowrap}
+#kit .pick .go{margin-top:-3px}
+#kit .stack td a{white-space:nowrap}
+#kit .stack td a.wrap{white-space:normal}
+#kit .warn tr:last-child td{border-bottom:0}
+#kit .warn{margin-bottom:12px}
+@media(max-width:800px){
+ #kit .apps>li{padding:28px 0 32px}
+ #kit .apps>li>strong{padding-left:44px;font-size:27px}
+ #kit .apps>li>strong>.k{top:29px}
+ #kit .lessons li>.viz{margin-left:0}
+ #kit .files td:first-child{width:36%}
+}
+@media(max-width:640px){
+ #kit .stack,#kit .stack tbody,#kit .stack tr,#kit .stack td{display:block}
+ #kit .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #kit .stack{border-top:1px solid var(--ink)}
+ #kit .stack tr{position:relative;padding:18px 0 14px;border-bottom:1px solid var(--ice)}
+ #kit .stack td,#kit .stack td:first-child{width:auto;padding:0 0 8px;border:0}
+ #kit .stack td:first-child{font:400 22px/1.25 var(--display);letter-spacing:-.02em}
+ #kit .stack td[data-l]{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 10px}
+ #kit .stack td[data-l]::before{content:attr(data-l);padding-top:3px;font:400 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite)}
+ #kit .pick td:first-child{padding-right:128px}
+ #kit .go{height:40px;padding:0 20px;font-size:12px}
+ #kit .pick .go{margin-top:-6px}
+ #kit .stack.warn tr:last-child{border-bottom:0}
+ #kit .first td:first-child,#kit #chip .files td:first-child{width:44%}
+ #kit .pick td.get{position:absolute;top:18px;right:0;width:auto;padding:0}
+}
+@media(max-width:359px){#kit .files code{white-space:normal}}
+@media(max-width:560px){
+ #kit .viz{padding:14px 10px}
+ .kit-head nav,.kit-head .navlinks{gap:12px}
+ .kit-head .navlinks{white-space:nowrap}
+}
+@media(max-width:425px){
+ .kit-head nav{flex-direction:column;align-items:flex-start;justify-content:center;gap:17px;padding-top:20px}
+ .kit-head .navlinks{width:100%;justify-content:space-between;font-size:13px}
+}
+</style><script src="/f.js"></script>
+<script>try{if(/(?:^|;\s*)aotp_subscriber=[^;\s]/.test(document.cookie)||localStorage.getItem('aotp_subscriber')||localStorage.getItem('aotp_member')==='2')document.documentElement.classList.add('aotp-subscribed')}catch(e){}</script>
+<style id="aotp-sys">.navlinks a{white-space:nowrap}@media(max-width:560px){.navlinks a[href="/"],.navlinks a[href="/letters/"],.navlinks:has(a[href*="work-with-me"]) a[href="/#about"]{display:none}}@media(max-width:430px){.navlinks .sys .lg{display:none}}.close-sys{color:var(--white);font:500 15px/1.3 var(--ui);text-decoration:none}.close-sys:hover{text-decoration:underline}footer.pad{flex-wrap:wrap}.foot-sys{color:inherit;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}@media print{.close-sys{color:var(--ink)}}</style>
+
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Rich Eve">
+<link rel="canonical" href="https://theaotp.com/ai-apps/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Art of the Possible">
+<meta property="og:title" content="Free open source AI apps: 7 of 2026’s fastest growing">
+<meta property="og:description" content="Seven free AI apps for Mac and Windows: the download links, which file to pick, which ones need an AI account and what that costs.">
+<meta property="og:url" content="https://theaotp.com/ai-apps/">
+<meta property="og:image" content="https://theaotp.com/guides/og/ai-apps.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Free open source AI apps for Mac and Windows. The cover of Seven AI apps you can download free, a free guide from Art of the Possible.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://theaotp.com/guides/og/ai-apps.jpg">
+<meta name="twitter:image:alt" content="Free open source AI apps for Mac and Windows. The cover of Seven AI apps you can download free, a free guide from Art of the Possible.">
+<meta name="twitter:title" content="Free open source AI apps: 7 of 2026’s fastest growing">
+<meta name="twitter:description" content="Seven free AI apps for Mac and Windows: the download links, which file to pick, which ones need an AI account and what that costs.">
+<link rel="stylesheet" href="/guides/extras.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "@id": "https://theaotp.com/ai-apps/#article",
+   "headline": "Seven AI apps you can download free",
+   "description": "Seven free AI apps for Mac and Windows: the download links, which file to pick, which ones need an AI account and what that costs.",
+   "url": "https://theaotp.com/ai-apps/",
+   "mainEntityOfPage": "https://theaotp.com/ai-apps/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "author": {
+    "@type": "Person",
+    "name": "Rich Eve",
+    "url": "https://theaotp.com/#about",
+    "sameAs": [
+     "https://www.instagram.com/artofthepossible.ai/"
+    ]
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Art of the Possible",
+    "url": "https://theaotp.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://theaotp.com/qualia-symbol.png"
+    }
+   },
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://theaotp.com/guides/og/ai-apps.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "about": "free open source ai apps",
+   "isAccessibleForFree": false,
+   "hasPart": {
+    "@type": "WebPageElement",
+    "isAccessibleForFree": false,
+    "cssSelector": "#kit"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://theaotp.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://theaotp.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Seven AI apps you can download free",
+     "item": "https://theaotp.com/ai-apps/"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://theaotp.com/ai-apps/#questions",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What are the fastest growing AI apps on GitHub in 2026?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "These seven are among them. On 30 December 2026 VoiceStudio had about 137,800 stars, OpenDesign 114,000, PhotoCraft 86,800, Voicebox 64,100, Concat 30,400, OpenWork 24,900 and GenOffice 16,200. All seven went onto GitHub in 2026. Some bigger projects made for programmers aren’t in this list."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are these AI apps really free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "All seven are free to download, and they’re open source, so anyone can read the code. VoiceStudio, Voicebox, Concat and PhotoCraft don’t need an AI account. OpenDesign and OpenWork run on an AI you bring, and so do GenOffice’s AI tools. That can cost money. I read this on 30 December 2026."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do they work on both Windows and Mac?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, all seven have a Windows version and a Mac version. VoiceStudio needs a Mac with an Apple chip. OpenDesign has no ready-made Linux app, and Voicebox can’t type into other apps on Linux yet."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use any of them on a phone?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Two of them. VoiceStudio has early versions for iPhone and Android, and Concat has an Android app. The other five are made for computers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe to download apps from GitHub?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Anyone can put a file on GitHub, so go to the maker’s own page and check the name. Some of these apps aren’t signed yet, so Windows or your Mac may warn you when you open them. The guide says which ones. Try any new app on a copy of your files."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head><body>
+<div class="page">
+<header class="kit-head pad">
+  <nav><a class="lockup" href="/"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg></a><div class="navlinks"><a href="/">Home</a><a href="/letters/">Archive</a><a href="/#about">About</a><a class="sys" href="/links/#systems">AI <span class="lg">content </span>systems</a><a href="/?g=ai-apps#work-with-me">Work with me</a></div></nav>
+  <!-- Everything in the head is white on the deep sky. The heading left, the dek right from 900px; they stack on phones. -->
+  <div class="kit-hero">
+    <div>
+      <div class="eyebrow">Seven AI apps you can download free &middot; Free guide</div>
+      <!-- One colour. The two slots are legacy names: write one headline, never two tones. Two sentences? Put <br> after the first ("skills.<br> Great"); phones drop the break. -->
+      <h1>Seven AI apps you can download free</h1>
+    </div>
+    <p class="dek">Seven of 2026’s fastest growing AI apps on GitHub. For each one you get the download link, the file to pick for your computer, and whether you need your own AI account. I didn’t make any of them, and I earn nothing from the links.</p>
+  </div>
+</header>
+<section class="gi gi-intro pad" id="about-this-guide" aria-labelledby="gi-intro-h">
+  <nav class="gi-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">Seven AI apps you can download free</li></ol></nav>
+  <h2 id="gi-intro-h">Free open source AI apps for Mac and Windows</h2>
+  <p class="gi-from">Came from my Reel? This is the guide you commented &quot;FAST&quot; for. <a href="#the-guide">Go to the guide</a></p>
+  <div class="gi-cols">
+    <div><h3 class="gi-label">What it covers</h3><ul class="gi-list"><li>VoiceStudio, OpenDesign, Voicebox, Concat, OpenWork, GenOffice and PhotoCraft, each with its download link</li><li>Which file to pick for a Mac, a Windows PC or Linux</li><li>Which ones need your own AI account, and what that costs</li><li>Which ones set off a warning on Windows or a Mac</li><li>A first job to try in each app</li></ul></div>
+    <div><h3 class="gi-label">How to use it</h3><ol class="gi-steps"><li>Put your email in below and the guide opens on this page</li><li>Pick one app from the table at the top</li><li>Download it on a computer, because most of them don’t run on a phone</li><li>Try the first job on a copy of a file</li></ol></div>
+    <div><h3 class="gi-label">Why it’s worth it</h3><p class="gi-value">One of these apps had 60 files on its GitHub download page on 30 December 2026. This guide tells you which one is yours, and what you’d have to pay for, before you download anything.</p></div>
+  </div>
+  <p class="gi-start">Want this working in your business? <a href="/?g=ai-apps#work-with-me">Work with me</a></p>
+</section>
+<div id="the-guide"></div>
+
+
+
+<section class="gate pad" id="gate">
+  <div class="gate-grid">
+    <!-- The featured shelf (DESIGN.md 10.7): this guide's cover large under a "This guide" tag, every other guide beside it,
+         served from /guides/ on theaotp.com. Its cover is /guides/covers/ai-apps.svg (cover-tools/make_covers.py) and the
+         guide belongs in /guides/guides.json + guides-all.json; with no cover the shelf shows the other guides alone.
+         Where /guides/ does not resolve (file://, another host) onerror drops the column and the card is copy | form. -->
+    <div class="gate-shelf">
+      <link rel="stylesheet" href="/guides/shelf.css">
+      <div data-aotp-shelf="featured" data-featured="ai-apps" data-title="Seven AI apps you can download free"></div>
+      <script src="/guides/shelf.js" defer onerror="this.closest('.gate-grid').classList.add('no-shelf')"></script>
+    </div>
+    <!-- Copy order: THIS guide by name, then every other guide, then the weekly letter (Rich, 2026-10-02). -->
+    <div class="gate-intro">
+      <div class="eyebrow">Free guide &middot; one email</div>
+      <h2>Unlock seven AI apps you can download free.</h2>
+      <p>Leave your email and this guide opens right here. The same email opens every other guide on the shelf and signs you up for the weekly letter.</p>
+    </div>
+    <ol class="unlocks">
+      <!-- Item 01 names this guide and two to four of its sections in plain words, never the payload itself. -->
+      <li class="this"><span class="n">01</span><div><b>Seven AI apps you can download free <span class="now">Opens now</span></b><ul><li>All seven at a glance</li><li>Which file to pick for your computer</li><li>What an AI account costs</li><li>Which ones set off a warning</li></ul></div></li>
+      <li><span class="n">02</span><div><b>Every other guide</b>Prompt kits, setup guides and reading lists from my other Reels. The same email opens them all.</div></li>
+      <li><span class="n">03</span><div><b>The weekly letter</b>Five useful things I made with AI each week, with the prompts and workflows inside. Unsubscribe any time.</div></li>
+    </ol>
+    <div class="gate-act">
+      <form id="gate-form" novalidate>
+        <label for="gate-email" class="sr-only">Email address</label>
+        <input id="gate-email" type="email" name="email" placeholder="you@somewhere.com" autocomplete="email" required>
+        <button type="submit">Unlock the guide and subscribe to AOTP</button>
+      </form>
+      <p class="gate-status" id="gate-status" aria-live="polite"></p>
+      <p class="gate-small">Already on the list? Enter the same email and it unlocks without subscribing you twice.</p>
+      <noscript><p class="gate-small">This page needs JavaScript to unlock. Or just subscribe on <a href="/">the homepage</a> and reply to any letter for the guide.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- The shared unlock's line (/guides/unlock.js): shown once the page is open, never with the gate. -->
+<p class="subbed pad" id="subbed" hidden>You're subscribed, so every guide is open.<a href="#gate" id="gate-reset">Use a different email</a></p>
+
+<!-- EVERYTHING OF VALUE LIVES INSIDE #kit. Nothing valuable outside it. -->
+<div id="kit" hidden data-nosnippet>
+
+
+<section class="step pad" id="glance">
+  <div class="step-kicker"><span>01</span>At a glance</div>
+  <div>
+    <h2>All seven, with the download links</h2>
+    <p class="lede">Find the job you want done, then check it runs on your computer.</p>
+    <p>If you’re on your phone, open <span class="nb">theaotp.com/ai-apps/</span> on your computer later and type the same email. Two of the seven have an early phone version you can try now: VoiceStudio for <a href="https://apps.apple.com/app/id6825961700" target="_blank" rel="noopener">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=sh.voicestudio.mobile" target="_blank" rel="noopener">Android</a>, and <a href="https://concatapp.com/#download" target="_blank" rel="noopener">Concat</a> for Android.</p>
+<table class="stack pick" role="table" aria-label="The seven apps at a glance"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">App</th><th role="columnheader" scope="col">What it does</th><th role="columnheader" scope="col">Runs on</th><th role="columnheader" scope="col">AI account?</th><th role="columnheader" scope="col">Get it</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell"><a class="wrap" href="#voicestudio">VoiceStudio</a></td><td role="cell">Copies a voice, and dubs a video into another language</td><td role="cell" data-l="Runs on"><span>Mac with an Apple chip, Windows, Linux, iPhone, Android</span></td><td role="cell" data-l="AI account?"><span>No</span></td><td role="cell" class="get"><a class="go" aria-label="Download VoiceStudio" href="https://voicestudio.sh/download" target="_blank" rel="noopener">Download</a></td></tr>
+<tr role="row"><td role="cell"><a class="wrap" href="#opendesign">OpenDesign</a></td><td role="cell">Builds websites, slides and prototypes from a written brief</td><td role="cell" data-l="Runs on"><span>Mac, Windows</span></td><td role="cell" data-l="AI account?"><span>Yes</span></td><td role="cell" class="get"><a class="go" aria-label="Download OpenDesign" href="https://open-design.ai/download/" target="_blank" rel="noopener">Download</a></td></tr>
+<tr role="row"><td role="cell"><a class="wrap" href="#voicebox">Voicebox</a></td><td role="cell">Types what you say, and reads text aloud</td><td role="cell" data-l="Runs on"><span>Mac, Windows. Linux, without the typing</span></td><td role="cell" data-l="AI account?"><span>No</span></td><td role="cell" class="get"><a class="go" aria-label="Download Voicebox" href="https://voicebox.sh/download" target="_blank" rel="noopener">Download</a></td></tr>
+<tr role="row"><td role="cell"><a class="wrap" href="#concat">Concat</a></td><td role="cell">Edits a video by its transcript, and adds captions</td><td role="cell" data-l="Runs on"><span>Mac, Windows, Linux, Android</span></td><td role="cell" data-l="AI account?"><span>No</span></td><td role="cell" class="get"><a class="go" aria-label="Download Concat" href="https://concatapp.com/#download" target="_blank" rel="noopener">Download</a></td></tr>
+<tr role="row"><td role="cell"><a class="wrap" href="#openwork">OpenWork</a></td><td role="cell">An AI agent for your files, in the folders you pick</td><td role="cell" data-l="Runs on"><span>Mac, Windows, Linux</span></td><td role="cell" data-l="AI account?"><span>Yes</span></td><td role="cell" class="get"><a class="go" aria-label="Download OpenWork" href="https://openworklabs.com/download" target="_blank" rel="noopener">Download</a></td></tr>
+<tr role="row"><td role="cell"><a class="wrap" href="#genoffice">GenOffice</a></td><td role="cell">Opens Word, Excel and PowerPoint files, with AI to edit them</td><td role="cell" data-l="Runs on"><span>Mac, Windows, Linux</span></td><td role="cell" data-l="AI account?"><span>Only for the AI</span></td><td role="cell" class="get"><a class="go" aria-label="Download GenOffice" href="https://genoffice.ai/#download" target="_blank" rel="noopener">Download</a></td></tr>
+<tr role="row"><td role="cell"><a class="wrap" href="#photocraft">PhotoCraft</a></td><td role="cell">Edits photos, and opens Photoshop files with their layers</td><td role="cell" data-l="Runs on"><span>Mac, Windows, Linux</span></td><td role="cell" data-l="AI account?"><span>No</span></td><td role="cell" class="get"><a class="go" aria-label="Download PhotoCraft" href="https://getartcraft.com/apps/photocraft" target="_blank" rel="noopener">Download</a></td></tr>
+</tbody></table>
+    <p>“AI account?” means an account or a key of your own with an AI company, which can cost money. Four of the seven don’t need one. <a href="#cost">Section&nbsp;04</a> has the prices, and two free ways in.</p>
+    <p>Not sure which chip your computer has? <a href="#chip">Section&nbsp;03</a> shows where to look.</p>
+  </div>
+</section>
+
+<section class="step pad" id="apps">
+  <div class="step-kicker"><span>02</span>The apps</div>
+  <div>
+    <h2>Which file to pick, and a first job</h2>
+    <p class="lede">Every download page has buttons for the different computers, so press the one for yours.</p>
+    <p>All seven share their code on a site called GitHub. A download there can mean picking from dozens of files, so look for the ending shown here. The sizes are for the versions that were out on 30 December 2026. The maker’s page may show a slightly smaller number for the same file.</p>
+    <ol class="lessons apps wide">
+<li id="voicestudio"><strong><span class="k">1</span>VoiceStudio</strong>
+<p>Give it a short recording and it copies the voice, then reads out whatever you type. It can also dub a video into another language. It all happens on your own computer, and you don’t need an account.</p>
+<figure class="viz"><svg viewBox="0 0 480 286" role="img" aria-label="How VoiceStudio dubs a video. You give it your video in English. It writes out the words, translates them, then reads them in a voice you pick. You get your video in Spanish."><rect class="bx" x="8" y="6" width="464" height="66" rx="8"/><text class="t" x="28" y="46" text-anchor="start" style="font-size:20px">Your video, in English</text><path class="ln b" d="M324 34V44M333 28V50M342 22V56M351 30V48M360 19V59M369 25V53M378 32V46M387 21V57M396 27V51M405 18V60M414 29V49M423 24V54M432 33V45M441 26V52M450 31V47"/><path class="e b" d="M240 76V98M234 91L240 98L246 91"/><rect class="bx dk" x="8" y="102" width="464" height="82" rx="8"/><text class="t w" x="84" y="138" text-anchor="middle" style="font-size:17px">Writes out</text><text class="t w" x="84" y="160" text-anchor="middle" style="font-size:17px">the words</text><text class="t w" x="238" y="138" text-anchor="middle" style="font-size:17px">Translates</text><text class="t w" x="238" y="160" text-anchor="middle" style="font-size:17px">them</text><text class="t w" x="390" y="138" text-anchor="middle" style="font-size:17px">Reads them in</text><text class="t w" x="390" y="160" text-anchor="middle" style="font-size:17px">a voice you pick</text><path d="M146 143H166M160 137L166 143L160 149M296 143H316M310 137L316 143L310 149" fill="none" stroke="#FFFFFF" stroke-width="2"/><path class="e b" d="M240 188V210M234 203L240 210L246 203"/><rect class="bx ac" x="8" y="214" width="464" height="66" rx="8"/><text class="t" x="28" y="254" text-anchor="start" style="font-size:20px">Your video, in Spanish</text><path class="ln b" d="M324 239V255M333 234V260M342 241V253M351 232V262M360 237V257M369 226V268M378 235V259M387 229V265M396 240V254M405 233V261M414 227V267M423 238V256M432 230V264M441 236V258M450 242V252"/></svg>
+<figcaption>How it dubs a video &middot; drawn for this guide</figcaption></figure>
+<p><a class="go" href="https://voicestudio.sh/download" target="_blank" rel="noopener">Get VoiceStudio</a></p>
+<span class="lab">Which file</span>
+<table class="files" aria-label="Which VoiceStudio file to pick"><tr><td>Mac, Apple chip</td><td><code>-mac-arm64.dmg</code>, 196&nbsp;MB</td></tr><tr><td>Windows</td><td><a href="https://apps.microsoft.com/detail/9PDMFM4FG106" target="_blank" rel="noopener">The Microsoft Store copy</a>, or <code>-win-x64.exe</code>, 177&nbsp;MB</td></tr><tr><td>Windows, ARM chip</td><td><code>-win-arm64.exe</code>, 172&nbsp;MB. Its makers call this one experimental</td></tr><tr><td>Linux</td><td><code>-linux-x64.AppImage</code>, 201&nbsp;MB</td></tr><tr><td>iPhone, iPad</td><td><a href="https://apps.apple.com/app/id6825961700" target="_blank" rel="noopener">An early version on the App Store</a>, for iOS&nbsp;17 or later</td></tr><tr><td>Android</td><td><a href="https://play.google.com/store/apps/details?id=sh.voicestudio.mobile" target="_blank" rel="noopener">An early version on Google Play</a>, for Android&nbsp;10 or later</td></tr><tr><td>Mac, Intel chip</td><td>Skip it. That file only opens the window, and another computer has to do the work.</td></tr></table>
+<p>It needs Windows 10 or 11, or macOS 13.3 or later. Allow about 8&nbsp;GB of memory and 10&nbsp;GB of free space. Its makers recommend 16&nbsp;GB of memory or more.</p>
+<span class="lab">What it costs</span>
+<p>Nothing. Pro is a separate app for client work, and you don’t need it. Its launch price was US$99 a year on 30 December 2026.</p>
+<span class="lab">Do this first</span>
+<p>If it asks for a speech engine, install one from the <b>Model Catalogue</b> and leave the app open while it downloads. Then open <b>Voice</b>, leave it on <b>From audio</b> and pick one of the voices that come with it. Type a sentence in <b>Script</b> and press <b>Synthesize Audio</b>. Once that works, try 5 to 15 seconds of your own voice, recorded somewhere quiet.</p><p>For a video, open <b>Dub</b>, choose the file and press <b>Upload &amp; Transcribe</b>. Fix any words it heard wrong. Then pick the language, translate, give each speaker a voice and press <b>Generate Dub</b>.</p>
+<span class="lab">Before you rely on it</span>
+<p>Windows warns you about the installer, because it isn’t signed (<a href="#careful">section&nbsp;05</a>). The Microsoft Store copy is signed, but new versions can take longer to get there.</p><p>OmniVoice, the voice model it uses unless you change it, is only for non-commercial use. Look up a model’s licence in the <b>Model Catalogue</b> before paid work. Only copy a voice when its owner says yes.</p><p>Its help page says the built-in translator can get words wrong on long scripts. It suggests translating the script in ChatGPT, Claude, Gemini or DeepL and bringing it back with <b>Paste Translation</b>. Have somebody who speaks the language listen before you post.</p>
+<p class="src"><a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">GitHub page</a> <a href="https://voicestudio.sh/docs/guides/getting-started" target="_blank" rel="noopener">Its first steps</a> <a href="https://voicestudio.sh/docs/guides/dubbing" target="_blank" rel="noopener">How to dub</a> <a href="#glance">Back to the list</a></p></li>
+<li id="opendesign"><strong><span class="k">2</span>OpenDesign</strong>
+<p>You write a brief, and your own AI agent builds the website, the slides or a clickable prototype. An agent is an AI that can make and change files for you. You look at the result in the app and ask for changes.</p>
+<figure class="viz"><svg viewBox="0 0 480 184" role="img" aria-label="How OpenDesign works. You write a brief. Your own AI, which doesn’t come with the app, builds it. OpenDesign shows it to you. You ask for a change and it goes round again."><rect class="bx" x="8" y="8" width="134" height="96" rx="8"/><text class="t" x="75" y="51" text-anchor="middle" style="font-size:18px">You write</text><text class="t" x="75" y="74" text-anchor="middle" style="font-size:18px">a brief</text><path class="e b" d="M146 56H168M161 50L168 56L161 62"/><rect class="bx ac" x="173" y="8" width="134" height="96" rx="8"/><text class="t" x="240" y="40" text-anchor="middle" style="font-size:18px">Your own AI</text><text class="t" x="240" y="63" text-anchor="middle" style="font-size:18px">builds it</text><text class="s" x="240" y="89" text-anchor="middle" style="font-size:16px">not included</text><path class="e b" d="M311 56H333M326 50L333 56L326 62"/><rect class="bx dk" x="338" y="8" width="134" height="96" rx="8"/><text class="t w" x="405" y="51" text-anchor="middle" style="font-size:18px">OpenDesign</text><text class="t w" x="405" y="74" text-anchor="middle" style="font-size:18px">shows it to you</text><path class="e b" d="M405 108V146H75V110M69 117L75 110L81 117"/><text class="t" x="240" y="172" text-anchor="middle" style="font-size:18px">You ask for a change</text></svg>
+<figcaption>The app is free and the AI is yours &middot; drawn for this guide</figcaption></figure>
+<p><a class="go" href="https://open-design.ai/download/" target="_blank" rel="noopener">Get OpenDesign</a></p>
+<span class="lab">Which file</span>
+<table class="files" aria-label="Which OpenDesign file to pick"><tr><td>Mac, Apple chip</td><td><code>-mac-arm64.dmg</code>, 432&nbsp;MB</td></tr><tr><td>Mac, Intel chip</td><td><code>-mac-x64.dmg</code>, 452&nbsp;MB</td></tr><tr><td>Windows</td><td><code>-win-x64-setup.exe</code>, 466&nbsp;MB</td></tr><tr><td>Linux</td><td>No ready-made app yet</td></tr></table>
+<p>It needs Windows 10 or 11, or macOS 11 or later.</p>
+<span class="lab">What it costs</span>
+<p>The app is free and the AI is extra. It uses Claude Code or Codex if you already have one of them, or a key you add yourself. <a href="#cost">Section&nbsp;04</a> has the prices. The cloud plans on its website are optional.</p>
+<span class="lab">Do this first</span>
+<p>Open <b>Settings</b>, then <b>Models &amp; providers</b>. If you already run Claude Code or Codex in a terminal on this computer, choose <b>Local CLI</b>, press <b>Rescan</b> and pick it. If you don’t, choose <b>API providers</b> and paste in a key.</p><p>Go back to <b>Home</b>, choose <b>Prototype</b> and give it a small brief, such as “A one-page site for a dog walker, with prices and a booking button.”</p>
+<span class="lab">Before you rely on it</span>
+<p>The Windows installer isn’t signed, so Windows will warn you about it (<a href="#careful">section&nbsp;05</a>).</p><p>On GitHub, the list of releases opens on 1.0 test versions. The download page gives you the finished one, which was 0.27.4 on 30 December 2026.</p><p>The app always sends its makers safety and reliability reports. It asks before it sends anything about how you use it.</p>
+<p class="src"><a href="https://github.com/nexu-io/open-design" target="_blank" rel="noopener">GitHub page</a> <a href="https://open-design.ai/help/getting-started/" target="_blank" rel="noopener">Its first steps</a> <a href="https://github.com/nexu-io/open-design/blob/main/docs/windows-troubleshooting.md" target="_blank" rel="noopener">Its Windows help</a> <a href="#glance">Back to the list</a></p></li>
+<li id="voicebox"><strong><span class="k">3</span>Voicebox</strong>
+<p>Hold two keys, talk and let go, and your words are typed into the app you’re in. It also reads text aloud and copies voices. It runs on your own computer and there’s no account.</p>
+<figure class="viz"><svg viewBox="0 0 480 222" role="img" aria-label="How Voicebox types for you on a Mac. Hold the right Command and right Option keys. Talk. Let go, and the words Running late, see you at six are typed into the app you are using."><text class="t" x="8" y="45" text-anchor="start" style="font-size:20px">Hold two keys</text><rect class="bx ac" x="196" y="12" width="146" height="50" rx="10"/><text class="t" x="269" y="43" text-anchor="middle" style="font-size:17px">right Command</text><rect class="bx ac" x="350" y="12" width="122" height="50" rx="10"/><text class="t" x="411" y="43" text-anchor="middle" style="font-size:17px">right Option</text><path d="M8 80H472" stroke="#BEC4D2" stroke-width="1"/><text class="t" x="8" y="122" text-anchor="start" style="font-size:20px">Talk</text><path class="ln b" d="M200.0 109.75V120.25M213.6 103.45V126.55M227.2 97.15V132.85M240.8 105.55V124.45M254.4 94V136M268.0 100.3V129.7M281.6 107.65V122.35M295.2 96.1V133.9M308.8 102.4V127.6M322.4 92.95V137.05M336.0 104.5V125.5M349.6 99.25V130.75M363.2 108.7V121.3M376.79999999999995 101.35V128.65M390.4 106.6V123.4M404.0 97.15V132.85M417.6 105.55V124.45M431.2 94V136M444.79999999999995 100.3V129.7M458.4 107.65V122.35M472.0 96.1V133.9"/><path d="M8 150H472" stroke="#BEC4D2" stroke-width="1"/><text class="t" x="8" y="194" text-anchor="start" style="font-size:20px">Let go</text><rect class="bx dk" x="196" y="164" width="276" height="50" rx="8"/><text class="t w" x="334" y="195" text-anchor="middle" style="font-size:18px">Running late, see you at six</text></svg>
+<figcaption>On a Mac &middot; drawn for this guide</figcaption></figure>
+<p><a class="go" href="https://voicebox.sh/download" target="_blank" rel="noopener">Get Voicebox</a></p>
+<span class="lab">Which file</span>
+<table class="files" aria-label="Which Voicebox file to pick"><tr><td>Mac, Apple chip</td><td><code>_aarch64.dmg</code>, 654&nbsp;MB</td></tr><tr><td>Mac, Intel chip</td><td><code>_x64.dmg</code>, 595&nbsp;MB. Version 0.7 is the last one for these Macs</td></tr><tr><td>Windows</td><td><code>_x64_en-US.msi</code>, 567&nbsp;MB</td></tr><tr><td>Linux</td><td><code>_amd64.AppImage</code>, 831&nbsp;MB. It can’t type into other apps yet</td></tr></table>
+<p>It needs Windows 10 or macOS 11 or later, with 8&nbsp;GB of memory. Its maker recommends 16&nbsp;GB. Leave 5&nbsp;GB of free space as well.</p>
+<span class="lab">What it costs</span>
+<p>Nothing. The maker takes donations if you want to give one.</p>
+<span class="lab">Do this first</span>
+<p>The typing shortcut is off until you turn it on. Open <b>Settings</b>, then <b>Captures</b>, and switch on <b>Global shortcut</b>. The same page then lists the two downloads it needs, about 2&nbsp;GB together on a Mac with an Apple chip and 3&nbsp;GB on other computers. On a Mac you also have to allow <b>Input Monitoring</b> and <b>Accessibility</b>.</p><p>Then click into a blank note. On a Mac, hold the right Command and right Option keys. On Windows, hold the right Ctrl and right Shift keys. Say a sentence, then let go. If you’d rather not hold them the whole time, tap Space while the keys are down and it keeps recording.</p>
+<span class="lab">Before you rely on it</span>
+<p>Its help page says Windows will warn you about the installer (<a href="#careful">section&nbsp;05</a>).</p><p>Those two Mac permissions let an app watch your keyboard and control your Mac, so be choosy about who gets them. Without <b>Accessibility</b>, your words wait in the <b>Captures</b> tab. If it still won’t type after you allow it, quit Voicebox and open it again.</p><p>The voices for reading aloud are separate downloads, from about 350&nbsp;MB to 8&nbsp;GB.</p>
+<p class="src"><a href="https://github.com/jamiepine/voicebox" target="_blank" rel="noopener">GitHub page</a> <a href="https://docs.voicebox.sh/overview/dictation" target="_blank" rel="noopener">How to dictate</a> <a href="#glance">Back to the list</a></p></li>
+<li id="concat"><strong><span class="k">4</span>Concat</strong>
+<p>A video editor that writes out everything said in your video. Take a word out of the text and that piece of video goes with it. It also adds captions and makes short clips from a long video.</p>
+<figure class="viz"><svg viewBox="0 0 480 246" role="img" aria-label="How Concat cuts by the words. The transcript says So, um, this is our new shop. You take out the word um. The same piece of video is cut, and the gap closes."><text class="s" x="8" y="20" text-anchor="start" style="font-size:17px">What was said</text><rect class="bx" x="8" y="30" width="58" height="44" rx="8"/><text class="t" x="37.0" y="58" text-anchor="middle" style="font-size:18px">So,</text><rect class="bx ds" x="72" y="30" width="62" height="44" rx="8"/><text class="s" x="103.0" y="58" text-anchor="middle" style="font-size:18px">um,</text><path class="e b" d="M83 52H123"/><rect class="bx" x="140" y="30" width="92" height="44" rx="8"/><text class="t" x="186.0" y="58" text-anchor="middle" style="font-size:18px">this is</text><rect class="bx" x="238" y="30" width="112" height="44" rx="8"/><text class="t" x="294.0" y="58" text-anchor="middle" style="font-size:18px">our new</text><rect class="bx" x="356" y="30" width="116" height="44" rx="8"/><text class="t" x="414.0" y="58" text-anchor="middle" style="font-size:18px">shop</text><text class="s" x="8" y="102" text-anchor="start" style="font-size:17px">The video</text><rect class="bx dk" x="8" y="112" width="58" height="44" rx="4"/><rect class="bx ds" x="72" y="112" width="62" height="44" rx="4"/><text class="s" x="103.0" y="139" text-anchor="middle" style="font-size:17px">cut</text><rect class="bx dk" x="140" y="112" width="92" height="44" rx="4"/><rect class="bx dk" x="238" y="112" width="112" height="44" rx="4"/><rect class="bx dk" x="356" y="112" width="116" height="44" rx="4"/><text class="s" x="8" y="184" text-anchor="start" style="font-size:17px">After, with the gap closed</text><rect class="bx dk" x="8" y="194" width="58" height="44" rx="4"/><rect class="bx dk" x="69" y="194" width="92" height="44" rx="4"/><rect class="bx dk" x="164" y="194" width="112" height="44" rx="4"/><rect class="bx dk" x="279" y="194" width="116" height="44" rx="4"/></svg>
+<figcaption>Drawn for this guide. It isn’t a screenshot of Concat</figcaption></figure>
+<p><a class="go" href="https://concatapp.com/#download" target="_blank" rel="noopener">Get Concat</a></p>
+<span class="lab">Which file</span>
+<table class="files" aria-label="Which Concat file to pick"><tr><td>Mac, Apple chip</td><td><code>-macos-arm64.dmg</code>, 89&nbsp;MB</td></tr><tr><td>Mac, Intel chip</td><td><code>-macos-x86_64.dmg</code>, 121&nbsp;MB</td></tr><tr><td>Windows</td><td><code>-windows-x86_64-setup.exe</code>, 110&nbsp;MB</td></tr><tr><td>Linux</td><td><code>-x86_64.AppImage</code>, 147&nbsp;MB</td></tr><tr><td>Android</td><td><code>-android-arm64.apk</code>, 50&nbsp;MB. It’s newer and has had less testing. Your phone may ask you to allow installs from your browser</td></tr><tr><td>Windows, ARM chip</td><td>It doesn’t run on these yet</td></tr></table>
+<p>It needs 64-bit Windows, macOS 12 or later, or Android 8 or later, with 4&nbsp;GB of memory. For 4K video, 16&nbsp;GB is better.</p>
+<span class="lab">What it costs</span>
+<p>Nothing. There’s no watermark and you don’t need an account.</p>
+<span class="lab">Do this first</span>
+<p>Press <b>New project</b>, then <b>Create</b>. Press <b>Import</b>, choose a short clip of somebody talking and double-click it to put it on the timeline. Open the <b>Transcript</b> page and press <b>Download to transcribe</b>. The button says how big the download is, and you only need it once. When the words appear, select one and press <b>Cut out</b>. <b>Remove filler words</b> takes out every “um” in one go.</p>
+<span class="lab">Before you rely on it</span>
+<p>Windows and Macs both warn you about Concat, because it isn’t registered with Microsoft or Apple yet (<a href="#careful">section&nbsp;05</a>).</p><p>The <b>Transcript</b> page is new in version 0.2.15, which came out on 27 December 2026, so get the newest one. Concat’s guide to the Android app doesn’t mention it. Captions need a download of 78 to 488&nbsp;MB the first time and work offline after that.</p>
+<p class="src"><a href="https://github.com/jub0t/Concat" target="_blank" rel="noopener">GitHub page</a> <a href="https://concatapp.com/guides/install" target="_blank" rel="noopener">How to install it</a> <a href="https://concatapp.com/guides/first-edit" target="_blank" rel="noopener">Your first edit</a> <a href="https://concatapp.com/guides/phone" target="_blank" rel="noopener">On a phone</a> <a href="#glance">Back to the list</a></p></li>
+<li id="openwork"><strong><span class="k">5</span>OpenWork</strong>
+<p>An AI agent for the files and spreadsheets on your computer. It reads, writes and tidies them, and it only works in the folders you allow.</p>
+<figure class="viz"><svg viewBox="0 0 480 242" role="img" aria-label="What OpenWork can reach. It reads, writes and tidies files in the folder you pick. It stays out of your other folders. What you ask, and what it reads, goes to the AI you chose."><rect class="bx ac" x="8" y="8" width="188" height="92" rx="8"/><text class="t" x="102" y="48" text-anchor="middle" style="font-size:18px">The folder</text><text class="t" x="102" y="71" text-anchor="middle" style="font-size:18px">you pick</text><path class="e b" d="M202 54H274M267 48L274 54L267 60M209 48L202 54L209 60"/><rect class="bx dk" x="280" y="8" width="192" height="92" rx="8"/><text class="t w" x="376" y="48" text-anchor="middle" style="font-size:20px">OpenWork</text><text class="s w" x="376" y="73" text-anchor="middle" style="font-size:17px">reads, writes, tidies</text><rect class="bx ds" x="8" y="142" width="188" height="92" rx="8"/><text class="t" x="102" y="182" text-anchor="middle" style="font-size:18px">Your other folders</text><text class="s" x="102" y="206" text-anchor="middle" style="font-size:17px">it stays out</text><path class="e b" d="M376 105V137M370 130L376 137L382 130M370 112L376 105L382 112"/><rect class="bx" x="280" y="142" width="192" height="92" rx="8"/><text class="t" x="376" y="174" text-anchor="middle" style="font-size:18px">The AI you chose</text><text class="s" x="376" y="197" text-anchor="middle" style="font-size:17px">gets what you ask</text><text class="s" x="376" y="219" text-anchor="middle" style="font-size:17px">and what it reads</text></svg>
+<figcaption>What it can reach &middot; drawn for this guide</figcaption></figure>
+<p><a class="go" href="https://openworklabs.com/download" target="_blank" rel="noopener">Get OpenWork</a></p>
+<span class="lab">Which file</span>
+<table class="files" aria-label="Which OpenWork file to pick"><tr><td>Mac, Apple chip</td><td><code>openwork-mac-arm64</code>, 424&nbsp;MB</td></tr><tr><td>Mac, Intel chip</td><td><code>openwork-mac-x64</code>, 385&nbsp;MB</td></tr><tr><td>Windows</td><td><code>openwork-win-x64</code>, 385&nbsp;MB</td></tr><tr><td>Windows, ARM chip</td><td><code>openwork-win-arm64</code>, 371&nbsp;MB</td></tr><tr><td>Linux</td><td><code>openwork-linux-x86_64</code>, 432&nbsp;MB</td></tr></table>
+<p>These names are how the file starts. Pick the one that ends in <code>.dmg</code> for a Mac, <code>.exe</code> for Windows or <code>.AppImage</code> for Linux. On GitHub, skip the ones with “cloud” or “enterprise” in the name. Those are other editions.</p>
+<p>On a Mac it needs macOS 13 or later.</p>
+<span class="lab">What it costs</span>
+<p>The app is free and doesn’t need an OpenWork account. You bring the AI: a paid ChatGPT plan, a paid Claude plan through Claude Code, a key, or a model on your own computer. <a href="#cost">Section&nbsp;04</a> has the prices.</p>
+<span class="lab">Do this first</span>
+<p>Open <b>Settings</b>, then <b>AI Providers</b>, and connect your AI. You can sign in with ChatGPT or add a key. Copy a messy folder and open the copy in OpenWork. Then ask it: “Summarize this folder without changing any files.”</p>
+<span class="lab">Before you rely on it</span>
+<p>It can change real files, so start on a copy. The files stay on your computer, but what you ask, and what it reads to answer you, goes to the AI you chose.</p>
+<p class="src"><a href="https://github.com/different-ai/openwork" target="_blank" rel="noopener">GitHub page</a> <a href="https://openworklabs.com/docs/desktop-app/first-task" target="_blank" rel="noopener">Your first task</a> <a href="https://openworklabs.com/docs/start-here/connect-your-stack/sign-in-with-chatgpt" target="_blank" rel="noopener">Use a ChatGPT plan</a> <a href="#glance">Back to the list</a></p></li>
+<li id="genoffice"><strong><span class="k">6</span>GenOffice</strong>
+<p>It opens and saves real Word, Excel and PowerPoint files, and edits PDFs, with an AI beside each one. You see what the AI changed and you can undo it.</p>
+<figure class="viz"><svg viewBox="0 0 480 220" role="img" aria-label="How GenOffice edits a file. You ask for a change. The AI edits the file and marks what it changed. You keep it, and it is still a .xlsx file, or you undo it and have the file as it was."><rect class="bx" x="8" y="8" width="204" height="76" rx="8"/><text class="t" x="110" y="42" text-anchor="middle" style="font-size:18px">You ask for</text><text class="t" x="110" y="65" text-anchor="middle" style="font-size:18px">a change</text><path class="e b" d="M217 46H263M256 40L263 46L256 52"/><rect class="bx dk" x="268" y="8" width="204" height="76" rx="8"/><text class="t w" x="370" y="42" text-anchor="middle" style="font-size:18px">The AI edits the file</text><text class="t w" x="370" y="65" text-anchor="middle" style="font-size:18px">and marks it</text><path class="e b" d="M370 88V108H110V130M104 123L110 130L116 123M370 108V130M364 123L370 130L376 123"/><rect class="bx" x="8" y="136" width="204" height="76" rx="8"/><text class="t" x="110" y="169" text-anchor="middle" style="font-size:20px">Keep it</text><text class="s" x="110" y="194" text-anchor="middle" style="font-size:17px">still a .xlsx file</text><rect class="bx" x="268" y="136" width="204" height="76" rx="8"/><text class="t" x="370" y="169" text-anchor="middle" style="font-size:20px">Undo it</text><text class="s" x="370" y="194" text-anchor="middle" style="font-size:17px">the file as it was</text></svg>
+<figcaption>You decide on each change &middot; drawn for this guide</figcaption></figure>
+<p><a class="go" href="https://genoffice.ai/#download" target="_blank" rel="noopener">Get GenOffice</a></p>
+<span class="lab">Which file</span>
+<table class="files" aria-label="Which GenOffice file to pick"><tr><td>Mac, Apple chip</td><td><code>-arm64.dmg</code>, 229&nbsp;MB</td></tr><tr><td>Mac, Intel chip</td><td>The <code>.dmg</code> without “arm64” in its name, 235&nbsp;MB</td></tr><tr><td>Windows</td><td><code>-x64.exe</code>, 183&nbsp;MB</td></tr><tr><td>Windows, ARM chip</td><td><code>-arm64.exe</code>, 187&nbsp;MB</td></tr><tr><td>Linux</td><td><code>.AppImage</code>, 214&nbsp;MB. There’s also a <code>.deb</code> and an <code>.rpm</code></td></tr></table>
+<p>It needs Windows 10 or macOS 11 or later. An ARM PC needs Windows 11.</p>
+<span class="lab">What it costs</span>
+<p>The app is free. For the AI, sign in with Genspark and use its credits, or add a key of your own in <b>Settings</b>, then <b>AI</b>. A ChatGPT or Claude plan isn’t a key, so it doesn’t cover this one. <a href="#cost">Section&nbsp;04</a> has the prices and the free ways in.</p>
+<span class="lab">Do this first</span>
+<p>Open a copy of a spreadsheet and ask for one change, such as “Add a row that totals each column.” Read what it marked, then keep it or undo it.</p>
+<span class="lab">Before you rely on it</span>
+<p>It sends usage statistics until you turn them off. Go to <b>Settings</b>, then <b>General</b>, and switch off <b>Send anonymous usage statistics</b>.</p><p>Its own site says complex formatting can vary, so check an important file before you send it to anybody.</p>
+<p class="src"><a href="https://github.com/genspark-ai/genoffice" target="_blank" rel="noopener">GitHub page</a> <a href="https://github.com/genspark-ai/genoffice/blob/main/PRIVACY.md" target="_blank" rel="noopener">Its privacy page</a> <a href="#glance">Back to the list</a></p></li>
+<li id="photocraft"><strong><span class="k">7</span>PhotoCraft</strong>
+<p>A free remake of Photoshop, written from scratch. It has layers, masks and adjustments, and it opens real Photoshop files (PSDs) with the layers still there.</p>
+<figure class="viz"><svg viewBox="0 0 480 200" role="img" aria-label="What PhotoCraft does with a Photoshop file. It opens your PSD file with its photo, colour and text layers separate, and saves it again with the same three layers."><text class="t" x="8" y="24" text-anchor="start" style="font-size:18px">Your PSD file</text><rect class="bx" x="8" y="40" width="140" height="84" rx="8"/><text class="t" x="22" y="62" text-anchor="start" style="font-size:17px">Photo</text><rect class="bx ac" x="22" y="74" width="140" height="84" rx="8"/><text class="t" x="36" y="96" text-anchor="start" style="font-size:17px">Colour</text><rect class="bx dk" x="36" y="108" width="140" height="84" rx="8"/><text class="t w" x="50" y="130" text-anchor="start" style="font-size:17px">Text</text><text class="t" x="240" y="98" text-anchor="middle" style="font-size:18px">PhotoCraft</text><path class="e b" d="M190 114H290M283 108L290 114L283 120"/><text class="t" x="304" y="24" text-anchor="start" style="font-size:18px">Saved again</text><rect class="bx" x="304" y="40" width="140" height="84" rx="8"/><text class="t" x="318" y="62" text-anchor="start" style="font-size:17px">Photo</text><rect class="bx ac" x="318" y="74" width="140" height="84" rx="8"/><text class="t" x="332" y="96" text-anchor="start" style="font-size:17px">Colour</text><rect class="bx dk" x="332" y="108" width="140" height="84" rx="8"/><text class="t w" x="346" y="130" text-anchor="start" style="font-size:17px">Text</text></svg>
+<figcaption>The layers stay separate &middot; drawn for this guide</figcaption></figure>
+<p><a class="go" href="https://getartcraft.com/apps/photocraft" target="_blank" rel="noopener">Get PhotoCraft</a></p>
+<span class="lab">Which file</span>
+<table class="files" aria-label="Which PhotoCraft file to pick"><tr><td>Mac, Apple chip</td><td><code>-macos-aarch64.dmg</code>, 248&nbsp;MB</td></tr><tr><td>Mac, Intel chip</td><td><code>-macos-x86_64.dmg</code>, 264&nbsp;MB</td></tr><tr><td>Windows</td><td><code>-windows-x64.msi</code>, 213&nbsp;MB</td></tr><tr><td>Windows, ARM chip</td><td><code>-windows-arm64.msi</code>, 199&nbsp;MB</td></tr><tr><td>Linux</td><td><code>-linux-x86_64.AppImage</code>, 239&nbsp;MB</td></tr></table>
+<p>The first button on that page is a launcher for all of the maker’s apps. Scroll to “Just PhotoCraft?” for the app on its own. It needs macOS 11 or later, and the Windows file suits most Windows 10 and 11 PCs.</p>
+<span class="lab">What it costs</span>
+<p>Nothing, and it works offline.</p>
+<span class="lab">Do this first</span>
+<p>Open a copy of a PSD. Hide one layer and save the file under a new name. Open the new file and check that every layer came back.</p>
+<span class="lab">Before you rely on it</span>
+<p>It’s an early alpha. Its makers say it’s “not yet a Photoshop replacement for daily professional work”, so keep your originals. It’s an independent project and has no connection with Adobe.</p><p>It has the least AI in it of the seven. It can pick out a subject for you, on your own computer, and an AI agent can run its commands.</p>
+<p class="src"><a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener">GitHub page</a> <a href="#glance">Back to the list</a></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="step pad" id="start">
+  <div class="step-kicker"><span>03</span>Start</div>
+  <div>
+    <h2>How to get one running</h2>
+    <p class="lede">Start with one app. The download is the slow part.</p>
+    <ol class="lessons wide">
+<li id="chip"><strong><span class="k">1</span>Check which chip you have</strong>
+<p>On a Mac, open the Apple menu and choose <b>About This Mac</b>. On Windows, open <b>Settings</b>, then <b>System</b>, then <b>About</b>, and find <b>System type</b>.</p>
+<table class="files" aria-label="What your computer says and which file name matches"><tr><th>Your computer says</th><th>Look for this in the file name</th></tr>
+<tr><td>Mac: “Chip”, then an Apple name</td><td><code>arm64</code> or <code>aarch64</code>. A button may say Apple Silicon.</td></tr>
+<tr><td>Mac: “Processor”, then an Intel name</td><td><code>x64</code> or <code>x86_64</code>. A button may say Intel.</td></tr>
+<tr><td>Windows: x64</td><td><code>x64</code> or <code>x86_64</code></td></tr>
+<tr><td>Windows: ARM</td><td><code>arm64</code></td></tr></table>
+<p class="src"><a href="https://support.apple.com/en-au/116943" target="_blank" rel="noopener">Apple’s help page</a> <a href="https://support.microsoft.com/en-au/windows/experience/compatibility/32-bit-and-64-bit-windows-frequently-asked-questions" target="_blank" rel="noopener">Microsoft’s help page</a></p></li>
+<li><strong><span class="k">2</span>Download the file</strong>
+<p>Use the link under the app in <a href="#apps">section&nbsp;02</a>. On a computer, Concat is the smallest of the seven at 89 to 147&nbsp;MB. Voicebox is the biggest, at 567 to 831&nbsp;MB.</p></li>
+<li><strong><span class="k">3</span>Install it</strong>
+<p>On a Mac, open the <code>.dmg</code> file and drag the app into <b>Applications</b>. On Windows, open the <code>.exe</code> or <code>.msi</code> file and follow the steps. On Linux, let the <code>.AppImage</code> file run as a program, then open it. If a warning comes up, read <a href="#careful">section&nbsp;05</a> before you press anything.</p></li>
+<li><strong><span class="k">4</span>Let it fetch its AI model</strong>
+<p>VoiceStudio and Voicebox download a model the first time you use them, and so does Concat when you ask for captions or a transcript. Some are several gigabytes, so leave the app open until it’s done.</p></li>
+<li><strong><span class="k">5</span>Do the first job on a copy</strong>
+<p>All seven apps are young, so keep your originals somewhere else. Copy a file you know well, because mistakes are easier to spot in it. Then try the job listed under “Do this first”.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="step pad" id="cost">
+  <div class="step-kicker"><span>04</span>AI accounts</div>
+  <div>
+    <h2>What an AI account costs</h2>
+    <p class="lede">VoiceStudio, Voicebox, Concat and PhotoCraft don’t need one. OpenDesign and OpenWork do, and GenOffice only needs one for its AI.</p>
+    <p>The first two in this table are free, and they work with all three apps.</p>
+<table class="stack pay" role="table" aria-label="Ways to give these apps an AI, and what each one costs"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">The AI</th><th role="columnheader" scope="col">Works with</th><th role="columnheader" scope="col">Cost</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">A model on your own computer</td><td role="cell" data-l="Works with"><span>All three</span></td><td role="cell" data-l="Cost"><span>Free, with <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a> or <a href="https://lmstudio.ai/" target="_blank" rel="noopener">LM Studio</a>. LM Studio recommends 16&nbsp;GB of memory and doesn’t run on Intel Macs. OpenWork has a settings page for Ollama, and it says small models often struggle with its jobs.</span></td></tr>
+<tr role="row"><td role="cell">A free Google Gemini key</td><td role="cell" data-l="Works with"><span>All three</span></td><td role="cell" data-l="Cost"><span>Free up to a limit, on <a class="wrap" href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">some of Google’s models</a>. Here’s <a href="https://aistudio.google.com/docs/api-key" target="_blank" rel="noopener">how to make a key</a>. Google uses what you send on the free tier to improve its products, so keep private files out of it.</span></td></tr>
+<tr role="row"><td role="cell">A ChatGPT plan</td><td role="cell" data-l="Works with"><span>OpenWork, and OpenDesign through Codex</span></td><td role="cell" data-l="Cost"><span><a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener">Plus is US$20 a month</a>. OpenWork needs a paid plan.</span></td></tr>
+<tr role="row"><td role="cell">A Claude plan</td><td role="cell" data-l="Works with"><span>OpenWork and OpenDesign, through Claude Code</span></td><td role="cell" data-l="Cost"><span><a href="https://claude.com/pricing" target="_blank" rel="noopener">Pro is US$20 a month</a>, or US$200 for a year.</span></td></tr>
+<tr role="row"><td role="cell">A key you pay for</td><td role="cell" data-l="Works with"><span>All three</span></td><td role="cell" data-l="Cost"><span>You pay for what you use, and the smallest top-up for Claude is US$5. Its Sonnet 5.6 model costs <a class="wrap" href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">US$2 for every million tokens it reads</a> and US$10 for every million it writes.</span></td></tr>
+<tr role="row"><td role="cell">OpenDesign’s own plan</td><td role="cell" data-l="Works with"><span>OpenDesign</span></td><td role="cell" data-l="Cost"><span><a href="https://open-design.ai/pricing/" target="_blank" rel="noopener">Go is US$10 a month</a>. You don’t need it to use the app.</span></td></tr>
+<tr role="row"><td role="cell">Genspark credits</td><td role="cell" data-l="Works with"><span>GenOffice</span></td><td role="cell" data-l="Cost"><span>A free account gets 100 credits a day, up to a lifetime limit. <a href="https://www.genspark.ai/helpcenter/membership-plans" target="_blank" rel="noopener">Plus is US$24.99 a month</a>. Genspark’s help pages don’t say how many credits a job in GenOffice uses.</span></td></tr>
+</tbody></table>
+    <p>I read these prices on 30 December 2026. They’re in US dollars, and Claude’s page says tax is extra.</p>
+    <p>A key is a long password an AI company gives you. An app uses it to reach the AI, and the company charges your account. Codex is the coding agent that comes with ChatGPT, and Claude Code comes with a paid Claude plan.</p>
+    <p>OpenDesign uses the version you run in a terminal, so install <a href="https://learn.chatgpt.com/docs/codex/cli" target="_blank" rel="noopener">Codex</a> or <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code</a> there and sign in first. OpenWork needs Claude Code installed too if you’re on a Claude plan. On a ChatGPT plan it only asks you to sign in.</p>
+    <p>A token is a piece of a word. At those prices, reading a 75,000-word book costs about 20 to 30 US cents, and writing 7,500 words costs about 10 to 15. An agent can read the same files many times in one job, so watch what it spends at first.</p>
+    <p>If you pay for a key, set a monthly limit on the company’s site before you start. <a href="https://platform.claude.com/docs/en/api/rate-limits" target="_blank" rel="noopener">Claude</a> and <a href="https://developers.openai.com/api/docs/guides/production-best-practices" target="_blank" rel="noopener">OpenAI</a> both let you.</p>
+  </div>
+</section>
+
+<section class="step pad" id="careful">
+  <div class="step-kicker"><span>05</span>Be careful</div>
+  <div>
+    <h2>What to watch out for</h2>
+    <p class="lede">Four of the seven can set off a warning on Windows. On a Mac, the one to expect it from is Concat.</p>
+<table class="stack warn" role="table" aria-label="Which apps set off a warning on a Mac or on Windows"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">App</th><th role="columnheader" scope="col">On a Mac</th><th role="columnheader" scope="col">On Windows</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><td role="cell">VoiceStudio</td><td role="cell" data-l="On a Mac"><span>Signed, and checked by Apple</span></td><td role="cell" data-l="On Windows"><span>The installer isn’t signed, so expect a warning. The Microsoft Store copy is signed.</span></td></tr>
+<tr role="row"><td role="cell">OpenDesign</td><td role="cell" data-l="On a Mac"><span>Signed, and checked by Apple</span></td><td role="cell" data-l="On Windows"><span>Not signed, so expect a warning</span></td></tr>
+<tr role="row"><td role="cell">Voicebox</td><td role="cell" data-l="On a Mac"><span>Checked by Apple since April 2026, its changelog says. Its help page still mentions a “damaged” message.</span></td><td role="cell" data-l="On Windows"><span>Its help page says to expect a warning</span></td></tr>
+<tr role="row"><td role="cell">Concat</td><td role="cell" data-l="On a Mac"><span>Not registered with Apple, so your Mac may block it</span></td><td role="cell" data-l="On Windows"><span>Not signed, so expect a warning</span></td></tr>
+<tr role="row"><td role="cell">OpenWork</td><td role="cell" data-l="On a Mac"><span>Signed, and checked by Apple</span></td><td role="cell" data-l="On Windows"><span>Signed</span></td></tr>
+<tr role="row"><td role="cell">GenOffice</td><td role="cell" data-l="On a Mac"><span>Signed</span></td><td role="cell" data-l="On Windows"><span>Signed</span></td></tr>
+<tr role="row"><td role="cell">PhotoCraft</td><td role="cell" data-l="On a Mac"><span>Signed, and checked by Apple</span></td><td role="cell" data-l="On Windows"><span>Signed</span></td></tr>
+</tbody></table>
+    <ol class="lessons wide">
+<li id="warning"><strong><span class="k">1</span>If you see a warning</strong>
+<p>A signed file tells your computer who made it. With an unsigned one your computer can’t tell, so it stops and asks. On Windows the box says “Windows protected your PC”. It doesn’t mean a virus was found, and it doesn’t mean the file is clean.</p>
+<p>Apple says overriding its warning is the most common way a Mac gets infected. Its advice is to look for a newer version or another app. OpenWork, GenOffice and PhotoCraft are signed for Mac and Windows, so start with one of those if you’d rather not deal with this.</p>
+<p>If you do go ahead, check that the file came from a link on this page. The maker’s own steps are linked below.</p>
+<p>Some Windows PCs have a setting called Smart App Control switched on, and you can’t make an exception for one app. Concat’s makers say it blocks their app completely. VoiceStudio’s say it can <a href="https://github.com/debpalash/VoiceStudio/blob/main/docs/install/troubleshooting.md" target="_blank" rel="noopener">stop their app from setting itself up</a>.</p>
+<p class="src"><a href="https://support.apple.com/en-au/guide/mac-help/mh40616/mac" target="_blank" rel="noopener">Apple’s advice</a> <a href="https://concatapp.com/guides/install" target="_blank" rel="noopener">Concat’s help</a> <a href="https://github.com/nexu-io/open-design/blob/main/docs/windows-troubleshooting.md" target="_blank" rel="noopener">OpenDesign’s help</a> <a href="https://docs.voicebox.sh/overview/troubleshooting" target="_blank" rel="noopener">Voicebox’s help</a> <a href="https://voicestudio.sh/download" target="_blank" rel="noopener">VoiceStudio’s note</a></p></li>
+<li><strong><span class="k">2</span>Copying a voice</strong>
+<p>Only copy a voice when the person says yes. OmniVoice, which VoiceStudio uses unless you change it and Voicebox offers as an extra, is only for non-commercial use.</p></li>
+<li><strong><span class="k">3</span>Where your files go</strong>
+<p>VoiceStudio, Voicebox, Concat and PhotoCraft do their work on your computer. OpenDesign, OpenWork and GenOffice send what you ask to the AI you chose, along with whatever it needs to read. Keep client files out of them until you’ve read that company’s privacy page.</p></li>
+<li><strong><span class="k">4</span>Copycats</strong>
+<p>Get each app from its maker. Concat, for example, says its two official homes are concatapp.com and its GitHub page. OpenDesign says not to run an installer from anywhere except open-design.ai or its GitHub page.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="step pad" id="numbers">
+  <div class="step-kicker"><span>06</span>The numbers</div>
+  <div>
+    <h2>How fast they grew</h2>
+    <p class="lede">All seven went onto GitHub in 2026, so every star below was given in 2026.</p>
+    <table aria-label="GitHub stars for each app"><tr><th>App</th><th>Stars, 30 Dec 2026</th><th>On GitHub since</th></tr>
+<tr><td><a href="https://github.com/debpalash/VoiceStudio" target="_blank" rel="noopener">VoiceStudio</a></td><td>137,810</td><td>9 April</td></tr><tr><td><a href="https://github.com/nexu-io/open-design" target="_blank" rel="noopener">OpenDesign</a></td><td>114,026</td><td>28 April</td></tr><tr><td><a href="https://github.com/storytold/photocraft" target="_blank" rel="noopener">PhotoCraft</a></td><td>86,758</td><td>30 September</td></tr><tr><td><a href="https://github.com/jamiepine/voicebox" target="_blank" rel="noopener">Voicebox</a></td><td>64,069</td><td>25 January</td></tr><tr><td><a href="https://github.com/jub0t/Concat" target="_blank" rel="noopener">Concat</a></td><td>30,438</td><td>25 August</td></tr><tr><td><a href="https://github.com/different-ai/openwork" target="_blank" rel="noopener">OpenWork</a></td><td>24,922</td><td>14 January</td></tr><tr><td><a href="https://github.com/genspark-ai/genoffice" target="_blank" rel="noopener">GenOffice</a></td><td>16,176</td><td>31 July</td></tr></table>
+    <p>A star is like a bookmark. It shows how many people are interested, and it doesn’t tell you an app is safe or finished.</p>
+    <p>These are seven of the fastest growing AI apps of 2026. Some bigger ones aren’t here: some are made for programmers, some I’ve already covered, and a few had a catch, such as only being free for personal use.</p>
+    <p class="note">I read the stars on 30 December 2026 at 11:53&nbsp;am in Sydney. Everything else comes from the projects’ and the AI companies’ own pages, read the same day. None of the apps was installed to write this guide, so follow the maker’s help page if a step looks different on your screen. The drawings were made for this page, and the apps belong to other people.</p>
+  </div>
+</section>
+
+<section class="step pad" id="first">
+  <div class="step-kicker"><span>07</span>Your turn</div>
+  <div>
+    <h2>Which one first</h2>
+    <p class="lede">Find the line that sounds like you and try that one today.</p>
+    <table class="first" aria-label="Which app to start with"><tr><th>If this is you</th><th>Start with</th></tr>
+<tr><td>You make videos</td><td><a href="#concat">Concat</a>. Add <a href="#voicestudio">VoiceStudio</a> when you want a second language.</td></tr><tr><td>You type all day</td><td><a href="#voicebox">Voicebox</a>, on a Mac or on Windows.</td></tr><tr><td>You already pay for ChatGPT or Claude</td><td><a href="#openwork">OpenWork</a> for files, or <a href="#opendesign">OpenDesign</a> for websites and slides.</td></tr><tr><td>You work in Word, Excel or PowerPoint</td><td><a href="#genoffice">GenOffice</a>, on a copy of a file.</td></tr><tr><td>You only open Photoshop now and then</td><td><a href="#photocraft">PhotoCraft</a>.</td></tr><tr><td>You only have a phone</td><td>The early version of <a href="#voicestudio">VoiceStudio</a>, on iPhone or Android. On Android you can try <a href="#concat">Concat</a> as well.</td></tr></table>
+    <p>Give it one real job this week. Delete it if you wouldn’t open it again.</p>
+  </div>
+</section>
+
+
+</div>
+<section class="gi gi-faq pad" id="questions" aria-labelledby="gi-faq-h">
+  <div class="gi-sec-head"><div class="gi-label">Questions</div><h2 id="gi-faq-h">Common questions</h2></div>
+  <div class="gi-qas"><div class="gi-qa"><h3>What are the fastest growing AI apps on GitHub in 2026?</h3><p>These seven are among them. On 30 December 2026 VoiceStudio had about 137,800 stars, OpenDesign 114,000, PhotoCraft 86,800, Voicebox 64,100, Concat 30,400, OpenWork 24,900 and GenOffice 16,200. All seven went onto GitHub in 2026. Some bigger projects made for programmers aren’t in this list.</p></div><div class="gi-qa"><h3>Are these AI apps really free?</h3><p>All seven are free to download, and they’re open source, so anyone can read the code. VoiceStudio, Voicebox, Concat and PhotoCraft don’t need an AI account. OpenDesign and OpenWork run on an AI you bring, and so do GenOffice’s AI tools. That can cost money. I read this on 30 December 2026.</p></div><div class="gi-qa"><h3>Do they work on both Windows and Mac?</h3><p>Yes, all seven have a Windows version and a Mac version. VoiceStudio needs a Mac with an Apple chip. OpenDesign has no ready-made Linux app, and Voicebox can’t type into other apps on Linux yet.</p></div><div class="gi-qa"><h3>Can I use any of them on a phone?</h3><p>Two of them. VoiceStudio has early versions for iPhone and Android, and Concat has an Android app. The other five are made for computers.</p></div><div class="gi-qa"><h3>Is it safe to download apps from GitHub?</h3><p>Anyone can put a file on GitHub, so go to the maker’s own page and check the name. Some of these apps aren’t signed yet, so Windows or your Mac may warn you when you open them. The guide says which ones. Try any new app on a copy of your files.</p></div></div>
+</section>
+<section class="gi gi-related pad" aria-labelledby="gi-rel-h">
+  <div class="gi-sec-head"><div class="gi-label">Keep going</div><h2 id="gi-rel-h">More free guides</h2></div>
+  <ul class="gi-cards"><li><a href="/artcraft/"><img src="/guides/covers/artcraft.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">ArtCraft and REA guide</span><span class="gi-card-b">Links to ArtCraft&#x27;s free, open-source rebuilds of Photoshop, Excel, Word and more, how to connect GridCraft to Claude…</span></span></a></li><li><a href="/swaps/"><img src="/guides/covers/swaps.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Nine Open Source Swaps</span><span class="gi-card-b">Nine free, open-source apps that replace Intercom, Calendly, Notion, Loom, Semrush and more, with each licence, the…</span></span></a></li><li><a href="/tools/"><img src="/guides/covers/tools.svg" alt="" width="88" height="110" loading="lazy" decoding="async"><span><span class="gi-card-t">Free AI Tools</span><span class="gi-card-b">Six free AI tools that replace Wispr Flow, Granola, Grammarly, Notion, Gamma and ElevenLabs, plus one prompt that has…</span></span></a></li></ul>
+  <a class="gi-more" href="/guides/">See all the guides</a>
+</section>
+<section class="gi gi-end pad" aria-labelledby="gi-end-h">
+  <div class="gi-endcard"><div class="gi-label">Work with me</div>
+  <h2 id="gi-end-h">Want help putting this to work in your business?</h2>
+  <p>I can help you choose the AI apps that suit your business and get your team using them.</p>
+  <a class="gi-btn" href="/?g=ai-apps#work-with-me">Work with me</a></div>
+</section>
+
+
+<!-- The close and the footer are one block on the reversed sky, outside #kit so gated visitors get it too, everything
+     in it white on the dark stretch. .close-kit only shows once #kit is unlocked (CSS: #kit[hidden]~.closeblock .close-kit). -->
+<footer class="closeblock pad">
+  <div class="close-top">
+    <div>
+      <h2>See what's possible. Then build it.</h2>
+      <p class="close-kit">You're on the list now: five useful things I made with AI each week, and how I made them.</p>
+    </div>
+    <a class="close-btn" href="/">Back to the site</a>
+  </div>
+  <div class="close-row"><svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 897 112" role="img" aria-label="Art of the Possible"><title>Art of the Possible</title><g fill="#FFFFFF"><path transform="scale(0.448)" d="M93.301 48.471A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 93.301 48.471ZM156.699 48.471A34.601 34.601 0 1 1 201.529 93.301A34.601 34.601 0 0 0 156.699 48.471ZM201.529 93.301A34.601 34.601 0 1 1 156.699 48.471A34.601 34.601 0 0 0 201.529 93.301ZM201.529 93.301A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 201.529 93.301ZM201.529 156.699A34.601 34.601 0 1 1 156.699 201.529A34.601 34.601 0 0 0 201.529 156.699ZM156.699 201.529A34.601 34.601 0 1 1 201.529 156.699A34.601 34.601 0 0 0 156.699 201.529ZM156.699 201.529A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 156.699 201.529ZM93.301 201.529A34.601 34.601 0 1 1 48.471 156.699A34.601 34.601 0 0 0 93.301 201.529ZM48.471 156.699A34.601 34.601 0 1 1 93.301 201.529A34.601 34.601 0 0 0 48.471 156.699ZM48.471 156.699A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 48.471 156.699ZM48.471 93.301A34.601 34.601 0 1 1 93.301 48.471A34.601 34.601 0 0 0 48.471 93.301ZM93.301 48.471A34.601 34.601 0 1 1 48.471 93.301A34.601 34.601 0 0 0 93.301 48.471Z"/><path transform="translate(160 80.736)" d="M11.7 0H0.49L17.57 -49.47H31.04L48.09 0H36.91L24.49 -38.17H24.09ZM11.04 -19.44H37.49V-11.3H11.04ZM51.08 0V-49.47H70.57Q76.2 -49.47 80.16 -47.48Q84.12 -45.48 86.22 -41.85Q88.32 -38.21 88.32 -33.31Q88.32 -28.38 86.2 -24.84Q84.07 -21.29 80.04 -19.41Q76.01 -17.53 70.31 -17.53H57.27V-25.94H68.6Q71.63 -25.94 73.62 -26.76Q75.6 -27.59 76.58 -29.22Q77.55 -30.85 77.55 -33.31Q77.55 -35.78 76.57 -37.47Q75.59 -39.15 73.6 -40.02Q71.62 -40.89 68.58 -40.89H61.52V0ZM78.54 0 66.5 -22.52H77.78L90.09 0ZM90.95 -40.85V-49.47H131.58V-40.85H116.44V0H106.12V-40.85ZM170.54 0.66Q163.97 0.66 158.72 -2.32Q153.46 -5.31 150.41 -10.99Q147.36 -16.66 147.36 -24.7Q147.36 -32.8 150.41 -38.49Q153.46 -44.18 158.72 -47.16Q163.97 -50.14 170.54 -50.14Q177.12 -50.14 182.35 -47.16Q187.59 -44.18 190.64 -38.49Q193.69 -32.8 193.69 -24.7Q193.69 -16.64 190.64 -10.97Q187.59 -5.29 182.35 -2.31Q177.12 0.66 170.54 0.66ZM170.54 -8.58Q174.35 -8.58 177.16 -10.44Q179.98 -12.29 181.54 -15.89Q183.09 -19.49 183.09 -24.7Q183.09 -29.95 181.54 -33.57Q179.98 -37.18 177.16 -39.04Q174.35 -40.89 170.54 -40.89Q166.76 -40.89 163.93 -39.04Q161.1 -37.18 159.53 -33.57Q157.96 -29.95 157.96 -24.7Q157.96 -19.49 159.53 -15.89Q161.1 -12.29 163.93 -10.44Q166.76 -8.58 170.54 -8.58ZM198.51 0V-49.47H231.26V-40.85H208.95V-27.25H229.08V-18.79H208.95V0ZM246.36 -40.85V-49.47H286.99V-40.85H271.85V0H261.53V-40.85ZM290.8 0V-49.47H301.24V-29.06H322.46V-49.47H332.9V0H322.46V-20.44H301.24V0ZM338.59 0V-49.47H371.94V-40.85H349.03V-29.22H370.19V-20.76H349.03V-8.62H372V0ZM390.19 0V-49.47H409.68Q415.31 -49.47 419.27 -47.33Q423.23 -45.19 425.33 -41.4Q427.43 -37.61 427.43 -32.69Q427.43 -27.76 425.31 -24Q423.18 -20.25 419.15 -18.14Q415.12 -16.03 409.43 -16.03H396.99V-24.41H407.71Q410.74 -24.41 412.73 -25.46Q414.71 -26.52 415.69 -28.38Q416.66 -30.25 416.66 -32.69Q416.66 -35.18 415.69 -37.02Q414.71 -38.86 412.72 -39.88Q410.73 -40.89 407.69 -40.89H400.63V0ZM453.6 0.66Q447.03 0.66 441.78 -2.32Q436.52 -5.31 433.47 -10.99Q430.43 -16.66 430.43 -24.7Q430.43 -32.8 433.47 -38.49Q436.52 -44.18 441.78 -47.16Q447.03 -50.14 453.6 -50.14Q460.18 -50.14 465.42 -47.16Q470.65 -44.18 473.7 -38.49Q476.75 -32.8 476.75 -24.7Q476.75 -16.64 473.7 -10.97Q470.65 -5.29 465.42 -2.31Q460.18 0.66 453.6 0.66ZM453.6 -8.58Q457.41 -8.58 460.23 -10.44Q463.05 -12.29 464.6 -15.89Q466.15 -19.49 466.15 -24.7Q466.15 -29.95 464.6 -33.57Q463.05 -37.18 460.23 -39.04Q457.41 -40.89 453.6 -40.89Q449.82 -40.89 446.99 -39.04Q444.17 -37.18 442.6 -33.57Q441.03 -29.95 441.03 -24.7Q441.03 -19.49 442.6 -15.89Q444.17 -12.29 446.99 -10.44Q449.82 -8.58 453.6 -8.58ZM499.91 0.7Q493.92 0.7 489.49 -1.13Q485.06 -2.96 482.58 -6.57Q480.1 -10.19 479.96 -15.54H490.08Q490.27 -13.07 491.53 -11.4Q492.8 -9.74 494.93 -8.9Q497.06 -8.06 499.79 -8.06Q502.45 -8.06 504.43 -8.83Q506.4 -9.6 507.49 -10.98Q508.57 -12.36 508.57 -14.18Q508.57 -15.84 507.58 -16.96Q506.6 -18.08 504.73 -18.89Q502.85 -19.69 500.15 -20.32L494.75 -21.65Q488.5 -23.15 484.89 -26.41Q481.28 -29.68 481.28 -35.17Q481.28 -39.66 483.71 -43.02Q486.14 -46.38 490.37 -48.26Q494.61 -50.14 500.02 -50.14Q505.54 -50.14 509.64 -48.25Q513.75 -46.36 516.05 -43Q518.35 -39.64 518.43 -35.25H508.36Q508.09 -38.16 505.89 -39.78Q503.7 -41.4 499.94 -41.4Q497.4 -41.4 495.62 -40.68Q493.84 -39.97 492.92 -38.71Q492 -37.45 492 -35.83Q492 -34.09 493.06 -32.91Q494.11 -31.74 495.9 -31Q497.68 -30.25 499.81 -29.74L504.23 -28.66Q507.45 -27.93 510.16 -26.72Q512.87 -25.5 514.88 -23.74Q516.89 -21.99 517.99 -19.6Q519.09 -17.22 519.09 -14.13Q519.09 -9.61 516.81 -6.27Q514.53 -2.94 510.24 -1.12Q505.96 0.7 499.91 0.7ZM541.53 0.7Q535.54 0.7 531.11 -1.13Q526.68 -2.96 524.2 -6.57Q521.72 -10.19 521.58 -15.54H531.7Q531.89 -13.07 533.16 -11.4Q534.42 -9.74 536.55 -8.9Q538.68 -8.06 541.41 -8.06Q544.08 -8.06 546.05 -8.83Q548.02 -9.6 549.11 -10.98Q550.19 -12.36 550.19 -14.18Q550.19 -15.84 549.21 -16.96Q548.22 -18.08 546.35 -18.89Q544.47 -19.69 541.77 -20.32L536.37 -21.65Q530.12 -23.15 526.51 -26.41Q522.9 -29.68 522.9 -35.17Q522.9 -39.66 525.33 -43.02Q527.76 -46.38 531.99 -48.26Q536.23 -50.14 541.64 -50.14Q547.16 -50.14 551.26 -48.25Q555.37 -46.36 557.67 -43Q559.97 -39.64 560.05 -35.25H549.98Q549.71 -38.16 547.51 -39.78Q545.32 -41.4 541.56 -41.4Q539.02 -41.4 537.24 -40.68Q535.46 -39.97 534.54 -38.71Q533.62 -37.45 533.62 -35.83Q533.62 -34.09 534.68 -32.91Q535.74 -31.74 537.52 -31Q539.3 -30.25 541.43 -29.74L545.85 -28.66Q549.07 -27.93 551.78 -26.72Q554.49 -25.5 556.5 -23.74Q558.51 -21.99 559.61 -19.6Q560.71 -17.22 560.71 -14.13Q560.71 -9.61 558.43 -6.27Q556.15 -2.94 551.87 -1.12Q547.58 0.7 541.53 0.7ZM575.25 -49.47V0H564.81V-49.47ZM580.93 0V-49.47H600.73Q606.18 -49.47 609.83 -47.85Q613.48 -46.22 615.32 -43.36Q617.15 -40.5 617.15 -36.8Q617.15 -33.89 615.98 -31.71Q614.81 -29.52 612.8 -28.13Q610.78 -26.74 608.2 -26.16V-25.66Q611.03 -25.55 613.51 -24.08Q615.99 -22.6 617.53 -19.97Q619.08 -17.33 619.08 -13.67Q619.08 -9.75 617.14 -6.66Q615.21 -3.57 611.43 -1.78Q607.64 0 602.06 0ZM591.37 -8.54H599.91Q604.27 -8.54 606.29 -10.23Q608.31 -11.93 608.31 -14.7Q608.31 -16.77 607.32 -18.34Q606.33 -19.92 604.5 -20.82Q602.67 -21.71 600.16 -21.71H591.37ZM591.37 -28.77H599.14Q601.27 -28.77 602.96 -29.53Q604.64 -30.29 605.61 -31.69Q606.58 -33.1 606.58 -35.05Q606.58 -37.71 604.69 -39.36Q602.8 -41.01 599.34 -41.01H591.37ZM622.95 0V-49.47H633.39V-8.62H654.6V0ZM658.66 0V-49.47H692.01V-40.85H669.1V-29.22H690.26V-20.76H669.1V-8.62H692.06V0ZM708.66 -22.11V-39.91H717.37Q719.06 -39.94 720.47 -39.25Q721.88 -38.56 722.72 -37.24Q723.56 -35.93 723.56 -34.07Q723.56 -32.17 722.69 -30.82Q721.81 -29.47 720.37 -28.79Q718.94 -28.12 717.18 -28.12H711.19V-31.48H716.19Q717.2 -31.46 717.94 -32.11Q718.68 -32.75 718.68 -34.06Q718.68 -35.37 717.94 -35.95Q717.19 -36.52 716.21 -36.54H713.29V-22.11ZM720.04 -30.35 724.13 -22.11H719.02L715.23 -30.35ZM715.63 -11.49Q711.65 -11.49 708.14 -13Q704.64 -14.51 701.98 -17.17Q699.33 -19.82 697.84 -23.33Q696.35 -26.83 696.35 -30.81Q696.35 -34.8 697.84 -38.3Q699.33 -41.8 701.98 -44.46Q704.64 -47.12 708.14 -48.63Q711.65 -50.14 715.63 -50.14Q719.65 -50.14 723.15 -48.63Q726.65 -47.12 729.31 -44.46Q731.97 -41.8 733.46 -38.3Q734.95 -34.8 734.95 -30.81Q734.95 -26.83 733.46 -23.33Q731.97 -19.82 729.32 -17.17Q726.67 -14.51 723.16 -13Q719.65 -11.49 715.63 -11.49ZM715.63 -16.61Q719.59 -16.61 722.82 -18.52Q726.05 -20.43 727.97 -23.66Q729.88 -26.88 729.87 -30.81Q729.88 -34.74 727.96 -37.97Q726.05 -41.2 722.81 -43.12Q719.57 -45.03 715.63 -45.01Q711.72 -45.03 708.49 -43.12Q705.26 -41.2 703.34 -37.97Q701.43 -34.74 701.43 -30.82Q701.43 -26.89 703.35 -23.66Q705.26 -20.43 708.49 -18.52Q711.71 -16.61 715.63 -16.61Z"/></g></svg><a class="close-sys" href="/links/#systems">AI content systems</a><p class="close-foot">New things are possible every day. <span class="nw">&middot; 2026</span></p></div>
+</footer>
+</div>
+
+
+<!-- The shared unlock: one email opens every guide in this browser, so nobody types it twice (Rich, 2026-10-03:
+     "People should not have to re-enter their email"). Load it before the gate code. -->
+<script src="/guides/unlock.js"></script>
+<script>
+(function () {
+  var API = 'https://theaotp-gate.theaotp.workers.dev';
+  var KEY = 'aotp_ai-apps_unlocked';
+  var kit = document.getElementById('kit');
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gate-form');
+  var status = document.getElementById('gate-status');
+  var subbed = document.getElementById('subbed');
+
+  // window.AOTPUnlock comes from /guides/unlock.js. Where that file cannot load (file://, another host) the same
+  // contract runs inline: "aotp_subscriber" ({"at": ISO time}, never the email) or a member the worker confirmed
+  // ("aotp_member" = "2", set by /f.js) opens every guide. An old aotp_<slug>_unlocked flag on its own does not
+  // (those people never confirmed, so they are asked once more). A settled submit writes "aotp_subscriber" plus this
+  // page's key; "Use a different email" clears them all.
+  var U = window.AOTPUnlock || (function () {
+    var SUB = 'aotp_subscriber', MEMBER = 'aotp_member', PAGE = /^aotp_.+_unlocked$/;
+    function stamp() { return JSON.stringify({ at: new Date().toISOString() }); }
+    function keys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) out.push(localStorage.key(i) || ''); } catch (e) {} return out; }
+    return {
+      isSubscribed: function () {
+        try {
+          if (localStorage.getItem(SUB)) return true;
+          var member = localStorage.getItem(MEMBER) === '2';
+          if (member) localStorage.setItem(SUB, stamp());
+          return member;
+        } catch (e) { return false; }
+      },
+      remember: function (key, answer) {
+        try { if (!(answer && answer.member === false)) localStorage.setItem(SUB, stamp()); localStorage.setItem(key, '1'); } catch (e) {}
+      },
+      forget: function () { keys().forEach(function (k) { if (k === SUB || k === MEMBER || PAGE.test(k)) { try { localStorage.removeItem(k); } catch (e) {} } }); }
+    };
+  })();
+
+  function unlock() {
+    kit.hidden = false;
+    gate.hidden = true;
+    subbed.hidden = false;
+  }
+
+  var open = U.isSubscribed();
+  document.documentElement.classList.toggle('aotp-subscribed', open);
+  if (open) unlock();
+
+  // "Use a different email": lock every guide in this browser again and show the form here, without a reload.
+  document.getElementById('gate-reset').addEventListener('click', function (event) {
+    event.preventDefault();
+    U.forget();
+    document.documentElement.classList.remove('aotp-subscribed');
+    kit.hidden = true;
+    subbed.hidden = true;
+    gate.hidden = false;
+    status.textContent = '';
+    gate.scrollIntoView({ block: 'start' });
+    document.getElementById('gate-email').focus({ preventScroll: true });
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var email = document.getElementById('gate-email').value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent = 'That email looks off. Try again.';
+      return;
+    }
+    status.textContent = 'One sec…';
+    fetch(API + '/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, ctx: window.aotpCtx ? window.aotpCtx() : null }),
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        if (!response.ok) {
+          var err = new Error('subscribe failed');
+          err.status = response.status;
+          err.detail = data && data.detail;
+          throw err;
+        }
+        return data;
+      });
+    }).then(function (data) {
+      if (window.aotpSubscribed) window.aotpSubscribed(data);
+      U.remember(KEY, data);
+      status.textContent = !(data && data.new) ? 'Welcome back. Unlocked.'
+        : data.member === false ? 'Unlocked. Check your inbox to confirm your subscription to the letter.'
+        : 'Unlocked. You\'re on the list for the weekly letter.';
+      unlock();
+      window.scrollTo({ top: subbed.offsetTop - 24, behavior: 'smooth' });
+    }).catch(function (err) {
+      if (err && err.status === 400) {
+        status.textContent = 'That email was rejected' + (err.detail ? ' (' + err.detail + ')' : '') + '. Try a different address.';
+      } else {
+        status.textContent = 'Something broke on our end. Try again in a minute.';
+      }
+    });
+  });
+
+})();
+</script>
+</body></html>
