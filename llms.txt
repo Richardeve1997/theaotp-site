@@ -91,6 +91,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 - [Seven AI apps you can download free](https://theaotp.com/ai-apps/): Seven free AI apps for Mac and Windows: the download links, which file to pick, which ones need an AI account and what that costs.
 - [Seven Claude Skills That Feel Illegal](https://theaotp.com/legal/): Seven Claude skills for competitor ads, growth teardowns, Reddit buyers, design systems and data brokers, plus NVIDIA's scanner to run before installing.
 - [Seven design skills for Claude](https://theaotp.com/polish/): Copy the install commands for seven Claude Code design skills. See what changed when Claude built the same café website with and without Impeccable.
+- [Seven fast growing AI tools, December](https://theaotp.com/boost/): Seven of the fastest growing AI tools on GitHub in December 2026: what each one does, what it costs to run, how to set it up and what to check first.
 - [Seven Fast-Growing AI Tools](https://theaotp.com/seven-ai-tools/): Seven free AI tools trending on GitHub this week, with the link, plain-English setup, a first thing to try and the catch for each.
 - [Seven Fastest Growing Skills](https://theaotp.com/fastest/): Seven fast-growing free Claude skills on GitHub, from Cloudflare's security audit to Matt Pocock's pack, each with what it does and its install line.
 - [Seven Free AI Courses](https://theaotp.com/badges/): Seven free AI courses from Google and Anthropic, easiest to hardest, with links, lengths, badges, what coding each needs and a one-a-day plan for a week.

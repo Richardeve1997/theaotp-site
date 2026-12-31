@@ -1,6 +1,15 @@
 {
   "guides": [
     {
+      "slug": "boost",
+      "title": "Seven fast growing AI tools, December",
+      "blurb": "Seven of December’s fastest growing AI tools on GitHub: what each one does, what it costs to run, how to set it up and the first thing to type.",
+      "url": "/boost/",
+      "cover": "/guides/covers/boost.svg",
+      "topic": "AI tools",
+      "date": "2026-12-30"
+    },
+    {
       "slug": "tidy",
       "title": "Check your Claude setup for old rules",
       "blurb": "A free check inside Claude Code that finds out-of-date and clashing instructions in your setup, how to read its report, and a prompt for the normal app.",
