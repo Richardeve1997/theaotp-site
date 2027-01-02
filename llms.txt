@@ -7,7 +7,7 @@ Rich Eve runs Art of the Possible: theaotp.com, and @artofthepossible.ai on Inst
 ## Work with Rich
 
 - [Motion and editing kit](https://theaotp.com/kit/): Paid, one download. 199 motion graphics and the editing skill Rich uses on his own Reels, in the buyer's brand. For people who talk to camera and want their agent to do the edit. Works with Claude Code, Codex, Grok Build and Antigravity
-- [Full content system](https://theaotp.com/system/): Paid, one download. Finds what's working in a niche, writes with you, then edits and posts Reels once the buyer says yes, in the buyer's own ChatGPT or Claude. The motion kit is included. Needs a paid ChatGPT or Claude plan and a Mac with an Apple chip
+- [Full content system](https://theaotp.com/system/): Paid, one download. Finds what's working in a niche, writes with you, then edits and posts Reels, in the buyer's own ChatGPT or Claude. The motion kit is included. Needs a paid ChatGPT or Claude plan and a Mac with an Apple chip
 - [Work with me](https://theaotp.com/#work): Paid. For a business or a team. You tell Rich all the ways you want to use AI, he ranks them by effort and value, sets up the quick wins with you, and brings in an AI engineer for the bigger builds. It starts with a short note
 - [Tools](https://theaotp.com/partners/): the AI tools Rich uses and partners with, each free to start or discounted through his link
 - [All guides](https://theaotp.com/guides/): every guide on one page
